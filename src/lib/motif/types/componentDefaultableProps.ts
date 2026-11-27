@@ -61,6 +61,7 @@ import { UploadListDefaultableProps } from "../../components/Upload/UploadList/t
 import { UploadDefaultableProps } from "../../components/Upload/types";
 import { UploadInputDefaultableProps } from "../../components/Upload/UploadInput/types";
 import { ImageUploadDefaultableProps } from "../../components/Upload/ImageUpload/types";
+import { FileInputDefaultableProps } from "../../components/Upload/FileInput/types";
 import { ContainerDefaultableProps } from "../../components/Container/types";
 
 export type ComponentDefaultableProps = {
@@ -85,6 +86,7 @@ export type ComponentDefaultableProps = {
   Divider?: DividerProps;
   Drawer?: DrawerDefaultableProps;
   Dropdown?: DropdownDefaultableProps;
+  FileInput?: FileInputDefaultableProps;
   Form?: FormDefaultableProps;
   FormField?: never;
   FormFieldGroup?: FormFieldGroupDefaultableProps;
