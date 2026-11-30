@@ -43,7 +43,10 @@ describe("Carousel", () => {
     assertDefaults: ({ container, rerender, getTrack, getIndicators }) => {
       expect(getIndicators()).toBeInTheDocument();
       expect(screen.getAllByText("arrow_forward_ios")).toHaveLength(2);
+      // colorScheme: dark
       expect(container.firstChild).toHaveClass("dark");
+      // indicatorShape: dot
+      expect(getIndicators()).toHaveClass("dot");
 
       jest.useFakeTimers();
       rerender(
@@ -53,6 +56,7 @@ describe("Carousel", () => {
         </Carousel>,
       );
       act(() => jest.advanceTimersByTime(3000));
+      // autoplayInterval: 3000
       expect(getTrack()).toHaveStyle({ transform: "translateX(-100%)" });
       jest.useRealTimers();
     },
@@ -81,7 +85,7 @@ describe("Carousel", () => {
     });
   });
 
-  it("should put the backdrop class on the root when contentBackdrop prop is true", () => {
+  it("should be rendered with the backdrop class when contentBackdrop prop is true", () => {
     const { container } = renderExt({ contentBackdrop: true });
     expect(container.firstChild).toHaveClass("contentBackdrop");
   });

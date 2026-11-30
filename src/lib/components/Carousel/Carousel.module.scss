@@ -118,6 +118,10 @@ $backdrop: color-mix(in srgb, var(--mtf-color-surface-default) 80%, transparent)
   .next,
   .prev {
     background-color: $backdrop;
+  }
+
+  .title,
+  .subtitle {
     border-radius: var(--mtf-sizing-radius-md);
   }
 

@@ -65,7 +65,7 @@
   }
 
   .tabItem-title {
-    @include typography("text-md", "stronger");
+    @include typography("label-lg", "stronger");
   }
 
   .solid & {
