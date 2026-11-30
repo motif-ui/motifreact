@@ -3,14 +3,6 @@
 // size (also the label's text step), helper step, gapVLabel, gapHLabel, marginTopHLabel, gapHGroupItems
 $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6, 16, 8, 28), ("lg", "sm", 8, 20, 10, 32));
 
-@mixin required-mark-anchor {
-  .inputContainer > :first-child:not(.groupItems),
-  &.horizontalGroup .groupItems > :last-child,
-  &.verticalGroup .groupItems > :first-child {
-    @content;
-  }
-}
-
 .Root {
   --mtf-form-field-helper-color: var(--mtf-color-text-softer);
   display: flex;
@@ -28,6 +20,10 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
   --mtf-form-field-helper-color: var(--mtf-color-text-disabled);
 }
 
+.mark {
+  color: var(--mtf-form-field-helper-color);
+}
+
 .label {
   color: var(--mtf-color-text-strong);
 
@@ -41,26 +37,6 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
   .disabled &,
   .disabled &::after {
     color: var(--mtf-color-text-disabled);
-  }
-}
-
-.required:not([data-has-label]) {
-  @include required-mark-anchor {
-    position: relative;
-    &[data-mtf-component="checkbox"],
-    &[data-mtf-component="switch"],
-    &[data-mtf-component="radio-group"],
-    &[data-mtf-component="pin-code"] {
-      align-self: flex-start;
-    }
-    &::after {
-      content: "*";
-      position: absolute;
-      top: 0;
-      left: 100%;
-      padding-left: var(--mtf-sizing-space-2);
-      color: var(--mtf-form-field-helper-color);
-    }
   }
 }
 
@@ -141,6 +117,30 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
   }
 }
 
+// The control and the mark share the first line, the helper wraps to the next one
+.withMark {
+  flex-flow: row wrap;
+  align-items: flex-start;
+
+  // A zero basis keeps the mark on the control's line, however wide the control is
+  > :first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  // data-mtf-inline-control marks the controls as wide as their content (Checkbox, Switch, RadioGroup, PinCode), while
+  // the others fill the row. Such a control, or a group of only such controls, keeps its width, so the mark follows it
+  // instead of going to the row's end
+  > [data-mtf-inline-control],
+  > .groupItems:not(:has(> :not([data-mtf-inline-control]))) {
+    max-width: max-content;
+  }
+
+  > .helper {
+    flex-basis: 100%;
+  }
+}
+
 @each $size, $helperStep, $gapVLabel, $gapHLabel, $marginTopHLabel, $gapHGroupItems in $sizes {
   .#{$size} {
     &.verticalLabel {
@@ -170,12 +170,8 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
       @include typography("text-#{$size}", "strong");
     }
 
-    &.required:not([data-has-label]) {
-      @include required-mark-anchor {
-        &::after {
-          @include typography("text-#{$size}", "strongest");
-        }
-      }
+    .mark {
+      @include typography("text-#{$size}", "strongest");
     }
 
     .helper {

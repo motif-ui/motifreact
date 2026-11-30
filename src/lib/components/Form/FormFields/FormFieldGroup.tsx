@@ -7,7 +7,7 @@ import { FieldContext } from "@/components/Form/context/FieldContext";
 import { PropsWithRefAndChildren } from "../../../types";
 import { FormFieldGroupProps } from "@/components/Form/FormFields/types";
 import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDefaults";
-import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
+import { sanitizeModuleClasses, sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 
 const FormFieldGroup = (props: PropsWithRefAndChildren<FormFieldGroupProps, HTMLDivElement>) => {
   const formContext = useForm();
@@ -32,6 +32,7 @@ const FormFieldGroup = (props: PropsWithRefAndChildren<FormFieldGroupProps, HTML
   const [error, setError] = useState<string | undefined>(() => getInitialExternalError(name, disabled));
 
   const isRequired = groupValidations?.some(validation => validation.requiredValidation);
+  const showMark = isRequired && !label;
 
   const classNames = useMemo(
     () =>
@@ -61,8 +62,13 @@ const FormFieldGroup = (props: PropsWithRefAndChildren<FormFieldGroupProps, HTML
     >
       <div className={classNames} data-testid="formFieldGroup" ref={ref} style={style} {...(label && { "data-has-label": "" })}>
         {label && <span className={styles.label}>{label}</span>}
-        <div className={styles.inputContainer}>
+        <div className={sanitizeModuleClasses(styles, "inputContainer", showMark && "withMark")}>
           <div className={styles.groupItems}>{children}</div>
+          {showMark && (
+            <span className={styles.mark} aria-hidden="true">
+              *
+            </span>
+          )}
           {(error || helperText) && <span className={styles.helper}>{error ?? helperText}</span>}
         </div>
       </div>
