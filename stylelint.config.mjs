@@ -51,6 +51,7 @@ export default {
         "src/lib/components/Container/**/*.scss",
         "src/lib/components/DataView/**/*.scss",
         "src/lib/components/Divider/**/*.scss",
+        "src/lib/components/Dropdown/**/*.scss",
         "src/lib/components/Form/**/*.scss",
         "src/lib/components/Grid/**/*.scss",
         "src/lib/components/Icon/**/*.scss",
@@ -61,6 +62,7 @@ export default {
         "src/lib/components/InputText/**/*.scss",
         "src/lib/components/Link/**/*.scss",
         "src/lib/components/ListView/**/*.scss",
+        "src/lib/components/Modal/**/*.scss",
         "src/lib/components/Motif/InputText/**/*.scss",
         "src/lib/components/Pagination/**/*.scss",
         "src/lib/components/Panel/**/*.scss",
@@ -77,6 +79,7 @@ export default {
         "src/lib/components/Text/**/*.scss",
         "src/lib/components/Textarea/**/*.scss",
         "src/lib/components/Timeline/**/*.scss",
+        "src/lib/components/Toast/**/*.scss",
         "src/lib/components/Tooltip/**/*.scss",
       ],
       rules: {
