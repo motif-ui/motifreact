@@ -7,8 +7,7 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
   display: flex;
 }
 
-// The required mark: before a horizontal label, after a vertical one. The mark comes from the required modifier and its
-// place from the label orientation, two axes whose combined selector would exceed the specificity limit (css.md section 4)
+// The required mark, always after the label
 .required {
   --mtf-form-field-mark: "*";
 }
@@ -16,26 +15,19 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
 .label {
   color: var(--mtf-color-text-strong);
 
-  &::before,
   &::after {
+    content: var(--mtf-form-field-mark, none);
     padding: 0 var(--mtf-sizing-space-2);
     color: var(--mtf-color-text-softer);
     font-weight: var(--mtf-typography-weight-strongest);
   }
 
-  .horizontalLabel &::before,
-  .verticalLabel &::after {
-    content: var(--mtf-form-field-mark, none);
-  }
-
   // After the base colors: same specificity, so error and disabled win by order
-  .error &::before,
   .error &::after {
     color: var(--mtf-color-danger-text);
   }
 
   .disabled &,
-  .disabled &::before,
   .disabled &::after {
     color: var(--mtf-color-text-disabled);
   }
@@ -174,18 +166,10 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
     min-width: auto;
   }
 
-  // The label goes above the input and the required mark after the label, as in vertical labels
+  // The label goes above the input, as in vertical labels
   .horizontalLabel {
     flex-direction: column;
     align-items: stretch;
-
-    .label::before {
-      content: none;
-    }
-
-    .label::after {
-      content: var(--mtf-form-field-mark, none);
-    }
   }
 
   @each $size, $helperStep, $gapVLabel, $gapHLabel, $marginTopHLabel, $gapHGroupItems in $sizes {
