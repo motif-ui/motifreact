@@ -59,8 +59,11 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   outline-offset: calc(-1 * var(--mtf-sizing-1));
   @include transition(background-color color);
 
-  &:not(:disabled) {
-    cursor: pointer;
+  cursor: pointer;
+
+  // Takes no pointer, so the variants' hover and active colors never reach a disabled button
+  &:disabled {
+    pointer-events: none;
   }
 
   &:focus-visible {
@@ -129,7 +132,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   }
 }
 
-// After the variant rules: same specificity, so disabled wins by order
+// After the variant rules: same specificity as their rest colors, so disabled wins by order
 .solid,
 .textOnly {
   &:disabled {
@@ -139,10 +142,6 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
 
 .solid:disabled {
   background-color: var(--mtf-color-surface-disabled);
-}
-
-.textOnly:disabled {
-  background-color: transparent;
 }
 
 // =============================================================================

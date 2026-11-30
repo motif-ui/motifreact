@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom";
 import { fireEvent, render, screen, act } from "@testing-library/react";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef } from "../../../lib/types";
+import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
 import { useToast } from "@/components/Toast/useToast";
 import Toast from "@/components/Toast/Toast";
 import { AddToastOptions, ToastVariant } from "@/components/Toast/types";
@@ -100,7 +100,7 @@ describe("Toast", () => {
   });
 
   it("should be rendered in the variant given in the variant prop", () => {
-    const variants = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"] as const;
+    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 
     variants.forEach((variant, i) => {
       render(<Toaster content={content} variant={variant} />);

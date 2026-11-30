@@ -65,10 +65,6 @@ $animation-keyframes: (
       .title {
         color: var(--mtf-color-#{$variant}-text);
       }
-
-      .icon {
-        color: var(--mtf-color-#{$variant}-solid);
-      }
     }
   }
 }
@@ -108,7 +104,7 @@ $animation-keyframes: (
   flex-direction: column-reverse;
   row-gap: var(--mtf-sizing-space-12);
   position: fixed;
-  z-index: 5;
+  z-index: z-layer("toast");
 
   @each $position, $animationIn, $animationOut, $top, $right, $bottom, $left, $transform in $positions {
     &.#{$position} {
