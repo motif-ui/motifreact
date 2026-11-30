@@ -1,5 +1,7 @@
 @use "@styles" as *;
 
+$backdrop: color-mix(in srgb, var(--mtf-color-surface-default) 80%, transparent);
+
 // colorScheme sets data-mtf-mode on the root: dark content takes the light mode tokens, light content the dark ones
 .Root {
   position: relative;
@@ -108,8 +110,6 @@
     margin: var(--mtf-sizing-space-10) 0;
   }
 }
-
-$backdrop: color-mix(in srgb, var(--mtf-color-surface-default) 80%, transparent);
 
 // The page surface at 80% behind the text, the controls and each indicator: light behind dark content, dark behind light
 .contentBackdrop {
