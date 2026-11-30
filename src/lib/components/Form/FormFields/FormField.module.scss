@@ -105,6 +105,7 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
 .groupItems {
   display: flex;
   flex-wrap: wrap;
+
   .horizontalGroup & {
     align-items: flex-start;
 
