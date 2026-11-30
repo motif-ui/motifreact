@@ -11,8 +11,8 @@ describe("Dropdown", () => {
   runSnapshotDefaultsAndStandardPropsTest(
     (props: StandardPropsWithRef<HTMLButtonElement>) => render(<Dropdown label="Dropdown" items={[{ label: "Home" }]} {...props} />),
     {
-      assertDefaults: ({ container, getByText }) => {
-        // variant: primary (solid only)
+      assertDefaults: ({ container, getByText, rerender }) => {
+        // variant: primary (shape solid)
         expect(container.firstElementChild).toHaveClass("primary");
         // shape: solid
         expect(container.firstElementChild).toHaveClass("solid");
@@ -22,6 +22,10 @@ describe("Dropdown", () => {
         // spacing: callout
         fireEvent.click(getByText("Dropdown"));
         expect(screen.getByTestId("dropdown-menu")).toHaveClass("callout");
+
+        // variant: neutral (shape textOnly)
+        rerender(<Dropdown label="Dropdown" items={[{ label: "Home" }]} shape="textOnly" />);
+        expect(container.firstElementChild).toHaveClass("neutral");
       },
     },
   );
@@ -164,8 +168,6 @@ describe("Dropdown", () => {
     expect(container.firstElementChild).toHaveClass("solid");
     rerender(<Dropdown label="Dropdown Menu" shape="textOnly" items={[{ label: "Item 1" }]} />);
     expect(container.firstElementChild).toHaveClass("textOnly");
-    // textOnly without a variant is neutral
-    expect(container.firstElementChild).toHaveClass("neutral");
   });
 
   it("should add the given variant class to textOnly", () => {
