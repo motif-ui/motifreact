@@ -12,37 +12,30 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
 }
 
 .Root {
+  --mtf-form-field-helper-color: var(--mtf-color-text-softer);
   display: flex;
 }
 
-// The required mark, always after the label
-.required {
-  --mtf-form-field-mark: "*";
+.error {
+  --mtf-form-field-helper-color: var(--mtf-color-danger-text);
 }
 
-// The mark's color comes from the state and is read by both marks (on the label and on a field without a label), whose
-// combined selectors would exceed the specificity limit (css.md section 4)
-.error {
-  --mtf-form-field-mark-color: var(--mtf-color-danger-text);
+.success {
+  --mtf-form-field-helper-color: var(--mtf-color-success-text);
 }
 
 .disabled {
-  --mtf-form-field-mark-color: var(--mtf-color-text-disabled);
+  --mtf-form-field-helper-color: var(--mtf-color-text-disabled);
 }
 
 .label {
   color: var(--mtf-color-text-strong);
 
-  &::after {
-    content: var(--mtf-form-field-mark, none);
+  .required &::after {
+    content: "*";
     padding: 0 var(--mtf-sizing-space-2);
-    color: var(--mtf-form-field-mark-color, var(--mtf-color-text-softer));
+    color: var(--mtf-form-field-helper-color);
     font-weight: var(--mtf-typography-weight-strongest);
-  }
-
-  // After the base colors: same specificity, so error and disabled win by order
-  .error &::after {
-    color: var(--mtf-color-danger-text);
   }
 
   .disabled &,
@@ -61,32 +54,20 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
       align-self: flex-start;
     }
     &::after {
-      content: var(--mtf-form-field-mark, none);
+      content: "*";
       position: absolute;
       top: 0;
       left: 100%;
       padding-left: var(--mtf-sizing-space-2);
-      color: var(--mtf-form-field-mark-color, var(--mtf-color-text-softer));
+      color: var(--mtf-form-field-helper-color);
     }
   }
 }
 
 .helper {
-  color: var(--mtf-color-text-softer);
+  color: var(--mtf-form-field-helper-color);
   white-space: pre-line;
   @include transition(color);
-
-  .error & {
-    color: var(--mtf-color-danger-text);
-  }
-
-  .success & {
-    color: var(--mtf-color-success-text);
-  }
-
-  .disabled & {
-    color: var(--mtf-color-text-disabled);
-  }
 }
 
 .inputContainer {
