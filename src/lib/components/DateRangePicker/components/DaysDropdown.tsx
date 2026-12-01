@@ -33,7 +33,7 @@ const DaysDropdown = () => {
     [changeHandler, locale.days, locale.last, locale.today],
   );
 
-  return <Dropdown size={size} items={items} variant="secondary" label={label} className={styles.rangeSelectDropdown} />;
+  return <Dropdown size={size} items={items} variant="neutral" label={label} className={styles.rangeSelectDropdown} />;
 };
 
 export default DaysDropdown;
