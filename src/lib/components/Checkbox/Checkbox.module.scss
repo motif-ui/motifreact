@@ -13,7 +13,7 @@ $sizes: (("xs", 18, 6, 4, 16, "0 0 23 23"), ("sm", 20, 8, 6, 18, "0 0 23 23"), (
 .Root {
   display: inline-flex;
   vertical-align: bottom;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .input {

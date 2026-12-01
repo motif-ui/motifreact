@@ -117,8 +117,9 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
   }
 }
 
-// The control and the mark share the first line, the helper wraps to the next one
+// Edge case of labelless use where a required mark(asterisks) should also be placed:
 .withMark {
+  // The control and the mark share the first line, the helper wraps to the next one
   flex-flow: row wrap;
   align-items: flex-start;
 
