@@ -71,7 +71,8 @@ describe("UploadList", () => {
     const { getDragArea, getBrowseButton, getInput, getDeleteButton, getFileList } = renderExt(
       <UploadList {...requiredProps} readOnly autoUpload={false} onChange={handleChange} />,
     );
-    expect(getDragArea()).toHaveClass("disabled");
+    expect(getDragArea()).toHaveClass("inactive");
+    expect(getDragArea()).not.toHaveClass("disabled");
     expect(getBrowseButton()).toBeDisabled();
     await simulateChooseFiles(getInput(), [MOCK.filePdf1kb]);
     expect(getFileList()).not.toBeInTheDocument();
@@ -481,6 +482,21 @@ describe("UploadList", () => {
     expect(getFileList()?.childNodes).toHaveLength(2);
     expect(getFileItemFirst()).toHaveTextContent(serverFile.name);
     expect(getFileItemLast()).toHaveTextContent(serverFile2.name);
+  });
+
+  it("should color a row's actions while the row is hovered: delete danger, the others primary", async () => {
+    const { getFileItemFirst, getDeleteButton } = renderExt(
+      <UploadList {...requiredProps} value={[serverFile]} fileAction={{ icon: "visibility", onClick: jest.fn() }} />,
+    );
+    const deleteButton = () => getDeleteButton().closest("button");
+    const actionButton = () => screen.getByText("visibility").closest("button");
+    expect(deleteButton()).toHaveClass("neutral");
+    expect(actionButton()).toHaveClass("neutral");
+    await userEvent.hover(getFileItemFirst());
+    expect(deleteButton()).toHaveClass("danger");
+    expect(actionButton()).toHaveClass("primary");
+    await userEvent.unhover(getFileItemFirst());
+    expect(deleteButton()).toHaveClass("neutral");
   });
 
   it("should send a delete request and remove the file when the delete button is clicked for a value file", async () => {

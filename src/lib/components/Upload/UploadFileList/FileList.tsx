@@ -9,12 +9,14 @@ import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 type Props = {
   disabled?: boolean;
   readOnly?: boolean;
+  error?: boolean;
+  success?: boolean;
 };
 
-const FileList = ({ disabled, readOnly }: Props) => {
+const FileList = ({ disabled, readOnly, error, success }: Props) => {
   const { selectedFiles, size } = useContext(UploadContext);
 
-  const classes = sanitizeModuleRootClasses(styles, undefined, [size]);
+  const classes = sanitizeModuleRootClasses(styles, undefined, [size, disabled ? "disabled" : error ? "error" : success && "success"]);
 
   return (
     !!selectedFiles.length && (

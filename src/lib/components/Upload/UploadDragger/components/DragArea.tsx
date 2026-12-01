@@ -13,6 +13,7 @@ import { InputValue } from "../../../Form/types";
 
 type Props = {
   disabled?: boolean;
+  readOnly?: boolean;
   error?: boolean;
   success?: boolean;
   onChange?: (value?: InputValue) => void;
@@ -20,7 +21,7 @@ type Props = {
 };
 
 const DragArea = (props: Props) => {
-  const { disabled, error, success, onChange, onError } = props;
+  const { disabled, readOnly, error, success, onChange, onError } = props;
   const {
     selectedFiles,
     uploadProps: { maxSize, maxFile },
@@ -33,7 +34,7 @@ const DragArea = (props: Props) => {
 
   const isMaxFileReached = selectedFiles.filter(f => f.status !== STATUS.CHECK_FAIL).length >= maxFile;
 
-  const isDisabled = disabled || isMaxFileReached;
+  const isDisabled = disabled || readOnly || isMaxFileReached;
 
   const { handleDragOver, handleDragLeave, hovered, handleDrop } = useUploadDragDrop({
     disabled: isDisabled,
@@ -45,7 +46,8 @@ const DragArea = (props: Props) => {
     "dragArea",
     hovered && "onDrag",
     !!selectedFiles.length && "flatBottom",
-    isDisabled && "disabled",
+    isDisabled && "inactive",
+    disabled && "disabled",
     error ? "error" : success && "success",
   );
 
@@ -93,7 +95,7 @@ const DragArea = (props: Props) => {
       onDrop={handleDrop}
       {...(!isDisabled && { onClick: browse })}
     >
-      <MotifIcon name="upload_file" variant="neutral" className={styles.dragIcon} />
+      <MotifIcon name="upload_file" className={styles.dragIcon} />
       <div className={styles.dragTextGroup}>
         <span className={styles.dragText}>{t(MESSAGE.PLEASE_CLICK_OR_DROP, { count: maxFile })}</span>
         <span className={styles.dragInfo}>{infoMessage}</span>

@@ -76,6 +76,7 @@ export default {
         "src/lib/components/Textarea/**/*.scss",
         "src/lib/components/Timeline/**/*.scss",
         "src/lib/components/Tooltip/**/*.scss",
+        "src/lib/components/Upload/**/*.scss",
       ],
       rules: {
         "declaration-no-important": true,

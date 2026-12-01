@@ -54,7 +54,8 @@ describe("UploadDragger", () => {
   it("should be rendered as disabled when readOnly prop is true", async () => {
     const handleChange = jest.fn();
     const { getDragArea, getInput, getFileList } = renderExt(<UploadDragger {...requiredProps} readOnly onChange={handleChange} />);
-    expect(getDragArea()).toHaveClass("disabled");
+    expect(getDragArea()).toHaveClass("inactive");
+    expect(getDragArea()).not.toHaveClass("disabled");
     await simulateDrop(getDragArea(), [MOCK.filePng2mb]);
     expect(handleChange).not.toHaveBeenCalled();
 
@@ -629,7 +630,8 @@ describe("UploadDragger", () => {
 
   it("should disable the drag area when the maxFile limit is already reached by value files", () => {
     const { getDragArea } = renderExt(<UploadDragger {...requiredProps} value={[serverFile]} maxFile={1} />);
-    expect(getDragArea()).toHaveClass("disabled");
+    expect(getDragArea()).toHaveClass("inactive");
+    expect(getDragArea()).not.toHaveClass("disabled");
   });
 
   it("should not add a duplicate file when a dropped file matches a value file by name, size, and type", async () => {
@@ -660,12 +662,12 @@ describe("UploadDragger", () => {
 
   it("should re-enable the drag area after deleting the value file that was filling the maxFile limit", async () => {
     const { getDragArea, getDeleteButton, getFileList } = renderExt(<UploadDragger {...requiredProps} value={[serverFile]} maxFile={1} />);
-    expect(getDragArea()).toHaveClass("disabled");
+    expect(getDragArea()).toHaveClass("inactive");
 
     await userEvent.click(getDeleteButton());
     await waitFor(() => {
       expect(getFileList()).not.toBeInTheDocument();
-      expect(getDragArea()).not.toHaveClass("disabled");
+      expect(getDragArea()).not.toHaveClass("inactive");
     });
   });
 

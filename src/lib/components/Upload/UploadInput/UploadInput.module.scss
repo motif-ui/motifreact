@@ -1,106 +1,92 @@
 @use "@styles" as *;
 
-// size, gap&paddingV, paddingH
-$sizes: (("xs", "4x", "6x"), ("sm", "6x", "12x"), ("md", "8x", "16x"), ("lg", "10x", "20x"));
+// size, paddingH, paddingV (the input field's)
+$sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
 
 .Root {
   display: flex;
-  border: var(--base-sizing-1x) solid var(--theme-color-border-light-default);
-  border-radius: var(--theme-sizing-radius-default);
-  background: var(--theme-color-surface-base-bg-light);
+  box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-border-field);
+
+  // Invisible; forced colors (Windows high contrast) drop the box-shadow and paint this instead
+  outline: var(--mtf-sizing-1) solid transparent;
+  outline-offset: calc(-1 * var(--mtf-sizing-1));
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-field);
+  @include transition(box-shadow);
 
   &.disabled {
-    background: var(--theme-color-surface-base-base1);
-    border-color: var(--theme-color-border-light-disabled);
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-border-disabled);
+    background-color: var(--mtf-color-surface-disabled);
+
+    .browseButton,
+    .uploadButton {
+      border-color: var(--mtf-color-border-disabled);
+    }
   }
 
   &.readOnly {
-    background: var(--theme-color-surface-base-base5);
-    border-color: var(--theme-color-border-light-default);
-    > button:disabled {
-      background: var(--theme-color-surface-light-hover);
-      border-color: var(--theme-color-border-light-default);
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-border-soft);
+    background-color: var(--mtf-color-surface-subtle);
+
+    .browseButton,
+    .uploadButton {
+      border-color: var(--mtf-color-border-soft);
     }
   }
 
   &.error {
-    &,
-    .browseButton,
-    .uploadButton {
-      border-color: var(--theme-color-surface-danger-default);
-    }
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-danger-border);
   }
 
   &.success {
-    &,
-    .browseButton,
-    .uploadButton {
-      border-color: var(--theme-color-border-success-default);
-    }
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-success-border);
+  }
+}
+
+// Inside the field's border (it is painted under them), so the outer corners are the field's less that border
+.browseButton,
+.uploadButton {
+  all: unset;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  margin: var(--mtf-sizing-1);
+  color: var(--mtf-color-neutral-text);
+  background-color: var(--mtf-color-neutral-soft);
+  cursor: pointer;
+  @include transition(background-color color);
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: calc(-1 * var(--mtf-sizing-2));
   }
 
-  > button {
-    margin: calc(-1 * var(--base-sizing-1x));
-    cursor: pointer;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    background: var(--theme-color-surface-light-default);
-    border: var(--base-sizing-1x) solid var(--theme-color-border-light-default);
-    &,
-    & > * {
-      @include transition;
-    }
-
-    &:focus-visible {
-      outline: none;
-      border-color: var(--theme-color-border-primary-default);
-    }
-
-    &:disabled {
-      pointer-events: none;
-      cursor: default;
-      border-color: var(--theme-color-border-light-disabled);
-      background: var(--theme-color-surface-light-disabled);
-      &,
-      span {
-        color: var(--theme-color-text-base-disabled);
-      }
-    }
+  &:disabled {
+    cursor: default;
+    color: var(--mtf-color-text-disabled);
   }
 }
 
 .browseButton {
-  border-top-left-radius: var(--theme-sizing-radius-default);
-  border-bottom-left-radius: var(--theme-sizing-radius-default);
-  &:hover {
-    background: var(--theme-color-surface-light-hover);
-    border-color: var(--theme-color-border-light-hover);
-    &,
-    span {
-      color: var(--theme-color-text-base-title);
-    }
-  }
-  &,
-  span {
-    color: var(--theme-color-text-base-subtitle-light);
+  margin-right: 0;
+  border-right: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+  border-radius: calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1)) 0 0 calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1));
+
+  &:not(:disabled):hover {
+    color: var(--mtf-color-text-strong);
+    background-color: var(--mtf-color-neutral-soft-hover);
   }
 }
 
 .uploadButton {
-  border-top-right-radius: var(--theme-sizing-radius-default);
-  border-bottom-right-radius: var(--theme-sizing-radius-default);
-  &:hover {
-    background: var(--theme-color-surface-primary-default);
-    border-color: var(--theme-color-surface-primary-default);
-    &,
-    span {
-      color: var(--theme-color-text-base-global-light);
-    }
-  }
-  &,
-  span {
-    color: var(--theme-color-text-base-title);
+  margin-left: 0;
+  border-left: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+  border-radius: 0 calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1)) calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1)) 0;
+
+  &:not(:disabled):hover {
+    color: var(--mtf-color-on-primary);
+    background-color: var(--mtf-color-primary-solid);
+    border-left-color: var(--mtf-color-primary-solid);
   }
 }
 
@@ -108,61 +94,66 @@ $sizes: (("xs", "4x", "6x"), ("sm", "6x", "12x"), ("md", "8x", "16x"), ("lg", "1
   flex: 1;
   display: flex;
   align-items: center;
-  overflow: hidden;
+  min-width: 0;
 
   .label {
     all: unset;
-    color: var(--theme-color-text-base-title);
+    flex: 1;
+    align-self: stretch;
+    color: var(--mtf-color-text-field);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     text-align: left;
-    align-self: stretch;
-    flex: 1;
-    &.placeholder {
-      color: var(--theme-color-text-base-caption-light);
-    }
-    &.disabled {
-      color: var(--theme-color-text-base-disabled);
-      pointer-events: none;
-    }
-    &.readOnly {
-      color: var(--theme-color-text-base-caption);
-      pointer-events: none;
-    }
-  }
 
-  .labelSuffixWrapper {
-    display: flex;
+    &.placeholder {
+      color: var(--mtf-color-text-field-placeholder);
+    }
+
+    &.readOnly {
+      pointer-events: none;
+    }
+
+    &.disabled {
+      color: var(--mtf-color-text-disabled);
+      pointer-events: none;
+    }
   }
 
   .progress {
     flex: 1;
     align-self: center;
-    margin: 0 var(--base-sizing-16x);
   }
 }
 
-@each $size, $gapAndPaddingV, $paddingH in $sizes {
+.labelSuffixWrapper {
+  display: flex;
+  align-items: center;
+}
+
+@each $size, $paddingH, $paddingV in $sizes {
   .#{$size} {
-    .labelArea {
-      padding: var(--base-sizing-#{$gapAndPaddingV}) var(--base-sizing-#{$paddingH});
-      gap: var(--base-sizing-#{$gapAndPaddingV});
-    }
+    .labelArea,
+    .labelSuffixWrapper,
     .browseButton,
     .uploadButton {
-      padding: var(--base-sizing-#{$gapAndPaddingV}) var(--base-sizing-#{$paddingH});
-      gap: var(--base-sizing-#{$gapAndPaddingV});
-      @include font("base", $size, "500");
+      gap: var(--mtf-sizing-space-#{$paddingV});
     }
+
+    // The progress bar alone has no line, so the area keeps the label's height while uploading
+    .labelArea {
+      min-height: calc(var(--mtf-typography-text-#{$size}-line-height) + 2 * var(--mtf-sizing-space-#{$paddingV}));
+      padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingH});
+    }
+
+    .browseButton,
+    .uploadButton {
+      padding: 0 var(--mtf-sizing-space-#{$paddingH});
+      @include typography("text-#{$size}", "strong");
+    }
+
     .label {
-      @include font("body", $size);
-    }
-    .labelSuffixWrapper {
-      gap: var(--base-sizing-#{$gapAndPaddingV});
-    }
-    .progress {
-      margin: 0 var(--base-sizing-#{$paddingH});
+      @include typography("text-#{$size}", "regular");
     }
   }
 }

@@ -1,108 +1,115 @@
 @use "@styles" as *;
 
-// name, gap, paddingV, paddingH, labelSize, helperSize
-$sizes: (("xs", "4x", "4x", "8x", "xs", "xxs"), ("sm", "6x", "6x", "12x", "xs", "xxs"), ("md", "8x", "8x", "16x", "sm", "xxs"), ("lg", "10x", "10x", "20x", "md", "xs"));
+// size, gap and paddingV, paddingH, label text step, helper text step
+$sizes: (("xs", 4, 8, "xs", "xxs"), ("sm", 6, 12, "xs", "xxs"), ("md", 8, 16, "sm", "xxs"), ("lg", 10, 20, "md", "xs"));
 
+// The lower part of the drop zone's frame, in the same state colors
 .Root {
-  border-color: var(--theme-color-border-light-default);
-  border-style: solid;
-  border-width: 0 var(--base-sizing-1x) var(--base-sizing-1x) var(--base-sizing-1x);
-  border-bottom-left-radius: var(--base-radius-sm);
-  border-bottom-right-radius: var(--base-radius-sm);
   overflow: hidden;
+  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border-top: 0;
+  border-radius: 0 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md);
+
+  &.error {
+    border-color: var(--mtf-color-danger-border);
+  }
+
+  &.success {
+    border-color: var(--mtf-color-success-border);
+  }
+
+  &.disabled {
+    border-color: var(--mtf-color-border-disabled);
+  }
 }
 
 .uploadButtonArea {
-  padding: var(--base-sizing-8x);
   display: flex;
   justify-content: flex-end;
-  border-top: solid var(--base-sizing-1x) var(--theme-color-border-light-default);
+  padding: var(--mtf-sizing-space-8);
+  border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
 }
 
 .files {
   display: flex;
   flex-direction: column;
-  gap: var(--base-sizing-8x);
-  max-height: var(--base-sizing-256x);
+  max-height: var(--mtf-sizing-256);
   overflow-y: scroll;
-  background: var(--theme-color-surface-base-bg-light);
+  background-color: var(--mtf-color-surface-default);
+
+  .disabled & {
+    background-color: var(--mtf-color-surface-disabled);
+  }
 }
 
 .fileRow {
-  @include transition(background);
   display: flex;
-  flex-direction: row;
   align-items: center;
-
-  .icon {
-    @include transition(color);
-  }
-
-  .labelWrapper {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-items: stretch;
-
-    .label {
-      color: var(--theme-color-text-base-title);
-    }
-
-    .helperText {
-      color: var(--theme-color-text-secondary-default);
-      overflow-wrap: break-word;
-      white-space: pre-wrap;
-
-      &.helperSuccess {
-        color: var(--theme-color-text-success-default);
-      }
-      &.helperError {
-        color: var(--theme-color-text-danger-default);
-      }
-    }
-
-    .progress {
-      margin-top: var(--base-sizing-8x);
-    }
-  }
-
-  &.disabled {
-    .label {
-      color: var(--theme-color-text-base-disabled);
-    }
-    .helperSuccess {
-      color: var(--theme-color-text-success-disabled);
-    }
-    .helperError {
-      color: var(--theme-color-text-danger-disabled);
-    }
-  }
+  @include transition(background-color);
 
   &:hover {
-    background: var(--theme-color-surface-base-base2);
-    .icon {
-      &.iconDelete:not(:disabled) {
-        color: var(--theme-color-text-danger-default);
-      }
-      &.iconPositiveAction:not(:disabled) {
-        color: var(--theme-color-text-primary-default);
-      }
-    }
+    background-color: var(--mtf-color-surface-subtle);
+  }
+
+  // A line between the rows, lighter than the frame
+  & + & {
+    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
   }
 }
 
-@each $name, $gap, $paddingV, $paddingH, $labelS, $helperS in $sizes {
-  .#{$name} {
-    .fileRow {
-      padding: var(--base-sizing-#{$paddingV}) var(--base-sizing-#{$paddingH});
-      gap: var(--base-sizing-#{$gap});
+.icon {
+  color: var(--mtf-color-text-softer);
+}
 
-      .label {
-        @include font("base", $labelS, "500");
-      }
-      .helperText {
-        @include font("body", $helperS);
-      }
+.labelWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  color: var(--mtf-color-text-strong);
+}
+
+.helperText {
+  color: var(--mtf-color-text-soft);
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+
+  &.helperSuccess {
+    color: var(--mtf-color-success-text);
+  }
+
+  &.helperError {
+    color: var(--mtf-color-danger-text);
+  }
+}
+
+.progress {
+  margin-top: var(--mtf-sizing-space-8);
+}
+
+.fileRow.disabled {
+  .icon,
+  .label,
+  .helperText {
+    color: var(--mtf-color-text-disabled);
+  }
+}
+
+@each $size, $gap, $paddingH, $labelStep, $helperStep in $sizes {
+  .#{$size} {
+    .fileRow {
+      gap: var(--mtf-sizing-space-#{$gap});
+      padding: var(--mtf-sizing-space-#{$gap}) var(--mtf-sizing-space-#{$paddingH});
+    }
+
+    .label {
+      @include typography("text-#{$labelStep}", "strong");
+    }
+
+    .helperText {
+      @include typography("text-#{$helperStep}", "regular");
     }
   }
 }
