@@ -64,8 +64,8 @@ const UploadList = (p: PropsWithRef<UploadListProps, HTMLDivElement>) => {
       readOnly={readOnly}
     >
       <div className={classes} style={style} ref={ref} data-mtf-component="upload-list">
-        <DragArea disabled={disabled || readOnly} error={error} success={success} onChange={changeHandler} onError={onError} />
-        <FileList disabled={disabled} readOnly={readOnly} />
+        <DragArea disabled={disabled} readOnly={readOnly} error={error} success={success} onChange={changeHandler} onError={onError} />
+        <FileList disabled={disabled} readOnly={readOnly} error={error} success={success} />
       </div>
     </UploadProvider>
   );

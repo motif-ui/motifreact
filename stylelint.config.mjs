@@ -81,6 +81,7 @@ export default {
         "src/lib/components/Timeline/**/*.scss",
         "src/lib/components/Toast/**/*.scss",
         "src/lib/components/Tooltip/**/*.scss",
+        "src/lib/components/Upload/**/*.scss",
       ],
       rules: {
         "declaration-no-important": true,
