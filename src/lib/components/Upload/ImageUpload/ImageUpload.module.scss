@@ -1,148 +1,122 @@
 @use "@styles" as *;
 
-$sizes: (("xs", 160x, 6x, 36x, 16x), ("sm", 190x, 8x, 40x, 18x), ("md", 256x, 10x, 44x, 20x), ("lg", 320x, 12x, 48x, 22x));
-
-@each $name, $box, $padding, $addIconSize, $iconSize in $sizes {
-  .#{$name} {
-    width: var(--base-sizing-#{$box});
-
-    .dragArea {
-      width: var(--base-sizing-#{$box});
-      height: var(--base-sizing-#{$box});
-      padding: var(--base-sizing-#{$padding});
-    }
-
-    .errorMessage {
-      @include font("body", $name);
-    }
-
-    .icon {
-      --mtf-icon-size: var(--base-sizing-#{$iconSize});
-    }
-
-    .addIcon {
-      --mtf-icon-size: var(--base-sizing-#{$addIconSize});
-    }
-
-    .dragMessage {
-      @include font("base", $name, "500");
-    }
-  }
-}
+// size, box, padding, add icon, action padding
+$sizes: (("xs", 160, 10, 36, 4), ("sm", 190, 12, 40, 4), ("md", 256, 14, 44, 6), ("lg", 320, 16, 48, 6));
 
 .Root {
   display: flex;
   flex-direction: column;
 }
 
-.errorMessage {
-  color: var(--theme-color-border-danger-default);
-  margin-top: var(--base-sizing-6x);
-  display: inline-block;
-}
-
 .dragArea {
-  border: solid var(--base-sizing-1x) var(--theme-color-border-light-default);
-  border-radius: var(--theme-sizing-radius-default);
-  background-color: var(--theme-color-surface-base-base2);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: var(--base-sizing-8x);
+  gap: var(--mtf-sizing-space-8);
   box-sizing: border-box;
-  @include transition(border-color);
+  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-subtle);
+  @include transition(outline-color background-color color);
 
-  .progress {
-    span {
-      display: block;
-      color: var(--theme-color-text-base-caption);
-      margin-bottom: var(--base-sizing-8x);
-    }
-
-    text-align: center;
-    width: 100%;
-  }
-
-  .dragMessage {
-    color: var(--theme-color-text-base-caption-light);
-  }
-
+  // Ready for an image: a dashed drop target inside the frame, as in UploadDragger
   &.dragReady {
     cursor: pointer;
-    &.onDrag,
-    &:hover {
-      border-style: dashed;
-      border-color: var(--theme-color-text-primary-default);
+    outline: var(--mtf-sizing-1) dashed var(--mtf-color-border-default);
+    outline-offset: calc(-1 * var(--mtf-sizing-space-4));
+    color: var(--mtf-color-text-softer);
+
+    &:hover,
+    &.onDrag {
+      outline-color: var(--mtf-color-primary-border);
+      color: var(--mtf-color-primary-text);
+      background-color: var(--mtf-color-primary-soft);
     }
   }
 
   &.error {
-    color: var(--theme-color-border-danger-default);
-    border-color: var(--theme-color-border-danger-default);
-    .content {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      position: relative;
-    }
+    color: var(--mtf-color-danger-text);
+    border-color: var(--mtf-color-danger-border);
+  }
+}
+
+.dragMessage {
+  text-align: center;
+}
+
+.progress {
+  width: 100%;
+  text-align: center;
+
+  span {
+    display: block;
+    margin-bottom: var(--mtf-sizing-space-8);
+    color: var(--mtf-color-text-soft);
   }
 }
 
 .fileItem {
+  position: relative;
   width: 100%;
   height: 100%;
-  position: relative;
-
-  .icon {
-    background: var(--theme-color-surface-base-base1);
-    border-radius: var(--theme-sizing-radius-default);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .content {
-    @include transition(filter);
-    width: 100%;
-    height: 100%;
-    background: var(--theme-color-surface-base-base2);
-
-    img {
-      object-fit: contain;
-      width: 100%;
-      height: 100%;
-      background: none;
-    }
-  }
 
   &:hover {
-    .iconContainer {
-      opacity: 1;
-    }
-
     .content {
       filter: brightness(0.5);
     }
+
+    .iconContainer {
+      opacity: 1;
+    }
+  }
+}
+
+.content {
+  width: 100%;
+  height: 100%;
+  @include transition(filter);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
-  .iconContainer {
-    gap: var(--base-sizing-12x);
-    position: absolute;
-    transform: translate(-50%, -50%);
-    top: 50%;
-    left: 50%;
+  .error & {
     display: flex;
-    opacity: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
+}
+
+.iconContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  gap: var(--mtf-sizing-space-12);
+  opacity: 0;
+
+  // A see-through tile behind each action, so it reads on any image (Carousel's content backdrop)
+  .icon {
+    background-color: color-mix(in srgb, var(--mtf-color-surface-default) 80%, transparent);
+  }
+}
+
+.errorMessage {
+  display: inline-block;
+  margin-top: var(--mtf-sizing-space-6);
+  color: var(--mtf-color-danger-text);
 }
 
 .previewOverlay {
   position: fixed;
   inset: 0;
-  z-index: 1;
-  background: var(--theme-color-semantic-base-black-overlay75);
+  z-index: z-layer("modal");
+  background-color: var(--mtf-color-backdrop);
 }
 
 .previewContent {
@@ -161,35 +135,65 @@ $sizes: (("xs", 160x, 6x, 36x, 16x), ("sm", 190x, 8x, 40x, 18x), ("md", 256x, 10
 .closeBtn {
   all: unset;
   position: fixed;
-  right: var(--base-sizing-8x);
-  top: var(--base-sizing-8x);
-  background-color: var(--theme-color-surface-light-default);
-  border-radius: var(--theme-sizing-radius-round);
-  width: var(--base-sizing-24x);
-  height: var(--base-sizing-24x);
+  top: var(--mtf-sizing-space-8);
+  right: var(--mtf-sizing-space-8);
   display: flex;
   justify-content: center;
   align-items: center;
+  width: var(--mtf-sizing-24);
+  height: var(--mtf-sizing-24);
+  border-radius: var(--mtf-sizing-radius-round);
+  color: var(--mtf-color-text-on-media);
+  background-color: var(--mtf-color-surface-on-media-strong);
   cursor: pointer;
-  @include transition(background-color);
+  @include transition(color);
+
   &:hover {
-    background-color: var(--theme-color-surface-light-hover);
+    color: var(--mtf-color-text-on-media-soft);
   }
-  span {
-    color: var(--theme-color-text-base-global-dark);
-    font-size: var(--base-sizing-18x);
-    font-weight: 600;
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: var(--mtf-sizing-2);
   }
 }
 
 .toolbar {
   position: absolute;
-  bottom: var(--base-sizing-32x);
+  bottom: var(--mtf-sizing-space-32);
   left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   display: flex;
-  gap: var(--base-sizing-72x);
-  background: var(--theme-color-border-secondary-hover);
-  padding: var(--base-sizing-8x) var(--base-sizing-32x);
-  border-radius: var(--base-sizing-32x);
+  gap: var(--mtf-sizing-space-64);
+  padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-32);
+  border-radius: var(--mtf-sizing-radius-round);
+  background-color: var(--mtf-color-surface-on-media-strong);
+}
+
+@each $size, $box, $padding, $addIcon, $actionPadding in $sizes {
+  .#{$size} {
+    width: var(--mtf-sizing-#{$box});
+
+    .dragArea {
+      width: var(--mtf-sizing-#{$box});
+      height: var(--mtf-sizing-#{$box});
+      padding: var(--mtf-sizing-space-#{$padding});
+    }
+
+    .addIcon {
+      --mtf-icon-size: var(--mtf-sizing-#{$addIcon});
+    }
+
+    .icon {
+      padding: var(--mtf-sizing-space-#{$actionPadding});
+    }
+
+    .dragMessage {
+      @include typography("text-#{$size}", "strong");
+    }
+
+    .errorMessage {
+      @include typography("text-#{$size}", "regular");
+    }
+  }
 }
