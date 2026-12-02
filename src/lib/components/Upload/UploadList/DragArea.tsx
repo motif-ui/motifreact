@@ -46,8 +46,7 @@ const DragArea = ({ disabled, readOnly, error, success, onChange, onError }: Pro
     "dragArea",
     hovered && "onDrag",
     !noFiles && "flatBottom",
-    isDisabled && "inactive",
-    disabled && "disabled",
+    disabled ? "disabled" : readOnly ? "readOnly" : isDisabled && "inactive",
     error ? "error" : success && "success",
   );
 

@@ -24,38 +24,41 @@ export const FileButton = memo(({ file, readOnly, disabled, hovered }: Props) =>
   } = useContext(UploadContext);
   const actionVariant = hovered ? "primary" : "neutral";
 
+  // A disabled list shows no actions; a readOnly one only those that leave the files as they are (download, fileAction)
   return (
-    <>
-      {fileAction && isFileOnServer(file) && (
-        <IconButton
-          name={fileAction.icon}
-          variant={actionVariant}
-          size={size}
-          onClick={() => fileAction.onClick(toFileValue(file))}
-          disabled={!isFileReady(file)}
-        />
-      )}
-      {file.download && isFileOnServer(file) && (
-        <MotifIconButton name="download" variant={actionVariant} size={size} onClick={file.download} disabled={!isFileReady(file)} />
-      )}
-      {!disabled && !readOnly && (
-        <>
-          {(file.status === STATUS.UPLOAD_FAIL || file.status === STATUS.ABORT) && (
-            <IconButton name="autorenew" variant={actionVariant} size={size} onClick={() => reUpload(file)} />
-          )}
-          {file.status === STATUS.UPLOADING ? (
-            <IconButton name="cancel_outline" variant="neutral" size={size} onClick={() => abort(file)} />
-          ) : (
-            <IconButton
-              name="delete"
-              variant={hovered ? "danger" : "neutral"}
-              size={size}
-              disabled={file.deleting}
-              onClick={() => removeFiles([file])}
-            />
-          )}
-        </>
-      )}
-    </>
+    !disabled && (
+      <>
+        {fileAction && isFileOnServer(file) && (
+          <IconButton
+            name={fileAction.icon}
+            variant={actionVariant}
+            size={size}
+            onClick={() => fileAction.onClick(toFileValue(file))}
+            disabled={!isFileReady(file)}
+          />
+        )}
+        {file.download && isFileOnServer(file) && (
+          <MotifIconButton name="download" variant={actionVariant} size={size} onClick={file.download} disabled={!isFileReady(file)} />
+        )}
+        {!readOnly && (
+          <>
+            {(file.status === STATUS.UPLOAD_FAIL || file.status === STATUS.ABORT) && (
+              <IconButton name="autorenew" variant={actionVariant} size={size} onClick={() => reUpload(file)} />
+            )}
+            {file.status === STATUS.UPLOADING ? (
+              <IconButton name="cancel_outline" variant="neutral" size={size} onClick={() => abort(file)} />
+            ) : (
+              <IconButton
+                name="delete"
+                variant={hovered ? "danger" : "neutral"}
+                size={size}
+                disabled={file.deleting}
+                onClick={() => removeFiles([file])}
+              />
+            )}
+          </>
+        )}
+      </>
+    )
   );
 });

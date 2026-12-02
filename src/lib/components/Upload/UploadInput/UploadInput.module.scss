@@ -50,7 +50,6 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  margin: var(--mtf-sizing-1);
   color: var(--mtf-color-neutral-text);
   background-color: var(--mtf-color-neutral-soft);
   cursor: pointer;
@@ -68,7 +67,7 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
 }
 
 .browseButton {
-  margin-right: 0;
+  margin: var(--mtf-sizing-1) 0 var(--mtf-sizing-1) var(--mtf-sizing-1);
   border-right: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
   border-radius: calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1)) 0 0 calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1));
 
@@ -79,7 +78,7 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
 }
 
 .uploadButton {
-  margin-left: 0;
+  margin: var(--mtf-sizing-1) var(--mtf-sizing-1) var(--mtf-sizing-1) 0;
   border-left: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
   border-radius: 0 calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1)) calc(var(--mtf-sizing-radius-md) - var(--mtf-sizing-1)) 0;
 

@@ -16,7 +16,10 @@ type Props = {
 const FileList = ({ disabled, readOnly, error, success }: Props) => {
   const { selectedFiles, size } = useContext(UploadContext);
 
-  const classes = sanitizeModuleRootClasses(styles, undefined, [size, disabled ? "disabled" : error ? "error" : success && "success"]);
+  const classes = sanitizeModuleRootClasses(styles, undefined, [
+    size,
+    disabled ? "disabled" : readOnly ? "readOnly" : error ? "error" : success && "success",
+  ]);
 
   return (
     !!selectedFiles.length && (

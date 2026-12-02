@@ -51,10 +51,10 @@ describe("UploadDragger", () => {
     expect(handleChange).not.toHaveBeenCalled();
   });
 
-  it("should be rendered as disabled when readOnly prop is true", async () => {
+  it("should take no files when readOnly prop is true", async () => {
     const handleChange = jest.fn();
     const { getDragArea, getInput, getFileList } = renderExt(<UploadDragger {...requiredProps} readOnly onChange={handleChange} />);
-    expect(getDragArea()).toHaveClass("inactive");
+    expect(getDragArea()).toHaveClass("readOnly");
     expect(getDragArea()).not.toHaveClass("disabled");
     await simulateDrop(getDragArea(), [MOCK.filePng2mb]);
     expect(handleChange).not.toHaveBeenCalled();
@@ -501,7 +501,7 @@ describe("UploadDragger", () => {
     expect(onDownloadClick).toHaveBeenCalledTimes(1);
   });
 
-  it("should show the download and action buttons but hide the delete button when readOnly or disabled", async () => {
+  it("should show only the download and action buttons when readOnly, and no buttons when disabled", async () => {
     const onClick = jest.fn();
     const onDownloadClick = jest.fn();
     const fileAction = { icon: "visibility", onClick } as const;
@@ -519,12 +519,9 @@ describe("UploadDragger", () => {
     onDownloadClick.mockClear();
 
     rerender(<UploadDragger {...requiredProps} value={value} fileAction={fileAction} disabled />);
-    expect(getDownloadButton()).toBeInTheDocument();
+    expect(getDownloadButton()).not.toBeInTheDocument();
     expect(getDeleteButton()).not.toBeInTheDocument();
-    await userEvent.click(screen.getByText("visibility"));
-    await userEvent.click(getDownloadButton());
-    expect(onClick).toHaveBeenCalledTimes(1);
-    expect(onDownloadClick).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("visibility")).not.toBeInTheDocument();
   });
 
   it("should disable the action and download buttons for a file while its delete request is in flight", async () => {

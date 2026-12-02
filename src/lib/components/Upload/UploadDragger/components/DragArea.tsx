@@ -46,8 +46,7 @@ const DragArea = (props: Props) => {
     "dragArea",
     hovered && "onDrag",
     !!selectedFiles.length && "flatBottom",
-    isDisabled && "inactive",
-    disabled && "disabled",
+    disabled ? "disabled" : readOnly ? "readOnly" : isDisabled && "inactive",
     error ? "error" : success && "success",
   );
 

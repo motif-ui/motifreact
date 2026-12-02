@@ -28,8 +28,8 @@ $sizes: (("xs", 2, 20, "xxs", 32), ("sm", 4, 24, "xs", 40), ("md", 6, 28, "sm", 
   cursor: pointer;
   @include transition(border-color outline-color background-color color);
 
-  &:not(.inactive):hover,
-  &.onDrag:not(.inactive) {
+  &:not(.inactive, .readOnly, .disabled):hover,
+  &.onDrag:not(.inactive, .readOnly, .disabled) {
     outline-color: var(--mtf-color-primary-border);
     color: var(--mtf-color-primary-text);
     background-color: var(--mtf-color-primary-soft);
@@ -43,6 +43,10 @@ $sizes: (("xs", 2, 20, "xxs", 32), ("sm", 4, 24, "xs", 40), ("md", 6, 28, "sm", 
     border-color: var(--mtf-color-success-border);
   }
 
+  &.readOnly {
+    border-color: var(--mtf-color-border-soft);
+  }
+
   // Joins the file list: the bottom edge is the line between them
   &.flatBottom {
     border-bottom-color: var(--mtf-color-border-soft);
@@ -50,7 +54,9 @@ $sizes: (("xs", 2, 20, "xxs", 32), ("sm", 4, 24, "xs", 40), ("md", 6, 28, "sm", 
     border-bottom-right-radius: 0;
   }
 
-  &.inactive {
+  &.inactive,
+  &.readOnly,
+  &.disabled {
     cursor: default;
   }
 
