@@ -499,6 +499,21 @@ describe("UploadList", () => {
     expect(deleteButton()).toHaveClass("neutral");
   });
 
+  it("should put the state class of the list on the file list, one at a time", () => {
+    const { getFileList, rerender } = renderExt(<UploadList {...requiredProps} value={[serverFile]} error />);
+    const listRoot = () => getFileList()?.parentElement;
+    expect(listRoot()).toHaveClass("error");
+    rerender(<UploadList {...requiredProps} value={[serverFile]} success />);
+    expect(listRoot()).toHaveClass("success");
+    rerender(<UploadList {...requiredProps} value={[serverFile]} readOnly error />);
+    expect(listRoot()).toHaveClass("readOnly");
+    expect(listRoot()).not.toHaveClass("error");
+    rerender(<UploadList {...requiredProps} value={[serverFile]} disabled readOnly error />);
+    expect(listRoot()).toHaveClass("disabled");
+    expect(listRoot()).not.toHaveClass("readOnly");
+    expect(listRoot()).not.toHaveClass("error");
+  });
+
   it("should send a delete request and remove the file when the delete button is clicked for a value file", async () => {
     const { getFileList, getDeleteButton } = renderExt(<UploadList {...requiredProps} value={[serverFile]} />);
     await userEvent.click(getDeleteButton());

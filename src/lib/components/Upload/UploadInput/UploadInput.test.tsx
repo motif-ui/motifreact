@@ -713,4 +713,23 @@ describe("UploadInput", () => {
     expect(handleUpload).not.toHaveBeenCalled();
     xhrSpy.mockRestore();
   });
+
+  it("should color the actions while the field is hovered: delete danger, the others primary", async () => {
+    const value = [{ ...serverFile, onDownloadClick: jest.fn() }];
+    const { getDeleteButton, getDownloadButton } = renderExt(
+      <UploadInput {...requiredProps} value={value} fileAction={{ icon: "visibility", onClick: jest.fn() }} />,
+    );
+    const deleteButton = () => getDeleteButton().closest("button");
+    const downloadButton = () => getDownloadButton().closest("button");
+    const actionButton = () => screen.getByText("visibility").closest("button");
+    expect(deleteButton()).toHaveClass("neutral");
+    expect(downloadButton()).toHaveClass("neutral");
+    expect(actionButton()).toHaveClass("neutral");
+    await userEvent.hover(screen.getByText("server-doc.pdf"));
+    expect(deleteButton()).toHaveClass("danger");
+    expect(downloadButton()).toHaveClass("primary");
+    expect(actionButton()).toHaveClass("primary");
+    await userEvent.unhover(screen.getByText("server-doc.pdf"));
+    expect(deleteButton()).toHaveClass("neutral");
+  });
 });
