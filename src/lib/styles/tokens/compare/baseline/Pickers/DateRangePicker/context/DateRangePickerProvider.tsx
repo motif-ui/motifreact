@@ -1,0 +1,52 @@
+"use client";
+
+import { createContext, PropsWithChildren, useCallback, useMemo, useState } from "react";
+import { datePickerContextDefaultValues, DateRangePickerContextProps, DateRangePickerProviderProps } from "../types";
+import { getMonthsAroundDate, orderDatesAndPutTimes } from "../helper";
+import { DateUtils } from "src/utils/dateUtils";
+import { calculateWeeksFlat } from "../../DatePicker/components/helper";
+
+export const DateRangePickerContext = createContext<DateRangePickerContextProps>(datePickerContextDefaultValues);
+
+export const DateRangePickerProvider = (props: PropsWithChildren<DateRangePickerProviderProps>) => {
+  const { value, locale, size, firstDayOfWeek, onDateChange, children } = props;
+
+  const getDaysOfMonth = useCallback((month: Date) => calculateWeeksFlat(month, firstDayOfWeek), [firstDayOfWeek]);
+  const today = useMemo(() => DateUtils.getTodayTimeless(), []);
+  const initialMonths = useMemo(() => getMonthsAroundDate(today, getDaysOfMonth), [getDaysOfMonth, today]);
+  const [dateCouple, setDateCouple] = useState<(Date | undefined)[]>(value ? orderDatesAndPutTimes(value) : [undefined, undefined]);
+  const _getMonthsOfTheValue = useCallback(() => {
+    if (!value || value.length !== 2 || value.some(d => !d)) return initialMonths;
+
+    const [start] = orderDatesAndPutTimes(value);
+    return getMonthsAroundDate(start!, getDaysOfMonth);
+  }, [getDaysOfMonth, initialMonths, value]);
+  const [months, setMonths] = useState<Date[][]>(_getMonthsOfTheValue());
+  const [sliding, setSliding] = useState<"slideLeft" | "slideRight">();
+  const partialSelection = useMemo(() => {
+    const selectedDates = dateCouple.filter(d => !!d);
+    return selectedDates.length === 1 ? selectedDates[0] : undefined;
+  }, [dateCouple]);
+
+  const contextValue: DateRangePickerContextProps = useMemo(
+    () => ({
+      locale,
+      size,
+      firstDayOfWeek,
+      dateCouple,
+      setDateCouple,
+      sliding,
+      setSliding,
+      setMonths,
+      months,
+      today,
+      onDateChange,
+      getDaysOfMonth,
+      initialMonths,
+      partialSelection,
+    }),
+    [locale, size, firstDayOfWeek, dateCouple, sliding, months, today, onDateChange, getDaysOfMonth, initialMonths, partialSelection],
+  );
+
+  return <DateRangePickerContext value={contextValue}>{children}</DateRangePickerContext>;
+};

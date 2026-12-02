@@ -116,13 +116,18 @@ visual specification of migrated components. These rules keep the two from drift
   Playground frame, with the Examples frame under it when the component has examples), the **Component** section (the
   set's table, then the Scenarios tables), then **Internal parts** (private `_Name/*` components, not repeated in the
   doc).
-  - Each is a labelled Section with no fill (a fill never matches the page canvas exactly) and no stroke (Figma adds a
-    10% one by default; clear it).
+  - Each is a labelled Section with no fill (a fill never matches the page canvas exactly; `figma.createSection()` adds
+    a white one) and no stroke (Figma adds a 10% one by default; clear both).
   - A section fits its content with no side or bottom margin: content starts at its left edge, 72px from its top,
     which leaves room for the section and frame name labels. Sections sit 160px apart.
   - The page canvas is light lavender `#ECEAF1`. Doc frames, component sets and parts get a 1px `docs/border` stroke
     (Playground and Examples frames have none); component sets also get a `color/surface/default` fill so translucent
     tokens read correctly.
+- Single-line fields (input values and placeholders) never wrap: the text sits in a clipping `inputArea` and clips at
+  the field's padding, as the code's input does. A value that does not fit shows cut off in Figma too.
+- Before handoff, run [audit-page.js](../../.claude/skills/figma-sync/scripts/audit-page.js) on the page and fix
+  everything it returns: canvas color, section fill, stroke, spacing and fit, set stroke and fill, text that wraps in
+  an instance.
 - Surface colors: every surface that holds a component instance or the component set (doc Variants card, Light &
   Dark panels, Anatomy preview, Playground stage, Examples cards, the set and its parts, Scenarios panels) is
   `color/surface/default`, the product's own surface token, so it follows the mode (white in Light) and matches the

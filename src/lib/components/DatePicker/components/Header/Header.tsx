@@ -10,10 +10,12 @@ type Props = {
   onNextClick?: () => void;
   disableButtons?: boolean;
   size: Size4SM;
+  // An extra class on the next button (DateRangePicker shows it only on small screens)
+  nextButtonClassName?: string;
 };
 
 const Header = (props: Props) => {
-  const { month, year, onPrevClick, onNextClick, disableButtons, size } = props;
+  const { month, year, onPrevClick, onNextClick, disableButtons, size, nextButtonClassName } = props;
 
   return (
     <div className={styles.header}>
@@ -27,7 +29,11 @@ const Header = (props: Props) => {
         {year && <HeaderButton label={year} nextTab="year" previousTab={month ? "day" : "month"} disabled={disableButtons} />}
       </div>
       {onNextClick && (
-        <button className={styles.arrowButton} onClick={onNextClick} type="button">
+        <button
+          className={nextButtonClassName ? `${styles.arrowButton} ${nextButtonClassName}` : styles.arrowButton}
+          onClick={onNextClick}
+          type="button"
+        >
           <MotifIcon name="arrow_forward" size={size} />
         </button>
       )}

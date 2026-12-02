@@ -2,41 +2,8 @@
 @use "@styles" as *;
 @use "../Motif/Pickers/pickerValues";
 
-$sizes: (
-  // size, pickerGap, minWidthDropdown, inputWidth
-  ("xs", "8x", "96x", "120x"),
-  ("sm", "16x", "128x", "160x"),
-  ("md", "24x", "160x", "160x"),
-  ("lg", "32x", "190x", "190x")
-);
-
-@each $size, $pickerGap, $minWidthDropdown, $inputWidth in $sizes {
-  .#{$size} {
-    gap: map.get(pickerValues.$size, $size, "gapV");
-
-    .selectionBar {
-      padding-bottom: map.get(pickerValues.$size, $size, "gapV");
-      .rangeSelectDropdown {
-        min-width: var(--base-sizing-#{$minWidthDropdown});
-      }
-      > div:not(:first-child) {
-        width: var(--base-sizing-#{$inputWidth});
-      }
-    }
-
-    .datePickers {
-      gap: calc(var(--base-sizing-#{$pickerGap}));
-      transform: translateX(calc(-50% - var(--base-sizing-#{$pickerGap}) / 2 + var(--base-sizing-2x)));
-
-      &.slideLeft {
-        transform: translateX(calc(-100% - var(--base-sizing-#{$pickerGap}) + var(--base-sizing-3x)));
-      }
-      &.slideRight {
-        transform: translateX(0);
-      }
-    }
-  }
-}
+// size, picker gap, dropdown min-width, input width
+$sizes: (("xs", 8, 96, 120), ("sm", 16, 128, 160), ("md", 24, 160, 160), ("lg", 32, 190, 190));
 
 .rangeSelector {
   display: flex;
@@ -44,119 +11,155 @@ $sizes: (
   overflow: hidden;
 }
 
-.datePickers {
-  display: flex;
-
-  > div:not(:nth-child(2)) > div:first-child > button:first-of-type,
-  > div:not(:nth-child(3)) > div:first-child > button:last-of-type {
-    display: none;
-  }
-
-  &.slideLeft,
-  &.slideRight {
-    @include transition(transform);
-    & > div > div:first-child > button {
-      display: none;
-    }
-  }
-
-  .isInRange {
-    position: relative;
-    transition: none;
-
-    &::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      background-color: var(--theme-color-surface-primary-negative);
-      top: 0;
-      bottom: 0;
-    }
-
-    // leftmost items
-    &:nth-of-type(7n + 1)::after {
-      left: 0;
-      right: calc(-1 * var(--base-sizing-2x));
-    }
-
-    // middle items
-    &:not(:nth-of-type(7n), :nth-of-type(7n + 1))::after {
-      left: calc(-1 * var(--base-sizing-2x));
-      right: calc(-1 * var(--base-sizing-2x));
-    }
-
-    // rightmost items
-    &:nth-of-type(7n)::after {
-      right: 0;
-      left: calc(-1 * var(--base-sizing-2x));
-    }
-
-    &.isSelected {
-      &.toLeft {
-        border-radius: 0 var(--theme-sizing-radius-default) var(--theme-sizing-radius-default) 0;
-        &::after {
-          right: 0;
-        }
-      }
-      &.toRight {
-        border-radius: var(--theme-sizing-radius-default) 0 0 var(--theme-sizing-radius-default);
-        &::after {
-          left: 0;
-        }
-      }
-    }
-
-    &:not(.isSelected) {
-      background-color: transparent;
-    }
-
-    // last item in range
-    &:not(:has(+ .isInRange))::after {
-      border-top-right-radius: var(--theme-sizing-radius-default);
-      border-bottom-right-radius: var(--theme-sizing-radius-default);
-    }
-  }
-
-  // first item in range
-  :not(.isInRange) + .isInRange::after {
-    border-top-left-radius: var(--theme-sizing-radius-default);
-    border-bottom-left-radius: var(--theme-sizing-radius-default);
-  }
-}
-
 .selectionBar {
-  border-bottom: solid var(--base-sizing-1x) var(--theme-color-border-light-disabled);
+  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
   text-align: right;
 
   .rangeSelectDropdown {
     float: left;
   }
-  > div:last-child {
-    margin-left: var(--base-sizing-2x);
+
+  .rangeInput + .rangeInput {
+    margin-left: var(--mtf-sizing-space-2);
+  }
+}
+
+.datePickers {
+  display: flex;
+
+  &.slideLeft,
+  &.slideRight {
+    @include transition(transform);
+  }
+
+  // The first visible calendar's next button: shown only where one calendar fits
+  .compactNext {
+    display: none;
+  }
+}
+
+// A range previewed under the pointer (classes set by useMouseOverAndLeave). As in DatePicker, each cell reaches half
+// the column gap to each side, so the strip is seamless at every size; .days clips it at the row ends
+.isInRange {
+  position: relative;
+  transition: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-0.5 * var(--mtf-date-picker-day-gap));
+    background-color: var(--mtf-color-primary-soft);
+  }
+
+  // Days inside the strip take no hover fill of their own (DatePicker's .days button:hover)
+  &:not(.isSelected) {
+    &,
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  // the last cell of the range
+  &:not(:has(+ .isInRange))::after {
+    border-top-right-radius: var(--mtf-sizing-radius-md);
+    border-bottom-right-radius: var(--mtf-sizing-radius-md);
+  }
+}
+
+// the first cell of the range
+:not(.isInRange) + .isInRange::after {
+  border-top-left-radius: var(--mtf-sizing-radius-md);
+  border-bottom-left-radius: var(--mtf-sizing-radius-md);
+}
+
+.isSelected {
+  &.toLeft {
+    border-radius: 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0;
+
+    &::after {
+      right: 0;
+    }
+  }
+
+  &.toRight {
+    border-radius: var(--mtf-sizing-radius-md) 0 0 var(--mtf-sizing-radius-md);
+
+    &::after {
+      left: 0;
+    }
+  }
+}
+
+@each $size, $pickerGap, $minWidthDropdown, $inputWidth in $sizes {
+  .#{$size} {
+    gap: map.get(pickerValues.$size, $size, "gapV");
+
+    .selectionBar {
+      padding-bottom: map.get(pickerValues.$size, $size, "gapV");
+
+      .rangeSelectDropdown {
+        min-width: var(--mtf-sizing-#{$minWidthDropdown});
+      }
+
+      .rangeInput {
+        width: var(--mtf-sizing-#{$inputWidth});
+      }
+    }
+
+    .datePickers {
+      gap: var(--mtf-sizing-space-#{$pickerGap});
+      transform: translateX(calc(-50% - var(--mtf-sizing-space-#{$pickerGap}) / 2 + var(--mtf-sizing-2)));
+
+      &.slideLeft {
+        transform: translateX(calc(-100% - var(--mtf-sizing-space-#{$pickerGap}) + var(--mtf-sizing-3)));
+      }
+
+      &.slideRight {
+        transform: translateX(0);
+      }
+    }
   }
 }
 
 @include screen-width("below", "md") {
   .selectionBar {
     display: flex;
+
+    .rangeSelectDropdown {
+      display: none;
+    }
   }
-  .rangeSelectDropdown {
-    display: none !important;
+
+  // xs: the two dates do not fit side by side, so the inputs stack
+  .xs .selectionBar {
+    flex-direction: column;
+    gap: var(--mtf-sizing-space-2);
+
+    .rangeInput {
+      width: auto;
+    }
   }
-  .datePickers > div:nth-child(2) > div:first-child > button:last-of-type {
-    display: block;
+
+  .xs .rangeInput + .rangeInput {
+    margin-left: 0;
   }
+
+  .datePickers .compactNext {
+    display: flex;
+  }
+
   @each $size, $pickerGap in $sizes {
-    .#{$size} {
-      .datePickers {
-        gap: var(--base-sizing-#{$pickerGap});
-        transform: translateX(calc(-100% - var(--base-sizing-#{$pickerGap}) + var(--base-sizing-2x)));
-        &.slideLeft {
-          transform: translateX(calc(-200% - 2 * var(--base-sizing-#{$pickerGap}) + var(--base-sizing-3x)));
-        }
-        &.slideRight {
-          transform: translateX(0);
-        }
+    .#{$size} .datePickers {
+      gap: var(--mtf-sizing-space-#{$pickerGap});
+      transform: translateX(calc(-100% - var(--mtf-sizing-space-#{$pickerGap}) + var(--mtf-sizing-2)));
+
+      &.slideLeft {
+        transform: translateX(calc(-200% - 2 * var(--mtf-sizing-space-#{$pickerGap}) + var(--mtf-sizing-3)));
+      }
+
+      &.slideRight {
+        transform: translateX(0);
       }
     }
   }
