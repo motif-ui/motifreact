@@ -62,6 +62,7 @@ $sizes: (("xs", 4, 8, 12, "xs"), ("sm", 6, 12, 16, "sm"), ("md", 8, 16, 20, "sm"
   text-align: right;
   color: var(--mtf-color-text-soft);
 
+  .readOnly &,
   .disabled & {
     color: var(--mtf-color-text-disabled);
   }
