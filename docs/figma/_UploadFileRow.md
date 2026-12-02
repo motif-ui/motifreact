@@ -25,5 +25,6 @@
 - readOnly keeps only download and fileAction, fill `color/surface/subtle`; disabled has no actions, text and icon
   `color/text/disabled`, fill `color/surface/disabled`.
 - Hover is not a variant: the Color spec fills the row `color/surface/subtle` and colors delete `color/danger/solid`,
-  the other actions `color/primary/solid` (code: the IconButton variant); cancel stays neutral; no hover when disabled.
+  the other actions `color/primary/solid` (code: the IconButton variant); cancel stays neutral. readOnly and disabled rows
+  take no hover fill (a readOnly list is already `color/surface/subtle`).
 - Spec: Size spec (sizes × value, uploading, uploadFail) and Color spec (statuses × default, hover).

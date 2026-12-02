@@ -508,6 +508,8 @@ describe("UploadList", () => {
     rerender(<UploadList {...requiredProps} value={[serverFile]} readOnly error />);
     expect(listRoot()).toHaveClass("readOnly");
     expect(listRoot()).not.toHaveClass("error");
+    // readOnly rows take no hover fill: the list is already tinted
+    expect(getFileList()?.firstChild).toHaveClass("readOnly");
     rerender(<UploadList {...requiredProps} value={[serverFile]} disabled readOnly error />);
     expect(listRoot()).toHaveClass("disabled");
     expect(listRoot()).not.toHaveClass("readOnly");

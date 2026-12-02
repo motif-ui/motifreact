@@ -18,7 +18,7 @@ export const FileListRow = memo(({ file, disabled, readOnly }: Props) => {
   const { size } = useContext(UploadContext);
   const [hovered, setHovered] = useState(false);
 
-  const classes = sanitizeModuleClasses(styles, "fileRow", disabled && "disabled");
+  const classes = sanitizeModuleClasses(styles, "fileRow", disabled ? "disabled" : readOnly && "readOnly");
 
   return (
     <div className={classes} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
