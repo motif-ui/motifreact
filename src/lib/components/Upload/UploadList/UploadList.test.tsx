@@ -5,7 +5,7 @@ import { Size4SM } from "../../../types";
 import { InputValue } from "@/components/Form/types";
 import { simulateDrop, simulateChooseFiles, renderExtUploadFileList, waitForSuccessfulUpload } from "@/components/Upload/testHelper";
 import { formatBytes, shortenText } from "../../../../utils/utils";
-import { MESSAGE } from "@/components/Upload/constants";
+import { MESSAGE, STATUS } from "@/components/Upload/constants";
 import { MOCK } from "../mock";
 import { ReactNode } from "react";
 import { mockXHRs, mockXHRWithResponse, t, runSnapshotDefaultsAndStandardPropsTest } from "../../../../utils/testUtils";
@@ -759,6 +759,30 @@ describe("UploadList", () => {
 
     await waitFor(() => expect(screen.queryByText(t(MESSAGE.UPLOAD_ERROR))).toBeInTheDocument());
     expect(handleUpload).not.toHaveBeenCalled();
+    xhrSpy.mockRestore();
+  });
+
+  it("should list the selected file without uploading it or rendering the upload button when native is true", async () => {
+    const xhrSpy = mockXHRs();
+    const handleChange = jest.fn();
+    const { getInput, getFileItemFirst } = renderExt(<UploadList native onChange={handleChange} />);
+    await simulateChooseFiles(getInput(), [MOCK.filePdf1kb]);
+
+    expect(getFileItemFirst()).toHaveTextContent(formatBytes(MOCK.filePdf1kb.size));
+    expect(getFileItemFirst()).not.toHaveTextContent(t(MESSAGE.WAITING_TO_UPLOAD));
+    expect(screen.queryByText(t("g.upload"))).not.toBeInTheDocument();
+    expect(xhrSpy).not.toHaveBeenCalled();
+    expect(handleChange).toHaveBeenLastCalledWith([expect.objectContaining({ file: MOCK.filePdf1kb, status: STATUS.IDLE })]);
+    xhrSpy.mockRestore();
+  });
+
+  it("should remove a value file without a delete request when native is true", async () => {
+    const xhrSpy = mockXHRs();
+    const { getFileList, getDeleteButton } = renderExt(<UploadList native value={[serverFile]} />);
+    await userEvent.click(getDeleteButton());
+
+    expect(getFileList()).not.toBeInTheDocument();
+    expect(xhrSpy).not.toHaveBeenCalled();
     xhrSpy.mockRestore();
   });
 });

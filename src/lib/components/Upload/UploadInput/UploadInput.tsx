@@ -14,18 +14,17 @@ import { UploadInputProps, UploadInputWrapperProps } from "./types";
 import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDefaults";
 import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 import { MotifIcon } from "@/components/Motif/Icon";
-import { isFileFailed, mapExternalValue, toFormValue } from "@/components/Upload/helper";
+import { isFileFailed, mapExternalValue, pickRequestProps, toFormValue } from "@/components/Upload/helper";
 
 const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("UploadInput", p);
   const {
+    native,
     autoUpload,
     accept,
     maxSize,
     maxFile,
     messages,
-    uploadRequest,
-    deleteRequest,
     customValidation,
     onUpload,
     value: externalValue,
@@ -40,18 +39,17 @@ const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
   const { size, error, success, onError, disabled, readOnly, onFormFieldValueUpdate, name, onChange } = useRegisterFormField({
     props: { ...inputCommonProps, value: toFormValue(mappedValue) },
     defaultValue: undefined,
-    defaultValidations: [Validations.UploadItemSyncValidation],
+    defaultValidations: native ? undefined : [Validations.UploadItemSyncValidation],
     nonClearable: true,
   });
 
   const uploadProps: UploadProps = {
+    ...pickRequestProps(props),
     autoUpload,
     accept,
     maxSize,
     maxFile,
     messages,
-    uploadRequest,
-    deleteRequest,
     customValidation,
     fileAction,
     onUpload,
@@ -80,7 +78,7 @@ const UploadInputWrapper = (props: PropsWithRef<UploadInputWrapperProps, HTMLDiv
   const {
     selectedFiles,
     browse,
-    uploadProps: { autoUpload },
+    uploadProps: { autoUpload, native },
     uploadV2,
   } = useContext(UploadContext);
   const { t } = useMotifContext();
@@ -149,7 +147,7 @@ const UploadInputWrapper = (props: PropsWithRef<UploadInputWrapperProps, HTMLDiv
         success={success}
         error={error}
       />
-      {!autoUpload && !!selectedFiles.length && (
+      {!autoUpload && !native && !!selectedFiles.length && (
         <button className={styles.uploadButton} disabled={isUploadButtonDisabled} onClick={uploadHandler} type="button">
           <MotifIcon name="upload_2" size={size} />
           {t("g.upload")}

@@ -22,7 +22,7 @@ type Props = {
 const DragArea = ({ disabled, readOnly, error, success, onChange, onError }: Props) => {
   const {
     selectedFiles,
-    uploadProps: { maxFile, autoUpload },
+    uploadProps: { maxFile, autoUpload, native },
     addNewFiles,
     browse,
     size,
@@ -89,7 +89,7 @@ const DragArea = ({ disabled, readOnly, error, success, onChange, onError }: Pro
           ? t(MESSAGE.FILES_BEING_UPLOADED, { count: selectedFiles.filter(f => f.status === STATUS.UPLOADING).length })
           : hovered && maxFileReached
             ? t(MESSAGE.MAX_FILE, { maxFile, count: maxFile })
-            : !autoUpload && isWaitingToUpload
+            : !autoUpload && !native && isWaitingToUpload
               ? t(MESSAGE.WAITING_TO_UPLOAD)
               : t(MESSAGE.PLEASE_DROP, { count: maxFile })}
       </span>

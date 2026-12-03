@@ -1,7 +1,8 @@
-import { UploadProps, FileObject } from "../types";
+import { UploadProps, FileObject, UploadRequestProps } from "../types";
 import { InputCommonProps } from "../../Form/types";
 
 export type ImageUploadProps = Omit<UploadProps, "maxFile" | "accept" | "autoUpload"> &
+  UploadRequestProps &
   ImageUploadDefaultableProps & {
     value?: FileObject;
   };

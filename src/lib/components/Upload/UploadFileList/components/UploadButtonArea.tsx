@@ -9,7 +9,7 @@ export const UploadButtonArea = () => {
   const {
     selectedFiles,
     uploadV2,
-    uploadProps: { autoUpload },
+    uploadProps: { autoUpload, native },
     size,
   } = useContext(UploadContext);
   const { t } = useMotifContext();
@@ -17,7 +17,8 @@ export const UploadButtonArea = () => {
   const ready = selectedFiles.some(f => f.status === STATUS.IDLE);
 
   return (
-    !autoUpload && (
+    !autoUpload &&
+    !native && (
       <div className={styles.uploadButtonArea}>
         <Button
           onClick={() => uploadV2(selectedFiles, true)}

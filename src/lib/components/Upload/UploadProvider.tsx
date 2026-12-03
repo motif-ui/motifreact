@@ -10,12 +10,13 @@ import { createContext, useCallback, useEffect, useRef, useState } from "react";
 import { DEFAULT_UPLOAD_STALL_TIMEOUT_MS, MESSAGE, MIME_TYPES, STATUS } from "@/components/Upload/constants";
 import { formatBytes, generateUUIDV4, shortenText, tryParseJsonString } from "../../../utils/utils";
 import { useMotifContext } from "../../motif/context/MotifProvider";
-import { toFormValue } from "@/components/Upload/helper";
+import { isFileFailed, toFormValue } from "@/components/Upload/helper";
 
 export const UploadContext = createContext<UploadContextType>(ContextDefaultValues);
 
 export const UploadProvider = ({ children, props, isUploadInput, size = "md", name, disabled, readOnly, value }: UploadProviderProps) => {
   const {
+    native = false,
     maxFile = 1,
     autoUpload = true,
     messages,
@@ -27,6 +28,9 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
     onUpload,
     fileAction,
   } = props;
+  const shouldAutoUpload = !native && autoUpload;
+  const { url: uploadUrl, method: uploadMethod, headers: uploadHeaders, stallTimeout } = uploadRequest ?? {};
+  const { url: deleteUrl, method: deleteMethod, headers: deleteHeaders } = deleteRequest ?? {};
   const hiddenInputRef = useRef<HTMLInputElement>(null);
   const activeRequestsRef = useRef<Set<XMLHttpRequest>>(new Set());
   const [selectedFiles, setSelectedFiles] = useState<FileType[]>(value ?? []);
@@ -149,7 +153,7 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
       if (!files.length) return;
       const fileIds = files.map(file => file.id);
 
-      if (!uploadRequest.url || !deleteRequest.url) {
+      if (!uploadUrl || !uploadMethod || !deleteUrl) {
         _transferFailed(fileIds);
         return;
       }
@@ -157,7 +161,7 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
       const request = new XMLHttpRequest();
       activeRequestsRef.current.add(request);
 
-      const stallTimeoutMs = uploadRequest.stallTimeout ?? DEFAULT_UPLOAD_STALL_TIMEOUT_MS;
+      const stallTimeoutMs = stallTimeout ?? DEFAULT_UPLOAD_STALL_TIMEOUT_MS;
       const stallState: { timer: ReturnType<typeof setTimeout> | undefined; stalled: boolean } = {
         timer: undefined,
         stalled: false,
@@ -199,9 +203,9 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
       // arrive, so stop watching for them. From here we're just waiting on the server's response.
       request.upload.addEventListener("loadend", clearStallTimer);
 
-      request.open(uploadRequest.method, uploadRequest.url);
+      request.open(uploadMethod, uploadUrl);
 
-      uploadRequest.headers?.forEach(item => {
+      uploadHeaders?.forEach(item => {
         request.setRequestHeader(item.key, item.value);
       });
 
@@ -231,11 +235,11 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
       _transferFailed,
       _transferStalled,
       _updateProgress,
-      deleteRequest.url,
-      uploadRequest.headers,
-      uploadRequest.method,
-      uploadRequest.stallTimeout,
-      uploadRequest.url,
+      deleteUrl,
+      uploadHeaders,
+      uploadMethod,
+      stallTimeout,
+      uploadUrl,
     ],
   );
 
@@ -259,6 +263,10 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
 
   const _deleteFilesFromServer = useCallback(
     (filesToDelete: FileType[]) => {
+      if (!deleteUrl || !deleteMethod) {
+        _deleteOnTheServerErrorHandler(filesToDelete);
+        return;
+      }
       const request = new XMLHttpRequest();
       activeRequestsRef.current.add(request);
       const settle = (handler: () => void) => {
@@ -278,16 +286,16 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
 
       request.addEventListener("error", () => settle(() => _deleteOnTheServerErrorHandler(filesToDelete)));
 
-      request.open(deleteRequest.method, deleteRequest.url);
+      request.open(deleteMethod, deleteUrl);
 
-      deleteRequest.headers?.forEach(item => {
+      deleteHeaders?.forEach(item => {
         request.setRequestHeader(item.key, item.value);
       });
 
       const data = filesToDelete.length > 1 ? filesToDelete.map(file => file.id) : filesToDelete[0].id;
       request.send(JSON.stringify(data));
     },
-    [deleteRequest.method, deleteRequest.url, deleteRequest.headers, _deleteOnTheServerErrorHandler],
+    [deleteMethod, deleteUrl, deleteHeaders, _deleteOnTheServerErrorHandler],
   );
 
   const uploadV2 = useCallback(
@@ -411,7 +419,7 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
 
     anyChanged && setSelectedFiles(filesAfterVerification);
 
-    if (autoUpload) {
+    if (shouldAutoUpload) {
       const hasError = filesAfterVerification.some(f => f.messages?.length);
       if (isUploadInput) {
         !hasError && uploadV2(filesAfterVerification, true);
@@ -420,7 +428,7 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [accept, autoUpload, isUploadInput, maxFile, maxSize, messages, selectedFilesEqualityString, uploadV2]);
+  }, [accept, shouldAutoUpload, isUploadInput, maxFile, maxSize, messages, selectedFilesEqualityString, uploadV2]);
 
   // Re-translate stored error messages when locale changes
   useEffect(() => {
@@ -442,8 +450,8 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
     (filesToRemove: FileType[]) => {
       // Files already mid-delete are skipped instead of re-sent — the delete buttons are disabled
       // while `deleting` is true, but this guards against any other path re-triggering removeFiles.
-      const filesOnTheServer = filesToRemove.filter(f => f.uploaded && !f.deleting);
-      const filesOnTheClient = filesToRemove.filter(f => !f.uploaded);
+      const filesOnTheServer = native ? [] : filesToRemove.filter(f => f.uploaded && !f.deleting);
+      const filesOnTheClient = native ? filesToRemove : filesToRemove.filter(f => !f.uploaded);
 
       if (filesOnTheClient.length) {
         setSelectedFiles(files => files.filter(f => !filesToRemove.some(file => file.id === f.id)));
@@ -456,16 +464,33 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
         hiddenInputRef.current.value = "";
       }
     },
-    [_deleteFilesFromServer],
+    [_deleteFilesFromServer, native],
   );
 
   const abort = useCallback((file: FileType) => file.request?.abort(), []);
   const browse = useCallback(() => hiddenInputRef.current?.click(), [hiddenInputRef]);
   const reUpload = useCallback((file: FileType) => _prepareRequestAndSend([file]), [_prepareRequestAndSend]);
 
+  // A native upload keeps its input's files in step with the valid files picked on the client, so a native form submit sends them.
+  useEffect(() => {
+    const input = hiddenInputRef.current;
+    if (!native || !input) return;
+    const files = selectedFiles.filter(f => !f.addedByValue && !isFileFailed(f)).map(f => f.file as File);
+    const toKey = (list: File[]) => list.map(f => f.name + f.size + f.type + f.lastModified).join(",");
+    if (toKey(files) === toKey(Array.from(input.files ?? []))) return;
+    if (typeof DataTransfer === "undefined") {
+      !files.length && (input.value = "");
+      return;
+    }
+    const dataTransfer = new DataTransfer();
+    files.forEach(file => dataTransfer.items.add(file));
+    input.files = dataTransfer.files;
+  });
+
   const uploadProps: UploadPropsDefault = {
+    native,
     maxFile,
-    autoUpload,
+    autoUpload: shouldAutoUpload,
     accept,
     maxSize,
     messages,

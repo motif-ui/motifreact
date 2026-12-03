@@ -1,7 +1,7 @@
-import { UploadDefaultableProps, UploadProps } from "@/components/Upload/types";
+import { UploadDefaultableProps, UploadProps, UploadRequestProps } from "@/components/Upload/types";
 import { InputCommonProps, InputSize, InputValue } from "@/components/Form/types";
 
-export type UploadInputProps = UploadProps & InputCommonProps & UploadInputDefaultableProps;
+export type UploadInputProps = UploadProps & UploadRequestProps & InputCommonProps & UploadInputDefaultableProps;
 
 export type UploadInputDefaultableProps = {
   pill?: boolean;

@@ -2,7 +2,9 @@ import { FileType } from "@/components/Upload/types";
 import { cleanup, fireEvent, render, screen, waitFor, waitForElementToBeRemoved } from "@testing-library/react";
 import UploadInput from "@/components/Upload/UploadInput/UploadInput";
 import { simulateChooseFiles } from "@/components/Upload/testHelper";
-import { MESSAGE } from "@/components/Upload/constants";
+import { MESSAGE, STATUS } from "@/components/Upload/constants";
+import Form from "@/components/Form/Form";
+import FormField from "@/components/Form/FormFields/FormField";
 import { MOCK } from "../mock";
 import { FileValue } from "@/components/Upload/types";
 import { userEvent } from "@testing-library/user-event";
@@ -731,5 +733,61 @@ describe("UploadInput", () => {
     expect(actionButton()).toHaveClass("primary");
     await userEvent.unhover(screen.getByText("server-doc.pdf"));
     expect(deleteButton()).toHaveClass("neutral");
+  });
+
+  it("should keep the selected file on the client with no request and no upload button when native is true", async () => {
+    const xhrSpy = mockXHRs();
+    const handleChange = jest.fn();
+    const { getInput, getUploadButton, getFileItem } = renderExt(<UploadInput native onChange={handleChange} />);
+    await simulateChooseFiles(getInput(), [MOCK.filePdf1kb]);
+
+    expect(getFileItem()).toHaveTextContent(MOCK.filePdf1kb.name);
+    expect(screen.queryByTestId("progressBar")).not.toBeInTheDocument();
+    expect(getUploadButton()).not.toBeInTheDocument();
+    expect(xhrSpy).not.toHaveBeenCalled();
+    expect(handleChange).toHaveBeenLastCalledWith([expect.objectContaining({ file: MOCK.filePdf1kb, status: STATUS.IDLE })]);
+    xhrSpy.mockRestore();
+  });
+
+  it("should not upload when native is true even if autoUpload is true", async () => {
+    const xhrSpy = mockXHRs();
+    const { getInput } = renderExt(<UploadInput native autoUpload />);
+    await simulateChooseFiles(getInput(), [MOCK.filePdf1kb]);
+    expect(xhrSpy).not.toHaveBeenCalled();
+    xhrSpy.mockRestore();
+  });
+
+  it("should remove a value file without a delete request when native is true", async () => {
+    const xhrSpy = mockXHRs();
+    const handleChange = jest.fn();
+    const { getDeleteButton, getBrowseButton } = renderExt(<UploadInput native value={[serverFile]} onChange={handleChange} />);
+    await userEvent.click(getDeleteButton());
+
+    expect(getDeleteButton()).not.toBeInTheDocument();
+    expect(getBrowseButton()).not.toBeDisabled();
+    expect(handleChange).toHaveBeenLastCalledWith([]);
+    expect(xhrSpy).not.toHaveBeenCalled();
+    xhrSpy.mockRestore();
+  });
+
+  it("should submit the form with the selected file when native is true", async () => {
+    const handleSubmit = jest.fn();
+    const { getInput } = renderExt(
+      <Form onSubmit={handleSubmit}>
+        <FormField name="file">
+          <UploadInput native />
+        </FormField>
+      </Form>,
+    );
+    await simulateChooseFiles(getInput(), [MOCK.filePdf1kb]);
+    await userEvent.click(screen.getByText(t("g.submit")));
+
+    expect(handleSubmit).toHaveBeenCalledWith(
+      {
+        isValid: true,
+        values: { file: [expect.objectContaining({ file: MOCK.filePdf1kb, status: STATUS.IDLE })] },
+      },
+      expect.anything(),
+    );
   });
 });

@@ -11,20 +11,19 @@ import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDef
 import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 import { UploadListProps } from "./types";
 import { Validations } from "@/components/Form/validation/validations";
-import { mapExternalValue, toFormValue } from "@/components/Upload/helper";
+import { mapExternalValue, pickRequestProps, toFormValue } from "@/components/Upload/helper";
 import { FileType } from "@/components/Upload/types.ts";
 
 const UploadList = (p: PropsWithRef<UploadListProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("UploadList", p);
 
   const {
+    native,
     autoUpload,
     accept,
     maxSize,
     maxFile,
     messages,
-    uploadRequest,
-    deleteRequest,
     name,
     onChange,
     ref,
@@ -40,7 +39,7 @@ const UploadList = (p: PropsWithRef<UploadListProps, HTMLDivElement>) => {
   const { size, error, readOnly, success, disabled, onError, onFormFieldValueUpdate } = useRegisterFormField({
     props: { ...props, value: toFormValue(mappedValue) },
     defaultValue: [],
-    defaultValidations: [Validations.UploadItemSyncValidation],
+    defaultValidations: native ? undefined : [Validations.UploadItemSyncValidation],
     nonClearable: true,
   });
 
@@ -56,7 +55,18 @@ const UploadList = (p: PropsWithRef<UploadListProps, HTMLDivElement>) => {
 
   return (
     <UploadProvider
-      props={{ autoUpload, accept, maxSize, maxFile, messages, uploadRequest, deleteRequest, customValidation, onUpload, fileAction }}
+      props={{
+        ...pickRequestProps(props),
+        autoUpload,
+        accept,
+        maxSize,
+        maxFile,
+        messages,
+
+        customValidation,
+        onUpload,
+        fileAction,
+      }}
       value={mappedValue}
       size={size}
       name={name}

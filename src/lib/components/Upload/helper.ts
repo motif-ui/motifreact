@@ -1,4 +1,4 @@
-import { FileObject, FileType, FileValue } from "@/components/Upload/types.ts";
+import { FileObject, FileType, FileValue, UploadNativeProps, UploadRequestProps } from "@/components/Upload/types.ts";
 import { STATUS } from "@/components/Upload/constants.ts";
 import { InputSize, InputValue } from "@/components/Form/types.ts";
 import { Size4LG } from "../../types";
@@ -48,3 +48,10 @@ export const isFileReady = (f: FileType) => !f.deleting && isFileOnServer(f);
  */
 export const isFileFailed = (f: Pick<FileType, "status">) =>
   f.status === STATUS.CHECK_FAIL || f.status === STATUS.UPLOAD_FAIL || f.status === STATUS.DELETE_FAIL;
+
+/**
+ * The request side of the upload props, picked as one piece so that it stays a native or a request upload: picked one
+ * by one, `native` and the requests no longer tell TypeScript which of the two they belong to.
+ */
+export const pickRequestProps = (props: UploadRequestProps | UploadNativeProps): UploadRequestProps | UploadNativeProps =>
+  props.native ? { native: true } : { uploadRequest: props.uploadRequest, deleteRequest: props.deleteRequest };
