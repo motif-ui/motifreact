@@ -3,29 +3,29 @@ import Avatar from "@/components/Avatar";
 import IconButton from "@/components/IconButton";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 import type { MouseEvent } from "react";
-import type { IconGlobalType, Variant } from "../../../types";
+import type { IconGlobalType, VariantV2 } from "../../../types";
 import ImageView from "@/components/ImageView";
 import GlobalIconWrapper from "../../Motif/GlobalIconWrapper/GlobalIconWrapper";
-import type { CardVariant } from "../types";
 
 type Props = {
   icon?: IconGlobalType;
-  iconVariant?: Variant;
+  iconVariant?: VariantV2;
   avatarIcon?: IconGlobalType;
   avatarText?: string;
   title?: string;
   subtitle?: string;
   image?: string;
   imagePosition?: "left" | "right";
+  variant?: VariantV2;
   action?: { icon: IconGlobalType; onClick: (event: MouseEvent<HTMLButtonElement>) => void };
-  variant: CardVariant;
 };
 
 const CardHeader = (props: Props) => {
   const { icon, iconVariant, avatarIcon, avatarText, action, image, imagePosition, subtitle, title, variant } = props;
 
+  // A filled header shows the default Avatar; on a plain or neutral header that would blend in, so it takes primary
+  const avatarVariant = !variant || variant === "neutral" ? "primary" : undefined;
   const isVisible = title || subtitle || avatarText || avatarIcon || icon || image || action;
-  const iconButtonVariant = variant === "neutral" || variant === "secondary" ? variant : variant === "warning" ? "strong" : "negative";
   const headerClassName = sanitizeModuleClasses(styles, "header", image && imagePosition === "right" && "headerImageAlignRight");
   const headerIconClassName = sanitizeModuleClasses(styles, "headerIcon", iconVariant && `headerIcon-${iconVariant}`);
 
@@ -38,15 +38,15 @@ const CardHeader = (props: Props) => {
         {maybeContent && (
           <div className={styles.headerContainer}>
             {icon && <GlobalIconWrapper icon={icon} className={headerIconClassName} />}
-            {avatarIcon && <Avatar icon={avatarIcon} size="lg" className={styles.avatar} />}
-            {avatarText && <Avatar letters={avatarText} size="lg" className={styles.avatar} />}
+            {avatarIcon && <Avatar icon={avatarIcon} size="lg" variant={avatarVariant} />}
+            {avatarText && <Avatar letters={avatarText} size="lg" variant={avatarVariant} />}
             {(title || subtitle) && (
               <div className={styles.headerContent}>
                 {title && <span className={styles.headerTitle}>{title}</span>}
                 {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
               </div>
             )}
-            {action && <IconButton name={action.icon} onClick={action.onClick} size="xxl" variant={iconButtonVariant} />}
+            {action && <IconButton name={action.icon} onClick={action.onClick} size="xxl" className={styles.action} />}
           </div>
         )}
       </div>

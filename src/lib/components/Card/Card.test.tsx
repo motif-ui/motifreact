@@ -4,11 +4,11 @@ import Button from "@/components/Button";
 import Link from "@/components/Link";
 import IconButton from "@/components/IconButton";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef, Variant } from "../../../lib/types";
-import { CardActionButtonPosition, CardVariant } from "./types";
+import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
+import { CardActionButtonPosition } from "./types";
 
 describe("Card", () => {
-  const variants: Variant[] = ["primary", "secondary", "info", "success", "warning", "danger"];
+  const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 
   runSnapshotDefaultsAndStandardPropsTest(
     (props: StandardPropsWithRef<HTMLDivElement>) =>
@@ -19,8 +19,8 @@ describe("Card", () => {
         expect(getByTestId("cardActions")).toHaveClass("actions-right");
         // imagePosition: left
         expect(getByTestId("cardHeader")).not.toHaveClass("headerImageAlignRight");
-        // variant: secondary
-        expect(container.firstElementChild).toHaveClass("secondary");
+        // variant: none, so no variant class
+        variants.forEach(variant => expect(container.firstElementChild).not.toHaveClass(variant));
       },
     },
   );
@@ -165,7 +165,7 @@ describe("Card", () => {
 
   it("should render link in the content part, redirect the given link and consider the related targetBlank prop when contentLink prop is set", () => {
     const { rerender } = render(<Card contentLink={{ text: "Motif Content Link", href: "https://motif-ui.com/", targetBlank: true }} />);
-    const contentLink = screen.getByText("Motif Content Link");
+    const contentLink = screen.getByRole("link", { name: "Motif Content Link" });
     expect(contentLink).toHaveAttribute("href", "https://motif-ui.com/");
     expect(contentLink).toHaveAttribute("target", "_blank");
 
@@ -264,10 +264,17 @@ describe("Card", () => {
   );
 
   it("should render in the variant given in the variant  prop", () => {
-    const cardVariants: CardVariant[] = ["neutral", ...variants];
-    cardVariants.forEach(variant => {
-      const { container } = render(<Card variant={variant} />);
+    variants.forEach(variant => {
+      const { container, unmount } = render(<Card variant={variant} />);
       expect(container.firstElementChild).toHaveClass(variant);
+      unmount();
     });
+  });
+
+  it("should give the action button the card's variant, primary when the card has none", () => {
+    const { rerender } = render(<Card contentActionButton={{ text: "action", onClick: jest.fn() }} />);
+    expect(screen.getByRole("button", { name: "action" })).toHaveClass("primary");
+    rerender(<Card contentActionButton={{ text: "action", onClick: jest.fn() }} variant="danger" />);
+    expect(screen.getByRole("button", { name: "action" })).toHaveClass("danger");
   });
 });

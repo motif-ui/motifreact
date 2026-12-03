@@ -124,7 +124,9 @@ danger`). Flag a component that redefines this union, uses `string`, or uses the
 - Every variant gets its class, `neutral` included, and the TSX passes `variant` to the class list as is. Flag special cases
   such as `variant !== "neutral" && variant`.
 - The default is a prop default, so a class is always present: `variant = "neutral"`, or another variant when the design
-  asks for it (see below). Flag a component whose SCSS relies on "no variant class" for its default look.
+  asks for it (see below). Flag a component whose SCSS relies on "no variant class" for its default look, unless "no
+  color" is a look of its own: Card has no default variant, its base rules are the plain card and `neutral` is the gray
+  header.
 - SCSS defines a rule for each variant, neutral included, usually from a map of variant to token that sets the property
   directly (ProgressCircle: `.primary .circle { stroke: … }`). See css.md section 4 for when a custom property is justified.
 - The variant is named `accent`, not `alternate`.

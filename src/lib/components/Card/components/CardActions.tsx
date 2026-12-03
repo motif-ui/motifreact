@@ -6,7 +6,7 @@ import GlobalIconWrapper from "@/components/Motif/GlobalIconWrapper/GlobalIconWr
 import { ButtonProps } from "@/components/Button/types";
 import { LinkProps } from "../../Link/types";
 import { IconButtonProps } from "../../IconButton/types";
-import type { IconGlobalType } from "../../../types";
+import type { IconGlobalType, VariantV2 } from "../../../types";
 import Link from "@/components/Link";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 import { CardActionButtonPosition } from "../types";
@@ -17,10 +17,11 @@ type Props = {
   actionLink?: { text: string; href: string; icon?: IconGlobalType; targetBlank?: boolean };
   buttons?: ReactElement<ButtonProps | LinkProps | IconButtonProps>[];
   buttonsPosition?: CardActionButtonPosition;
+  variant?: VariantV2;
 };
 
 const CardActions = (props: Props) => {
-  const { alternateButton, buttons, actionButton, actionLink, buttonsPosition } = props;
+  const { alternateButton, buttons, actionButton, actionLink, buttonsPosition, variant } = props;
 
   const isVisible = actionButton || alternateButton || buttons?.length || actionLink;
   const classNames = sanitizeModuleClasses(styles, "actionsContainer", `actions-${buttonsPosition}`);
@@ -28,9 +29,9 @@ const CardActions = (props: Props) => {
   return (
     isVisible && (
       <div className={classNames} data-testid="cardActions">
-        {actionButton && <Button pill onClick={actionButton.onClick} variant="primary" label={actionButton.text} />}
+        {actionButton && <Button pill onClick={actionButton.onClick} variant={variant ?? "primary"} label={actionButton.text} />}
         {alternateButton && (
-          <Button pill onClick={alternateButton.onClick} shape="outline" variant="neutral" label={alternateButton.text} />
+          <Button pill onClick={alternateButton.onClick} shape="outline" variant={variant ?? "neutral"} label={alternateButton.text} />
         )}
         {buttons?.map(btn => btn)}
         {actionLink && (

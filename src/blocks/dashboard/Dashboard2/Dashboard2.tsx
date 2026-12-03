@@ -126,13 +126,13 @@ const Dashboard2 = () => (
 
           <Grid.Row>
             <Grid.Col size={12} lg={6}>
-              <Card contentTitle="Revenue Overview" variant="neutral" outlined>
+              <Card contentTitle="Revenue Overview" outlined>
                 <Text text="$4,702,000" type="heading" weight="bold" tone="soft" size="xl" marginless />
                 <AreaChart />
               </Card>
             </Grid.Col>
             <Grid.Col size={12} lg={6}>
-              <Card contentTitle="Costs Breakdown" variant="neutral" outlined>
+              <Card contentTitle="Costs Breakdown" outlined>
                 <Text text="$2,405,600" type="heading" weight="bold" tone="soft" size="xl" marginless />
                 <BarChart />
               </Card>
@@ -142,7 +142,7 @@ const Dashboard2 = () => (
           <Grid.Row>
             {stats.map(stat => (
               <Grid.Col size={12} md={4} key={stat.title}>
-                <Card icon={stat.icon} title={stat.title} subtitle={stat.value} outlined variant="neutral" />
+                <Card icon={stat.icon} title={stat.title} subtitle={stat.value} outlined />
               </Grid.Col>
             ))}
           </Grid.Row>

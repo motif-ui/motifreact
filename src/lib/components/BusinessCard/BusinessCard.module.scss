@@ -1,134 +1,113 @@
 @use "@styles" as *;
 
-$variants: (("neutral", "light"), ("primary", "primary"), ("secondary", "secondary"), ("info", "info"), ("success", "success"), ("danger", "danger"), ("warning", "warning"));
-
+// The variant colors the icon (and the edge of an outline card); a solid card is filled with it
 .Root {
   display: flex;
   flex-flow: column nowrap;
-  border-radius: var(--theme-sizing-radius-default);
-  padding: var(--base-sizing-16x);
-  gap: var(--base-sizing-16x);
-  background: var(--theme-color-surface-base-bg-light);
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16);
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-default);
+  @include transition(background-color box-shadow);
 
-  .icon {
-    --mtf-icon-size: var(--base-sizing-40x);
-  }
-  .title {
-    @include font("heading", "heading4");
-  }
-  .description {
-    @include font("body", "md");
-  }
-  .link {
-    text-decoration: none;
-    @include font("body", "md");
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-  .textWrapper {
-    display: flex;
-    flex-flow: column nowrap;
-  }
-  &:not(.solid),
-  &.neutral.solid {
-    .title {
-      color: var(--theme-color-text-base-title);
-    }
-    .description {
-      color: var(--theme-color-text-base-caption);
-    }
-    .link {
-      color: var(--theme-color-text-primary-default);
-    }
-  }
-}
-
-.outline {
-  border: var(--base-sizing-1x) solid;
-}
-
-.elevated {
-  @include shadow(3);
-}
-
-.clickable {
-  cursor: pointer;
-  &:not(.solid, .elevated, .outline) {
-    @include transition(background-color);
-    &:hover {
-      background-color: var(--theme-color-surface-base-base3);
-    }
-  }
-  &.solid {
-    @include transition(background-color);
-  }
   &.outline {
-    @include transition(background-color border-color);
-    &:not(.solid, .elevated):hover {
-      background-color: var(--theme-color-surface-light-negative);
-    }
+    border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
   }
+
   &.elevated {
-    @include transition(box-shadow);
-    &.outline {
-      @include transition(box-shadow border-color);
-    }
-    &:hover {
-      @include shadow(4);
-    }
+    background-color: var(--mtf-color-surface-raised);
+    box-shadow: var(--mtf-elevation-3);
+  }
+
+  &.clickable {
+    cursor: pointer;
+  }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: var(--mtf-sizing-2);
   }
 }
 
-@each $variant, $name in $variants {
-  .#{$variant} {
-    &.solid {
-      background-color: var(--theme-color-surface-#{$name}-default);
-      &.clickable:not(.elevated):hover {
-        background-color: var(--theme-color-surface-#{$name}-hover);
-      }
+.icon {
+  --mtf-icon-size: var(--mtf-sizing-40);
+}
 
-      @if $variant != "neutral" {
-        .title,
-        .description,
-        .link,
-        .icon,
-        .iconButton {
-          $tone: if(sass($variant == "warning"): "dark"; else: "light");
-          color: var(--theme-color-text-base-global-#{$tone});
-        }
-      } @else {
-        .icon {
-          color: var(--theme-color-text-#{$name}-default);
-        }
-      }
-    }
+.textWrapper {
+  display: flex;
+  flex-flow: column nowrap;
+}
 
-    &.outline {
-      border-color: var(--theme-color-border-#{$name}-default);
-      &.clickable:hover {
-        border-color: var(--theme-color-border-#{$name}-hover);
-      }
-    }
+.title {
+  color: var(--mtf-color-text-strong);
+  @include typography("heading-h4");
+}
 
-    &:not(.solid) .icon {
-      color: var(--theme-color-text-#{$name}-default);
-    }
-  }
+.description {
+  color: var(--mtf-color-text-soft);
+  @include typography("body-md");
 }
 
 .left {
   align-items: flex-start;
 }
+
 .center {
   align-items: center;
-  span {
-    text-align: center;
-  }
+  text-align: center;
 }
+
 .right {
   align-items: flex-end;
-  span {
-    text-align: right;
+  text-align: right;
+}
+
+.elevated:where(.clickable):hover {
+  box-shadow: var(--mtf-elevation-4);
+}
+
+@each $variant in $variants-v2 {
+  .#{$variant} {
+    .icon {
+      color: var(--mtf-color-#{$variant}-solid);
+    }
+
+    &:where(.clickable):not(.solid, .elevated):hover {
+      background-color: var(--mtf-color-#{$variant}-soft);
+    }
+  }
+
+  @if $variant != "neutral" {
+    .#{$variant}.outline {
+      border-color: var(--mtf-color-#{$variant}-border);
+    }
+
+    .#{$variant}.solid {
+      background-color: var(--mtf-color-#{$variant}-solid);
+
+      &:where(.clickable):hover {
+        background-color: var(--mtf-color-#{$variant}-solid-hover);
+      }
+
+      // The link and the icon button keep the fill's text color: their own colors (hover included) would not read on it
+      // stylelint-disable-next-line selector-max-specificity -- one above IconButton's :not(:disabled):hover
+      .title,
+      .description,
+      .icon,
+      .link,
+      .iconButton,
+      .iconButton:not(:disabled):is(:hover, :active) {
+        color: var(--mtf-color-on-#{$variant});
+      }
+    }
+  }
+}
+
+// A neutral solid card stays close to the page tones, like the neutral solid button: a soft fill
+.neutral.solid {
+  background-color: var(--mtf-color-neutral-soft);
+
+  &:where(.clickable):hover {
+    background-color: var(--mtf-color-neutral-soft-hover);
   }
 }
