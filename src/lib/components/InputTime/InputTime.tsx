@@ -32,7 +32,6 @@ const InputTime = (p: PropsWithRef<InputTimeProps, HTMLDivElement>) => {
     editable,
     pill,
     value,
-    onChange,
     secondsEnabled,
     format = "24h",
     locale: propsLocale,
@@ -55,8 +54,10 @@ const InputTime = (p: PropsWithRef<InputTimeProps, HTMLDivElement>) => {
     [format, locale, secondsEnabled],
   );
 
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
-    props,
+  const validatedValue = validateTime(value as Time, !!secondsEnabled);
+
+  const { size, error, readOnly, success, disabled, onChange, name } = useRegisterFormField({
+    props: { ...props, value: validatedValue },
     defaultValue: undefined,
     valueStateSetter,
   });
@@ -93,21 +94,18 @@ const InputTime = (p: PropsWithRef<InputTimeProps, HTMLDivElement>) => {
   }, [hide, pickerCloseHandler]);
 
   useEffect(() => {
-    const validatedTime = validateTime(value as Time, !!secondsEnabled);
-    setItemValue(validatedTime);
-    setTypedValue(formatTime(validatedTime, false, !!secondsEnabled, format, locale));
-    onFormFieldValueUpdate?.(validatedTime);
-  }, [format, locale, onFormFieldValueUpdate, secondsEnabled, value]);
+    setItemValue(validatedValue);
+    setTypedValue(formatTime(validatedValue, false, !!secondsEnabled, format, locale));
+  }, [format, locale, secondsEnabled, validatedValue]);
 
   const applyChanges = useCallback(
     (time?: Time) => {
       if (time != itemValue) {
         setItemValue(time);
-        onFormFieldValueUpdate?.(time);
         onChange?.(time);
       }
     },
-    [itemValue, onChange, onFormFieldValueUpdate],
+    [itemValue, onChange],
   );
 
   const onTextFieldChange = useCallback(

@@ -10,7 +10,7 @@ import SelectLi from "@/components/Select/SelectLi";
 import SelectedItem from "@/components/Select/components/SelectedItem";
 import { filterItems, getFilterableValue } from "@/components/Select/helper";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
-import useDeepCompareEffect from "use-deep-compare-effect";
+import useDeepCompareEffect, { useDeepCompareMemoize } from "use-deep-compare-effect";
 import { PropsWithRef } from "../../types";
 import { MotifIcon } from "@/components/Motif/Icon";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
@@ -40,12 +40,23 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
     className,
     style,
     value = multiple ? [] : undefined,
-    onChange,
     ref: outerRef,
   } = props;
   const [selectedItems, setSelectedItems] = useState<SelectItem[]>();
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
-    props,
+
+  const matchedItems = useDeepCompareMemoize(
+    (() => {
+      if (isNotAvailable(value)) return undefined;
+      const values = (multiple ? (value as SelectItem[]) : [value]).map(v => (hasOwn(v, "value") ? (v as SelectItem).value : v));
+      return data.flatMap(item => ("groupLabel" in item ? item.items : item)).filter(item => values.some(v => v == item.value));
+    })(),
+  );
+  const [lastMatchedItems, setLastMatchedItems] = useState(matchedItems);
+  if (matchedItems && matchedItems !== lastMatchedItems) setLastMatchedItems(matchedItems);
+  const formValue = lastMatchedItems ? (multiple ? lastMatchedItems : lastMatchedItems[0]) : value;
+
+  const { size, error, readOnly, success, disabled, name, onChange } = useRegisterFormField({
+    props: { ...props, value: formValue },
     defaultValue: multiple ? [] : undefined,
     valueStateSetter: setSelectedItems,
   });
@@ -90,29 +101,15 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
       setSelectedItems(updatedSelectedItems);
       const val = multiple ? updatedSelectedItems : updatedSelectedItems?.[0];
       onChange?.(val);
-      onFormFieldValueUpdate?.(val);
 
       filterable && setQuery(multiple || !updatedSelectedItems?.length ? "" : getFilterableValue(item));
       !multiple && hide();
     },
-    [filterable, multiple, onChange, onFormFieldValueUpdate, selectedItems, hide],
+    [filterable, multiple, onChange, selectedItems, hide],
   );
 
   useDeepCompareEffect(() => {
-    if (!isNotAvailable(value)) {
-      const flatData = data.flatMap(item => ("groupLabel" in item ? item.items : item));
-      if (multiple) {
-        const val = (value as SelectItem[]).map(v => (hasOwn(v, "value") ? v.value : v));
-        const itemsToSet = flatData.filter(item => val.some(v => v == item.value));
-        setSelectedItems(itemsToSet);
-        onFormFieldValueUpdate?.(itemsToSet);
-      } else {
-        const val = hasOwn(value, "value") ? (value as SelectItem).value : value;
-        const itemsToSet = flatData.filter(item => item.value == val);
-        setSelectedItems(itemsToSet);
-        onFormFieldValueUpdate?.(itemsToSet[0]);
-      }
-    }
+    matchedItems && setSelectedItems(matchedItems);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, multiple, value]);
 

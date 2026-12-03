@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./InputNumber.module.scss";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import type { FocusEvent } from "react";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
 import type { InputValue } from "@/components/Form/types.ts";
@@ -29,9 +29,18 @@ const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
 
   const onChangeAdapter = (strVal?: InputValue) => onChangeFromProps?.(strVal === "" || strVal === undefined ? undefined : Number(strVal));
 
+  const filterValue = (value: string) => applyNumberFilter(value, allowDecimals, allowNegative, maxLength, max, decimalScale);
+  const valueStr = props.value !== undefined ? String(props.value) : undefined;
+
+  // The form keeps the initial value as it is, and gets the filtered text of a changed value, like the typed values
+  const [initialValue] = useState(props.value);
+  const [valueChanged, setValueChanged] = useState(false);
+  if (!valueChanged && props.value !== initialValue) setValueChanged(true);
+  const formValue = !valueChanged || valueStr === undefined ? props.value : (filterValue(valueStr) ?? valueStr);
+
   const internalInputRef = useRef<InternalInputHandle>(null);
-  const { onFormFieldValueUpdate, ...propsFromForm } = useRegisterFormField({
-    props: { ...props, onChange: onChangeAdapter },
+  const propsFromForm = useRegisterFormField({
+    props: { ...props, value: formValue, onChange: onChangeAdapter },
     defaultValue: "",
     valueStateSetter: () => internalInputRef.current?.valueStateSetter(""),
   });
@@ -41,8 +50,6 @@ const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
     internalInputRef.current?.valueStateSetter(newValue);
     propsFromForm.onChange?.(newValue);
   };
-
-  const filterValue = (value: string) => applyNumberFilter(value, allowDecimals, allowNegative, maxLength, max, decimalScale);
 
   /**
    * This is needed for a sample scenario below:
@@ -83,8 +90,7 @@ const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
     <InputText
       {...props}
       {...propsFromForm}
-      value={props.value !== undefined ? String(props.value) : undefined}
-      onValueUpdated={onFormFieldValueUpdate}
+      value={valueStr}
       valueTransformer={filterValue}
       onBlur={handleBlur}
       type="text"

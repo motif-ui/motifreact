@@ -29,19 +29,7 @@ const pickerSizeMap = {
 
 const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("InputDateTime", p);
-  const {
-    editable,
-    pill,
-    value,
-    onChange,
-    secondsEnabled,
-    timeFormat = "24h",
-    locale: propsLocale,
-    ref,
-    style,
-    className,
-    firstDayOfWeek,
-  } = props;
+  const { editable, pill, value, secondsEnabled, timeFormat = "24h", locale: propsLocale, ref, style, className, firstDayOfWeek } = props;
 
   const locale = useDateLocale(propsLocale);
   const format = useMemo(() => ({ ...defaultDateFormat, ...props.dateFormat }), [props.dateFormat]);
@@ -64,7 +52,7 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     [format, secondsEnabled, timeFormat, locale],
   );
 
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
+  const { size, error, readOnly, success, disabled, onChange, name } = useRegisterFormField({
     props,
     defaultValue: undefined,
     valueStateSetter,
@@ -74,11 +62,10 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     (dateTime?: Date) => {
       if (dateTime?.getTime() != itemValue?.getTime()) {
         setItemValue(dateTime);
-        onFormFieldValueUpdate?.(dateTime);
         onChange?.(dateTime);
       }
     },
-    [itemValue, onChange, onFormFieldValueUpdate],
+    [itemValue, onChange],
   );
 
   useEffect(() => {
