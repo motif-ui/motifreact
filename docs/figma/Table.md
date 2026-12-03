@@ -26,10 +26,14 @@
     `{variant}/soft`) × `border`; body-sm `color/text/default`; text `value`.
   - `_Table/FooterCell`: as the header cell, text to the right.
 - cellBorders: the table is clipped by a 1px `color/border/soft` outline with radius md; rowBorders: a top line.
-- Hover (hoverable) is a Scenarios override: `color/neutral/soft` on the hovered row's cells, never on a rowSpan cell
+- Hover (hoverable) is a Scenarios override: the row's own tone one step darker (`color/neutral/soft-hover` for plain
+  and striped rows, `color/primary/soft-hover` selected, `{variant}/soft-hover` row colors), never on a rowSpan cell
   (drawn with a rowSpan table).
+- cellBorders: the outline draws the outer edges, so the last column has no right line and the last row no bottom line
+  (instance overrides); no doubled 2px edge.
 - Scenarios: title and subtitle, striped, selectable (Checkbox md without label, partial in the header), row colors,
-  hover with rowSpan, header row with search and column filters (InputText md / sm), pagination, loading (Skeleton),
+  hover with rowSpan, header row with search and column filters (InputText sm), pagination (footer 60 high, 8 under the table), loading
+  (Skeleton, three bars),
   no data.
 - The code's SCSS keeps its structure (deep th/td selectors, out of the strict stylelint list for now).
 - Dark: every color follows its token.
