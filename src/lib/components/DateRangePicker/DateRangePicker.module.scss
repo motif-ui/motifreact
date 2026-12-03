@@ -114,10 +114,6 @@ $sizes: (("xs", 8, 96, 120), ("sm", 16, 128, 160), ("md", 24, 160, 160), ("lg", 
       &.slideLeft {
         transform: translateX(calc(-100% - var(--mtf-sizing-space-#{$pickerGap}) + var(--mtf-sizing-3)));
       }
-
-      &.slideRight {
-        transform: translateX(0);
-      }
     }
   }
 }
@@ -156,10 +152,11 @@ $sizes: (("xs", 8, 96, 120), ("sm", 16, 128, 160), ("md", 24, 160, 160), ("lg", 
       &.slideLeft {
         transform: translateX(calc(-200% - 2 * var(--mtf-sizing-space-#{$pickerGap}) + var(--mtf-sizing-3)));
       }
-
-      &.slideRight {
-        transform: translateX(0);
-      }
     }
   }
+}
+
+// After the size rules (and their below-md versions): the same specificity, so this wins by order
+.datePickers.slideRight {
+  transform: translateX(0);
 }

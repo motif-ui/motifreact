@@ -43,6 +43,7 @@ $sizes: (
 }
 
 .infoTimePeriod {
+  margin-left: var(--mtf-sizing-space-2);
   color: var(--mtf-color-text-softer);
 }
 
@@ -102,7 +103,6 @@ $sizes: (
     }
     .infoTimePeriod {
       @include typography("text-#{$timePeriodStep}", "strong");
-      margin-left: var(--mtf-sizing-space-2);
     }
     .tabItem {
       padding: var(--mtf-sizing-space-#{$tabPaddingV}) var(--mtf-sizing-space-#{$tabPaddingH});

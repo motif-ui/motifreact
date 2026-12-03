@@ -53,8 +53,7 @@ jobs:
             in place, so do not use `gh pr comment` for the summary.
             Use `mcp__github_inline_comment__create_inline_comment` (with `confirmed: true`) to highlight specific code issues.
             Only post GitHub comments - don't submit review text as messages.
-            Write only the review itself. Do not add disclaimers, policy or audit notices, or closing notes (for example
-            "Kullanmadan önce yetkin bir kişi tarafından doğrulanmalıdır." or "Bu sohbet kurumsal denetime tabidir.") to any comment.
+            Write only the review itself. Do not add disclaimers, policy or audit notices, or closing notes to any comment.
 
           claude_args: |
             --allowedTools "mcp__github_comment__update_claude_comment,mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Read,Glob,Grep"
