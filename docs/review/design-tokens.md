@@ -88,7 +88,7 @@ Where the text comes from depends on whether the component has a size prop:
 - Text: `text-stronger, text-strong, text-default, text-soft, text-softer`, `text-disabled`. On a solid intent fill use
   `on-{intent}`; on images use `text-on-media`.
 - Surfaces: `surface-canvas` (page), `surface-default` (card, panel), `surface-raised` (popover, dropdown, modal),
-  `surface-sunken`, `surface-subtle`, `surface-disabled`, `surface-opposite` (tooltip).
+  `surface-sunken`, `surface-subtle`, `surface-disabled`, `surface-contrast` (tooltip, with `text-on-contrast`), `surface-opposite`.
 - Intent tokens, by job:
   - `{intent}-solid`, `-solid-hover`, `-solid-active`: filled backgrounds;
   - `{intent}-soft`, `-soft-hover`: tinted backgrounds, ghost/outline hover;

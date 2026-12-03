@@ -123,6 +123,7 @@ $variants: "neutral", "primary", "secondary", "accent", "info", "success", "warn
       margin: var(--mtf-sizing-space-#{$marginTop}) var(--mtf-sizing-space-#{$marginSides}) 0;
     }
 
+    // A position offset (so the spacing scale): with the fixed thumb size it puts the pointer on the thumb's top edge
     .tooltip {
       bottom: calc(var(--mtf-sizing-#{$thumb}) - var(--mtf-sizing-space-20));
     }
