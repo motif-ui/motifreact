@@ -53,4 +53,14 @@ for (const t of page.findAll(n => n.type === "TEXT" && n.id.startsWith("I") && !
   main && main.type === "TEXT" && lines(main) === 1 && lines(t) > 1 && issues.push(`${t.name} (${t.id}): wraps in an instance`);
 }
 
+// Content that overflows its Spec or Scenarios panel (a cell grew after the panel was sized)
+for (const group of page.findAll(n => n.type === "GROUP" && n.name === "spec tables")) {
+  const panels = group.children.filter(n => n.name === "panel");
+  for (const node of group.children.filter(n => n.type === "FRAME" || n.type === "INSTANCE")) {
+    const panel = panels.find(p => node.x >= p.x && node.x < p.x + p.width && node.y >= p.y && node.y < p.y + p.height);
+    const out = !panel || node.y + node.height > panel.y + panel.height + 0.5 || node.x + node.width > panel.x + panel.width + 0.5;
+    out && issues.push(`${node.name}: overflows its panel`);
+  }
+}
+
 return issues;

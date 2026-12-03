@@ -125,9 +125,12 @@ visual specification of migrated components. These rules keep the two from drift
     tokens read correctly.
 - Single-line fields (input values and placeholders) never wrap: the text sits in a clipping `inputArea` and clips at
   the field's padding, as the code's input does. A value that does not fit shows cut off in Figma too.
+- A spec or Scenarios table with a single row leaves its row rail label empty: only the columns vary there.
+- Design properties list only props with a Figma counterpart or a visible effect; data props (value, min, max, step,
+  data, columns) stay out.
 - Before handoff, run [audit-page.js](../../.claude/skills/figma-sync/scripts/audit-page.js) on the page and fix
   everything it returns: canvas color, section fill, stroke, spacing and fit, set stroke and fill, text that wraps in
-  an instance.
+  an instance, content that overflows its panel. Size panels after their content is final; re-run after any change.
 - Surface colors: every surface that holds a component instance or the component set (doc Variants card, Light &
   Dark panels, Anatomy preview, Playground stage, Examples cards, the set and its parts, Scenarios panels) is
   `color/surface/default`, the product's own surface token, so it follows the mode (white in Light) and matches the
