@@ -38,7 +38,7 @@ const RadioGroup = (p: PropsWithRef<RadioGroupProps, HTMLDivElement>) => {
   const classNames = sanitizeModuleRootClasses(styles, className, [orientation, size, inFormField && "inFormField"]);
 
   return (
-    <div className={classNames} ref={ref} style={style}>
+    <div className={classNames} ref={ref} style={style} role="radiogroup" data-mtf-inline-control>
       <RadioGroupContext value={contextValue}>{children}</RadioGroupContext>
     </div>
   );

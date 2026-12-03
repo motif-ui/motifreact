@@ -58,8 +58,8 @@ const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
       readOnly={readOnly}
     >
       <div className={classes} style={style} ref={ref} data-testid="uploadDragger" data-mtf-component="upload-dragger">
-        <DragArea disabled={disabled || readOnly} error={error} success={success} onChange={changeHandler} onError={onError} />
-        <FileList disabled={disabled} readOnly={readOnly} />
+        <DragArea disabled={disabled} readOnly={readOnly} error={error} success={success} onChange={changeHandler} onError={onError} />
+        <FileList disabled={disabled} readOnly={readOnly} error={error} success={success} />
       </div>
     </UploadProvider>
   );

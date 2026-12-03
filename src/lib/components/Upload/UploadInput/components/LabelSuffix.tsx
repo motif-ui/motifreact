@@ -14,12 +14,14 @@ type Props = {
   enableDelete: boolean;
   enableDownload: boolean;
   enableAction: boolean;
+  // The hovered field colors its actions: delete danger, the others primary
+  hovered: boolean;
 };
 
 export type LabelSuffix = "error" | "errorTooltip" | "success" | null;
 
 export const LabelSuffix = memo((props: Props) => {
-  const { size, errors, labelSuffix, enableDelete, enableDownload, enableAction } = props;
+  const { size, errors, labelSuffix, enableDelete, enableDownload, enableAction, hovered } = props;
   const {
     removeFiles,
     selectedFiles,
@@ -30,12 +32,25 @@ export const LabelSuffix = memo((props: Props) => {
   const readyActionFiles = selectedFiles.filter(isFileReady);
   const downloadAll = () => readyDownloadFiles.forEach(f => f.download?.());
   const actionAll = () => readyActionFiles.forEach(f => fileAction?.onClick(toFileValue(f)));
+  const actionVariant = hovered ? "primary" : "neutral";
 
   return (
     <div className={styles.labelSuffixWrapper} data-testid="labelSuffix">
-      {enableDownload && <MotifIconButton onClick={downloadAll} name="download" size={size} disabled={!readyDownloadFiles.length} />}
-      {enableAction && <IconButton onClick={actionAll} name={fileAction?.icon} size={size} disabled={!readyActionFiles.length} />}
-      {enableDelete && <MotifIconButton onClick={() => removeFiles(selectedFiles)} name="delete" size={size} disabled={isDeleting} />}
+      {enableDownload && (
+        <MotifIconButton onClick={downloadAll} name="download" variant={actionVariant} size={size} disabled={!readyDownloadFiles.length} />
+      )}
+      {enableAction && (
+        <IconButton onClick={actionAll} name={fileAction?.icon} variant={actionVariant} size={size} disabled={!readyActionFiles.length} />
+      )}
+      {enableDelete && (
+        <MotifIconButton
+          onClick={() => removeFiles(selectedFiles)}
+          name="delete"
+          variant={hovered ? "danger" : "neutral"}
+          size={size}
+          disabled={isDeleting}
+        />
+      )}
       {labelSuffix === "errorTooltip" ? (
         <Tooltip text={errors?.join("\n\n") || ""} position="bottomRight" size={size}>
           <MotifIcon name="error" size={size} variant="danger" />

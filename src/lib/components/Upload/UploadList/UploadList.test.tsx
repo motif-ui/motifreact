@@ -66,12 +66,13 @@ describe("UploadList", () => {
     expect(getDragArea()).toHaveClass("success");
   });
 
-  it("should be rendered as disabled when readOnly prop is true", async () => {
+  it("should take no files when readOnly prop is true", async () => {
     const handleChange = jest.fn();
     const { getDragArea, getBrowseButton, getInput, getDeleteButton, getFileList } = renderExt(
       <UploadList {...requiredProps} readOnly autoUpload={false} onChange={handleChange} />,
     );
-    expect(getDragArea()).toHaveClass("disabled");
+    expect(getDragArea()).toHaveClass("readOnly");
+    expect(getDragArea()).not.toHaveClass("disabled");
     expect(getBrowseButton()).toBeDisabled();
     await simulateChooseFiles(getInput(), [MOCK.filePdf1kb]);
     expect(getFileList()).not.toBeInTheDocument();
@@ -483,6 +484,38 @@ describe("UploadList", () => {
     expect(getFileItemLast()).toHaveTextContent(serverFile2.name);
   });
 
+  it("should color a row's actions while the row is hovered: delete danger, the others primary", async () => {
+    const { getFileItemFirst, getDeleteButton } = renderExt(
+      <UploadList {...requiredProps} value={[serverFile]} fileAction={{ icon: "visibility", onClick: jest.fn() }} />,
+    );
+    const deleteButton = () => getDeleteButton().closest("button");
+    const actionButton = () => screen.getByText("visibility").closest("button");
+    expect(deleteButton()).toHaveClass("neutral");
+    expect(actionButton()).toHaveClass("neutral");
+    await userEvent.hover(getFileItemFirst());
+    expect(deleteButton()).toHaveClass("danger");
+    expect(actionButton()).toHaveClass("primary");
+    await userEvent.unhover(getFileItemFirst());
+    expect(deleteButton()).toHaveClass("neutral");
+  });
+
+  it("should put the state class of the list on the file list, one at a time", () => {
+    const { getFileList, rerender } = renderExt(<UploadList {...requiredProps} value={[serverFile]} error />);
+    const listRoot = () => getFileList()?.parentElement;
+    expect(listRoot()).toHaveClass("error");
+    rerender(<UploadList {...requiredProps} value={[serverFile]} success />);
+    expect(listRoot()).toHaveClass("success");
+    rerender(<UploadList {...requiredProps} value={[serverFile]} readOnly error />);
+    expect(listRoot()).toHaveClass("readOnly");
+    expect(listRoot()).not.toHaveClass("error");
+    // readOnly rows take no hover fill: the list is already tinted
+    expect(getFileList()?.firstChild).toHaveClass("readOnly");
+    rerender(<UploadList {...requiredProps} value={[serverFile]} disabled readOnly error />);
+    expect(listRoot()).toHaveClass("disabled");
+    expect(listRoot()).not.toHaveClass("readOnly");
+    expect(listRoot()).not.toHaveClass("error");
+  });
+
   it("should send a delete request and remove the file when the delete button is clicked for a value file", async () => {
     const { getFileList, getDeleteButton } = renderExt(<UploadList {...requiredProps} value={[serverFile]} />);
     await userEvent.click(getDeleteButton());
@@ -527,7 +560,7 @@ describe("UploadList", () => {
     expect(onDownloadClick).toHaveBeenCalledTimes(1);
   });
 
-  it("should show the download and action buttons but hide the delete button when readOnly or disabled", async () => {
+  it("should show only the download and action buttons when readOnly, and no buttons when disabled", async () => {
     const onClick = jest.fn();
     const onDownloadClick = jest.fn();
     const fileAction = { icon: "visibility", onClick } as const;
@@ -545,12 +578,9 @@ describe("UploadList", () => {
     onDownloadClick.mockClear();
 
     rerender(<UploadList {...requiredProps} value={value} fileAction={fileAction} disabled />);
-    expect(getDownloadButton()).toBeInTheDocument();
+    expect(getDownloadButton()).not.toBeInTheDocument();
     expect(getDeleteButton()).not.toBeInTheDocument();
-    await userEvent.click(screen.getByText("visibility"));
-    await userEvent.click(getDownloadButton());
-    expect(onClick).toHaveBeenCalledTimes(1);
-    expect(onDownloadClick).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("visibility")).not.toBeInTheDocument();
   });
 
   it("should disable the action and download buttons for a file while its delete request is in flight", async () => {

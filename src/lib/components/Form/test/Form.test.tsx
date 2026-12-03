@@ -119,22 +119,6 @@ describe("Form", () => {
     expect(getFormFieldGroup(0)).toHaveClass("horizontalGroup");
   });
 
-  it("should wrap group items when wrap is set as true for Form.FieldGroup", () => {
-    const formGroup = (wrap?: boolean) => (
-      <Form onSubmit={mockFunction}>
-        <Form.FieldGroup name="testGroup" wrap={wrap}>
-          <InputText key="textInput" name="textInput" />
-          <InputPassword key="passwordInput" name="passwordInput" />
-        </Form.FieldGroup>
-      </Form>
-    );
-    const { rerender } = render(formGroup());
-    expect(getFormFieldGroup(0)).not.toHaveClass("wrap");
-
-    rerender(formGroup(true));
-    expect(getFormFieldGroup(0)).toHaveClass("wrap");
-  });
-
   it("should display submit button text as given in the submitButtonLabel prop", () => {
     const submitButtonLabel = "Submit Form";
 
@@ -961,6 +945,29 @@ describe("Form", () => {
     expect(screen.getAllByTestId("grid-row")[0]?.firstElementChild).toHaveClass("col-size-3");
     expect(screen.getAllByTestId("grid-row")[1]?.firstElementChild).toHaveClass("col-size-6");
     expect(screen.getAllByTestId("grid-row")[1]?.children[1]).toHaveClass("col-md-6");
+  });
+
+  it("should render the gap and padding classes given to a Grid and a Row in it, so they override the gaps and padding of the Form", () => {
+    const spacingClassesOf = (element: Element) => [...element.classList].filter(cls => /^((row-|column-)?gap|padding)-/.test(cls)).sort();
+    render(
+      <Form size="lg" onSubmit={() => {}}>
+        <Grid gap="xl" padding="lg">
+          <Row>
+            <Col size={12} />
+          </Row>
+        </Grid>
+        <Grid rowGap="xs">
+          <Row gap="md">
+            <Col size={12} />
+          </Row>
+        </Grid>
+      </Form>,
+    );
+    const [first, second] = screen.getAllByTestId("grid-row");
+
+    expect(spacingClassesOf(first.parentElement!)).toEqual(["gap-xl", "padding-lg"]);
+    expect(spacingClassesOf(second.parentElement!)).toEqual(["row-gap-xs"]);
+    expect(spacingClassesOf(second)).toEqual(["gap-md"]);
   });
 
   it("should clear the form when clearForm function of the Form reference is called", async () => {

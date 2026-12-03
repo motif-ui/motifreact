@@ -555,13 +555,13 @@ describe("UploadInput", () => {
     expect(onDownloadClick2).toHaveBeenCalledTimes(1);
   });
 
-  it("should show the download and action buttons but hide the delete button when disabled or readOnly", async () => {
+  it("should show only the download and action buttons when readOnly, and no buttons when disabled", async () => {
     const onClick = jest.fn();
     const onDownloadClick = jest.fn();
     const fileAction = { icon: "visibility", onClick } as const;
     const value = [{ ...serverFile, onDownloadClick }];
     const { getDownloadButton, getDeleteButton, rerender } = renderExt(
-      <UploadInput {...requiredProps} value={value} fileAction={fileAction} disabled />,
+      <UploadInput {...requiredProps} value={value} fileAction={fileAction} readOnly />,
     );
     expect(getDownloadButton()).toBeInTheDocument();
     expect(getDeleteButton()).not.toBeInTheDocument();
@@ -572,13 +572,10 @@ describe("UploadInput", () => {
     onClick.mockClear();
     onDownloadClick.mockClear();
 
-    rerender(<UploadInput {...requiredProps} value={value} fileAction={fileAction} readOnly />);
-    expect(getDownloadButton()).toBeInTheDocument();
+    rerender(<UploadInput {...requiredProps} value={value} fileAction={fileAction} disabled />);
+    expect(getDownloadButton()).not.toBeInTheDocument();
     expect(getDeleteButton()).not.toBeInTheDocument();
-    await userEvent.click(screen.getByText("visibility"));
-    await userEvent.click(getDownloadButton());
-    expect(onClick).toHaveBeenCalledTimes(1);
-    expect(onDownloadClick).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText("visibility")).not.toBeInTheDocument();
   });
 
   it("should disable but not hide the action and download buttons while the delete request is in flight", async () => {
@@ -715,5 +712,24 @@ describe("UploadInput", () => {
     await waitFor(() => expect(getErrorIcon()).toBeInTheDocument());
     expect(handleUpload).not.toHaveBeenCalled();
     xhrSpy.mockRestore();
+  });
+
+  it("should color the actions while the field is hovered: delete danger, the others primary", async () => {
+    const value = [{ ...serverFile, onDownloadClick: jest.fn() }];
+    const { getDeleteButton, getDownloadButton } = renderExt(
+      <UploadInput {...requiredProps} value={value} fileAction={{ icon: "visibility", onClick: jest.fn() }} />,
+    );
+    const deleteButton = () => getDeleteButton().closest("button");
+    const downloadButton = () => getDownloadButton().closest("button");
+    const actionButton = () => screen.getByText("visibility").closest("button");
+    expect(deleteButton()).toHaveClass("neutral");
+    expect(downloadButton()).toHaveClass("neutral");
+    expect(actionButton()).toHaveClass("neutral");
+    await userEvent.hover(screen.getByText("server-doc.pdf"));
+    expect(deleteButton()).toHaveClass("danger");
+    expect(downloadButton()).toHaveClass("primary");
+    expect(actionButton()).toHaveClass("primary");
+    await userEvent.unhover(screen.getByText("server-doc.pdf"));
+    expect(deleteButton()).toHaveClass("neutral");
   });
 });

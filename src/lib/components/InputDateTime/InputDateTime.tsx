@@ -29,7 +29,19 @@ const pickerSizeMap = {
 
 const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("InputDateTime", p);
-  const { editable, pill, value, secondsEnabled, timeFormat = "24h", locale: propsLocale, ref, style, className, firstDayOfWeek } = props;
+  const {
+    editable,
+    pill,
+    value,
+    secondsEnabled,
+    timeFormat = "24h",
+    locale: propsLocale,
+    ref,
+    overlayRef,
+    style,
+    className,
+    firstDayOfWeek,
+  } = props;
 
   const locale = useDateLocale(propsLocale);
   const format = useMemo(() => ({ ...defaultDateFormat, ...props.dateFormat }), [props.dateFormat]);
@@ -89,6 +101,7 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     hide,
   } = useAnchoredOverlay({
     anchorRef: innerRef,
+    overlayRef,
     placement: "bottomLeft",
     onClose: pickerCloseHandler,
     closeOnOutsideClick: true,

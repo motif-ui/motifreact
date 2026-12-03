@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor, cleanup } from "@testing-library/react";
+import { createRef } from "react";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../../utils/testUtils";
-import { StandardPropsWithRef, Variant } from "../../../../lib/types";
+import { StandardPropsWithRef, VariantV2 } from "../../../../lib/types";
 import Dropdown from "../Dropdown";
 import { userEvent } from "@testing-library/user-event";
 import { Size4SM } from "../../../types";
@@ -10,8 +11,8 @@ describe("Dropdown", () => {
   runSnapshotDefaultsAndStandardPropsTest(
     (props: StandardPropsWithRef<HTMLButtonElement>) => render(<Dropdown label="Dropdown" items={[{ label: "Home" }]} {...props} />),
     {
-      assertDefaults: ({ container, getByText }) => {
-        // variant: primary
+      assertDefaults: ({ container, getByText, rerender }) => {
+        // variant: primary (shape solid)
         expect(container.firstElementChild).toHaveClass("primary");
         // shape: solid
         expect(container.firstElementChild).toHaveClass("solid");
@@ -21,12 +22,16 @@ describe("Dropdown", () => {
         // spacing: callout
         fireEvent.click(getByText("Dropdown"));
         expect(screen.getByTestId("dropdown-menu")).toHaveClass("callout");
+
+        // variant: neutral (shape textOnly)
+        rerender(<Dropdown label="Dropdown" items={[{ label: "Home" }]} shape="textOnly" />);
+        expect(container.firstElementChild).toHaveClass("neutral");
       },
     },
   );
 
   it("should be rendered in different color schemas given in the variant prop", () => {
-    const variants: Variant[] = ["primary", "secondary", "success", "danger", "warning", "info"];
+    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "success", "danger", "warning", "info"];
     variants.forEach(variant => {
       expect(render(<Dropdown items={[{ label: "Home" }]} variant={variant} />).container.firstElementChild).toHaveClass(variant);
     });
@@ -165,6 +170,12 @@ describe("Dropdown", () => {
     expect(container.firstElementChild).toHaveClass("textOnly");
   });
 
+  it("should add the given variant class to textOnly", () => {
+    const { container } = render(<Dropdown label="Dropdown Menu" shape="textOnly" variant="danger" items={[{ label: "Item 1" }]} />);
+    expect(container.firstElementChild).toHaveClass("textOnly");
+    expect(container.firstElementChild).toHaveClass("danger");
+  });
+
   it("items should be rendered with the color given in items' iconColor prop", () => {
     render(<Dropdown label="Dropdown Menu" items={[{ label: "Item 1", icon: "check_circle", iconColor: "red" }]} />);
     fireEvent.click(screen.getByText("Dropdown Menu"));
@@ -197,5 +208,15 @@ describe("Dropdown", () => {
       expect(screen.getByTestId("dropdown-menu")).toHaveClass(spacing);
       unmount();
     });
+  });
+
+  it("should pass the menu rendered in the body to the ref given in the overlayRef prop", () => {
+    const overlayRef = createRef<HTMLDivElement>();
+    render(<Dropdown label="Dropdown Menu" items={[{ label: "Item 1" }]} overlayRef={overlayRef} />);
+    expect(overlayRef.current).toBeNull();
+
+    fireEvent.click(screen.getByText("Dropdown Menu"));
+    expect(overlayRef.current).toBe(screen.getByTestId("dropdown-menu"));
+    expect(overlayRef.current?.parentElement).toBe(document.body);
   });
 });
