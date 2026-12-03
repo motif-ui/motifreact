@@ -32,6 +32,16 @@ const sections: CompareSection<Props>[] = [
     ],
   },
   {
+    title: "Filters and pages",
+    rows: [
+      {
+        label: "filterableTable · column filters",
+        props: { ...base, filterableTable: true, columns: columns.map(column => ({ ...column, filter: true })) },
+      },
+      { label: "pagination", props: { ...base, data: [...data, ...data, ...data], pagination: { rowsPerPage: 3 } } },
+    ],
+  },
+  {
     title: "Header background",
     rows: (["transparent", "solid", "opposite"] as const).map(bg => ({
       label: bg,

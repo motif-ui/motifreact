@@ -125,9 +125,19 @@ $row-colors: "neutral", "primary", "secondary", "accent", "info", "success", "wa
       }
     }
   }
+
+  // A hovered row takes its own tone's hover step, so striped, neutral and colored rows still change
   &.hoverable tbody {
     tr:hover td:not([rowspan]) {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-soft-hover);
+    }
+    tr.selected:hover td:not([rowspan]) {
+      background-color: var(--mtf-color-primary-soft-hover);
+    }
+    @each $rowColor in $row-colors {
+      tr.#{$rowColor}:hover td:not([rowspan]) {
+        background-color: var(--mtf-color-#{$rowColor}-soft-hover);
+      }
     }
   }
 }
