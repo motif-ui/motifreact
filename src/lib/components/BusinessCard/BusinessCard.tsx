@@ -37,12 +37,13 @@ const BusinessCard = (props: PropsWithRef<BusinessCardProps, HTMLDivElement>) =>
     onClick && "clickable",
   ]);
 
-  // A key press on the card itself clicks it, so onClick gets the same mouse event as a pointer click
+  // Like a native button: Enter clicks on key down, Space on key up (its key down only stops the page from scrolling)
+  const isOwnKey = (event: KeyboardEvent<HTMLDivElement>, key: string) => event.target === event.currentTarget && event.key === key;
   const keyDownHandler = (event: KeyboardEvent<HTMLDivElement>) => {
-    const isActivation = event.target === event.currentTarget && (event.key === "Enter" || event.key === " ");
-    isActivation && event.preventDefault();
-    isActivation && event.currentTarget.click();
+    isOwnKey(event, " ") && event.preventDefault();
+    isOwnKey(event, "Enter") && event.currentTarget.click();
   };
+  const keyUpHandler = (event: KeyboardEvent<HTMLDivElement>) => isOwnKey(event, " ") && event.currentTarget.click();
 
   return (
     <div
@@ -53,6 +54,7 @@ const BusinessCard = (props: PropsWithRef<BusinessCardProps, HTMLDivElement>) =>
       {...(onClick && {
         tabIndex: 0,
         onKeyDown: keyDownHandler,
+        onKeyUp: keyUpHandler,
         // A link or an icon button inside would nest interactive elements in a button
         ...(!link && !iconButton && { role: "button" }),
       })}

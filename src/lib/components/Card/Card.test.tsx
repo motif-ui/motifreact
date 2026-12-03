@@ -14,13 +14,14 @@ describe("Card", () => {
     (props: StandardPropsWithRef<HTMLDivElement>) =>
       render(<Card image="/imagePath" contentActionButton={{ text: "action", onClick: jest.fn() }} {...props} />),
     {
-      assertDefaults: ({ getByTestId, container }) => {
+      assertDefaults: ({ getByTestId, getByRole, container }) => {
         // buttonsPosition: right
         expect(getByTestId("cardActions")).toHaveClass("actions-right");
         // imagePosition: left
         expect(getByTestId("cardHeader")).not.toHaveClass("headerImageAlignRight");
-        // variant: none, so no variant class
+        // variant: undefined
         variants.forEach(variant => expect(container.firstElementChild).not.toHaveClass(variant));
+        expect(getByRole("button", { name: "action" })).toHaveClass("primary");
       },
     },
   );
@@ -271,10 +272,15 @@ describe("Card", () => {
     });
   });
 
-  it("should give the action button the card's variant, primary when the card has none", () => {
-    const { rerender } = render(<Card contentActionButton={{ text: "action", onClick: jest.fn() }} />);
-    expect(screen.getByRole("button", { name: "action" })).toHaveClass("primary");
-    rerender(<Card contentActionButton={{ text: "action", onClick: jest.fn() }} variant="danger" />);
+  it("should give the action and alternate buttons the card's variant", () => {
+    render(
+      <Card
+        contentActionButton={{ text: "action", onClick: jest.fn() }}
+        contentAlternateButton={{ text: "alternate", onClick: jest.fn() }}
+        variant="danger"
+      />,
+    );
     expect(screen.getByRole("button", { name: "action" })).toHaveClass("danger");
+    expect(screen.getByRole("button", { name: "alternate" })).toHaveClass("danger");
   });
 });

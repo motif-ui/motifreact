@@ -52,7 +52,10 @@ describe("BusinessCard", () => {
     expect(card).toHaveAttribute("tabIndex", "0");
     expect(card).toHaveAttribute("role", "button");
     fireEvent.keyDown(card, { key: "Enter" });
+    expect(onClick).toHaveBeenCalledTimes(1);
     fireEvent.keyDown(card, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.keyUp(card, { key: " " });
     fireEvent.keyDown(card, { key: "a" });
     expect(onClick).toHaveBeenCalledTimes(2);
   });

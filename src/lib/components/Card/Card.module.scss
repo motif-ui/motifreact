@@ -1,4 +1,11 @@
+@use "sass:list";
 @use "@styles" as *;
+
+$filled-headers: ();
+
+@each $variant in $variants-v2 {
+  $filled-headers: list.append($filled-headers, ".#{$variant} .header", $separator: comma);
+}
 
 // No variant is a plain card; a variant colors the header and the action button. The content keeps the card's surface.
 .Root {
@@ -151,8 +158,11 @@
 }
 
 // After the header's line, with the same specificity: a filled header needs no line, its fill runs under it
-.neutral .header {
+#{$filled-headers} {
   border-bottom-color: transparent;
+}
+
+.neutral .header {
   background-color: var(--mtf-color-neutral-soft);
 }
 
@@ -160,7 +170,6 @@
   @if $variant != "neutral" {
     .#{$variant} {
       .header {
-        border-bottom-color: transparent;
         background-color: var(--mtf-color-#{$variant}-solid);
         color: var(--mtf-color-on-#{$variant});
       }
