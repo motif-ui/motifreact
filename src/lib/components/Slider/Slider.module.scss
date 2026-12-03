@@ -84,7 +84,6 @@ $variants: "neutral", "primary", "secondary", "accent", "info", "success", "warn
   @include pop-default;
   position: absolute;
   z-index: 1;
-  bottom: auto;
   padding: var(--mtf-sizing-space-4) var(--mtf-sizing-space-8);
   border-radius: var(--mtf-sizing-radius-md);
   color: var(--mtf-color-text-on-contrast);

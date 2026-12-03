@@ -3,14 +3,7 @@
 import { createContext, PropsWithChildren, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { foldNormalize, getNextItemInArray, getTextFromNode, getValueByChainedKey } from "src/utils/utils";
 import { sortByType, SORT_DIRECTIONS, getSpannedCellsMap } from "./helper";
-import {
-  ColumnState,
-  RowDetail,
-  TableContextDefaultValues,
-  TableContextProps,
-  TableContextType,
-  TableRowId,
-} from "./types";
+import { ColumnState, RowDetail, TableContextDefaultValues, TableContextProps, TableContextType, TableRowId } from "./types";
 import { useMotifContext } from "src/lib/motif/context/MotifProvider";
 
 export const TableContext = createContext<TableContextType>(TableContextDefaultValues);

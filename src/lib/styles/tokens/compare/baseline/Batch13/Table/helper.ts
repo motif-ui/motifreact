@@ -1,12 +1,4 @@
-import {
-  Column,
-  RowDetail,
-  ResolvedCellSpan,
-  RenderableColumn,
-  SpannedCellKey,
-  SpannedCellsMap,
-  SortDirection,
-} from "./types";
+import { Column, RowDetail, ResolvedCellSpan, RenderableColumn, SpannedCellKey, SpannedCellsMap, SortDirection } from "./types";
 import { getValueByChainedKey } from "src/utils/utils";
 
 // Constants
