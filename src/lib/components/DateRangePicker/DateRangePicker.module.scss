@@ -132,13 +132,11 @@ $sizes: (("xs", 8, 96, 120), ("sm", 16, 128, 160), ("md", 24, 160, 160), ("lg", 
     flex-direction: column;
     gap: var(--mtf-sizing-space-2);
 
+    // Stacked, so the second input loses the margin it keeps beside the first
     .rangeInput {
       width: auto;
+      margin-left: 0;
     }
-  }
-
-  .xs .rangeInput + .rangeInput {
-    margin-left: 0;
   }
 
   .datePickers .compactNext {

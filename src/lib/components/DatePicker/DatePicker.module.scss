@@ -87,7 +87,6 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
 
     &:disabled {
       pointer-events: none;
-      cursor: default;
     }
   }
 }
