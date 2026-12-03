@@ -31,8 +31,11 @@
   (drawn with a rowSpan table).
 - cellBorders: the outline draws the outer edges, so the last column has no right line and the last row no bottom line
   (instance overrides); no doubled 2px edge.
+- opposite + cellBorders: the head and foot rows draw the outer edges in `color/surface/contrast` (as the code), the
+  body rows `color/border/soft`.
 - Scenarios: title and subtitle, striped, selectable (Checkbox md without label, partial in the header), row colors,
-  hover with rowSpan, header row with search and column filters (InputText sm), pagination (footer 60 high, 8 under the table), loading
+  hover with rowSpan, filterableTable, column filters and both (InputText sm), footer line (default, hideTotalRecords, pagination left /
+  center / right), pagination (footer 60 high, 8 under the table), loading
   (Skeleton, three bars),
   no data.
 - The code's SCSS keeps its structure (deep th/td selectors, out of the strict stylelint list for now).
