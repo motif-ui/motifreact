@@ -5273,6 +5273,18 @@
           }
         },
         {
+          "name": "sizing/600",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "600px",
+          "values": {
+            "Value": 600
+          }
+        },
+        {
           "name": "sizing/720",
           "type": "FLOAT",
           "scopes": [
@@ -5282,6 +5294,18 @@
           "description": "720px",
           "values": {
             "Value": 720
+          }
+        },
+        {
+          "name": "sizing/760",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "760px",
+          "values": {
+            "Value": 760
           }
         },
         {

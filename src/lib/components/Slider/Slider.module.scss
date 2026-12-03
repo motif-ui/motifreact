@@ -1,117 +1,55 @@
+@use "sass:math";
 @use "@styles" as *;
 @use "./sliderValues" as *;
 
-// variant, color, border color, disabled, border disabled
-$color-types: (
-  ("secondary", var(--theme-color-surface-base-base7), var(--theme-color-surface-base-base7), var(--theme-color-surface-base-base6), var(--theme-color-surface-base-base6)),
-  ("warning", var(--theme-color-surface-warning-default), var(--theme-color-surface-warning-default), var(--theme-color-surface-warning-inverse), var(--theme-color-border-warning-disabled)),
-  ("success", var(--theme-color-surface-success-default), var(--theme-color-surface-success-default), var(--theme-color-surface-success-inverse), var(--theme-color-border-success-disabled)),
-  ("danger", var(--theme-color-surface-danger-default), var(--theme-color-surface-danger-default), var(--theme-color-surface-danger-inverse), var(--theme-color-border-danger-disabled)),
-  ("primary", var(--theme-color-surface-primary-default), var(--theme-color-surface-primary-default), var(--theme-color-surface-primary-inverse), var(--theme-color-border-primary-disabled)),
-  ("info", var(--theme-color-surface-info-default), var(--theme-color-surface-info-default), var(--theme-color-surface-info-inverse), var(--theme-color-border-info-disabled))
-);
+$variants: "neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger";
 
-@mixin slider-style-thumb {
-  border-radius: var(--theme-sizing-radius-round);
-  background: var(--theme-color-surface-base-bg-light);
-  box-shadow: 0 var(--base-sizing-1x) var(--base-sizing-2x) var(--base-sizing-1x) var(--base-colors-black-black-overlay15);
-  cursor: pointer;
-  @include transition(transform);
-  pointer-events: auto;
+@mixin thumb {
   box-sizing: border-box;
+  border-style: solid;
+  border-radius: var(--mtf-sizing-radius-round);
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-1);
+  cursor: pointer;
+  pointer-events: auto;
+  @include transition(transform);
 }
-@mixin slider-size-thumb($thumbSize, $thumbBorderSize, $thumbHoverSize) {
-  height: var(--base-sizing-#{$thumbSize});
-  width: var(--base-sizing-#{$thumbSize});
-  border: var(--base-sizing-#{$thumbBorderSize}) solid;
+
+@mixin thumb-size($thumb, $thumbHover, $thumbBorder) {
+  width: var(--mtf-sizing-#{$thumb});
+  height: var(--mtf-sizing-#{$thumb});
+  border-width: var(--mtf-sizing-#{$thumbBorder});
+
   &:hover {
-    transform: scale(calc(var(--base-sizing-#{$thumbHoverSize}) / var(--base-sizing-#{$thumbSize})));
-  }
-}
-@mixin slider-color-thumb-disabled($borderDisabledColor) {
-  cursor: not-allowed;
-  border-color: $borderDisabledColor;
-}
-
-@each $size, $progressHeight, $thumb, $thumbHover, $thumbBorder, $marginTop, $horizontalPadding in $sizes-positions {
-  .#{$size} {
-    &.Root {
-      min-height: var(--base-sizing-#{$thumbHover});
-
-      &.inFormField {
-        margin: var(--base-sizing-#{$marginTop}) var(--base-sizing-#{$horizontalPadding}) 0;
-      }
-    }
-    .tooltip {
-      bottom: calc(var(--base-sizing-#{$thumb}) - var(--base-sizing-20x));
-    }
-    .fill,
-    .track,
-    .mRangeContainer::after {
-      height: var(--base-sizing-#{$progressHeight});
-    }
-    .mRange {
-      &::-webkit-slider-thumb {
-        @include slider-size-thumb($thumb, $thumbBorder, $thumbHover);
-      }
-      &::-moz-range-thumb {
-        @include slider-size-thumb($thumb, $thumbBorder, $thumbHover);
-      }
-    }
-  }
-}
-
-@each $variant, $color, $borderColor, $disabledColor, $borderDisabledColor in $color-types {
-  .#{$variant} {
-    .fill {
-      background: $color;
-    }
-    .mRange {
-      &::-webkit-slider-thumb {
-        border-color: $borderColor;
-      }
-      &::-moz-range-thumb {
-        border-color: $borderColor;
-      }
-    }
-    &.disabled {
-      cursor: not-allowed;
-      .fill {
-        background: $disabledColor;
-      }
-      .mRange {
-        &::-webkit-slider-thumb {
-          @include slider-color-thumb-disabled($borderDisabledColor);
-        }
-        &::-moz-range-thumb {
-          @include slider-color-thumb-disabled($borderDisabledColor);
-        }
-      }
-    }
+    transform: scale(math.div($thumbHover, $thumb));
   }
 }
 
 .Root {
   position: relative;
   display: flex;
-  cursor: pointer;
   align-items: center;
+  cursor: pointer;
+
+  &.disabled {
+    cursor: not-allowed;
+  }
 }
 
 .mRangeContainer {
+  position: absolute;
   top: 0;
   bottom: 0;
-  position: absolute;
 }
 
 .mRange {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  margin: 0;
   appearance: none;
   background: transparent;
-  z-index: 1;
   pointer-events: none;
-  margin: 0;
 
   &:hover + .tooltip {
     @include pop-in;
@@ -119,46 +57,133 @@ $color-types: (
 
   &::-webkit-slider-thumb {
     appearance: none;
-    @include slider-style-thumb;
+    @include thumb;
   }
+
   &::-moz-range-thumb {
-    @include slider-style-thumb;
+    @include thumb;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: var(--mtf-sizing-2);
+    }
+
+    &::-moz-range-thumb {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: var(--mtf-sizing-2);
+    }
   }
 }
 
+// The value above the thumb, as Tooltip
 .tooltip {
   @include pop-default;
-  transform-origin: center left;
-  bottom: auto;
   position: absolute;
-  transform: translateX(-50%) translateY(-100%);
-  background: var(--theme-color-text-secondary-active);
-  padding: var(--base-sizing-4x) var(--base-sizing-8x);
-  border-radius: var(--theme-sizing-radius-default);
-  color: var(--theme-color-text-base-text-light);
   z-index: 1;
+  bottom: auto;
+  padding: var(--mtf-sizing-space-4) var(--mtf-sizing-space-8);
+  border-radius: var(--mtf-sizing-radius-md);
+  color: var(--mtf-color-text-on-contrast);
+  background-color: var(--mtf-color-surface-contrast);
+  transform: translateX(-50%) translateY(-100%);
+  transform-origin: center left;
+  @include typography("text-sm", "stronger");
 
   &::after {
     content: " ";
     position: absolute;
     top: 100%;
     left: 50%;
-    transform: translateX(-50%) translateY(-1px);
-    border-width: var(--base-sizing-6x);
-    border-style: solid;
-    border-color: var(--theme-color-text-secondary-active) transparent transparent;
+    border: var(--mtf-sizing-6) solid transparent;
+    border-top-color: var(--mtf-color-surface-contrast);
+    transform: translateX(-50%) translateY(calc(-1 * var(--mtf-sizing-1)));
   }
 }
 
+.track,
 .fill {
   position: absolute;
-  border-radius: var(--theme-sizing-radius-round);
+  border-radius: var(--mtf-sizing-radius-round);
 }
 
 .track {
-  position: absolute;
   left: 0;
   right: 0;
-  background: var(--theme-color-surface-base-base4);
-  border-radius: var(--theme-sizing-radius-round);
+  background-color: var(--mtf-color-neutral-soft);
+}
+
+@each $size, $track, $thumb, $thumbHover, $thumbBorder, $marginTop, $marginSides in $sizes-positions {
+  .#{$size} {
+    min-height: var(--mtf-sizing-#{$thumbHover});
+
+    &.inFormField {
+      margin: var(--mtf-sizing-space-#{$marginTop}) var(--mtf-sizing-space-#{$marginSides}) 0;
+    }
+
+    .tooltip {
+      bottom: calc(var(--mtf-sizing-#{$thumb}) - var(--mtf-sizing-space-20));
+    }
+
+    .fill,
+    .track,
+    .mRangeContainer::after {
+      height: var(--mtf-sizing-#{$track});
+    }
+
+    .mRange {
+      &::-webkit-slider-thumb {
+        @include thumb-size($thumb, $thumbHover, $thumbBorder);
+      }
+
+      &::-moz-range-thumb {
+        @include thumb-size($thumb, $thumbHover, $thumbBorder);
+      }
+    }
+  }
+}
+
+@each $variant in $variants {
+  .#{$variant} {
+    .fill {
+      background-color: var(--mtf-color-#{$variant}-solid);
+    }
+
+    .mRange {
+      &::-webkit-slider-thumb {
+        border-color: var(--mtf-color-#{$variant}-solid);
+      }
+
+      &::-moz-range-thumb {
+        border-color: var(--mtf-color-#{$variant}-solid);
+      }
+    }
+  }
+}
+
+// After the variants: same specificity, so disabled wins by order
+.disabled {
+  .track {
+    background-color: var(--mtf-color-surface-disabled);
+  }
+
+  // Disabled fills and marks take text-disabled-soft, as Checkbox, Radio and Switch
+  .fill {
+    background-color: var(--mtf-color-text-disabled-soft);
+  }
+
+  .mRange {
+    &::-webkit-slider-thumb {
+      border-color: var(--mtf-color-text-disabled-soft);
+      cursor: not-allowed;
+    }
+
+    &::-moz-range-thumb {
+      border-color: var(--mtf-color-text-disabled-soft);
+      cursor: not-allowed;
+    }
+  }
 }

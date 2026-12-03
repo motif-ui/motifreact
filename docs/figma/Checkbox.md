@@ -26,8 +26,8 @@
 
 - Keyboard focus draws a 2px `color/focus-ring` ring 2px outside the box (like Button); in Figma it is a `focus ring`
   rectangle inside `input`, absolutely positioned.
-- Disabled and readOnly use one neutral look: `color/surface/disabled`, `color/border/disabled`, mark and label
-  `color/text/disabled`.
+- Disabled and readOnly use one neutral look: `color/surface/disabled`, `color/border/disabled`, mark
+  `color/text/disabled-soft`, label `color/text/disabled`.
 - The error border stays on a checked box.
 - The partial mark is a rectangle (the code's SVG line); the check mark is `Icon/check` with its fill overridden.
 - ListView's selectable rows use this Checkbox.
