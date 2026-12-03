@@ -151,7 +151,6 @@ $sizes: (("xs", 8, 96, 120), ("sm", 16, 128, 160), ("md", 24, 160, 160), ("lg", 
 
   @each $size, $pickerGap in $sizes {
     .#{$size} .datePickers {
-      gap: var(--mtf-sizing-space-#{$pickerGap});
       transform: translateX(calc(-100% - var(--mtf-sizing-space-#{$pickerGap}) + var(--mtf-sizing-2)));
 
       &.slideLeft {

@@ -2,6 +2,7 @@ import styles from "../../DatePicker.module.scss";
 import { MotifIcon } from "@/components/Motif/Icon";
 import { Size4SM } from "../../../../types";
 import HeaderButton from "@/components/DatePicker/components/Header/HeaderButton";
+import { sanitizeModuleClassesWithOptions } from "src/utils/cssUtils.ts";
 
 type Props = {
   month?: string;
@@ -30,7 +31,7 @@ const Header = (props: Props) => {
       </div>
       {onNextClick && (
         <button
-          className={nextButtonClassName ? `${styles.arrowButton} ${nextButtonClassName}` : styles.arrowButton}
+          className={sanitizeModuleClassesWithOptions(styles, { externalClasses: [nextButtonClassName] }, "arrowButton")}
           onClick={onNextClick}
           type="button"
         >
