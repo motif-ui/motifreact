@@ -239,7 +239,7 @@ $row-colors: "neutral", "primary", "secondary", "accent", "info", "success", "wa
 
 .title {
   color: var(--mtf-color-text-strong);
-  @include typography("label-xl", "stronger");
+  @include typography("heading-h6");
 }
 
 .subtitle {
@@ -257,7 +257,7 @@ $row-colors: "neutral", "primary", "secondary", "accent", "info", "success", "wa
   flex: 1;
   padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-8);
   color: var(--mtf-color-text-strong);
-  @include typography("label-xl", "stronger");
+  @include typography("heading-h6");
 }
 
 .filterInput {
