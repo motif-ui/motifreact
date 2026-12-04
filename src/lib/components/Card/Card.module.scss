@@ -34,10 +34,12 @@ $filled-classes: ();
     flex-direction: row-reverse;
   }
 
+  // The text sets the header's height; the image (80 wide, at least 80 tall) only fills it and is cropped to it
   img {
+    flex-shrink: 0;
     min-height: var(--mtf-sizing-80);
-    max-height: var(--mtf-sizing-80);
     border-radius: 0;
+    contain: size;
   }
 }
 

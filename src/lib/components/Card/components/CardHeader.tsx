@@ -34,7 +34,7 @@ const CardHeader = (props: Props) => {
   return (
     isVisible && (
       <div className={headerClassName} data-testid="cardHeader">
-        {image && <ImageView solid src={image} aspectRatio={1} alt={title ?? subtitle ?? ""} />}
+        {image && <ImageView solid src={image} aspectRatio={1} scaleType="fillKeepAspectRatio" alt={title ?? subtitle ?? ""} />}
         {maybeContent && (
           <div className={styles.headerContainer}>
             {icon && <GlobalIconWrapper icon={icon} className={headerIconClassName} />}
