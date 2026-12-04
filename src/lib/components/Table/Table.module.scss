@@ -1,7 +1,5 @@
 @use "@styles" as *;
 
-$row-colors: "neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger";
-
 .Root {
   display: table;
   &.distributeColsEvenly table {
@@ -82,7 +80,7 @@ $row-colors: "neutral", "primary", "secondary", "accent", "info", "success", "wa
         @include transition(background-color);
         background-color: var(--mtf-color-primary-soft);
       }
-      @each $rowColor in $row-colors {
+      @each $rowColor in $variants-v2 {
         &.#{$rowColor} {
           background-color: var(--mtf-color-#{$rowColor}-soft);
         }
@@ -134,7 +132,7 @@ $row-colors: "neutral", "primary", "secondary", "accent", "info", "success", "wa
     tr.selected:hover td:not([rowspan]) {
       background-color: var(--mtf-color-primary-soft-hover);
     }
-    @each $rowColor in $row-colors {
+    @each $rowColor in $variants-v2 {
       tr.#{$rowColor}:hover td:not([rowspan]) {
         background-color: var(--mtf-color-#{$rowColor}-soft-hover);
       }

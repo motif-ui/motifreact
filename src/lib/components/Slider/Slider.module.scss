@@ -2,8 +2,6 @@
 @use "@styles" as *;
 @use "./sliderValues" as *;
 
-$variants: "neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger";
-
 @mixin thumb {
   box-sizing: border-box;
   border-style: solid;
@@ -146,7 +144,7 @@ $variants: "neutral", "primary", "secondary", "accent", "info", "success", "warn
   }
 }
 
-@each $variant in $variants {
+@each $variant in $variants-v2 {
   .#{$variant} {
     .fill {
       background-color: var(--mtf-color-#{$variant}-solid);
