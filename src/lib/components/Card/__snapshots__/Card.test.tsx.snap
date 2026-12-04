@@ -11,7 +11,7 @@ exports[`Card should render with only required props, have default prop values s
     >
       <img
         alt=""
-        class="Root fit placeholder solid"
+        class="Root fillKeepAspectRatio placeholder solid"
         src="/imagePath"
         style="width: auto; height: auto; aspect-ratio: 1; object-position: top left;"
       />
