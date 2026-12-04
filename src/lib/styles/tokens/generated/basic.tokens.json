@@ -2627,6 +2627,14 @@
       },
       "$description": "512px"
     },
+    "600": {
+      "$type": "dimension",
+      "$value": {
+        "value": 37.5,
+        "unit": "rem"
+      },
+      "$description": "600px"
+    },
     "720": {
       "$type": "dimension",
       "$value": {
@@ -2634,6 +2642,14 @@
         "unit": "rem"
       },
       "$description": "720px"
+    },
+    "760": {
+      "$type": "dimension",
+      "$value": {
+        "value": 47.5,
+        "unit": "rem"
+      },
+      "$description": "760px"
     },
     "960": {
       "$type": "dimension",
