@@ -55,7 +55,7 @@ const TYPE_ROLES: [string, string, string][] = [
 ];
 const SIZES = [
   0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 38, 40, 44, 48, 52, 56, 64, 72, 80, 96, 120, 128, 160, 176, 190, 216,
-  256, 266, 320, 342, 360, 400, 418, 480, 512, 720, 960,
+  256, 266, 320, 342, 360, 400, 418, 480, 512, 600, 720, 760, 960,
 ];
 // Spacing is named by its px at the default space seed, so Figma values read 1:1 (space-8 = 8px);
 // the value still follows the seed (space-8 = 10px at space 5). Half-unit steps keep today's 2px, 6px and 10px paddings
