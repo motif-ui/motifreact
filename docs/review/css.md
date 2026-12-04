@@ -69,7 +69,11 @@ Section 0 comes first: never flatten a selector out of `.Root` if that leaves `.
   its own class when the parent holds several elements of the same tag, or the part is reused elsewhere.
 - Flag selectors deeper than needed, e.g. `.root .input .inputText` where `.inputText` alone would match the same element.
 - When a rule fails to apply, fix the order or the structure; never raise specificity to win (repeated classes, extra parent
-  classes, `:is()`/`:where()` tricks used for weight).
+  classes, `:is()` used for weight).
+- `:where()` adds no weight, so it may name a condition the selector depends on: a missing variant class
+  (`:where(:not(.neutral, .primary, …)) > .header`, Card's plain header), a state that only gates a rule
+  (`.solid:where(.clickable):hover`, Chip and BusinessCard). This is how a value is set only where it applies (section 4)
+  instead of set and then overridden. Flag `:where()` wrapped around a selector only to make another rule win.
 - Group rules that share a parent selector under one nested block instead of repeating the parent:
 
   ```scss
