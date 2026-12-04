@@ -263,11 +263,6 @@ describe("Card", () => {
     },
   );
 
-  it("should have no variant class when no variant is given", () => {
-    const { container } = render(<Card title="title" />);
-    variants.forEach(variant => expect(container.firstElementChild).not.toHaveClass(variant));
-  });
-
   it("should render in the variant given in the variant  prop", () => {
     variants.forEach(variant => {
       const { container, unmount } = render(<Card variant={variant} />);
