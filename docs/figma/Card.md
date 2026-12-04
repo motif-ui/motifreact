@@ -38,6 +38,8 @@
   glyph (`color/on-{variant}-soft` on hover, described on the set and the action row; the code sets it on the icon). Avatar lg: primary on undefined and neutral, neutral on the filled headers.
 - actionButton Button md solid in the variant (primary for undefined), alternateButton outline in the variant (neutral
   for undefined), both pill (`sizing/radius/round`); actionLink Link md with a right icon.
+- The header images are `sizing/80` wide and fill the header height (min `sizing/80`), cropped: the text sets the
+  header's height, as in the code.
 - ImageView images show as a cover fill on the instance's full-size `solid` layer (its `image` layer is hidden): an
   instance cannot move or stretch the nested image layer.
 - Spec: Color spec, transposed (variants × Light · Dark). Scenarios, each row labelled with the props its cells share:
