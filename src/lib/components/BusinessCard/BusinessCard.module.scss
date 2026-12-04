@@ -33,6 +33,11 @@
   --mtf-icon-size: var(--mtf-sizing-40);
 }
 
+// On a solid card the icon button's icon carries the color (variant rules below): it fades like IconButton's own color
+.iconButton > * {
+  @include transition(color);
+}
+
 .textWrapper {
   display: flex;
   flex-flow: column nowrap;
