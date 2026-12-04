@@ -32,7 +32,8 @@
   with the variant, so parts would repeat the same variant axis).
 - The card is a `surface` layer, the `elevated` layer, a clipping `body` frame (radius `sizing/radius/md`) and the
   `border` layer, so the elevated shadow is not clipped.
-- Header: padding and gap `sizing/space/16`; undefined has a `sizing/1` `color/border/soft` bottom line; neutral is
+- Header and content titles `heading-h5` (user, 2026-12-04: one step up from h6, today they are 18px). Header:
+  padding and gap `sizing/space/16`; undefined has a `sizing/1` `color/border/soft` bottom line; neutral is
   `color/neutral/soft`, the colors `color/{variant}/solid` with `color/on-{variant}` title, subtitle, icon and action
   glyph (`color/on-{variant}-soft` on hover, described on the set and the action row; the code sets it on the icon). Avatar lg: primary on undefined and neutral, neutral on the filled headers.
 - actionButton Button md solid in the variant (primary for undefined), alternateButton outline in the variant (neutral

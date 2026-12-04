@@ -72,6 +72,18 @@ describe("BusinessCard", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it("should let the link and icon button clicks bubble past the card", () => {
+    const onOutside = jest.fn();
+    const { getByRole, getByTestId } = render(
+      <div onClick={onOutside}>
+        <BusinessCard onClick={jest.fn()} link={{ text: "my link", href: "#" }} iconButton={{ icon: "download", onClick: jest.fn() }} />
+      </div>,
+    );
+    fireEvent.click(getByTestId("iconButtonTestId"));
+    fireEvent.click(getByRole("link", { name: "my link" }));
+    expect(onOutside).toHaveBeenCalledTimes(2);
+  });
+
   it("should not be a button when it holds a link or an icon button", () => {
     const { container, rerender } = render(<BusinessCard onClick={jest.fn()} link={{ text: "my link", href: "#" }} />);
     expect(container.firstElementChild).not.toHaveAttribute("role");

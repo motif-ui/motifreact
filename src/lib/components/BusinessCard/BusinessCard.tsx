@@ -37,8 +37,9 @@ const BusinessCard = (props: PropsWithRef<BusinessCardProps, HTMLDivElement>) =>
     onClick && "clickable",
   ]);
 
-  // The link and the icon button are actions of their own: their clicks do not reach the card's onClick
-  const stopPropagation = (event: MouseEvent) => event.stopPropagation();
+  // The link and the icon button are actions of their own: the card ignores their clicks, which still bubble on
+  const clickHandler = (event: MouseEvent<HTMLDivElement>) =>
+    !(event.target as Element).closest(`.${styles.link}, .${styles.iconButton}`) && onClick?.(event);
 
   // Like a native button: Enter clicks on key down, Space on key up (its key down only stops the page from scrolling)
   const isOwnKey = (event: KeyboardEvent<HTMLDivElement>, key: string) => event.target === event.currentTarget && event.key === key;
@@ -52,7 +53,7 @@ const BusinessCard = (props: PropsWithRef<BusinessCardProps, HTMLDivElement>) =>
     <div
       className={classNames}
       ref={ref}
-      onClick={onClick}
+      onClick={onClick && clickHandler}
       style={style}
       {...(onClick && {
         tabIndex: 0,
@@ -68,18 +69,8 @@ const BusinessCard = (props: PropsWithRef<BusinessCardProps, HTMLDivElement>) =>
         {title && <span className={styles.title}>{title}</span>}
         {description && <span className={styles.description}>{description}</span>}
       </div>
-      {link && <Link label={link.text} url={link.href} targetBlank={link.targetBlank} onClick={stopPropagation} className={styles.link} />}
-      {iconButton && (
-        <IconButton
-          name={iconButton.icon}
-          onClick={event => {
-            stopPropagation(event);
-            iconButton.onClick(event);
-          }}
-          size="xxl"
-          className={styles.iconButton}
-        />
-      )}
+      {link && <Link label={link.text} url={link.href} targetBlank={link.targetBlank} className={styles.link} />}
+      {iconButton && <IconButton name={iconButton.icon} onClick={iconButton.onClick} size="xxl" className={styles.iconButton} />}
     </div>
   );
 };

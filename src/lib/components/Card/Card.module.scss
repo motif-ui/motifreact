@@ -75,7 +75,7 @@ $filled-classes: ();
 }
 
 .headerTitle {
-  @include typography("heading-h6");
+  @include typography("heading-h5");
 }
 
 .headerSubtitle {
@@ -120,7 +120,7 @@ $filled-classes: ();
 
 .contentTitle {
   color: var(--mtf-color-text-strong);
-  @include typography("heading-h6");
+  @include typography("heading-h5");
 }
 
 .contentSubtitle {
