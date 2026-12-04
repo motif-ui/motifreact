@@ -8,6 +8,7 @@ import { MIDDLE_OF_THE_MONTH, orderDatesAndPutTimes } from "@/components/DateRan
 import { DateUtils } from "../../../../utils/dateUtils";
 import MotifIcon from "@/components/Motif/Icon/MotifIcon";
 import { DateFormat } from "../../Motif/Pickers/types";
+import styles from "../DateRangePicker.module.scss";
 
 const dateFormat: DateFormat = {
   order: ["day", "month", "year"],
@@ -68,6 +69,7 @@ const RangeInput = (props: Props) => {
   return (
     <InputText
       ref={ref}
+      className={styles.rangeInput}
       name={uniqueName}
       size={size}
       iconLeft={<MotifIcon name="calendar_month" />}

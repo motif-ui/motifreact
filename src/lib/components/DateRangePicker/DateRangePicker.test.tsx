@@ -112,9 +112,10 @@ describe("DateRangePicker", () => {
   });
 
   it("should render the end date in one of the pickers visible when an item from the dropdown is clicked and picker is showing past date", async () => {
-    const { getAllByText, getByText, getByTestId, getSecondPicker } = renderExt(<DateRangePicker />);
+    const { findAllByText, getByText, getByTestId, getSecondPicker } = renderExt(<DateRangePicker />);
+    // the arrow comes back once the calendars stop sliding
     for (let i = 0; i < 10; i++) {
-      await userEvent.click(getAllByText("arrow_back")[0]);
+      await userEvent.click((await findAllByText("arrow_back"))[0]);
     }
 
     await userEvent.click(getByTestId("dropdown-button"));
