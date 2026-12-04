@@ -1,0 +1,28 @@
+import styles from "../PickerBaseline.module.scss";
+import Button from "@/components/Button";
+import { Size4SM } from "src/lib/types";
+import { sanitizeModuleClasses } from "src/utils/cssUtils";
+import { useMotifContext } from "src/lib/motif/context/MotifProvider.tsx";
+
+type Props = {
+  size: Size4SM;
+  onClearClick?: () => void;
+  onOkClick?: () => void;
+  spread?: boolean;
+};
+
+const PickerActions = (props: Props) => {
+  const { size, onOkClick, onClearClick, spread } = props;
+  const { t } = useMotifContext();
+
+  const classes = sanitizeModuleClasses(styles, "actions", spread && "actionsSpread");
+
+  return (
+    <div className={classes}>
+      <Button variant="neutral" label={t("g.clear")} size={size} onClick={onClearClick} />
+      <Button variant="primary" label={t("g.ok")} size={size} onClick={onOkClick} />
+    </div>
+  );
+};
+
+export default PickerActions;
