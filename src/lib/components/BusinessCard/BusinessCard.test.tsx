@@ -60,6 +60,18 @@ describe("BusinessCard", () => {
     expect(onClick).toHaveBeenCalledTimes(2);
   });
 
+  it("should not fire the card's onClick when the link or the icon button is clicked", () => {
+    const onClick = jest.fn();
+    const onIconClick = jest.fn();
+    const { getByRole, getByTestId } = render(
+      <BusinessCard onClick={onClick} link={{ text: "my link", href: "#" }} iconButton={{ icon: "download", onClick: onIconClick }} />,
+    );
+    fireEvent.click(getByTestId("iconButtonTestId"));
+    fireEvent.click(getByRole("link", { name: "my link" }));
+    expect(onIconClick).toHaveBeenCalledTimes(1);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("should not be a button when it holds a link or an icon button", () => {
     const { container, rerender } = render(<BusinessCard onClick={jest.fn()} link={{ text: "my link", href: "#" }} />);
     expect(container.firstElementChild).not.toHaveAttribute("role");

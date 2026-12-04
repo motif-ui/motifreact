@@ -3,7 +3,7 @@ import GlobalIconWrapper from "../Motif/GlobalIconWrapper/GlobalIconWrapper";
 import Avatar from "@/components/Avatar";
 import IconButton from "@/components/IconButton";
 import Link from "@/components/Link";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 import { PropsWithRef } from "../../types";
 import { BusinessCardProps } from "./types";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
@@ -37,6 +37,9 @@ const BusinessCard = (props: PropsWithRef<BusinessCardProps, HTMLDivElement>) =>
     onClick && "clickable",
   ]);
 
+  // The link and the icon button are actions of their own: their clicks do not reach the card's onClick
+  const stopPropagation = (event: MouseEvent) => event.stopPropagation();
+
   // Like a native button: Enter clicks on key down, Space on key up (its key down only stops the page from scrolling)
   const isOwnKey = (event: KeyboardEvent<HTMLDivElement>, key: string) => event.target === event.currentTarget && event.key === key;
   const keyDownHandler = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -65,8 +68,18 @@ const BusinessCard = (props: PropsWithRef<BusinessCardProps, HTMLDivElement>) =>
         {title && <span className={styles.title}>{title}</span>}
         {description && <span className={styles.description}>{description}</span>}
       </div>
-      {link && <Link label={link.text} url={link.href} targetBlank={link.targetBlank} className={styles.link} />}
-      {iconButton && <IconButton name={iconButton.icon} onClick={iconButton.onClick} size="xxl" className={styles.iconButton} />}
+      {link && <Link label={link.text} url={link.href} targetBlank={link.targetBlank} onClick={stopPropagation} className={styles.link} />}
+      {iconButton && (
+        <IconButton
+          name={iconButton.icon}
+          onClick={event => {
+            stopPropagation(event);
+            iconButton.onClick(event);
+          }}
+          size="xxl"
+          className={styles.iconButton}
+        />
+      )}
     </div>
   );
 };
