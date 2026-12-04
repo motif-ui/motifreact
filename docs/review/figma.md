@@ -125,7 +125,8 @@ visual specification of migrated components. These rules keep the two from drift
     tokens read correctly.
 - Single-line fields (input values and placeholders) never wrap: the text sits in a clipping `inputArea` and clips at
   the field's padding, as the code's input does. A value that does not fit shows cut off in Figma too.
-- A spec or Scenarios table with a single row leaves its row rail label empty: only the columns vary there.
+- Every row of a spec or Scenarios table has a rail label, a single row too: the props its cells share, in code names
+  (`variant=neutral`, `size=md`), so a developer knows which variant the columns show.
 - Design properties list only props with a Figma counterpart or a visible effect; data props (value, min, max, step,
   data, columns) stay out.
 - Before handoff, run [audit-page.js](../../.claude/skills/figma-sync/scripts/audit-page.js) on the page and fix
