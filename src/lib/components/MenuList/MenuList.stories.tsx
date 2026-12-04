@@ -10,7 +10,7 @@ const meta: Meta<typeof MenuList> = {
   title: "Components/MenuList",
   component: MenuList,
   argTypes: {
-    variant: { table: { defaultValue: { summary: "solid" } } },
+    type: { table: { defaultValue: { summary: "solid" } } },
   },
   args: {
     items: [

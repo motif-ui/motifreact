@@ -645,6 +645,11 @@
         "$value": "#000000cc",
         "$description": "alpha primitive"
       },
+      "white-a32": {
+        "$type": "color",
+        "$value": "#ffffff52",
+        "$description": "alpha primitive"
+      },
       "white-a64": {
         "$type": "color",
         "$value": "#ffffffa3",
@@ -729,11 +734,11 @@
       },
       "opposite": {
         "$type": "color",
-        "$value": "{color.palette.neutral.900}",
-        "$description": "flips with the mode: Popover inverseColors",
+        "$value": "{color.palette.neutral.800}",
+        "$description": "the other mode, one step softer: an opposite area",
         "$extensions": {
           "com.motif.modes": {
-            "dark": "{color.palette.neutral.50}"
+            "dark": "{color.palette.neutral.100}"
           }
         }
       },
@@ -1025,6 +1030,11 @@
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-primary-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "secondary": {
       "solid": {
         "$type": "color",
@@ -1123,6 +1133,11 @@
       "$type": "color",
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
+    },
+    "on-secondary-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
     },
     "accent": {
       "solid": {
@@ -1243,6 +1258,16 @@
         }
       }
     },
+    "on-accent-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a32}"
+        }
+      }
+    },
     "neutral": {
       "solid": {
         "$type": "color",
@@ -1347,6 +1372,11 @@
       "$value": "{color.palette.neutral.950-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-neutral-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a32}",
+      "$description": "on solid, disabled"
+    },
     "info": {
       "solid": {
         "$type": "color",
@@ -1445,6 +1475,11 @@
       "$type": "color",
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
+    },
+    "on-info-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
     },
     "success": {
       "solid": {
@@ -1550,6 +1585,11 @@
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-success-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "warning": {
       "solid": {
         "$type": "color",
@@ -1653,6 +1693,11 @@
       "$type": "color",
       "$value": "{color.palette.neutral.950-a64}",
       "$description": "on solid, softer: hover"
+    },
+    "on-warning-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a32}",
+      "$description": "on solid, disabled"
     },
     "danger": {
       "solid": {
@@ -1770,6 +1815,16 @@
       "$extensions": {
         "com.motif.modes": {
           "dark": "{color.palette.neutral.950-a64}"
+        }
+      }
+    },
+    "on-danger-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a32}"
         }
       }
     },
