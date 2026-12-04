@@ -89,16 +89,19 @@
         background-color: var(--mtf-color-#{$variant}-solid-hover);
       }
 
-      // The link and the icon button keep the fill's text color: their own colors (hover included) would not read on it
-      // stylelint-disable-next-line selector-max-specificity -- one above IconButton's :not(:disabled):hover
+      // The link and the icon button's icon keep the fill's text color; their own would not read on it
       .title,
       .description,
       .icon,
       .link,
-      .iconButton,
-      .iconButton:not(:disabled):is(:hover, :active) {
+      .iconButton > * {
         color: var(--mtf-color-on-#{$variant});
       }
+    }
+
+    // Softer on hover. Set on the icon, not the button: IconButton's own colors stay on the button and never reach it
+    .#{$variant}:where(.solid) .iconButton:hover > * {
+      color: var(--mtf-color-on-#{$variant}-soft);
     }
   }
 }

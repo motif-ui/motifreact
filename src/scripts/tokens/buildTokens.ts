@@ -281,6 +281,7 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
   const intents = scales.flatMap(
     ({ key, anchor, solidLight, darkStep, textLight, textDark, borderLight, onLight, onDark, onRatioLight, onRatioDark }) => {
       const onRef = (hex: string) => (hex === WHITE ? white : pal("neutral", 950));
+      const onSoftRef = (hex: string) => (hex === WHITE ? literalAlpha("white", 0.64) : palAlpha("neutral", 950, 0.64));
       const borderNote = (index: number, background: string) =>
         `${index === anchor ? "= solid" : `solid ${STEPS[anchor]} → ${STEPS[index]}`} · ${contrast(hexOf(key, STEPS[index]), background)}:1`;
       return [
@@ -323,6 +324,8 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
           "decorative: alert edge, soft badge",
         ),
         color([`on-${key}`], onRef(onLight), onRef(onDark), `on solid ${onRatioLight}:1 · dark ${onRatioDark}:1`),
+        // The on-color one step softer: the hover of an icon button that keeps the fill's text color (Card header)
+        color([`on-${key}-soft`], onSoftRef(onLight), onSoftRef(onDark), "on solid, softer: hover"),
       ];
     },
   );

@@ -179,11 +179,14 @@ $filled-classes: ();
         color: var(--mtf-color-on-#{$variant});
       }
 
-      // The action keeps the header's text color: IconButton's hover and pressed colors would not read on the fill
-      // stylelint-disable-next-line selector-max-specificity -- one above IconButton's :not(:disabled):hover
-      .action,
-      .action:not(:disabled):is(:hover, :active) {
+      // The action's icon takes the on-color, softer on hover. Set on the icon, not the button: IconButton's own colors
+      // stay on the button and never reach it
+      .action > * {
         color: var(--mtf-color-on-#{$variant});
+      }
+
+      .action:hover > * {
+        color: var(--mtf-color-on-#{$variant}-soft);
       }
     }
   }

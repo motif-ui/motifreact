@@ -86,7 +86,8 @@ Where the text comes from depends on whether the component has a size prop:
 
 - Components never use `--mtf-color-palette-*`. Palette steps are hidden primitives; use a semantic token.
 - Text: `text-stronger, text-strong, text-default, text-soft, text-softer`, `text-disabled`. On a solid intent fill use
-  `on-{intent}`; on images use `text-on-media`.
+  `on-{intent}` (`on-{intent}-soft` for its hover, e.g. an icon button on a filled card header); on images use
+  `text-on-media`.
 - Surfaces: `surface-canvas` (page), `surface-default` (card, panel), `surface-raised` (popover, dropdown, modal),
   `surface-sunken`, `surface-subtle`, `surface-disabled`, `surface-opposite` (tooltip).
 - Intent tokens, by job:

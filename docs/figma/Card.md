@@ -34,7 +34,7 @@
   `border` layer, so the elevated shadow is not clipped.
 - Header: padding and gap `sizing/space/16`; undefined has a `sizing/1` `color/border/soft` bottom line; neutral is
   `color/neutral/soft`, the colors `color/{variant}/solid` with `color/on-{variant}` title, subtitle, icon and action
-  glyph. Avatar lg: primary on undefined and neutral, neutral on the filled headers.
+  glyph (`color/on-{variant}-soft` on hover, described on the set and the action row; the code sets it on the icon). Avatar lg: primary on undefined and neutral, neutral on the filled headers.
 - actionButton Button md solid in the variant (primary for undefined), alternateButton outline in the variant (neutral
   for undefined), both pill (`sizing/radius/round`); actionLink Link md with a right icon.
 - ImageView images show as a cover fill on the instance's full-size `solid` layer (its `image` layer is hidden): an

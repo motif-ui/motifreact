@@ -25,7 +25,7 @@
   `solid` layer carries the fill of a solid card, so the elevated layer (under it) keeps its shadow.
 - Plain: icon `color/{variant}/solid` (the Icon's own variant), title `heading-h4` `color/text/strong`, description
   `body-md` `color/text/soft`, Link md, IconButton xxl neutral. Solid: `color/{variant}/solid` with `color/on-{variant}`
-  title, description, icon, link and icon-button glyph; neutral solid `color/neutral/soft` with the plain colors.
+  title, description, icon, link and icon-button glyph (`color/on-{variant}-soft` on the icon button hover); neutral solid `color/neutral/soft` with the plain colors.
 - Outline border `color/{variant}/border` (neutral `color/border/default`), independent of `solid`.
 - Hover and focus (clickable, `onClick`) are overrides, not variants. Color spec: columns the variants, rows default,
   default · hover, solid, solid · hover, outline, outline · hover, elevated, elevated · hover (default and outline hover
