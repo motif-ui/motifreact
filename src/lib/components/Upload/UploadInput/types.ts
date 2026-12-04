@@ -1,5 +1,5 @@
 import { UploadDefaultableProps, UploadProps } from "../../Upload/types";
-import { InputCommonProps, InputSize, InputValue } from "../../Form/types";
+import { InputCommonProps, InputSize } from "../../Form/types";
 
 export type UploadInputProps = UploadProps & InputCommonProps & UploadInputDefaultableProps;
 
@@ -9,7 +9,6 @@ export type UploadInputDefaultableProps = {
 } & UploadDefaultableProps;
 
 export type UploadInputWrapperProps = UploadInputProps & {
-  onFormFieldValueUpdate?: (value?: InputValue) => void;
   readOnly?: boolean;
   size: InputSize;
 };
