@@ -20,13 +20,19 @@ export const runPickerTests = () => {
     });
 
     it("should be rendered in the variant given in the variant prop", () => {
-      const variants: ("bordered" | "shadow" | "borderless")[] = ["shadow", "borderless", "bordered"];
+      const variants: ("bordered" | "shadow")[] = ["shadow", "bordered"];
       const { rerender, getByTestId } = render(<DatePicker />);
 
       variants.forEach(variant => {
         rerender(<DatePicker variant={variant} />);
         expect(getByTestId("Picker")).toHaveClass(variant);
       });
+    });
+
+    it("should have neither a border nor a shadow when borderless", () => {
+      const { getByTestId } = render(<DatePicker variant="borderless" />);
+      expect(getByTestId("Picker")).not.toHaveClass("bordered");
+      expect(getByTestId("Picker")).not.toHaveClass("shadow");
     });
 
     it("should apply the wide style when doubleWidth prop is true", () => {
