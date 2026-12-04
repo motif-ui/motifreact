@@ -44,13 +44,22 @@
 }
 
 .title {
-  color: var(--mtf-color-text-strong);
   @include typography("heading-h4");
 }
 
 .description {
-  color: var(--mtf-color-text-soft);
   @include typography("body-md");
+}
+
+// A plain or neutral solid card keeps the page text colors; a colored solid card takes its on-color (variant rules below)
+.Root:where(:not(.solid), .neutral) {
+  .title {
+    color: var(--mtf-color-text-strong);
+  }
+
+  .description {
+    color: var(--mtf-color-text-soft);
+  }
 }
 
 .left {
@@ -73,16 +82,21 @@
 
 @each $variant in $variants-v2 {
   .#{$variant} {
-    .icon {
-      color: var(--mtf-color-#{$variant}-solid);
-    }
-
     &:where(.clickable):not(.solid, .elevated):hover {
       background-color: var(--mtf-color-#{$variant}-soft);
     }
   }
 
-  @if $variant != "neutral" {
+  // The icon takes the variant color, except on a colored solid card (its on-color, below)
+  @if $variant == "neutral" {
+    .neutral .icon {
+      color: var(--mtf-color-neutral-solid);
+    }
+  } @else {
+    .#{$variant}:where(:not(.solid)) .icon {
+      color: var(--mtf-color-#{$variant}-solid);
+    }
+
     .#{$variant}.outline {
       border-color: var(--mtf-color-#{$variant}-border);
     }
