@@ -14,13 +14,12 @@ describe("Card", () => {
     (props: StandardPropsWithRef<HTMLDivElement>) =>
       render(<Card image="/imagePath" contentActionButton={{ text: "action", onClick: jest.fn() }} {...props} />),
     {
-      assertDefaults: ({ getByTestId, getByRole, container }) => {
+      assertDefaults: ({ getByTestId, getByRole }) => {
         // buttonsPosition: right
         expect(getByTestId("cardActions")).toHaveClass("actions-right");
         // imagePosition: left
         expect(getByTestId("cardHeader")).not.toHaveClass("headerImageAlignRight");
-        // variant: undefined
-        variants.forEach(variant => expect(container.firstElementChild).not.toHaveClass(variant));
+        // actionButton without a variant: primary
         expect(getByRole("button", { name: "action" })).toHaveClass("primary");
       },
     },
@@ -263,6 +262,11 @@ describe("Card", () => {
       expect(screen.getByTestId("cardActions")).toHaveClass(`actions-${buttonsPosition}`);
     },
   );
+
+  it("should have no variant class when no variant is given", () => {
+    const { container } = render(<Card title="title" />);
+    variants.forEach(variant => expect(container.firstElementChild).not.toHaveClass(variant));
+  });
 
   it("should render in the variant given in the variant  prop", () => {
     variants.forEach(variant => {

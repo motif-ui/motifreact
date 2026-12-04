@@ -1,10 +1,13 @@
 @use "sass:list";
 @use "@styles" as *;
 
-$filled-headers: ();
+// The variant classes, and those of the variants that fill the header (all but neutral)
+$variant-classes: ();
+$filled-classes: ();
 
 @each $variant in $variants-v2 {
-  $filled-headers: list.append($filled-headers, ".#{$variant} .header", $separator: comma);
+  $variant-classes: list.append($variant-classes, ".#{$variant}", $separator: comma);
+  $filled-classes: if(sass($variant == "neutral"): $filled-classes; else: list.append($filled-classes, ".#{$variant}", $separator: comma));
 }
 
 // No variant is a plain card; a variant colors the header and the action button. The content keeps the card's surface.
@@ -26,12 +29,6 @@ $filled-headers: ();
 
 .header {
   display: flex;
-  color: var(--mtf-color-text-strong);
-
-  // A header without a fill is parted from the content like the actions are
-  &:not(:last-child) {
-    border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
-  }
 
   &.headerImageAlignRight {
     flex-direction: row-reverse;
@@ -77,8 +74,21 @@ $filled-headers: ();
 }
 
 .headerSubtitle {
-  color: var(--mtf-color-text-soft);
   @include typography("body-md");
+}
+
+// A plain header (no variant) is parted from the content by a line, like the actions
+:where(:not(#{$variant-classes})) > .header:not(:last-child) {
+  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+}
+
+// A plain or neutral header keeps the page text colors; a filled one takes its on-color (variant rules below)
+:where(:not(#{$filled-classes})) > .header {
+  color: var(--mtf-color-text-strong);
+
+  .headerSubtitle {
+    color: var(--mtf-color-text-soft);
+  }
 }
 
 .content {
@@ -157,11 +167,6 @@ $filled-headers: ();
   }
 }
 
-// After the header's line, with the same specificity: a filled header needs no line, its fill runs under it
-#{$filled-headers} {
-  border-bottom-color: transparent;
-}
-
 .neutral .header {
   background-color: var(--mtf-color-neutral-soft);
 }
@@ -176,7 +181,6 @@ $filled-headers: ();
 
       // The action keeps the header's text color: IconButton's hover and pressed colors would not read on the fill
       // stylelint-disable-next-line selector-max-specificity -- one above IconButton's :not(:disabled):hover
-      .headerSubtitle,
       .action,
       .action:not(:disabled):is(:hover, :active) {
         color: var(--mtf-color-on-#{$variant});
