@@ -57,9 +57,30 @@ export type UploadMessages = {
   uploadFailMessage?: string;
 };
 
-export type UploadProps = {
+/**
+ * An upload that sends its files to the server itself, through the given requests.
+ */
+export type UploadRequestProps = {
+  native?: false;
   uploadRequest: RequestSettings;
   deleteRequest: RequestSettings;
+};
+
+/**
+ * A native upload sends nothing to the server itself: it keeps the selected files, which go out with the form's submit
+ * (in the field's value and in its `<input type="file">`), so it takes no requests.
+ */
+export type UploadNativeProps = {
+  /**
+   * Keeps the selected files on the client, to be sent with the form's submit: no upload or delete request, no upload
+   * button, and `autoUpload` is off.
+   */
+  native: true;
+  uploadRequest?: never;
+  deleteRequest?: never;
+};
+
+export type UploadProps = (UploadRequestProps | UploadNativeProps) & {
   accept?: Array<string>;
   maxFile?: number; // Maximum allowed files
   /**
@@ -80,8 +101,9 @@ export type UploadDefaultableProps = {
 };
 
 export type UploadPropsDefault = {
-  uploadRequest: RequestSettings;
-  deleteRequest: RequestSettings;
+  native: boolean;
+  uploadRequest?: RequestSettings;
+  deleteRequest?: RequestSettings;
   accept?: Array<string>;
   maxFile: number;
   maxSize?: number;
@@ -122,6 +144,7 @@ export type InputState = "noFile" | "waitingToUpload" | "uploading" | "error" | 
 
 export const ContextDefaultValues: UploadContextType = {
   uploadProps: {
+    native: false,
     uploadRequest: { url: "", method: "GET" },
     deleteRequest: { url: "", method: "GET" },
     autoUpload: true,

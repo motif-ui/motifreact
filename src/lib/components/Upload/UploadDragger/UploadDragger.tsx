@@ -11,20 +11,19 @@ import { PropsWithRef } from "../../../types";
 import { UploadDraggerProps } from "./types";
 import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDefaults";
 import { Validations } from "@/components/Form/validation/validations";
-import { mapExternalValue, toFormValue } from "@/components/Upload/helper";
+import { mapExternalValue, pickRequestProps, toFormValue } from "@/components/Upload/helper";
 import { FileType } from "@/components/Upload/types.ts";
 
 const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("UploadDragger", p);
 
   const {
+    native,
     autoUpload,
     accept,
     maxSize,
     maxFile,
     messages,
-    uploadRequest,
-    deleteRequest,
     name,
     onChange,
     ref,
@@ -40,7 +39,7 @@ const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
   const { size, error, readOnly, success, disabled, onError, onFormFieldValueUpdate } = useRegisterFormField({
     props: { ...props, value: toFormValue(mappedValue) },
     defaultValue: [],
-    defaultValidations: [Validations.UploadItemSyncValidation],
+    defaultValidations: native ? undefined : [Validations.UploadItemSyncValidation],
     nonClearable: true,
   });
 
@@ -57,7 +56,18 @@ const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
 
   return (
     <UploadProvider
-      props={{ autoUpload, accept, maxSize, maxFile, messages, uploadRequest, deleteRequest, customValidation, onUpload, fileAction }}
+      props={{
+        ...pickRequestProps(props),
+        autoUpload,
+        accept,
+        maxSize,
+        maxFile,
+        messages,
+
+        customValidation,
+        onUpload,
+        fileAction,
+      }}
       value={mappedValue}
       size={size}
       name={name}

@@ -21,6 +21,7 @@ const meta: Meta<typeof UploadDragger> = {
     maxFile: { table: { defaultValue: { summary: "1" } } },
     fileAction: { table: { type: { summary: "{ icon: IconGlobalType; onClick: (file: FileValue) => void }" } } },
     autoUpload: { table: { defaultValue: { summary: "true" } } },
+    native: { table: { defaultValue: { summary: "false" } } },
     value: {
       table: {
         type: {
