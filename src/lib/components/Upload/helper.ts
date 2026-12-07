@@ -1,6 +1,7 @@
 import { FileObject, FileType, FileValue, UploadProps } from "@/components/Upload/types.ts";
 import { MESSAGE, MIME_TYPES, STATUS } from "@/components/Upload/constants.ts";
-import { InputValue } from "@/components/Form/types.ts";
+import { InputSize, InputValue } from "@/components/Form/types.ts";
+import { Size4LG } from "../../types";
 import { LibraryTranslateFn } from "../../../i18n/types";
 import { formatBytes, shortenText } from "../../../utils/utils";
 
@@ -28,6 +29,11 @@ export const mapExternalValue = (value?: InputValue) =>
 export const toFileValue = ({ download: _d, addedByValue: _a, request: _r, ...rest }: FileType): FileValue => rest;
 
 export const toFormValue = (files: FileType[]) => files.map(toFileValue);
+
+const LARGER_ICON_SIZES = { xs: "sm", sm: "md", md: "lg", lg: "xl" } as const satisfies Record<InputSize, Size4LG>;
+
+// An icon that stands on its own (a file row's clip, an image's actions) is one step above the component's size
+export const largerIconSize = (size: InputSize) => LARGER_ICON_SIZES[size];
 
 /**
  * Whether the file is on the server, so download/action buttons can be shown.

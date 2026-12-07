@@ -13,7 +13,7 @@ exports[`DateRangePicker should render with only required props, have default pr
         class="selectionBar"
       >
         <button
-          class="Root md solid secondary rangeSelectDropdown"
+          class="Root md solid neutral rangeSelectDropdown"
           data-testid="dropdown-button"
           type="button"
         >
@@ -29,7 +29,7 @@ exports[`DateRangePicker should render with only required props, have default pr
           </span>
         </button>
         <div
-          class="Root md"
+          class="Root md rangeInput"
           data-mtf-component="mtf-input-text"
           data-testid="inputItem"
         >
@@ -52,7 +52,7 @@ exports[`DateRangePicker should render with only required props, have default pr
           </div>
         </div>
         <div
-          class="Root md"
+          class="Root md rangeInput"
           data-mtf-component="mtf-input-text"
           data-testid="inputItem"
         >
@@ -86,18 +86,6 @@ exports[`DateRangePicker should render with only required props, have default pr
           <div
             class="header"
           >
-            <button
-              class="arrowButton"
-              type="button"
-            >
-              <span
-                class="Root md motifIconsDefault"
-                lang="en"
-                translate="no"
-              >
-                arrow_back
-              </span>
-            </button>
             <div
               class="headerMonthYearButtonContainer"
             >
@@ -114,18 +102,6 @@ exports[`DateRangePicker should render with only required props, have default pr
                 2000
               </button>
             </div>
-            <button
-              class="arrowButton"
-              type="button"
-            >
-              <span
-                class="Root md motifIconsDefault"
-                lang="en"
-                translate="no"
-              >
-                arrow_forward
-              </span>
-            </button>
           </div>
           <div
             class="weekDays"
@@ -434,7 +410,7 @@ exports[`DateRangePicker should render with only required props, have default pr
               </button>
             </div>
             <button
-              class="arrowButton"
+              class="arrowButton compactNext"
               type="button"
             >
               <span
@@ -691,18 +667,6 @@ exports[`DateRangePicker should render with only required props, have default pr
           <div
             class="header"
           >
-            <button
-              class="arrowButton"
-              type="button"
-            >
-              <span
-                class="Root md motifIconsDefault"
-                lang="en"
-                translate="no"
-              >
-                arrow_back
-              </span>
-            </button>
             <div
               class="headerMonthYearButtonContainer"
             >
@@ -976,18 +940,6 @@ exports[`DateRangePicker should render with only required props, have default pr
           <div
             class="header"
           >
-            <button
-              class="arrowButton"
-              type="button"
-            >
-              <span
-                class="Root md motifIconsDefault"
-                lang="en"
-                translate="no"
-              >
-                arrow_back
-              </span>
-            </button>
             <div
               class="headerMonthYearButtonContainer"
             >
@@ -1004,18 +956,6 @@ exports[`DateRangePicker should render with only required props, have default pr
                 2000
               </button>
             </div>
-            <button
-              class="arrowButton"
-              type="button"
-            >
-              <span
-                class="Root md motifIconsDefault"
-                lang="en"
-                translate="no"
-              >
-                arrow_forward
-              </span>
-            </button>
           </div>
           <div
             class="weekDays"

@@ -11,10 +11,10 @@
   }
 }
 
-@each $size, $progressHeight, $thumb, $thumbHover, $thumbBorder, $marginTop, $horizontalPadding in $sizes-positions {
+@each $size, $track, $thumb, $thumbHover, $thumbBorder, $marginTop, $marginSides in $sizes-positions {
   .#{$size} {
     &.inFormField {
-      margin: var(--base-sizing-#{$marginTop}) var(--base-sizing-#{$horizontalPadding}) 0;
+      margin: var(--mtf-sizing-space-#{$marginTop}) var(--mtf-sizing-space-#{$marginSides}) 0;
     }
   }
 }

@@ -234,8 +234,8 @@ possible to change the title, add sorting or filtering, etc.
 ## Row Coloring
 
 Each row may be colored with a user defined coloring rule. `rowColorCallback` prop is used to provide a function which
-will be called for each row. This function should return a string which is the color variant defined in **RowColor**
-type.
+will be called for each row. This function should return one of the **RowColor** values, the same as `VariantV2`: `neutral`, `primary`,
+`secondary`, `accent`, `info`, `success`, `warning` or `danger`.
 
 <Canvas of={Table.RowColoring} />
 

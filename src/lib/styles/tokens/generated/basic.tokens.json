@@ -327,6 +327,11 @@
           "$type": "color",
           "$value": "#11192052",
           "$description": "alpha primitive"
+        },
+        "950-a64": {
+          "$type": "color",
+          "$value": "#111920a3",
+          "$description": "alpha primitive"
         }
       },
       "info": {
@@ -1015,6 +1020,11 @@
       "$value": "{color.palette.white}",
       "$description": "on solid 4.11:1 · dark 4.11:1"
     },
+    "on-primary-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
+    },
     "secondary": {
       "solid": {
         "$type": "color",
@@ -1108,6 +1118,11 @@
       "$type": "color",
       "$value": "{color.palette.white}",
       "$description": "on solid 3.2:1 · dark 3.2:1"
+    },
+    "on-secondary-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
     },
     "accent": {
       "solid": {
@@ -1218,6 +1233,16 @@
         }
       }
     },
+    "on-accent-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a64}"
+        }
+      }
+    },
     "neutral": {
       "solid": {
         "$type": "color",
@@ -1317,6 +1342,11 @@
       "$value": "{color.palette.neutral.950}",
       "$description": "on solid 5.01:1 · dark 5.01:1"
     },
+    "on-neutral-soft": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a64}",
+      "$description": "on solid, softer: hover"
+    },
     "info": {
       "solid": {
         "$type": "color",
@@ -1410,6 +1440,11 @@
       "$type": "color",
       "$value": "{color.palette.white}",
       "$description": "on solid 3.9:1 · dark 3.9:1"
+    },
+    "on-info-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
     },
     "success": {
       "solid": {
@@ -1510,6 +1545,11 @@
       "$value": "{color.palette.white}",
       "$description": "on solid 2.92:1 · dark 2.92:1"
     },
+    "on-success-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
+    },
     "warning": {
       "solid": {
         "$type": "color",
@@ -1608,6 +1648,11 @@
       "$type": "color",
       "$value": "{color.palette.neutral.950}",
       "$description": "on solid 11.42:1 · dark 11.42:1"
+    },
+    "on-warning-soft": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a64}",
+      "$description": "on solid, softer: hover"
     },
     "danger": {
       "solid": {
@@ -1715,6 +1760,16 @@
       "$extensions": {
         "com.motif.modes": {
           "dark": "{color.palette.neutral.950}"
+        }
+      }
+    },
+    "on-danger-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a64}"
         }
       }
     },
@@ -2627,6 +2682,14 @@
       },
       "$description": "512px"
     },
+    "600": {
+      "$type": "dimension",
+      "$value": {
+        "value": 37.5,
+        "unit": "rem"
+      },
+      "$description": "600px"
+    },
     "720": {
       "$type": "dimension",
       "$value": {
@@ -2634,6 +2697,14 @@
         "unit": "rem"
       },
       "$description": "720px"
+    },
+    "760": {
+      "$type": "dimension",
+      "$value": {
+        "value": 47.5,
+        "unit": "rem"
+      },
+      "$description": "760px"
     },
     "960": {
       "$type": "dimension",
@@ -2813,6 +2884,14 @@
           "unit": "rem"
         },
         "$description": "64px · padding, margin, gap"
+      },
+      "128": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "rem"
+        },
+        "$description": "128px · padding, margin, gap"
       }
     },
     "icon": {

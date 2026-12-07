@@ -4,36 +4,53 @@
 
 $items-to-show: 7;
 $sizes: (
-  // size, labelFontSize, timePeriodPaddingV, timePeriodPaddingH, numberWidth, numberHeight, numberGap, stripePaddingV, stripePaddingH, periodGapH, abbrGap
-  ("xs", "heading5", "2x", "4x", "32x", "24x", "2x", "2x", "4x", "8x", "8x"),
-  ("sm", "heading4", "4x", "8x", "40x", "32x", "2x", "3x", "6x", "12x", "12x"),
-  ("md", "heading3", "6x", "12x", "48x", "36x", "2x", "4x", "8x", "12x", "16x"),
-  ("lg", "heading2", "8x", "16x", "56x", "40x", "4x", "6x", "12x", "12x", "24x")
+  // size, label text step, period paddingV, period paddingH, number width, number height, number gap, stripe paddingV,
+  // stripe paddingH, period gapH, abbr gap
+  ("xs", "xl", 2, 4, 32, 24, 2, 2, 4, 8, 8),
+  ("sm", "xxl", 4, 8, 40, 32, 2, 4, 6, 12, 12),
+  ("md", "3xl", 6, 12, 48, 36, 2, 4, 8, 12, 16),
+  ("lg", "4xl", 8, 16, 56, 40, 4, 6, 12, 12, 24)
 );
 
 .timeLabel {
-  color: var(--theme-color-text-primary-default);
+  color: var(--mtf-color-primary-text);
   text-align: center;
 }
 
 .periodSelector {
   display: flex;
   justify-content: center;
-  border-top: solid var(--base-sizing-1x) var(--theme-color-border-light-disabled);
+  border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+
   button {
     border: none;
-    border-radius: var(--theme-sizing-radius-default);
+    border-radius: var(--mtf-sizing-radius-md);
     cursor: pointer;
     user-select: none;
     background: none;
-    color: var(--theme-color-text-light-disabled);
-    @include transition(color, "fast");
+    color: var(--mtf-color-text-softer);
+    @include transition(color background-color, "fast");
+
+    &:hover {
+      color: var(--mtf-color-text-strong);
+      background-color: var(--mtf-color-neutral-soft);
+    }
+
+    &:focus-visible {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: calc(-1 * var(--mtf-sizing-2));
+    }
 
     &:disabled {
-      color: var(--theme-color-text-light-disabled);
+      pointer-events: none;
+      color: var(--mtf-color-text-disabled);
     }
-    &.selected {
-      color: var(--theme-color-text-primary-default);
+  }
+
+  .selected {
+    &,
+    &:hover {
+      color: var(--mtf-color-primary-text);
     }
   }
 }
@@ -54,18 +71,27 @@ $sizes: (
 
   button {
     border: none;
-    color: var(--theme-color-text-base-subtitle);
-    background-color: var(--theme-color-surface-base-global-light);
-    border-radius: var(--base-radius-sm);
+    color: var(--mtf-color-text-default);
+    background-color: transparent;
+    border-radius: var(--mtf-sizing-radius-md);
     cursor: pointer;
     @include transition(background-color, "fast");
 
     &:hover {
-      background-color: var(--theme-color-surface-base-base1);
+      background-color: var(--mtf-color-neutral-soft);
     }
-    &.selected {
-      background-color: var(--theme-color-surface-primary-default);
-      color: var(--theme-color-text-base-global-light);
+
+    &:focus-visible {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: calc(-1 * var(--mtf-sizing-2));
+    }
+  }
+
+  .selected {
+    &,
+    &:hover {
+      background-color: var(--mtf-color-primary-solid);
+      color: var(--mtf-color-on-primary);
     }
   }
 }
@@ -73,55 +99,55 @@ $sizes: (
 .abbrContainer {
   display: flex;
   justify-content: center;
-  background: var(--theme-color-surface-base-base1);
+  background-color: var(--mtf-color-surface-subtle);
 
   span {
     text-align: center;
-    color: var(--theme-color-text-base-caption);
+    color: var(--mtf-color-text-soft);
   }
 }
 
-@each $size, $labelFontSize, $timePeriodPaddingV, $timePeriodPaddingH, $numberWidth, $numberHeight, $numberGap, $stripePaddingV, $stripePaddingH, $periodGapH, $abbrGap in $sizes {
+@each $size, $labelStep, $timePeriodPaddingV, $timePeriodPaddingH, $numberWidth, $numberHeight, $numberGap, $stripePaddingV, $stripePaddingH, $periodGapH, $abbrGap in $sizes {
   .#{$size} {
     margin-bottom: calc(-1 * map.get(pickerValues.$size, $size, "gapV"));
 
     .timeLabel {
-      @include font("heading", $labelFontSize);
+      @include typography("text-#{$labelStep}", "strongest");
       margin-bottom: map.get(pickerValues.$size, $size, "gapV");
     }
 
     .periodSelector {
       padding: map.get(pickerValues.$size, $size, "gapV") 0;
-      gap: var(--base-sizing-#{$periodGapH});
+      gap: var(--mtf-sizing-space-#{$periodGapH});
 
       button {
-        padding: var(--base-sizing-#{$timePeriodPaddingV}) var(--base-sizing-#{$timePeriodPaddingH});
-        @include font("base", $size, "600");
+        padding: var(--mtf-sizing-space-#{$timePeriodPaddingV}) var(--mtf-sizing-space-#{$timePeriodPaddingH});
+        @include typography("text-#{$size}", "stronger");
       }
     }
 
     .stripeContainer {
-      max-height: calc(((var(--base-sizing-#{$numberGap}) + var(--base-sizing-#{$numberHeight})) * $items-to-show) + var(--base-sizing-#{$numberHeight}) * 0.7);
+      max-height: calc(((var(--mtf-sizing-space-#{$numberGap}) + var(--mtf-sizing-#{$numberHeight})) * $items-to-show) + var(--mtf-sizing-#{$numberHeight}) * 0.7);
     }
 
     .abbrContainer {
       padding: map.get(pickerValues.$size, $size, "gapV") 0;
-      gap: var(--base-sizing-#{$abbrGap});
+      gap: var(--mtf-sizing-space-#{$abbrGap});
 
       span {
-        width: var(--base-sizing-#{$numberWidth});
-        @include font("base", $size, "500");
+        width: var(--mtf-sizing-#{$numberWidth});
+        @include typography("text-#{$size}", "strong");
       }
     }
 
     .timeStripe {
-      gap: var(--base-sizing-#{$numberGap});
-      padding: var(--base-sizing-#{$stripePaddingV}) var(--base-sizing-#{$stripePaddingH});
+      gap: var(--mtf-sizing-space-#{$numberGap});
+      padding: var(--mtf-sizing-space-#{$stripePaddingV}) var(--mtf-sizing-space-#{$stripePaddingH});
 
       button {
-        width: var(--base-sizing-#{$numberWidth});
-        height: var(--base-sizing-#{$numberHeight});
-        @include font("base", $size, "700");
+        width: var(--mtf-sizing-#{$numberWidth});
+        height: var(--mtf-sizing-#{$numberHeight});
+        @include typography("text-#{$size}", "strongest");
       }
     }
   }
