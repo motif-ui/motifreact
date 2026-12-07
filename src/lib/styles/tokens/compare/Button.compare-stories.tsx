@@ -4,9 +4,10 @@ import Button from "@/components/Button/Button";
 import { ButtonProps } from "@/components/Button/types";
 import ButtonBaseline from "./baseline/Button/Button";
 import { CompareSection, TokenCompare } from "./TokenCompare";
+import { VariantV2 } from "src/lib/types.ts";
 
 const SIZES = ["xxs", "xs", "sm", "md", "lg", "xl"] as const;
-const VARIANTS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"] as const;
+const VARIANTS: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 const SHAPES = ["solid", "outline", "textonly"] as const;
 
 // The baseline has no neutral/accent and its secondary is gray
