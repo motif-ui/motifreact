@@ -1,0 +1,82 @@
+import styles from "../ImageUploadBaseline.module.scss";
+import { MotifIcon } from "@/components/Motif/Icon";
+import { useContext } from "react";
+import { useMotifContext } from "src/lib/motif/context/MotifProvider";
+import { useUploadDragDrop } from "@/components/Upload/hooks/useUploadDragDrop";
+import { MESSAGE, STATUS } from "@/components/Upload/constants";
+import { UploadContext } from "@/components/Upload/UploadProvider";
+import { Image } from "./Image";
+import { capitalizeFirstLetter } from "src/utils/utils";
+import { sanitizeModuleClasses, sanitizeModuleRootClasses } from "src/utils/cssUtils";
+import { PropsWithRef } from "src/lib/types";
+import { FileType } from "@/components/Upload/types";
+import { isFileFailed } from "@/components/Upload/helper";
+
+const ImageDragArea = (props: PropsWithRef<unknown, HTMLDivElement>) => {
+  const { ref, style, className } = props;
+  const {
+    selectedFiles,
+    size,
+    uploadProps: { maxSize },
+    addNewFiles,
+    browse,
+  } = useContext(UploadContext);
+  const { t } = useMotifContext();
+  const selectedImage = selectedFiles[0] as FileType | undefined;
+  const status = selectedImage?.status;
+  const disabled = selectedImage?.uploaded || status === STATUS.CHECK_FAIL;
+
+  const { handleDragOver, handleDragLeave, hovered, handleDrop } = useUploadDragDrop({
+    disabled,
+    onNewFilesAdded: addNewFiles,
+  });
+
+  const errorMessage =
+    selectedImage &&
+    capitalizeFirstLetter(
+      status === STATUS.CHECK_FAIL
+        ? selectedImage.messages?.[0] ||
+            t(MESSAGE.MAX_SIZE_ERROR, {
+              maxSize: maxSize!,
+              fileName: selectedImage.file.name,
+              fileSize: selectedImage.file.size,
+            })
+        : status === STATUS.DELETE_FAIL
+          ? t(MESSAGE.DELETE_ERROR)
+          : t(MESSAGE.UPLOAD_ERROR),
+    );
+  const failed = !!selectedImage && isFileFailed(selectedImage);
+  const maybeShowThumbnail = status !== undefined;
+  const innerClasses = sanitizeModuleClasses(
+    styles,
+    "dragArea",
+    hovered && "onDrag",
+    failed && "error",
+    !maybeShowThumbnail && "dragReady",
+  );
+  const mainClasses = sanitizeModuleRootClasses(styles, className, [size]);
+
+  return (
+    <div ref={ref} style={style} className={mainClasses}>
+      <div
+        className={innerClasses}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        {...(!disabled && !failed && { onClick: browse })}
+      >
+        {selectedImage && maybeShowThumbnail ? (
+          <Image file={selectedImage} />
+        ) : (
+          <>
+            <MotifIcon name="add" variant="neutral" className={styles.addIcon} />
+            <span className={styles.dragMessage}>{t("upload.chooseOrDragImage")}</span>
+          </>
+        )}
+      </div>
+      {failed && <span className={styles.errorMessage}>{errorMessage}</span>}
+    </div>
+  );
+};
+
+export default ImageDragArea;

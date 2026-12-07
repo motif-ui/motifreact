@@ -17,6 +17,7 @@ type Props = {
   year: number;
   onPrevClick?: () => void;
   onNextClick?: () => void;
+  nextButtonClassName?: string;
   disabledMonthYearClick?: boolean;
   daysRef?: RefObject<HTMLDivElement | null>;
   dates: Date[];
@@ -33,6 +34,7 @@ const DaySelector = (props: Props) => {
     year,
     onPrevClick,
     onNextClick,
+    nextButtonClassName,
     disabledMonthYearClick,
     daysRef,
     dates,
@@ -47,6 +49,7 @@ const DaySelector = (props: Props) => {
         year={year.toString()}
         onPrevClick={onPrevClick}
         onNextClick={onNextClick}
+        nextButtonClassName={nextButtonClassName}
         disableButtons={disabledMonthYearClick}
         size={size}
       />

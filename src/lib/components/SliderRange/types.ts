@@ -1,5 +1,5 @@
 import { InputCommonProps } from "../Form/types";
-import { Size4SM, Variant } from "../../types";
+import { Size4SM, VariantV2 } from "../../types";
 
 export type SliderRangeProps = {
   start?: number;
@@ -11,7 +11,7 @@ export type SliderRangeProps = {
 
 export type SliderRangeDefaultableProps = {
   step?: number;
-  variant?: Variant;
+  variant?: VariantV2;
   hideTooltip?: boolean;
   size?: Size4SM;
 };

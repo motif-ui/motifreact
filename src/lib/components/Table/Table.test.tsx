@@ -249,7 +249,7 @@ describe("Table", () => {
   });
 
   it("should render correct row class for each RowColor variant", () => {
-    const rowColors: RowColor[] = ["primary", "secondary", "light", "success", "danger", "warning", "info"];
+    const rowColors: RowColor[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     const { getTableBody, rerender } = renderExt(
       <Table columns={[{ title: "Age", dataKey: "age" }]} data={[{ age: 45 }]} rowColorCallback={() => "primary"} />,
     );

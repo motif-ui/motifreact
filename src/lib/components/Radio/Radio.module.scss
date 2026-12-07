@@ -46,9 +46,9 @@ $sizes: (("xs", 16, 6), ("sm", 20, 8), ("md", 24, 10), ("lg", 28, 12));
     border-color: var(--mtf-color-border-disabled);
     background-color: var(--mtf-color-surface-disabled);
 
-    // A checked disabled disc stays a darker gray, so it still reads as selected
+    // A checked disabled disc stays a step darker than the disabled surface, so it still reads as selected
     &:checked {
-      background-color: var(--mtf-color-text-disabled);
+      background-color: var(--mtf-color-text-disabled-soft);
     }
   }
 }
