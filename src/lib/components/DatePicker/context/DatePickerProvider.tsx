@@ -1,24 +1,47 @@
 "use client";
 
 import { createContext, PropsWithChildren, useCallback, useEffect, useMemo, useState } from "react";
-import { datePickerContextDefaultValues, DatePickerContextProps, DatePickerProviderProps, DatePickerPickerType } from "../types";
+import {
+  datePickerContextDefaultValues,
+  DatePickerContextProps,
+  DatePickerProviderProps,
+  DatePickerPickerType,
+  DatePickerType,
+  DatePickerValueMap,
+} from "../types";
 import { DateUtils } from "../../../../utils/dateUtils";
-import { isSamePickerValue } from "@/components/DatePicker/components/helper";
+import { dateToPickerValue, pickerValueToDate } from "@/components/DatePicker/components/helper.ts";
 
 export const DatePickerContext = createContext<DatePickerContextProps>(datePickerContextDefaultValues);
 
-export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderProps>) => {
-  const { children, value, size, locale, fluid, onDateChange, onPickerChange, onClearClick, firstDayOfWeek, pickerType = "date" } = props;
+export const DatePickerProvider = <T extends DatePickerType = "date">(props: PropsWithChildren<DatePickerProviderProps<T>>) => {
+  const {
+    children,
+    value: rawValue,
+    size,
+    locale,
+    fluid,
+    onDateChange,
+    onPickerChange,
+    onClearClick,
+    firstDayOfWeek,
+    pickerType,
+    onOkClick,
+  } = props;
+  const value = useMemo(() => DateUtils.getDateTimeless(pickerValueToDate(rawValue, pickerType)), [rawValue, pickerType]);
 
   const [picker, setPicker] = useState<DatePickerPickerType>(
     pickerType === "date" ? "day" : pickerType === "month-year" ? "month" : pickerType,
   );
   const [previousTab, setPreviousTab] = useState<"day" | "month">("day");
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(DateUtils.getDateTimeless(value));
-  const [pickerDate, setPickerDate] = useState<Date>(DateUtils.getDateTimeless(value) ?? DateUtils.getTodayTimeless());
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(value);
+  const [pickerDate, setPickerDate] = useState<Date>(value ?? DateUtils.getTodayTimeless());
   const today = useMemo(() => DateUtils.getTodayTimeless(), []);
 
-  useEffect(() => setSelectedDate(value), [value]);
+  useEffect(() => {
+    setSelectedDate(value);
+    value && setPickerDate(value);
+  }, [value]);
 
   const onYearMonthTabSelected = useCallback(
     (nextTab: "year" | "month", previousTab: "month" | "day") => {
@@ -29,15 +52,6 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
     [onPickerChange],
   );
 
-  const selectDate = useCallback(
-    (date: Date) => {
-      !isSamePickerValue(selectedDate, date, pickerType) && onDateChange?.(date);
-      setSelectedDate(date);
-      setPickerDate(date);
-    },
-    [onDateChange, pickerType, selectedDate],
-  );
-
   const clearDatePicker = useCallback(() => {
     if (selectedDate) {
       setPickerDate(DateUtils.getTodayTimeless());
@@ -46,6 +60,8 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
     setSelectedDate(undefined);
     onClearClick?.();
   }, [onClearClick, onDateChange, selectedDate]);
+
+  const handleOkClick = useCallback(() => onOkClick?.(dateToPickerValue(selectedDate, pickerType)), [onOkClick, pickerType, selectedDate]);
 
   const contextValue: DatePickerContextProps = useMemo(
     () => ({
@@ -60,27 +76,30 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
       onYearMonthTabSelected,
       fluid,
       today,
-      selectDate,
+      setSelectedDate,
       setPicker,
+      onDateChange: onDateChange as ((date?: DatePickerValueMap[DatePickerType]) => void) | undefined,
       onPickerChange,
       firstDayOfWeek,
       pickerType,
+      handleOkClick,
     }),
     [
       clearDatePicker,
       fluid,
       locale,
       today,
+      onDateChange,
       onPickerChange,
       onYearMonthTabSelected,
       picker,
       pickerDate,
       previousTab,
-      selectDate,
       selectedDate,
       size,
       firstDayOfWeek,
       pickerType,
+      handleOkClick,
     ],
   );
 

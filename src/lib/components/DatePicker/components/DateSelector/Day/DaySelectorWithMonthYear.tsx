@@ -8,7 +8,8 @@ import Day from "@/components/DatePicker/components/DateSelector/Day/Day";
 import DaySelector from "@/components/DatePicker/components/DateSelector/Day/DaySelector";
 
 const DaySelectorWithMonthYear = () => {
-  const { size, locale, pickerDate, today, selectedDate, setPickerDate, selectDate, firstDayOfWeek } = useContext(DatePickerContext);
+  const { size, locale, pickerDate, today, selectedDate, setPickerDate, onDateChange, setSelectedDate, firstDayOfWeek } =
+    useContext(DatePickerContext);
   const calculatedWeeks = useMemo(
     () => calculateWeeks(pickerDate.getFullYear(), pickerDate.getMonth(), firstDayOfWeek),
     [pickerDate, firstDayOfWeek],
@@ -19,15 +20,24 @@ const DaySelectorWithMonthYear = () => {
     setDisplayedWeeks(calculatedWeeks);
   }, [calculatedWeeks]);
 
+  const onDayClick = useCallback(
+    (date: Date) => {
+      selectedDate?.getTime() !== date.getTime() && onDateChange?.(date);
+      setSelectedDate(date);
+      setPickerDate(date);
+    },
+    [onDateChange, selectedDate, setPickerDate, setSelectedDate],
+  );
+
   const renderDay = useCallback(
     (date: Date) => {
       const isInPickerMonth = DateUtils.areEqualMonths(date, pickerDate);
       const selected = isInPickerMonth && DateUtils.areEqualDates(date, selectedDate);
       const isToday = isInPickerMonth && DateUtils.areEqualDates(date, today);
 
-      return <Day date={date} onClick={selectDate} key={date.getTime()} selected={selected} today={isToday} disabled={!isInPickerMonth} />;
+      return <Day date={date} onClick={onDayClick} key={date.getTime()} selected={selected} today={isToday} disabled={!isInPickerMonth} />;
     },
-    [selectDate, pickerDate, selectedDate, today],
+    [onDayClick, pickerDate, selectedDate, today],
   );
 
   const prevClickHandler = useCallback(() => {

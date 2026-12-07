@@ -3,23 +3,32 @@
 import { useContext } from "react";
 import { DatePickerContext } from "@/components/DatePicker/context/DatePickerProvider";
 import Header from "@/components/DatePicker/components/Header/Header";
-import YearGrid from "./YearGrid";
 import useYearPage from "./useYearPage";
 import styles from "@/components/DatePicker/DatePicker.module.scss";
+import MonthYearButton from "@/components/DatePicker/components/DateSelector/MonthYear/MonthYearButton.tsx";
 
 const YearSelector = () => {
-  const { pickerDate, setPickerDate, setPicker, previousTab, onPickerChange, size, pickerType, selectedDate, selectDate } =
-    useContext(DatePickerContext);
+  const {
+    pickerDate,
+    setPickerDate,
+    setPicker,
+    previousTab,
+    onPickerChange,
+    size,
+    pickerType,
+    onDateChange,
+    selectedDate,
+    setSelectedDate,
+  } = useContext(DatePickerContext);
   const { years, showPrevPage, showNextPage } = useYearPage(pickerDate.getFullYear());
 
   const handleYearClick = (year: number) => {
-    const newPickerDate = new Date(pickerDate.getTime());
-    newPickerDate.setFullYear(year);
-
+    const newPickerDate = new Date(year, pickerDate.getMonth(), 1);
+    setPickerDate(newPickerDate);
     if (pickerType === "year") {
-      selectDate(newPickerDate);
-    } else {
-      setPickerDate(newPickerDate);
+      selectedDate?.getFullYear() !== newPickerDate.getFullYear() && onDateChange?.(newPickerDate.getFullYear());
+      setSelectedDate(newPickerDate);
+    } else if (pickerType === "date" || pickerType === "month-year") {
       setPicker(previousTab);
       onPickerChange?.(previousTab);
     }
@@ -35,11 +44,16 @@ const YearSelector = () => {
         disableButtons
       />
       <hr className={styles.divider} />
-      <YearGrid
-        years={years}
-        selectedYear={pickerType === "year" ? selectedDate?.getFullYear() : pickerDate.getFullYear()}
-        onYearClick={handleYearClick}
-      />
+      <div className={styles.yearSelector} data-testid="DatePickerYearsContainer">
+        {years.map(year => (
+          <MonthYearButton
+            key={year}
+            label={year}
+            onClick={() => handleYearClick(year)}
+            selected={year === (pickerType === "year" ? selectedDate?.getFullYear() : pickerDate.getFullYear())}
+          />
+        ))}
+      </div>
     </>
   );
 };

@@ -1,6 +1,6 @@
 import { DaysOfWeek } from "@/components/Motif/Pickers/types";
 import { DateUtils } from "../../../../utils/dateUtils";
-import { DatePickerMonthYear, DatePickerType, DatePickerValue, DatePickerValueMap } from "../types";
+import { DatePickerType, DatePickerValueMap } from "@/components/DatePicker/types.ts";
 
 export const calculateYears = (from: number, to: number) => Array.from({ length: to - from }, (_, index) => from + index);
 
@@ -28,39 +28,30 @@ export const calculateWeeks = (year: number, month: number, firstDayOfWeek: Days
 export const calculateWeeksFlat = (month: Date, firstDayOfWeek: DaysOfWeek) =>
   calculateWeeks(month.getFullYear(), month.getMonth(), firstDayOfWeek).flat();
 
-/** The date a value of the picker type stands for: the first day of its month, of today's year when it has none. */
-export const pickerValueToDate = <T extends DatePickerType>(value: DatePickerValue<T> | undefined, pickerType: T): Date | undefined => {
-  if (!value) return undefined;
-  if (value instanceof Date) return DateUtils.getDateTimeless(value);
-
-  const { month = 0, year = DateUtils.getTodayTimeless().getFullYear() } = value as Partial<DatePickerMonthYear>;
-  return pickerType === "date" ? undefined : new Date(year, month, 1);
+const valueToDateMap: {
+  [K in DatePickerType]: (val: DatePickerValueMap[K]) => Date | undefined;
+} = {
+  date: val => (val instanceof Date ? val : undefined),
+  month: val => (typeof val === "number" ? new Date(new Date().getFullYear(), val, 1) : undefined),
+  year: val => (typeof val === "number" ? new Date(val, 0, 1) : undefined),
+  "month-year": val => ("year" in val && "month" in val ? new Date(val.year, val.month, 1) : undefined),
 };
 
-/** The value of the picker type for a date: the date itself for "date", only the picked parts for the others. */
-export const dateToPickerValue = <T extends DatePickerType>(date: Date | undefined, pickerType: T): DatePickerValue<T> | undefined => {
-  if (!date) return undefined;
-
-  const values: DatePickerValueMap = {
-    date,
-    month: { month: date.getMonth() },
-    year: { year: date.getFullYear() },
-    "month-year": { month: date.getMonth(), year: date.getFullYear() },
-  };
-  return values[pickerType];
+const dateToValueMap: {
+  [K in DatePickerType]: (date: Date) => DatePickerValueMap[K];
+} = {
+  date: date => date,
+  month: date => date.getMonth(),
+  year: date => date.getFullYear(),
+  "month-year": date => ({ month: date.getMonth(), year: date.getFullYear() }),
 };
 
-/** Whether the two dates are the same value for the picker type, e.g. the same month for "month" whatever their years. */
-export const isSamePickerValue = (date1: Date | undefined, date2: Date | undefined, pickerType: DatePickerType) => {
-  if (!date1 || !date2) return false;
+export const pickerValueToDate = <T extends DatePickerType = "date">(
+  value: DatePickerValueMap[T] | undefined,
+  pickerType: T = "date" as T,
+): Date | undefined => (value == null ? undefined : valueToDateMap[pickerType](value));
 
-  const sameMonth = date1.getMonth() === date2.getMonth();
-  const sameYear = date1.getFullYear() === date2.getFullYear();
-  const isSame: Record<DatePickerType, boolean> = {
-    date: date1.getTime() === date2.getTime(),
-    month: sameMonth,
-    year: sameYear,
-    "month-year": sameMonth && sameYear,
-  };
-  return isSame[pickerType];
-};
+export const dateToPickerValue = <T extends DatePickerType = "date">(
+  date: Date | undefined,
+  pickerType: T = "date" as T,
+): DatePickerValueMap[T] | undefined => (date ? dateToValueMap[pickerType](date) : undefined);

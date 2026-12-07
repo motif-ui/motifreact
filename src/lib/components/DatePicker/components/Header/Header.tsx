@@ -11,7 +11,6 @@ type Props = {
   onNextClick?: () => void;
   disableButtons?: boolean;
   size: Size4SM;
-  // An extra class on the next button (DateRangePicker shows it only on small screens)
   nextButtonClassName?: string;
 };
 

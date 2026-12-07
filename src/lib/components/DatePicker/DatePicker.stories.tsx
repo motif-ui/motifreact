@@ -1,21 +1,41 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-
 import DatePicker from "./DatePicker";
-import type { ComponentProps } from "react";
+import type { DatePickerProps, DatePickerType } from "./types";
 
-const meta: Meta<typeof DatePicker> = {
+type StoryArgs = DatePickerProps<DatePickerType>;
+
+const meta: Meta<StoryArgs> = {
   title: "Components/DatePicker",
   component: DatePicker,
   argTypes: {
-    value: { control: { type: "date" } },
-    pickerType: {
-      control: { type: "radio" },
-      options: ["date", "month", "year", "month-year"],
-      table: { defaultValue: { summary: "date" } },
+    value: {
+      control: false,
+      table: {
+        type: {
+          summary: "Date | number | { month: number; year: number }",
+          detail: [
+            'pickerType="date" -> Date',
+            'pickerType="month" -> number (0-11)',
+            'pickerType="year" -> number',
+            'pickerType="month-year" -> { month: number; year: number }',
+          ].join("\n"),
+        },
+      },
     },
     variant: { table: { defaultValue: { summary: "borderless" } } },
     size: { table: { defaultValue: { summary: "md" } } },
     firstDayOfWeek: { table: { defaultValue: { summary: "1" } } },
+    pickerType: { table: { defaultValue: { summary: "date" } } },
+    onOkClick: {
+      table: {
+        type: { summary: "(date?: Date | number | { month: number; year: number }) => void" },
+      },
+    },
+    onDateChange: {
+      table: {
+        type: { summary: "(date?: Date | number | { month: number; year: number }) => void" },
+      },
+    },
   },
   args: {
     variant: "shadow",
@@ -23,24 +43,12 @@ const meta: Meta<typeof DatePicker> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof DatePicker>;
-
-const toValue = (args: ComponentProps<typeof DatePicker>) => {
-  const date = args.value ? new Date(args.value as unknown as number) : undefined;
-  const values = {
-    date,
-    month: date && { month: date.getMonth() },
-    year: date && { year: date.getFullYear() },
-    "month-year": date && { month: date.getMonth(), year: date.getFullYear() },
-  };
-  return values[args.pickerType ?? "date"];
-};
+type Story = StoryObj<StoryArgs>;
 
 export const Primary: Story = {
   parameters: {
     chromatic: { disableSnapshot: true },
   },
-  render: args => <DatePicker key={args.pickerType} {...args} value={toValue(args)} />,
 };
 
 export const PrimaryStaticForChromatic: Story = {
@@ -50,12 +58,12 @@ export const PrimaryStaticForChromatic: Story = {
 
 export const MonthStaticForChromatic: Story = {
   tags: ["!autodocs", "!dev"],
-  args: { pickerType: "month", value: { month: 1 } },
+  args: { pickerType: "month", value: 1 },
 };
 
 export const YearStaticForChromatic: Story = {
   tags: ["!autodocs", "!dev"],
-  args: { pickerType: "year", value: { year: 2013 } },
+  args: { pickerType: "year", value: 2013 },
 };
 
 export const MonthYearStaticForChromatic: Story = {
