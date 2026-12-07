@@ -6,7 +6,7 @@ const meta: Meta<typeof BusinessCard> = {
   component: BusinessCard,
   argTypes: {
     position: { table: { defaultValue: { summary: "center" } } },
-    variant: { table: { defaultValue: { summary: "secondary" } } },
+    variant: { table: { defaultValue: { summary: "neutral" } } },
     onClick: {
       control: { type: "boolean" },
       mapping: {
