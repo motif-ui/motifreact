@@ -32,7 +32,6 @@ const About1 = () => (
             <Grid.Col>
               <Card
                 className="ceo-card"
-                variant="neutral"
                 title="Metin Tekin"
                 subtitle="Chief Executive Officer"
                 image="https://picsum.photos/seed/motifui-about-avatar/100"

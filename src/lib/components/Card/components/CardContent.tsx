@@ -1,6 +1,7 @@
 import styles from "../Card.module.scss";
 import { PropsWithChildren } from "react";
 import ImageView from "@/components/ImageView";
+import Link from "@/components/Link";
 
 type Props = {
   title?: string;
@@ -30,11 +31,7 @@ const CardContent = (props: PropsWithChildren<Props>) => {
               </div>
             )}
             {text && <p className={styles.contentText}>{text}</p>}
-            {link && (
-              <a href={link.href} className={styles.contentLink} {...(link.targetBlank && { target: "_blank" })}>
-                {link.text}
-              </a>
-            )}
+            {link && <Link label={link.text} url={link.href} targetBlank={link.targetBlank} className={styles.contentLink} />}
             {children}
           </div>
         )}

@@ -1,134 +1,135 @@
 @use "@styles" as *;
 
-$variants: (("neutral", "light"), ("primary", "primary"), ("secondary", "secondary"), ("info", "info"), ("success", "success"), ("danger", "danger"), ("warning", "warning"));
-
+// The variant colors the icon (and the edge of an outline card); a solid card is filled with it
 .Root {
   display: flex;
   flex-flow: column nowrap;
-  border-radius: var(--theme-sizing-radius-default);
-  padding: var(--base-sizing-16x);
-  gap: var(--base-sizing-16x);
-  background: var(--theme-color-surface-base-bg-light);
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16);
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-default);
+  @include transition(background-color box-shadow);
 
-  .icon {
-    --mtf-icon-size: var(--base-sizing-40x);
-  }
-  .title {
-    @include font("heading", "heading4");
-  }
-  .description {
-    @include font("body", "md");
-  }
-  .link {
-    text-decoration: none;
-    @include font("body", "md");
-    &:hover {
-      text-decoration: underline;
-    }
-  }
-  .textWrapper {
-    display: flex;
-    flex-flow: column nowrap;
-  }
-  &:not(.solid),
-  &.neutral.solid {
-    .title {
-      color: var(--theme-color-text-base-title);
-    }
-    .description {
-      color: var(--theme-color-text-base-caption);
-    }
-    .link {
-      color: var(--theme-color-text-primary-default);
-    }
-  }
-}
-
-.outline {
-  border: var(--base-sizing-1x) solid;
-}
-
-.elevated {
-  @include shadow(3);
-}
-
-.clickable {
-  cursor: pointer;
-  &:not(.solid, .elevated, .outline) {
-    @include transition(background-color);
-    &:hover {
-      background-color: var(--theme-color-surface-base-base3);
-    }
-  }
-  &.solid {
-    @include transition(background-color);
-  }
   &.outline {
-    @include transition(background-color border-color);
-    &:not(.solid, .elevated):hover {
-      background-color: var(--theme-color-surface-light-negative);
-    }
+    border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
   }
+
   &.elevated {
-    @include transition(box-shadow);
-    &.outline {
-      @include transition(box-shadow border-color);
-    }
-    &:hover {
-      @include shadow(4);
-    }
+    background-color: var(--mtf-color-surface-raised);
+    box-shadow: var(--mtf-elevation-3);
+  }
+
+  &.clickable {
+    cursor: pointer;
+  }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: var(--mtf-sizing-2);
   }
 }
 
-@each $variant, $name in $variants {
-  .#{$variant} {
-    &.solid {
-      background-color: var(--theme-color-surface-#{$name}-default);
-      &.clickable:not(.elevated):hover {
-        background-color: var(--theme-color-surface-#{$name}-hover);
-      }
+.icon {
+  --mtf-icon-size: var(--mtf-sizing-40);
+}
 
-      @if $variant != "neutral" {
-        .title,
-        .description,
-        .link,
-        .icon,
-        .iconButton {
-          $tone: if(sass($variant == "warning"): "dark"; else: "light");
-          color: var(--theme-color-text-base-global-#{$tone});
-        }
-      } @else {
-        .icon {
-          color: var(--theme-color-text-#{$name}-default);
-        }
-      }
-    }
+// On a solid card the icon button's icon carries the color (variant rules below): it fades like IconButton's own color
+.iconButton > * {
+  @include transition(color);
+}
 
-    &.outline {
-      border-color: var(--theme-color-border-#{$name}-default);
-      &.clickable:hover {
-        border-color: var(--theme-color-border-#{$name}-hover);
-      }
-    }
+.textWrapper {
+  display: flex;
+  flex-flow: column nowrap;
+}
 
-    &:not(.solid) .icon {
-      color: var(--theme-color-text-#{$name}-default);
-    }
+.title {
+  @include typography("heading-h4");
+}
+
+.description {
+  @include typography("body-md");
+}
+
+// A plain or neutral solid card keeps the page text colors; a colored solid card takes its on-color (variant rules below)
+.Root:where(:not(.solid), .neutral) {
+  .title {
+    color: var(--mtf-color-text-strong);
+  }
+
+  .description {
+    color: var(--mtf-color-text-soft);
   }
 }
 
 .left {
   align-items: flex-start;
 }
+
 .center {
   align-items: center;
-  span {
-    text-align: center;
-  }
+  text-align: center;
 }
+
 .right {
   align-items: flex-end;
-  span {
-    text-align: right;
+  text-align: right;
+}
+
+.elevated:where(.clickable):hover {
+  box-shadow: var(--mtf-elevation-4);
+}
+
+@each $variant in $variants-v2 {
+  .#{$variant} {
+    &:where(.clickable):not(.solid, .elevated):hover {
+      background-color: var(--mtf-color-#{$variant}-soft);
+    }
+  }
+
+  // The icon takes the variant color, except on a colored solid card (its on-color, below)
+  @if $variant == "neutral" {
+    .neutral .icon {
+      color: var(--mtf-color-neutral-solid);
+    }
+  } @else {
+    .#{$variant}:where(:not(.solid)) .icon {
+      color: var(--mtf-color-#{$variant}-solid);
+    }
+
+    .#{$variant}.outline {
+      border-color: var(--mtf-color-#{$variant}-border);
+    }
+
+    .#{$variant}.solid {
+      background-color: var(--mtf-color-#{$variant}-solid);
+
+      &:where(.clickable):hover {
+        background-color: var(--mtf-color-#{$variant}-solid-hover);
+      }
+
+      // The link and the icon button's icon keep the fill's text color; their own would not read on it
+      .title,
+      .description,
+      .icon,
+      .link,
+      .iconButton > * {
+        color: var(--mtf-color-on-#{$variant});
+      }
+    }
+
+    // Softer on hover. Set on the icon, not the button: IconButton's own colors stay on the button and never reach it
+    .#{$variant}:where(.solid) .iconButton:hover > * {
+      color: var(--mtf-color-on-#{$variant}-soft);
+    }
+  }
+}
+
+// A neutral solid card stays close to the page tones, like the neutral solid button: a soft fill
+.neutral.solid {
+  background-color: var(--mtf-color-neutral-soft);
+
+  &:where(.clickable):hover {
+    background-color: var(--mtf-color-neutral-soft-hover);
   }
 }

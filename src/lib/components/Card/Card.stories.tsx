@@ -9,9 +9,10 @@ const meta: Meta<typeof Card> = {
   argTypes: {
     buttonsPosition: { table: { defaultValue: { summary: "right" } } },
     imagePosition: { table: { defaultValue: { summary: "left" } } },
-    variant: { table: { defaultValue: { summary: "secondary" } } },
   },
   args: {
+    variant: "neutral",
+    outlined: true,
     title: "Card Header Title",
     subtitle: "Motif Card Subtitle",
     avatarIcon: "folder",
@@ -51,8 +52,10 @@ export const ActionDropdown: Story = {
 };
 
 export const Content: Story = {
-  render: () => (
+  render: ({ variant, outlined }) => (
     <Card
+      variant={variant}
+      outlined={outlined}
       contentText="Motif Card Supporting Text"
       contentTitle="Card Content Title"
       contentSubtitle="Card Content Subtitle"
