@@ -7,16 +7,15 @@ import { IconButtonProps } from "../IconButton/types";
 export type CardDropdownItem = {
   label?: string;
   icon?: IconGlobalType;
-  iconColor?: string;
-  header?: string;
   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
 };
 
-/** The action at the top right: an icon button that runs onClick, or opens a dropdown with the given items */
-export type CardHeaderAction = { icon: IconGlobalType } & (
-  { onClick: (event: MouseEvent<HTMLButtonElement>) => void; items?: never } | { items: CardDropdownItem[]; onClick?: never }
-);
+export type CardHeaderAction = {
+  icon: IconGlobalType;
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+  items?: CardDropdownItem[];
+};
 
 export type CardActionButtonPosition = "left" | "center" | "right" | "spaceBetween" | "stretch";
 
@@ -29,16 +28,14 @@ export type CardProps = {
   avatarIcon?: IconGlobalType;
   image?: string;
   /**
-   * Runs `onClick`, or opens a dropdown with the given `items`.
+   * Runs `onClick`, and also opens a dropdown with the given `items` when they are set.
    * ```
    * {
    *   icon: IconGlobalType;
-   *   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+   *   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
    *   items?: {
    *     label?: string;
    *     icon?: IconGlobalType;
-   *     iconColor?: string;
-   *     header?: string;
    *     onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
    *     disabled?: boolean;
    *   }[];
