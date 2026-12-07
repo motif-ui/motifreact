@@ -9,7 +9,6 @@ const meta: Meta<typeof PinCode.Item> = {
     disabled: { table: { defaultValue: { summary: "false" } } },
     space: { table: { defaultValue: { summary: "false" } } },
   },
-  args: {},
 };
 
 export default meta;

@@ -32,13 +32,6 @@ const meta: Meta<typeof Accordion.Group> = {
         icon="folder"
         text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae fermentum arcu, vitae dignissim quam."
       />,
-      <Accordion
-        key="3"
-        index={3}
-        title="Accordion 3"
-        icon="home"
-        text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae fermentum arcu, vitae dignissim quam."
-      />,
     ],
   },
 };
