@@ -1,0 +1,134 @@
+@use "@styles" as *;
+
+// size, paddingH, paddingV (the input field's)
+$sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
+
+.Root {
+  --mtf-input-file-radius: var(--mtf-sizing-radius-md);
+  display: flex;
+  box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-border-field);
+
+  outline: var(--mtf-sizing-1) solid transparent;
+  outline-offset: calc(-1 * var(--mtf-sizing-1));
+  border-radius: var(--mtf-input-file-radius);
+  background-color: var(--mtf-color-surface-field);
+  @include transition(box-shadow);
+
+  &.pill {
+    --mtf-input-file-radius: var(--mtf-sizing-radius-round);
+  }
+
+  &.disabled {
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-border-disabled);
+    background-color: var(--mtf-color-surface-disabled);
+  }
+
+  &.readOnly {
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-border-soft);
+    background-color: var(--mtf-color-surface-subtle);
+  }
+
+  &.error {
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-danger-border);
+  }
+
+  &.success {
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-success-border);
+  }
+}
+
+.browseButton {
+  all: unset;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  margin: var(--mtf-sizing-1) 0 var(--mtf-sizing-1) var(--mtf-sizing-1);
+  border-right: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+  border-radius: calc(var(--mtf-input-file-radius) - var(--mtf-sizing-1)) 0 0 calc(var(--mtf-input-file-radius) - var(--mtf-sizing-1));
+  color: var(--mtf-color-neutral-text);
+  background-color: var(--mtf-color-neutral-soft);
+  cursor: pointer;
+  @include transition(background-color color);
+
+  &:not(:disabled):hover {
+    color: var(--mtf-color-text-strong);
+    background-color: var(--mtf-color-neutral-soft-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: calc(-1 * var(--mtf-sizing-2));
+  }
+
+  &:disabled {
+    cursor: default;
+    color: var(--mtf-color-text-disabled);
+  }
+
+  .disabled & {
+    border-right-color: var(--mtf-color-border-disabled);
+  }
+
+  .readOnly & {
+    border-right-color: var(--mtf-color-border-soft);
+  }
+}
+
+.labelArea {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.label {
+  all: unset;
+  flex: 1;
+  align-self: stretch;
+  color: var(--mtf-color-text-field);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+
+  &.placeholder {
+    color: var(--mtf-color-text-field-placeholder);
+  }
+
+  &.readOnly {
+    pointer-events: none;
+  }
+
+  &.disabled {
+    color: var(--mtf-color-text-disabled);
+    pointer-events: none;
+  }
+}
+
+.labelSuffixWrapper {
+  display: flex;
+  align-items: center;
+}
+
+@each $size, $paddingH, $paddingV in $sizes {
+  .#{$size} {
+    .labelArea,
+    .labelSuffixWrapper,
+    .browseButton {
+      gap: var(--mtf-sizing-space-#{$paddingV});
+    }
+
+    .labelArea {
+      padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingH});
+    }
+
+    .browseButton {
+      padding: 0 var(--mtf-sizing-space-#{$paddingH});
+      @include typography("text-#{$size}", "strong");
+    }
+
+    .label {
+      @include typography("text-#{$size}", "regular");
+    }
+  }
+}

@@ -1,11 +1,11 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`FileInput should render with only required props, have default prop values stated here, and have standard props; className, style and ref props working as expected 1`] = `
+exports[`InputFile should render with only required props, have default prop values stated here, and have standard props; className, style and ref props working as expected 1`] = `
 <div>
   <div
     class="Root md"
-    data-mtf-component="file-input"
-    data-testid="fileInput"
+    data-mtf-component="input-file"
+    data-testid="inputFile"
   >
     <input
       hidden=""

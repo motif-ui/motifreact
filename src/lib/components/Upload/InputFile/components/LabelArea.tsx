@@ -1,4 +1,4 @@
-import styles from "@/components/Upload/UploadInput/UploadInput.module.scss";
+import styles from "../InputFile.module.scss";
 import { MotifIcon, MotifIconButton } from "@/components/Motif/Icon";
 import Tooltip from "@/components/Tooltip";
 import { useMotifContext } from "../../../../motif/context/MotifProvider";
@@ -30,15 +30,10 @@ export const LabelArea = (props: Props) => {
       : t("upload.filesSelected", { count: files.length });
   const enableDelete = !disabled && !readOnly && !noFiles;
 
-  const wrapperClassNames = sanitizeModuleClasses(
-    styles,
-    "labelArea",
-    disabled ? "disabled" : error || errors.length ? "error" : success && "success",
-  );
   const classNames = sanitizeModuleClasses(styles, "label", noFiles && "placeholder", disabled ? "disabled" : readOnly && "readOnly");
 
   return (
-    <div className={wrapperClassNames}>
+    <div className={styles.labelArea}>
       <button className={classNames} onClick={onBrowse} disabled={disabled || readOnly} type="button">
         {text}
       </button>
