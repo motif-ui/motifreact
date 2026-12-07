@@ -23,6 +23,7 @@ export type MenuListProps = {
    *
    * SubMenuItemProps: {
    *   label: string;
+   *   active?: boolean;
    *   disabled?: boolean;
    *   href?: string;
    *   action?: (event: MouseEvent) => void;
