@@ -88,7 +88,7 @@ Where the text comes from depends on whether the component has a size prop:
 - Text: `text-stronger, text-strong, text-default, text-soft, text-softer`, `text-disabled`. On a solid intent fill use
   `on-{intent}`; on images use `text-on-media`.
 - Surfaces: `surface-canvas` (page), `surface-default` (card, panel), `surface-raised` (popover, dropdown, modal),
-  `surface-sunken`, `surface-subtle`, `surface-disabled`, `surface-opposite` (tooltip).
+  `surface-sunken`, `surface-subtle`, `surface-disabled`, `surface-contrast` (tooltip, with `text-on-contrast`), `surface-opposite`.
 - Intent tokens, by job:
   - `{intent}-solid`, `-solid-hover`, `-solid-active`: filled backgrounds;
   - `{intent}-soft`, `-soft-hover`: tinted backgrounds, ghost/outline hover;
@@ -104,6 +104,9 @@ Where the text comes from depends on whether the component has a size prop:
   `border-field`, `border-field-hover`, `border-field-focus`. Validation uses the intent borders directly (`danger-border`,
   `success-border`); disabled uses the global disabled tokens. Flag a field-like component that uses the generic text or
   border tokens instead of the field ones.
+- Disabled controls: areas `surface-disabled`, lines `border-disabled`, labels `text-disabled`, and the fills and marks
+  inside (Checkbox check, Radio disc, Switch knob, Slider fill and thumb ring) `text-disabled-soft`, so a disabled fill does
+  not read as the neutral variant. Flag a disabled fill or mark on `text-disabled`.
 - Dark mode is handled by the tokens (`light-dark()`). Flag component-level dark overrides: `@media (prefers-color-scheme)`,
   `[data-mtf-mode]` selectors, or separate dark variables inside a component.
 

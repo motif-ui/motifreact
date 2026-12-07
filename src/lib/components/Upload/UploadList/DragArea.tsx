@@ -12,13 +12,14 @@ import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 
 type Props = {
   disabled?: boolean;
+  readOnly?: boolean;
   error?: boolean;
   success?: boolean;
   onChange?: (value?: InputValue) => void;
   onError?: (errors: string[]) => void;
 };
 
-const DragArea = ({ disabled, error, success, onChange, onError }: Props) => {
+const DragArea = ({ disabled, readOnly, error, success, onChange, onError }: Props) => {
   const {
     selectedFiles,
     uploadProps: { maxFile, autoUpload },
@@ -33,7 +34,7 @@ const DragArea = ({ disabled, error, success, onChange, onError }: Props) => {
   const maxFileReached = selectedFiles.filter(f => f.status !== STATUS.CHECK_FAIL).length >= maxFile;
   const isUploading = selectedFiles.some(file => file.status === STATUS.UPLOADING);
   const isWaitingToUpload = selectedFiles.some(file => file.status === STATUS.IDLE);
-  const isDisabled = disabled || isUploading || maxFileReached;
+  const isDisabled = disabled || readOnly || isUploading || maxFileReached;
 
   const { handleDragOver, handleDragLeave, hovered, handleDrop } = useUploadDragDrop({
     disabled: isDisabled,
@@ -45,7 +46,7 @@ const DragArea = ({ disabled, error, success, onChange, onError }: Props) => {
     "dragArea",
     hovered && "onDrag",
     !noFiles && "flatBottom",
-    isDisabled && "disabled",
+    disabled ? "disabled" : readOnly ? "readOnly" : isDisabled && "inactive",
     error ? "error" : success && "success",
   );
 

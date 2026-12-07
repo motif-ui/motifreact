@@ -3,7 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import SliderRange from "@/components/SliderRange/SliderRange";
 import Slider from "@/components/Slider/Slider";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef, Variant } from "../../../lib/types";
+import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
 describe("SliderRange", () => {
   // eslint-disable-next-line @typescript-eslint/unbound-method
   const originalGetBoundingClientRect = Element.prototype.getBoundingClientRect;
@@ -62,7 +62,7 @@ describe("SliderRange", () => {
   });
 
   it("should be rendered with different colors considering the given variant prop", () => {
-    const variants: Variant[] = ["primary", "secondary", "success", "warning", "danger", "info"];
+    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       const { getAllByTestId, unmount } = render(<SliderRange variant={variant} />);
       const [slider1, slider2] = getAllByTestId("slider");

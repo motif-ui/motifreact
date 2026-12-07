@@ -69,7 +69,7 @@ const ImageDragArea = (props: PropsWithRef<unknown, HTMLDivElement>) => {
           <Image file={selectedImage} />
         ) : (
           <>
-            <MotifIcon name="add" variant="neutral" className={styles.addIcon} />
+            <MotifIcon name="add" className={styles.addIcon} />
             <span className={styles.dragMessage}>{t("upload.chooseOrDragImage")}</span>
           </>
         )}

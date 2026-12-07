@@ -3,11 +3,11 @@
 @use "../Motif/Pickers/pickerValues";
 
 $sizes: (
-  // size, monthLabelSize, tabPaddingV, tabPaddingH, timePeriodSize, timePeriodMarginBottom
-  ("xs", "heading5", "6x", "12x", "xxs", "0"),
-  ("sm", "heading4", "8x", "16x", "xs", "2x"),
-  ("md", "heading3", "10x", "20x", "sm", "2x"),
-  ("lg", "heading2", "12x", "24x", "md", "0")
+  // size, month label text step, tab paddingV, tab paddingH, time period text step
+  ("xs", "xl", 6, 12, "xxs"),
+  ("sm", "xxl", 8, 16, "xs"),
+  ("md", "3xl", 10, 20, "sm"),
+  ("lg", "4xl", 12, 24, "md")
 );
 
 .dateTimePickerContainer {
@@ -23,78 +23,89 @@ $sizes: (
 .infoDate {
   display: flex;
   flex: 1;
-  gap: var(--base-sizing-4x);
+  gap: var(--mtf-sizing-space-4);
   align-items: baseline;
   span {
-    color: var(--theme-color-text-base-caption-light);
+    color: var(--mtf-color-text-softer);
   }
+
   &.active span {
-    color: var(--theme-color-text-primary-default);
+    color: var(--mtf-color-primary-text);
   }
 }
 
 .infoTime {
-  color: var(--theme-color-text-base-caption-light);
+  color: var(--mtf-color-text-softer);
+
   &.active {
-    color: var(--theme-color-text-primary-default);
+    color: var(--mtf-color-primary-text);
   }
 }
 
 .infoTimePeriod {
-  color: var(--theme-color-text-base-disabled-light);
+  margin-left: var(--mtf-sizing-space-2);
+  color: var(--mtf-color-text-softer);
 }
 
 .tabItemContainer {
   display: flex;
+}
 
-  .tabItem {
-    flex: 1;
-    cursor: pointer;
-    appearance: unset;
-    background: none;
-    border: none;
-    border-bottom: solid var(--base-sizing-2x) var(--theme-color-surface-base-base6);
+.tabItem {
+  flex: 1;
+  cursor: pointer;
+  appearance: unset;
+  background: none;
+  border: none;
+
+  // Tab's underline look: a border-soft rail, the active tab on primary-solid
+  border-bottom: var(--mtf-sizing-2) solid var(--mtf-color-border-soft);
+  @include transition(border-bottom-color);
+
+  .icon {
+    color: var(--mtf-color-text-soft);
+    @include transition(color);
+  }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: calc(-1 * var(--mtf-sizing-2));
+  }
+
+  &:hover {
+    border-bottom-color: var(--mtf-color-border-strong);
 
     .icon {
-      color: var(--theme-color-text-base-caption-light);
-      @include transition(color);
+      color: var(--mtf-color-text-strong);
     }
+  }
 
-    @include transition(border-bottom-color);
+  // After hover: same specificity, so the active tab keeps its colors
+  &.active {
+    border-bottom-color: var(--mtf-color-primary-solid);
 
-    &.active {
-      border-bottom-color: var(--theme-color-border-primary-default);
-      .icon {
-        color: var(--theme-color-text-primary-default);
-      }
-    }
-
-    &:not(.active):hover {
-      border-bottom-color: var(--theme-color-surface-base-base7);
-      .icon {
-        color: var(--theme-color-text-base-caption);
-      }
+    .icon {
+      color: var(--mtf-color-primary-text);
     }
   }
 }
 
-@each $size, $monthLabelSize, $tabPaddingV, $tabPaddingH, $timePeriodSize, $timePeriodMarginBottom in $sizes {
+@each $size, $monthLabelStep, $tabPaddingV, $tabPaddingH, $timePeriodStep in $sizes {
   .#{$size} {
     gap: map.get(pickerValues.$size, $size, "gapV");
 
     .infoMonthDay {
-      @include font("heading", $monthLabelSize);
+      @include typography("text-#{$monthLabelStep}", "strongest");
     }
     .infoDate .infoYear,
     .infoTime {
-      @include font("base", $size, "700");
+      @include typography("text-#{$size}", "strongest");
     }
     .infoTimePeriod {
-      @include font("base", $timePeriodSize, "500");
-      margin-left: var(--base-sizing-2x);
+      @include typography("text-#{$timePeriodStep}", "strong");
     }
-    .tabItemContainer .tabItem {
-      padding: var(--base-sizing-#{$tabPaddingV}) var(--base-sizing-#{$tabPaddingH});
+    .tabItem {
+      padding: var(--mtf-sizing-space-#{$tabPaddingV}) var(--mtf-sizing-space-#{$tabPaddingH});
     }
     .timePicker {
       margin: calc(-1 * map.get(pickerValues.$size, $size, "gapV")) 0;
