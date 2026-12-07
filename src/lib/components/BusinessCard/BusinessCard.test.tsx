@@ -1,7 +1,7 @@
 import BusinessCard from "@/components/BusinessCard/BusinessCard";
 import { fireEvent, render } from "@testing-library/react";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef } from "../../../lib/types";
+import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
 describe("BusinessCard", () => {
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => render(<BusinessCard {...props} />), {
     assertDefaults: ({ container }) => {
@@ -27,8 +27,8 @@ describe("BusinessCard", () => {
   });
 
   it("should render an anchor with the props given in the link prop", () => {
-    const { getByText } = render(<BusinessCard link={{ text: "my link", href: "https://motif-ui.com", targetBlank: true }} />);
-    const anchor = getByText("my link");
+    const { getByRole } = render(<BusinessCard link={{ text: "my link", href: "https://motif-ui.com", targetBlank: true }} />);
+    const anchor = getByRole("link", { name: "my link" });
     expect(anchor).toBeInTheDocument();
     expect(anchor).toHaveAttribute("href", "https://motif-ui.com");
     expect(anchor).toHaveAttribute("target", "_blank");
@@ -39,6 +39,57 @@ describe("BusinessCard", () => {
     const { container } = render(<BusinessCard onClick={onClick} />);
     fireEvent.click(container.firstElementChild as Element);
     expect(onClick).toHaveBeenCalled();
+  });
+
+  it("should be reachable with the keyboard and fire onClick on Enter and Space when clickable", () => {
+    const onClick = jest.fn();
+    const { container, rerender } = render(<BusinessCard title="title" />);
+    const card = container.firstElementChild as Element;
+    expect(card).not.toHaveAttribute("tabIndex");
+    expect(card).not.toHaveAttribute("role");
+
+    rerender(<BusinessCard title="title" onClick={onClick} />);
+    expect(card).toHaveAttribute("tabIndex", "0");
+    expect(card).toHaveAttribute("role", "button");
+    fireEvent.keyDown(card, { key: "Enter" });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(card, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.keyUp(card, { key: " " });
+    fireEvent.keyDown(card, { key: "a" });
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it("should not fire the card's onClick when the link or the icon button is clicked", () => {
+    const onClick = jest.fn();
+    const onIconClick = jest.fn();
+    const { getByRole, getByTestId } = render(
+      <BusinessCard onClick={onClick} link={{ text: "my link", href: "#" }} iconButton={{ icon: "download", onClick: onIconClick }} />,
+    );
+    fireEvent.click(getByTestId("iconButtonTestId"));
+    fireEvent.click(getByRole("link", { name: "my link" }));
+    expect(onIconClick).toHaveBeenCalledTimes(1);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("should let the link and icon button clicks bubble past the card", () => {
+    const onOutside = jest.fn();
+    const { getByRole, getByTestId } = render(
+      <div onClick={onOutside}>
+        <BusinessCard onClick={jest.fn()} link={{ text: "my link", href: "#" }} iconButton={{ icon: "download", onClick: jest.fn() }} />
+      </div>,
+    );
+    fireEvent.click(getByTestId("iconButtonTestId"));
+    fireEvent.click(getByRole("link", { name: "my link" }));
+    expect(onOutside).toHaveBeenCalledTimes(2);
+  });
+
+  it("should not be a button when it holds a link or an icon button", () => {
+    const { container, rerender } = render(<BusinessCard onClick={jest.fn()} link={{ text: "my link", href: "#" }} />);
+    expect(container.firstElementChild).not.toHaveAttribute("role");
+    rerender(<BusinessCard onClick={jest.fn()} iconButton={{ icon: "download", onClick: jest.fn() }} />);
+    expect(container.firstElementChild).not.toHaveAttribute("role");
+    expect(container.firstElementChild).toHaveAttribute("tabIndex", "0");
   });
 
   it("should render as elevated when elevated prop is true", () => {
@@ -95,7 +146,7 @@ describe("BusinessCard", () => {
   });
 
   it("should render in the variant given in the variant  prop", () => {
-    const variants = ["neutral", "primary", "secondary", "info", "success", "warning", "danger"] as const;
+    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       const { container } = render(<BusinessCard variant={variant} />);
       expect(container.firstElementChild).toHaveClass(variant);

@@ -52,7 +52,7 @@ $sizes: (("xs", 12, 16, 6, 4), ("sm", 16, 18, 8, 6), ("md", 20, 20, 10, 8), ("lg
     background-color: var(--mtf-color-surface-disabled);
 
     &::before {
-      background-color: var(--mtf-color-text-disabled);
+      background-color: var(--mtf-color-text-disabled-soft);
     }
   }
 
