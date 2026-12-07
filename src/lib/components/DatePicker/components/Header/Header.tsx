@@ -6,7 +6,7 @@ import { sanitizeModuleClassesWithOptions } from "src/utils/cssUtils.ts";
 
 type Props = {
   month?: string;
-  year?: string;
+  yearLabel?: string;
   onPrevClick?: () => void;
   onNextClick?: () => void;
   disableButtons?: boolean;
@@ -16,7 +16,7 @@ type Props = {
 };
 
 const Header = (props: Props) => {
-  const { month, year, onPrevClick, onNextClick, disableButtons, size, nextButtonClassName } = props;
+  const { month, yearLabel, onPrevClick, onNextClick, disableButtons, size, nextButtonClassName } = props;
 
   return (
     <div className={styles.header}>
@@ -27,7 +27,7 @@ const Header = (props: Props) => {
       )}
       <div className={styles.headerMonthYearButtonContainer}>
         {month && <HeaderButton label={month} nextTab="month" previousTab="day" disabled={disableButtons} />}
-        {year && <HeaderButton label={year} nextTab="year" previousTab={month ? "day" : "month"} disabled={disableButtons} />}
+        {yearLabel && <HeaderButton label={yearLabel} nextTab="year" previousTab={month ? "day" : "month"} disabled={disableButtons} />}
       </div>
       {onNextClick && (
         <button

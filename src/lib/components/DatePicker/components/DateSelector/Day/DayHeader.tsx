@@ -16,7 +16,7 @@ const DayHeader = () => {
   return (
     <Header
       month={locale.months[pickerDate.getMonth()]}
-      year={pickerDate.getFullYear().toString()}
+      yearLabel={pickerDate.getFullYear().toString()}
       onPrevClick={prevClickHandler}
       onNextClick={nextClickHandler}
       size={size}

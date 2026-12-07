@@ -3,13 +3,16 @@
 import { createContext, PropsWithChildren, useCallback, useEffect, useMemo, useState } from "react";
 import { datePickerContextDefaultValues, DatePickerContextProps, DatePickerProviderProps, DatePickerPickerType } from "../types";
 import { DateUtils } from "../../../../utils/dateUtils";
+import { isSamePickerValue } from "@/components/DatePicker/components/helper";
 
 export const DatePickerContext = createContext<DatePickerContextProps>(datePickerContextDefaultValues);
 
 export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderProps>) => {
-  const { children, value, size, locale, fluid, onDateChange, onPickerChange, onClearClick, firstDayOfWeek } = props;
+  const { children, value, size, locale, fluid, onDateChange, onPickerChange, onClearClick, firstDayOfWeek, pickerType = "date" } = props;
 
-  const [picker, setPicker] = useState<DatePickerPickerType>("day");
+  const [picker, setPicker] = useState<DatePickerPickerType>(
+    pickerType === "date" ? "day" : pickerType === "month-year" ? "month" : pickerType,
+  );
   const [previousTab, setPreviousTab] = useState<"day" | "month">("day");
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(DateUtils.getDateTimeless(value));
   const [pickerDate, setPickerDate] = useState<Date>(DateUtils.getDateTimeless(value) ?? DateUtils.getTodayTimeless());
@@ -24,6 +27,15 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
       setPreviousTab(previousTab);
     },
     [onPickerChange],
+  );
+
+  const selectDate = useCallback(
+    (date: Date) => {
+      !isSamePickerValue(selectedDate, date, pickerType) && onDateChange?.(date);
+      setSelectedDate(date);
+      setPickerDate(date);
+    },
+    [onDateChange, pickerType, selectedDate],
   );
 
   const clearDatePicker = useCallback(() => {
@@ -48,26 +60,27 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
       onYearMonthTabSelected,
       fluid,
       today,
-      setSelectedDate,
+      selectDate,
       setPicker,
-      onDateChange,
       onPickerChange,
       firstDayOfWeek,
+      pickerType,
     }),
     [
       clearDatePicker,
       fluid,
       locale,
       today,
-      onDateChange,
       onPickerChange,
       onYearMonthTabSelected,
       picker,
       pickerDate,
       previousTab,
+      selectDate,
       selectedDate,
       size,
       firstDayOfWeek,
+      pickerType,
     ],
   );
 

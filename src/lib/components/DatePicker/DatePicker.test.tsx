@@ -102,34 +102,35 @@ export const runDatePickerCommonTests = () => {
     });
 
     it("should render the Year Picker when the year in the Day Picker is clicked. Then it should return to the Day Picker, when a year is clicked in the opened Year Picker", () => {
-      const { getByText, getByTestId, queryByTestId, getAllByText } = render(<DatePicker />);
+      const { getByText, getByTestId, queryByTestId } = render(<DatePicker />);
 
       act(() => getByText(year).click());
       expect(getByTestId("DatePickerYearsContainer")).toBeInTheDocument();
 
-      act(() => getAllByText(year)[1].click());
+      act(() => getByText(year).click());
       expect(queryByTestId("DatePickerYearsContainer")).not.toBeInTheDocument();
       expect(getByText(year)).toBeInTheDocument();
     });
 
     it("should open the Year Picker when the year in the Month Picker is clicked. Then it should return to the Month Picker when a year is clicked in the opened Year Picker", () => {
-      const { getByText, getByTestId, queryByTestId, getAllByText } = render(<DatePicker />);
+      const { getByText, getByTestId, queryByTestId } = render(<DatePicker />);
 
       act(() => getByText(getDateLocale(t).months[month]).click());
       expect(getByTestId("DatePickerMonthsContainer")).toBeInTheDocument();
-      act(() => getAllByText(year)[0].click());
+      act(() => getByText(year).click());
       expect(getByTestId("DatePickerYearsContainer")).toBeInTheDocument();
 
-      act(() => getAllByText(year)[1].click());
+      act(() => getByText(year).click());
       expect(queryByTestId("DatePickerYearsContainer")).not.toBeInTheDocument();
       expect(getByTestId("DatePickerMonthsContainer")).toBeInTheDocument();
     });
 
-    it("should show the current year in the header and in the years list of the Year Picker", () => {
-      const { getByText, getAllByText } = render(<DatePicker />);
+    it("should show the first and last years of the page in the header and the current year in the years list of the Year Picker", () => {
+      const { getByText, getByTestId } = render(<DatePicker />);
 
       act(() => getByText(year).click());
-      expect(getAllByText(year)).toHaveLength(2);
+      expect(getByText(`${year - 8} - ${year + 7}`).closest("div")).toHaveClass("headerMonthYearButtonContainer");
+      expect(getByTestId("DatePickerYearsContainer")).toContainElement(getByText(year));
     });
 
     it("should render the previous month's last days and the next month's first days in the picker as disabled when number of weeks in the current month leaves extra space in the picker", () => {
@@ -217,11 +218,11 @@ export const runDatePickerCommonTests = () => {
     });
 
     it("should show the current year as selected in the Year Picker", () => {
-      const { getByText, getAllByText } = render(<DatePicker />);
+      const { getByText } = render(<DatePicker />);
 
       act(() => getByText(year).click());
 
-      expect(getAllByText(year)[1]).toHaveClass("selected");
+      expect(getByText(year)).toHaveClass("selected");
     });
 
     it("should show the current month as selected in the Month Picker", () => {
@@ -431,5 +432,109 @@ describe("DatePicker", () => {
     expect(getByText(dateToSelect.getDate())).toHaveClass("selected");
     expect(getByText(getDateLocale(t).months[dateToSelect.getMonth()])).toBeInTheDocument();
     expect(getByText(dateToSelect.getFullYear())).toBeInTheDocument();
+  });
+
+  it("should show only the twelve months with the month in the value prop selected when pickerType is month", () => {
+    const { getByTestId, getByText, queryByText } = render(<DatePicker pickerType="month" value={{ month: 3 }} />);
+
+    expect(getByTestId("DatePickerMonthsContainer").children).toHaveLength(12);
+    expect(queryByText("arrow_back")).not.toBeInTheDocument();
+    expect(getByText(getDateLocale(t).monthsShort[3])).toHaveClass("selected");
+  });
+
+  it("should call onDateChange with only the month when pickerType is month and another month is clicked, but not when the selected one is clicked", () => {
+    const onDateChange = jest.fn();
+    const { getByText } = render(<DatePicker pickerType="month" value={{ month: 3 }} onDateChange={onDateChange} />);
+
+    act(() => getByText(getDateLocale(t).monthsShort[3]).click());
+    expect(onDateChange).not.toHaveBeenCalled();
+
+    act(() => getByText(getDateLocale(t).monthsShort[0]).click());
+    expect(onDateChange).toHaveBeenCalledTimes(1);
+    expect(onDateChange).toHaveBeenCalledWith({ month: 0 });
+    expect(getByText(getDateLocale(t).monthsShort[0])).toHaveClass("selected");
+    expect(getByText(getDateLocale(t).monthsShort[3])).not.toHaveClass("selected");
+  });
+
+  it("should call onOkClick with only the selected month when pickerType is month", () => {
+    const onOkClick = jest.fn();
+    const { getByText } = render(<DatePicker pickerType="month" onOkClick={onOkClick} />);
+
+    act(() => getByText("OK").click());
+    expect(onOkClick).toHaveBeenLastCalledWith(undefined);
+
+    act(() => getByText(getDateLocale(t).monthsShort[5]).click());
+    act(() => getByText("OK").click());
+    expect(onOkClick).toHaveBeenLastCalledWith({ month: 5 });
+  });
+
+  it("should keep the selection when pickerType is month and the parent renders again with an equal value object", () => {
+    const { rerender, getByText } = render(<DatePicker pickerType="month" value={{ month: 3 }} />);
+
+    act(() => getByText(getDateLocale(t).monthsShort[0]).click());
+    rerender(<DatePicker pickerType="month" value={{ month: 3 }} />);
+    expect(getByText(getDateLocale(t).monthsShort[0])).toHaveClass("selected");
+
+    rerender(<DatePicker pickerType="month" value={{ month: 7 }} />);
+    expect(getByText(getDateLocale(t).monthsShort[7])).toHaveClass("selected");
+  });
+
+  it("should show the years around the year in the value prop with it selected when pickerType is year", () => {
+    const { getByTestId, getByText } = render(<DatePicker pickerType="year" value={{ year: 2013 }} />);
+
+    expect(getByTestId("DatePickerYearsContainer").firstElementChild).toHaveTextContent("2005");
+    expect(getByText("2005 - 2020")).toBeDisabled();
+    expect(getByText(2013)).toHaveClass("selected");
+  });
+
+  it("should not select any year when pickerType is year and there is no value", () => {
+    const { getByTestId } = render(<DatePicker pickerType="year" />);
+    expect(getByTestId("DatePickerYearsContainer").querySelector(".selected")).toBeNull();
+  });
+
+  it("should call onDateChange and onOkClick with only the year and stay on the Year Picker when pickerType is year", () => {
+    const onDateChange = jest.fn();
+    const onOkClick = jest.fn();
+    const { getByText, getByTestId } = render(
+      <DatePicker pickerType="year" value={{ year: 2013 }} onDateChange={onDateChange} onOkClick={onOkClick} />,
+    );
+
+    act(() => getByText(2018).click());
+    expect(onDateChange).toHaveBeenCalledWith({ year: 2018 });
+    expect(getByText(2018)).toHaveClass("selected");
+    expect(getByTestId("DatePickerYearsContainer").firstElementChild).toHaveTextContent("2005");
+
+    act(() => getByText("OK").click());
+    expect(onOkClick).toHaveBeenCalledWith({ year: 2018 });
+  });
+
+  it("should open on the Month Picker with the month of the value prop selected only in its year when pickerType is month-year", () => {
+    const { getByText } = render(<DatePicker pickerType="month-year" value={{ month: 1, year: 2013 }} />);
+
+    expect(getByText(2013)).toBeInTheDocument();
+    expect(getByText(getDateLocale(t).monthsShort[1])).toHaveClass("selected");
+
+    act(() => getByText("arrow_forward").click());
+    expect(getByText(2014)).toBeInTheDocument();
+    expect(getByText(getDateLocale(t).monthsShort[1])).not.toHaveClass("selected");
+  });
+
+  it("should return to the Month Picker when a year is picked and call onDateChange and onOkClick with the month and the year when pickerType is month-year", () => {
+    const onDateChange = jest.fn();
+    const onOkClick = jest.fn();
+    const { getByText, getByTestId } = render(
+      <DatePicker pickerType="month-year" value={{ month: 1, year: 2013 }} onDateChange={onDateChange} onOkClick={onOkClick} />,
+    );
+
+    act(() => getByText(2013).click());
+    act(() => getByText(2016).click());
+    expect(getByTestId("DatePickerMonthsContainer")).toBeInTheDocument();
+    expect(onDateChange).not.toHaveBeenCalled();
+
+    act(() => getByText(getDateLocale(t).monthsShort[1]).click());
+    expect(onDateChange).toHaveBeenCalledWith({ month: 1, year: 2016 });
+
+    act(() => getByText("OK").click());
+    expect(onOkClick).toHaveBeenCalledWith({ month: 1, year: 2016 });
   });
 });
