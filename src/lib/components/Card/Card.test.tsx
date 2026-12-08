@@ -151,6 +151,14 @@ describe("Card", () => {
     expect(screen.getByText("Share")).toBeInTheDocument();
   });
 
+  it("should not open a dropdown but still fire onClick when the action items is an empty array", () => {
+    const onClick = jest.fn();
+    render(<Card action={{ icon: "more_vert", onClick, items: [] }} />);
+    fireEvent.click(screen.getByText("more_vert"));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("cardDropdown")).not.toBeInTheDocument();
+  });
+
   it("should fire onClick of the action when onClick prop of the action is set", () => {
     const onClick = jest.fn();
     render(<Card action={{ icon: "more_vert", onClick, items: [{ label: "Edit" }] }} />);

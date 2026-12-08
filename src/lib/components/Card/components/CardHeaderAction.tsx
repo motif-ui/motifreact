@@ -11,14 +11,15 @@ import { sanitizeModuleClasses } from "src/utils/cssUtils.ts";
 
 const CardHeaderAction = ({ action: { onClick, icon, items } }: { action: CardHeaderActionProps }) => {
   const anchorRef = useRef<HTMLButtonElement>(null);
+  const hasItems = !!items?.length;
   const { attached, hide, style, placement, overlayRef, insideProps } = useAnchoredOverlay({
     anchorRef,
     placement: "bottomRight",
-    toggleOnAnchorClick: !!items,
+    toggleOnAnchorClick: hasItems,
     tabBridge: true,
     closeOnOutsideClick: true,
     closeOnEscape: true,
-    inactive: !items,
+    inactive: !hasItems,
   });
 
   const handleItemClick = (item: CardDropdownItem) => (event: MouseEvent<HTMLButtonElement>) => {
@@ -31,7 +32,7 @@ const CardHeaderAction = ({ action: { onClick, icon, items } }: { action: CardHe
   return (
     <>
       <IconButton ref={anchorRef} name={icon} onClick={onClick} size="xxl" className={styles.action} />
-      {items &&
+      {hasItems &&
         attached &&
         createPortal(
           <div className={className} style={style} ref={overlayRef} {...insideProps} data-testid="cardDropdown">
