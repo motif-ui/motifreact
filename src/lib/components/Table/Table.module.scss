@@ -1,7 +1,5 @@
 @use "@styles" as *;
 
-$row-color-variants: "primary", "secondary", "light", "success", "danger", "warning", "info";
-
 .Root {
   display: table;
   &.distributeColsEvenly table {
@@ -25,14 +23,14 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
       background-color: transparent;
     }
     &.solid {
-      background-color: var(--theme-color-surface-light-default);
+      background-color: var(--mtf-color-surface-subtle);
     }
     &.opposite {
-      background-color: var(--theme-color-surface-secondary-default);
+      background-color: var(--mtf-color-surface-contrast);
       th {
-        color: var(--theme-color-text-base-global-light);
+        color: var(--mtf-color-text-on-contrast);
         .thContent .sortButton {
-          color: var(--theme-color-text-base-global-light);
+          color: var(--mtf-color-text-on-contrast);
         }
       }
     }
@@ -40,7 +38,7 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
 
   thead {
     tr.trColumnFilters th {
-      padding: var(--base-sizing-8x);
+      padding: var(--mtf-sizing-space-8);
       .thFilterContent {
         display: flex;
         flex-direction: column;
@@ -48,16 +46,16 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
     }
 
     th {
-      color: var(--theme-color-text-base-title);
-      @include font("base", "sm", "700");
+      color: var(--mtf-color-text-strong);
+      @include typography("label-md", "strongest");
       overflow: hidden;
 
       .thContent {
         display: inline-flex;
-        gap: var(--base-sizing-8x);
+        gap: var(--mtf-sizing-space-8);
 
         .sortButton {
-          color: var(--theme-color-text-base-title);
+          color: var(--mtf-color-text-strong);
         }
       }
     }
@@ -65,26 +63,26 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
 
   tbody {
     td {
-      color: var(--theme-color-text-base-title);
-      @include font("body", "sm");
+      color: var(--mtf-color-text-default);
+      @include typography("body-sm");
       overflow-wrap: break-word;
       word-break: break-all;
       hyphens: auto;
     }
     &.striped {
       :where(tr.stripedRow) {
-        background-color: var(--theme-color-surface-base-base2);
+        background-color: var(--mtf-color-surface-subtle);
       }
     }
 
     tr {
       &.selected {
         @include transition(background-color);
-        background-color: var(--theme-color-surface-primary-negative);
+        background-color: var(--mtf-color-primary-soft);
       }
-      @each $variant in $row-color-variants {
-        &.#{$variant} {
-          background-color: var(--theme-color-surface-#{$variant}-negative);
+      @each $rowColor in $variants-v2 {
+        &.#{$rowColor} {
+          background-color: var(--mtf-color-#{$rowColor}-soft);
         }
       }
     }
@@ -102,18 +100,18 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
 
   td,
   th {
-    padding: var(--base-sizing-12x) var(--base-sizing-8x);
+    padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-8);
 
     &.selectable {
       text-align: center;
-      width: var(--base-sizing-32x);
+      width: var(--mtf-sizing-32);
     }
   }
 
   tfoot {
     th {
-      color: var(--theme-color-text-base-title);
-      @include font("base", "sm", "700");
+      color: var(--mtf-color-text-strong);
+      @include typography("label-md", "strongest");
       overflow: hidden;
 
       &.customFooter {
@@ -125,9 +123,19 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
       }
     }
   }
+
+  // A hovered row takes its own tone's hover step, so striped, neutral and colored rows still change
   &.hoverable tbody {
     tr:hover td:not([rowspan]) {
-      background-color: var(--theme-color-surface-light-default);
+      background-color: var(--mtf-color-neutral-soft-hover);
+    }
+    tr.selected:hover td:not([rowspan]) {
+      background-color: var(--mtf-color-primary-soft-hover);
+    }
+    @each $rowColor in $variants-v2 {
+      tr.#{$rowColor}:hover td:not([rowspan]) {
+        background-color: var(--mtf-color-#{$rowColor}-soft-hover);
+      }
     }
   }
 }
@@ -139,36 +147,36 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
     }
     td,
     th {
-      border-color: var(--theme-color-border-light-default);
+      border-color: var(--mtf-color-border-soft);
       border-style: solid;
-      border-width: 0 var(--base-sizing-1x) var(--base-sizing-1x) 0;
+      border-width: 0 var(--mtf-sizing-1) var(--mtf-sizing-1) 0;
       &:first-child {
-        border-left-width: var(--base-sizing-1x);
+        border-left-width: var(--mtf-sizing-1);
       }
     }
 
     tbody tr:first-child td {
-      border-top-left-radius: var(--theme-sizing-radius-default);
-      border-top-right-radius: var(--theme-sizing-radius-default);
-      border-top-width: var(--base-sizing-1x);
+      border-top-left-radius: var(--mtf-sizing-radius-md);
+      border-top-right-radius: var(--mtf-sizing-radius-md);
+      border-top-width: var(--mtf-sizing-1);
     }
     thead tr:first-child th {
-      border-top-width: var(--base-sizing-1x);
+      border-top-width: var(--mtf-sizing-1);
       &:first-child {
-        border-top-left-radius: var(--theme-sizing-radius-default);
+        border-top-left-radius: var(--mtf-sizing-radius-md);
       }
       &:last-child {
-        border-top-right-radius: var(--theme-sizing-radius-default);
+        border-top-right-radius: var(--mtf-sizing-radius-md);
       }
     }
 
     tbody:not(:has(+ tfoot)) tr:last-child td,
     tfoot tr:last-child th {
       &:first-child {
-        border-bottom-left-radius: var(--theme-sizing-radius-default);
+        border-bottom-left-radius: var(--mtf-sizing-radius-md);
       }
       &:last-child {
-        border-bottom-right-radius: var(--theme-sizing-radius-default);
+        border-bottom-right-radius: var(--mtf-sizing-radius-md);
       }
     }
 
@@ -194,12 +202,12 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
     tfoot {
       &.opposite {
         th {
-          border-top-color: var(--theme-color-surface-secondary-default);
+          border-top-color: var(--mtf-color-surface-contrast);
           &:first-child {
-            border-left-color: var(--theme-color-surface-secondary-default);
+            border-left-color: var(--mtf-color-surface-contrast);
           }
           &:last-child {
-            border-right-color: var(--theme-color-surface-secondary-default);
+            border-right-color: var(--mtf-color-surface-contrast);
           }
         }
       }
@@ -211,51 +219,52 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
       border-collapse: collapse;
     }
     tr {
-      border-bottom: var(--base-sizing-1x) solid var(--theme-color-border-light-default);
+      border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
       &:first-child {
-        border-top: var(--base-sizing-1x) solid var(--theme-color-border-light-default);
+        border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
       }
     }
   }
 }
 
 .titleSection {
-  margin-bottom: var(--base-sizing-8x);
+  margin-bottom: var(--mtf-sizing-space-8);
   span {
     display: block;
-    padding: var(--base-sizing-4x) var(--base-sizing-8x);
+    padding: var(--mtf-sizing-space-4) var(--mtf-sizing-space-8);
   }
 }
 
 .title {
-  color: var(--theme-color-text-base-title);
-  @include font("base", "lg", "600");
+  color: var(--mtf-color-text-strong);
+  @include typography("heading-h6");
 }
 
 .subtitle {
-  color: var(--theme-color-text-base-subtitle);
-  @include font("base", "md", "500");
+  color: var(--mtf-color-text-soft);
+  @include typography("label-lg");
 }
 
 .headerRowContent {
   display: flex;
-  gap: var(--base-sizing-8x);
+  gap: var(--mtf-sizing-space-8);
   align-items: center;
 }
 
 .header {
   flex: 1;
-  padding: var(--base-sizing-10x) var(--base-sizing-8x);
-  @include font("base", "lg", "600");
+  padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-8);
+  color: var(--mtf-color-text-strong);
+  @include typography("heading-h6");
 }
 
 .filterInput {
   flex-shrink: 0;
-  margin: var(--base-sizing-8x) var(--base-sizing-8x) var(--base-sizing-8x) auto;
+  margin: var(--mtf-sizing-space-8) var(--mtf-sizing-space-8) var(--mtf-sizing-space-8) auto;
 }
 
 .footerForNumbers {
-  padding: var(--base-sizing-8x) var(--base-sizing-12x);
+  padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-12);
   align-items: center;
   display: flex;
 
@@ -282,8 +291,8 @@ $row-color-variants: "primary", "secondary", "light", "success", "danger", "warn
   }
 
   .totalRecordsLabel {
-    color: var(--theme-color-text-base-title);
-    @include font("body", "sm");
+    color: var(--mtf-color-text-default);
+    @include typography("body-sm");
   }
 }
 

@@ -2,13 +2,9 @@
 @use "sass:map";
 @use "../Motif/Pickers/pickerValues";
 
-$sizes: (
-  //size, itemSize, headerButtonPaddingH, daysRowGap, daysColGap, monthYearGapV, monthGapH, yearGapH, $monthYearButtonW
-  ("xs", "24x", "4x", "4x", "2x", "20x", "20x", "2x", "44x"),
-  ("sm", "32x", "6x", "8x", "4x", "24x", "32x", "12x", "52x"),
-  ("md", "40x", "8x", "12x", "6x", "28x", "40x", "24x", "56x"),
-  ("lg", "48x", "10x", "16x", "8x", "32x", "48x", "28x", "72x")
-);
+// size, item, header button paddingH, days row gap, days column gap, month/year gapV, month gapH, year gapH,
+// month/year button width
+$sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52), ("md", 40, 8, 12, 6, 28, 40, 24, 56), ("lg", 48, 10, 16, 8, 32, 48, 28, 72));
 
 .dateSelector {
   display: flex;
@@ -32,53 +28,65 @@ $sizes: (
 .header {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
+}
 
-  .arrowButton {
-    border-radius: var(--theme-sizing-radius-round);
-    background-color: var(--theme-color-surface-base-base1);
-    display: flex;
-    border: solid var(--base-sizing-1x) transparent;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-sizing: border-box;
-    @include transition(background-color border-color);
-    color: var(--theme-color-text-base-subtitle);
+.arrowButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--mtf-sizing-radius-round);
+  color: var(--mtf-color-text-soft);
+  background-color: transparent;
+  cursor: pointer;
+  @include transition(background-color color);
 
-    &:first-child {
-      grid-column: 1;
-      justify-self: start;
-    }
-    &:last-child {
-      grid-column: 3;
-      justify-self: end;
-    }
-
-    &:hover {
-      background-color: var(--theme-color-surface-base-base2);
-      border-color: var(--theme-color-border-light-disabled);
-    }
+  &:first-child {
+    grid-column: 1;
+    justify-self: start;
   }
 
-  .headerMonthYearButtonContainer {
-    grid-column: 2;
-    justify-self: center;
-    display: flex;
-    gap: var(--base-sizing-2x);
+  &:last-child {
+    grid-column: 3;
+    justify-self: end;
+  }
 
-    button {
-      all: unset;
-      color: var(--theme-color-text-base-subtitle);
-      background-color: var(--theme-color-surface-base-bg-light);
-      border-radius: var(--base-radius-sm);
-      @include transition(background-color);
+  &:hover {
+    color: var(--mtf-color-text-strong);
+    background-color: var(--mtf-color-neutral-soft);
+  }
 
-      &:not(:disabled) {
-        cursor: pointer;
-        &:hover {
-          background-color: var(--theme-color-surface-base-base1);
-        }
-      }
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: calc(-1 * var(--mtf-sizing-2));
+  }
+}
+
+.headerMonthYearButtonContainer {
+  grid-column: 2;
+  justify-self: center;
+  display: flex;
+  gap: var(--mtf-sizing-space-2);
+
+  button {
+    all: unset;
+    color: var(--mtf-color-text-default);
+    border-radius: var(--mtf-sizing-radius-md);
+    cursor: pointer;
+    @include transition(background-color);
+
+    &:hover {
+      background-color: var(--mtf-color-neutral-soft);
+    }
+
+    &:focus-visible {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: calc(-1 * var(--mtf-sizing-2));
+    }
+
+    &:disabled {
+      pointer-events: none;
     }
   }
 }
@@ -90,10 +98,10 @@ $sizes: (
 
 .divider {
   width: 100%;
-  height: var(--base-sizing-1x);
+  height: var(--mtf-sizing-1);
   margin: 0;
   border: 0;
-  border-bottom: solid var(--base-sizing-1x) var(--theme-color-border-light-disabled);
+  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
 }
 
 .weekDays {
@@ -104,10 +112,12 @@ $sizes: (
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--theme-color-text-base-caption);
+    color: var(--mtf-color-text-soft);
   }
 }
 
+// --mtf-date-picker-day-gap carries the size's column gap into the range rules below (and DateRangePicker's): a range
+// cell reaches half the gap to each side, so the strip is seamless at every size
 .days {
   display: grid;
   grid-template-areas: "x x x x x x x";
@@ -117,79 +127,25 @@ $sizes: (
     display: flex;
     justify-content: center;
     align-items: center;
-    cursor: pointer;
-    color: var(--theme-color-text-base-subtitle);
-    background-color: var(--theme-color-surface-base-bg-light);
-    border-radius: var(--theme-sizing-radius-default);
     border: none;
+    border-radius: var(--mtf-sizing-radius-md);
+    color: var(--mtf-color-text-default);
+    background-color: transparent;
+    cursor: pointer;
     @include transition(background-color);
-    @include focus-ring;
 
     &:hover {
-      background-color: var(--theme-color-surface-base-base1);
+      background-color: var(--mtf-color-neutral-soft);
+    }
+
+    &:focus-visible {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: calc(-1 * var(--mtf-sizing-2));
     }
 
     &:disabled {
-      color: var(--theme-color-text-base-disabled-light);
       pointer-events: none;
-    }
-
-    &.today {
-      background-color: var(--theme-color-surface-base-bg-light);
-      color: var(--theme-color-text-primary-default);
-      border: solid var(--base-sizing-1x) var(--theme-color-border-primary-default);
-    }
-
-    &.selected {
-      background-color: var(--theme-color-surface-primary-default);
-      color: var(--theme-color-text-base-text-light);
-      position: relative;
-
-      &.toLeft,
-      &.toRight {
-        &::after {
-          position: absolute;
-          z-index: -1;
-          content: "";
-          background-color: var(--theme-color-surface-primary-negative);
-          top: 0;
-          bottom: 0;
-        }
-      }
-
-      &.toLeft {
-        &,
-        &::after {
-          border-radius: 0 var(--theme-sizing-radius-default) var(--theme-sizing-radius-default) 0;
-        }
-        &::after {
-          right: 0;
-          left: calc(-1 * var(--base-sizing-2x));
-        }
-      }
-
-      &.toRight {
-        &,
-        &::after {
-          border-radius: var(--theme-sizing-radius-default) 0 0 var(--theme-sizing-radius-default);
-        }
-        &::after {
-          left: 0;
-          right: calc(-1 * var(--base-sizing-2x));
-        }
-      }
-    }
-
-    &.partiallySelected {
-      background-color: transparent;
-      position: relative;
-      &::after {
-        content: "";
-        background-color: var(--theme-color-surface-primary-negative);
-        position: absolute;
-        inset: 0 calc(-1 * var(--base-sizing-2x));
-        z-index: -1;
-      }
+      color: var(--mtf-color-text-disabled);
     }
   }
 }
@@ -201,23 +157,22 @@ $sizes: (
 
   button {
     display: flex;
-    cursor: pointer;
     justify-content: center;
     align-items: center;
-    color: var(--theme-color-text-base-subtitle);
-    background-color: var(--theme-color-surface-base-bg-light);
-    border-radius: var(--base-radius-sm);
     border: none;
-    @include focus-ring;
+    border-radius: var(--mtf-sizing-radius-md);
+    color: var(--mtf-color-text-default);
+    background-color: transparent;
+    cursor: pointer;
     @include transition(background-color);
 
     &:hover {
-      background-color: var(--theme-color-surface-base-base1);
+      background-color: var(--mtf-color-neutral-soft);
     }
 
-    &.selected {
-      background-color: var(--theme-color-surface-primary-default);
-      color: var(--theme-color-text-base-text-light);
+    &:focus-visible {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: calc(-1 * var(--mtf-sizing-2));
     }
   }
 }
@@ -225,8 +180,87 @@ $sizes: (
 .monthSelector {
   grid-template-areas: "x x x";
 }
+
 .yearSelector {
   grid-template-areas: "x x x x";
+}
+
+// The states of a day, month or year button, under their grid so they win over its button rule
+.days,
+.monthSelector,
+.yearSelector {
+  .selected {
+    position: relative;
+
+    &,
+    &:hover {
+      color: var(--mtf-color-on-primary);
+      background-color: var(--mtf-color-primary-solid);
+    }
+  }
+}
+
+.days {
+  // An inside ring, so today keeps the cell's size
+  .today {
+    color: var(--mtf-color-primary-text);
+    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-primary-border);
+  }
+
+  // A range: the strip behind the cells, from the first selected day to the last
+  .toLeft,
+  .toRight,
+  .partiallySelected {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      background-color: var(--mtf-color-primary-soft);
+    }
+  }
+
+  .partiallySelected {
+    // No hover fill of its own inside the strip
+    &,
+    &:hover {
+      background-color: transparent;
+    }
+
+    &::after {
+      left: calc(-0.5 * var(--mtf-date-picker-day-gap));
+      right: calc(-0.5 * var(--mtf-date-picker-day-gap));
+    }
+  }
+
+  // The range's last day: the strip comes from the left
+  .toLeft {
+    &,
+    &::after {
+      border-radius: 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0;
+    }
+
+    &::after {
+      left: calc(-0.5 * var(--mtf-date-picker-day-gap));
+      right: 0;
+    }
+  }
+
+  // The range's first day: the strip goes to the right
+  .toRight {
+    &,
+    &::after {
+      border-radius: var(--mtf-sizing-radius-md) 0 0 var(--mtf-sizing-radius-md);
+    }
+
+    &::after {
+      left: 0;
+      right: calc(-0.5 * var(--mtf-date-picker-day-gap));
+    }
+  }
 }
 
 @each $size, $itemSize, $headerButtonPaddingH, $daysRowGap, $daysColGap, $monthYearGapV, $monthGapH, $yearGapH, $monthYearButtonW in $sizes {
@@ -237,44 +271,48 @@ $sizes: (
     }
 
     .header {
-      height: var(--base-sizing-#{$itemSize});
+      height: var(--mtf-sizing-#{$itemSize});
       .arrowButton {
-        width: var(--base-sizing-#{$itemSize});
-        height: var(--base-sizing-#{$itemSize});
+        width: var(--mtf-sizing-#{$itemSize});
+        height: var(--mtf-sizing-#{$itemSize});
       }
       .headerMonthYearButtonContainer button {
-        padding: 0 var(--base-sizing-#{$headerButtonPaddingH});
-        @include font("base", $size, "700");
+        padding: 0 var(--mtf-sizing-space-#{$headerButtonPaddingH});
+        @include typography("text-#{$size}", "strongest");
       }
     }
 
     .days,
     .weekDays {
-      gap: var(--base-sizing-#{$daysRowGap}) var(--base-sizing-#{$daysColGap});
+      gap: var(--mtf-sizing-space-#{$daysRowGap}) var(--mtf-sizing-space-#{$daysColGap});
+    }
+
+    .days {
+      --mtf-date-picker-day-gap: var(--mtf-sizing-space-#{$daysColGap});
     }
 
     .weekDays span,
     .days button {
-      width: var(--base-sizing-#{$itemSize});
-      height: var(--base-sizing-#{$itemSize});
-      @include font("base", $size, "700");
+      width: var(--mtf-sizing-#{$itemSize});
+      height: var(--mtf-sizing-#{$itemSize});
+      @include typography("text-#{$size}", "strongest");
     }
 
     .monthSelector,
     .yearSelector {
       margin: map.get(pickerValues.$size, $size, "gapV") 0;
-      row-gap: var(--base-sizing-#{$monthYearGapV});
+      row-gap: var(--mtf-sizing-space-#{$monthYearGapV});
       button {
-        width: var(--base-sizing-#{$monthYearButtonW});
-        height: var(--base-sizing-#{$itemSize});
-        @include font("base", $size, "700");
+        width: var(--mtf-sizing-#{$monthYearButtonW});
+        height: var(--mtf-sizing-#{$itemSize});
+        @include typography("text-#{$size}", "strongest");
       }
     }
     .monthSelector {
-      column-gap: var(--base-sizing-#{$monthGapH});
+      column-gap: var(--mtf-sizing-space-#{$monthGapH});
     }
     .yearSelector {
-      column-gap: var(--base-sizing-#{$yearGapH});
+      column-gap: var(--mtf-sizing-space-#{$yearGapH});
     }
   }
 }

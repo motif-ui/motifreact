@@ -4,6 +4,7 @@ import { DateUtils } from "../../../../utils/dateUtils";
 import Day from "@/components/DatePicker/components/DateSelector/Day/Day";
 import { MIDDLE_OF_THE_MONTH, orderDatesAndPutTimes } from "@/components/DateRangePicker/helper";
 import DaySelector from "@/components/DatePicker/components/DateSelector/Day/DaySelector";
+import styles from "@/components/DateRangePicker/DateRangePicker.module.scss";
 
 type Props = {
   order: number;
@@ -106,8 +107,11 @@ const CustomDatePicker = (props: Props) => {
       daysRef={daysRef}
       renderDay={renderDay}
       dates={months[order]}
-      onPrevClick={onPrevClick}
-      onNextClick={onNextClick}
+      // Only the visible calendars have arrows, none while sliding: previous on the first, next on the second (and on the
+      // first where only one fits)
+      onPrevClick={order === 1 && !sliding ? onPrevClick : undefined}
+      onNextClick={(order === 1 || order === 2) && !sliding ? onNextClick : undefined}
+      nextButtonClassName={order === 1 ? styles.compactNext : undefined}
       nonInteractive={isBuffer}
     />
   );
