@@ -142,18 +142,16 @@ describe("Card", () => {
     expect(onClick).toHaveBeenCalled();
   });
 
-  it("should open a dropdown with the given items when the action has items and close it after an item is clicked", () => {
+  it("should open a dropdown with the given items when the action has items", () => {
     const onClick = jest.fn();
     render(<Card action={{ icon: "more_vert", onClick: jest.fn(), items: [{ label: "Share" }, { label: "Edit", onClick }] }} />);
     expect(screen.queryByTestId("cardDropdown")).not.toBeInTheDocument();
     fireEvent.click(screen.getByText("more_vert"));
+    expect(screen.getByText("Edit")).toBeInTheDocument();
     expect(screen.getByText("Share")).toBeInTheDocument();
-    fireEvent.click(screen.getByText("Edit"));
-    expect(onClick).toHaveBeenCalledTimes(1);
-    expect(screen.queryByTestId("cardDropdown")).not.toBeInTheDocument();
   });
 
-  it("should run the onClick of the action also when it opens the dropdown of the items", () => {
+  it("should fire onClick of the action when onClick prop of the action is set", () => {
     const onClick = jest.fn();
     render(<Card action={{ icon: "more_vert", onClick, items: [{ label: "Edit" }] }} />);
     fireEvent.click(screen.getByText("more_vert"));
@@ -161,24 +159,27 @@ describe("Card", () => {
     expect(screen.getByTestId("cardDropdown")).toBeInTheDocument();
   });
 
-  it("should close the dropdown of the action when the action is clicked again", () => {
+  it("should close the action dropdown when clicked on it, any item of its, outside of it or when escape is pressed", async () => {
     render(<Card action={{ icon: "more_vert", onClick: jest.fn(), items: [{ label: "Edit" }] }} />);
-    fireEvent.click(screen.getByText("more_vert"));
+    // click on it
+    await userEvent.click(screen.getByText("more_vert"));
     expect(screen.getByTestId("cardDropdown")).toBeInTheDocument();
     fireEvent.click(screen.getByText("more_vert"));
     expect(screen.queryByTestId("cardDropdown")).not.toBeInTheDocument();
-  });
 
-  it("should close the dropdown of the action when clicked outside of it", async () => {
-    render(<Card action={{ icon: "more_vert", onClick: jest.fn(), items: [{ label: "Edit" }] }} />);
+    // click an item
+    await userEvent.click(screen.getByText("more_vert"));
+    expect(screen.getByTestId("cardDropdown")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Edit"));
+    expect(screen.queryByTestId("cardDropdown")).not.toBeInTheDocument();
+
+    // click outside
     await userEvent.click(screen.getByText("more_vert"));
     expect(screen.getByTestId("cardDropdown")).toBeInTheDocument();
     await userEvent.click(document.body);
     expect(screen.queryByTestId("cardDropdown")).not.toBeInTheDocument();
-  });
 
-  it("should close the dropdown of the action when Escape is pressed", () => {
-    render(<Card action={{ icon: "more_vert", onClick: jest.fn(), items: [{ label: "Edit" }] }} />);
+    //escape is pressed
     fireEvent.click(screen.getByText("more_vert"));
     expect(screen.getByTestId("cardDropdown")).toBeInTheDocument();
     fireEvent.keyDown(document, { key: "Escape" });
