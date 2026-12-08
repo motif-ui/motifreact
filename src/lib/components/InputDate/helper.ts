@@ -1,6 +1,39 @@
-import { DateFormat } from "../Motif/Pickers/types";
+import { DateFormat, defaultDateFormat } from "../Motif/Pickers/types";
 import { DateUtils } from "../../../utils/dateUtils";
-import { DatePickerLocale } from "@/components/DatePicker/types";
+import { DatePickerLocale, DatePickerType } from "@/components/DatePicker/types";
+
+/**
+ * The date parts each picker type can show, in the default order
+ */
+const pickerTypeParts: Record<DatePickerType, DateFormat["order"]> = {
+  date: ["day", "month", "year"],
+  "month-year": ["month", "year"],
+  month: ["month"],
+  year: ["year"],
+};
+
+/**
+ * Merges the given format with the default one and keeps only the parts the picker type allows, with their prefixes. If the
+ * filtered order misses a part the picker type needs, the picker type's parts are used in their default order, without
+ * prefixes. The month picker shows the month name of the locale: the short name for the MMM month format, the full name
+ * otherwise.
+ */
+export const resolveDateFormat = (format: Partial<DateFormat> | undefined, pickerType: DatePickerType = "date"): DateFormat => {
+  const merged = { ...defaultDateFormat, ...format };
+  if (pickerType === "date") return merged;
+
+  const { order, prefix = [] } = merged;
+  const keptIndexes = order.map((part, index) => (pickerTypeParts[pickerType].includes(part) ? index : -1)).filter(index => index !== -1);
+  const keptOrder = keptIndexes.map(index => order[index]);
+  const hasAllParts = pickerTypeParts[pickerType].every(part => keptOrder.includes(part));
+
+  return {
+    ...merged,
+    order: hasAllParts ? keptOrder : pickerTypeParts[pickerType],
+    prefix: hasAllParts ? keptIndexes.map(index => prefix[index] ?? "") : [],
+    ...(pickerType === "month" && { monthFormat: merged.monthFormat === "MMM" ? "MMM" : "MMMM" }),
+  };
+};
 
 type DateParts = {
   day?: string;
@@ -63,7 +96,12 @@ export const formatDate = (date: Date | undefined, format: DateFormat, locale: D
 /**
  * Validates and parses a date string according to the specified format and returns a Date object
  */
-export const parseDate = (dateString: string, format: DateFormat, locale: DatePickerLocale): Date | undefined => {
+export const parseDate = (
+  dateString: string,
+  format: DateFormat,
+  locale: DatePickerLocale,
+  pickerType: DatePickerType = "date",
+): Date | undefined => {
   const { order, delimiter, dayFormat, monthFormat, yearFormat, prefix = [] } = format;
 
   // Extract and validate string parts
@@ -116,6 +154,11 @@ export const parseDate = (dateString: string, format: DateFormat, locale: DatePi
     return undefined;
   }
 
+  const hasPart = (part: keyof DateParts) => !!dateValues[part];
+  if (!pickerTypeParts[pickerType].every(hasPart)) {
+    return undefined;
+  }
+
   const parseMonth = (value: string): number => {
     if (monthFormat === "MMM" || monthFormat === "MMMM") {
       const months = monthFormat === "MMM" ? locale.monthsShort : locale.months;
@@ -125,10 +168,10 @@ export const parseDate = (dateString: string, format: DateFormat, locale: DatePi
   };
 
   // Parse numeric values
-  const year = parseInt(dateValues.year ?? "", 10);
-  const fullYear = yearFormat === "YY" ? 2000 + year : year;
-  const month = parseMonth(dateValues.month ?? "");
-  const day = parseInt(dateValues.day ?? "", 10);
+  const year = hasPart("year") ? parseInt(dateValues.year ?? "", 10) : new Date().getFullYear();
+  const fullYear = hasPart("year") && yearFormat === "YY" ? 2000 + year : year;
+  const month = hasPart("month") ? parseMonth(dateValues.month ?? "") : 1;
+  const day = hasPart("day") ? parseInt(dateValues.day ?? "", 10) : 1;
 
   // Create and validate date
   const date = new Date(fullYear, month - 1, day);

@@ -435,7 +435,7 @@ describe("DatePicker", () => {
   });
 
   it("should show only the twelve months with the month in the value prop selected when pickerType is month", () => {
-    const { getByTestId, getByText, queryByText } = render(<DatePicker pickerType="month" value={{ month: 3 }} />);
+    const { getByTestId, getByText, queryByText } = render(<DatePicker pickerType="month" value={3} />);
 
     expect(getByTestId("DatePickerMonthsContainer").children).toHaveLength(12);
     expect(queryByText("arrow_back")).not.toBeInTheDocument();
@@ -444,14 +444,14 @@ describe("DatePicker", () => {
 
   it("should call onDateChange with only the month when pickerType is month and another month is clicked, but not when the selected one is clicked", () => {
     const onDateChange = jest.fn();
-    const { getByText } = render(<DatePicker pickerType="month" value={{ month: 3 }} onDateChange={onDateChange} />);
+    const { getByText } = render(<DatePicker pickerType="month" value={3} onDateChange={onDateChange} />);
 
     act(() => getByText(getDateLocale(t).monthsShort[3]).click());
     expect(onDateChange).not.toHaveBeenCalled();
 
     act(() => getByText(getDateLocale(t).monthsShort[0]).click());
     expect(onDateChange).toHaveBeenCalledTimes(1);
-    expect(onDateChange).toHaveBeenCalledWith({ month: 0 });
+    expect(onDateChange).toHaveBeenCalledWith(0);
     expect(getByText(getDateLocale(t).monthsShort[0])).toHaveClass("selected");
     expect(getByText(getDateLocale(t).monthsShort[3])).not.toHaveClass("selected");
   });
@@ -465,22 +465,22 @@ describe("DatePicker", () => {
 
     act(() => getByText(getDateLocale(t).monthsShort[5]).click());
     act(() => getByText("OK").click());
-    expect(onOkClick).toHaveBeenLastCalledWith({ month: 5 });
+    expect(onOkClick).toHaveBeenLastCalledWith(5);
   });
 
   it("should keep the selection when pickerType is month and the parent renders again with an equal value object", () => {
-    const { rerender, getByText } = render(<DatePicker pickerType="month" value={{ month: 3 }} />);
+    const { rerender, getByText } = render(<DatePicker pickerType="month" value={3} />);
 
     act(() => getByText(getDateLocale(t).monthsShort[0]).click());
-    rerender(<DatePicker pickerType="month" value={{ month: 3 }} />);
+    rerender(<DatePicker pickerType="month" value={3} />);
     expect(getByText(getDateLocale(t).monthsShort[0])).toHaveClass("selected");
 
-    rerender(<DatePicker pickerType="month" value={{ month: 7 }} />);
+    rerender(<DatePicker pickerType="month" value={7} />);
     expect(getByText(getDateLocale(t).monthsShort[7])).toHaveClass("selected");
   });
 
   it("should show the years around the year in the value prop with it selected when pickerType is year", () => {
-    const { getByTestId, getByText } = render(<DatePicker pickerType="year" value={{ year: 2013 }} />);
+    const { getByTestId, getByText } = render(<DatePicker pickerType="year" value={2013} />);
 
     expect(getByTestId("DatePickerYearsContainer").firstElementChild).toHaveTextContent("2005");
     expect(getByText("2005 - 2020")).toBeDisabled();
@@ -496,16 +496,16 @@ describe("DatePicker", () => {
     const onDateChange = jest.fn();
     const onOkClick = jest.fn();
     const { getByText, getByTestId } = render(
-      <DatePicker pickerType="year" value={{ year: 2013 }} onDateChange={onDateChange} onOkClick={onOkClick} />,
+      <DatePicker pickerType="year" value={2013} onDateChange={onDateChange} onOkClick={onOkClick} />,
     );
 
     act(() => getByText(2018).click());
-    expect(onDateChange).toHaveBeenCalledWith({ year: 2018 });
+    expect(onDateChange).toHaveBeenCalledWith(2018);
     expect(getByText(2018)).toHaveClass("selected");
     expect(getByTestId("DatePickerYearsContainer").firstElementChild).toHaveTextContent("2005");
 
     act(() => getByText("OK").click());
-    expect(onOkClick).toHaveBeenCalledWith({ year: 2018 });
+    expect(onOkClick).toHaveBeenCalledWith(2018);
   });
 
   it("should open on the Month Picker with the month of the value prop selected only in its year when pickerType is month-year", () => {

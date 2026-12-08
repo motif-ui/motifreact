@@ -365,4 +365,100 @@ describe("InputDate", () => {
     expect(overlayRef.current).toContainElement(getPickerContainer());
     expect(overlayRef.current?.parentElement).toBe(document.body);
   });
+
+  it("should display the month-year value given in value prop with the month and year parts of the format when pickerType is month-year", () => {
+    const { getInput } = renderExt(<InputDate pickerType="month-year" value={{ month: 1, year: 2025 }} />);
+    expect(getInput()).toHaveValue("02/2025");
+    expect(getInput()).toHaveAttribute("placeholder", "MM/YYYY");
+  });
+
+  it("should keep only the parts the pickerType allows, with their prefixes, from the format prop", () => {
+    const format = {
+      order: ["day", "month", "year"] as ("day" | "month" | "year")[],
+      prefix: ["*", "-", "#"],
+      monthFormat: "MMM" as const,
+    };
+    const { getInput, rerender } = renderExt(<InputDate pickerType="year" value={2025} format={format} />);
+    expect(getInput()).toHaveValue("#2025");
+    expect(getInput()).toHaveAttribute("placeholder", "YYYY");
+
+    rerender(<InputDate pickerType="month" value={1} format={format} />);
+    expect(getInput()).toHaveValue(`-${getDateLocale(t).monthsShort[1]}`);
+  });
+
+  it("should use the default order of the pickerType when the format prop misses a part the pickerType needs", () => {
+    const { getInput } = renderExt(
+      <InputDate pickerType="month-year" value={{ month: 1, year: 2025 }} format={{ order: ["day", "year"], prefix: ["*", "#"] }} />,
+    );
+    expect(getInput()).toHaveValue("02/2025");
+  });
+
+  it("should trigger the onChange event with the picker type's value when a valid value is typed", () => {
+    const onChange = jest.fn();
+    const { getInput, rerender } = renderExt(<InputDate pickerType="month-year" editable onChange={onChange} />);
+
+    fireEvent.change(getInput(), { target: { value: "03/2026" } });
+    expect(onChange).toHaveBeenNthCalledWith(1, { month: 2, year: 2026 });
+    fireEvent.change(getInput(), { target: { value: "13/2026" } });
+    expect(onChange).toHaveBeenNthCalledWith(2, undefined);
+
+    rerender(<InputDate pickerType="year" editable onChange={onChange} />);
+    fireEvent.change(getInput(), { target: { value: "2030" } });
+    expect(onChange).toHaveBeenNthCalledWith(3, 2030);
+
+    rerender(<InputDate pickerType="month" editable onChange={onChange} />);
+    fireEvent.change(getInput(), { target: { value: getDateLocale(t).months[6] } });
+    expect(onChange).toHaveBeenNthCalledWith(4, 6);
+  });
+
+  it("should trigger the onChange event and close the picker when a month is selected and pickerType is month-year", async () => {
+    const onChange = jest.fn();
+    const { getInput, getPickerContainer } = renderExt(
+      <InputDate pickerType="month-year" value={{ month: 1, year: 2025 }} onChange={onChange} />,
+    );
+
+    await userEvent.click(getInput());
+    await userEvent.click(screen.getByText(getDateLocale(t).monthsShort[2]));
+    expect(onChange).toHaveBeenCalledWith({ month: 2, year: 2025 });
+    expect(getInput()).toHaveValue("03/2025");
+    expect(getPickerContainer()).not.toBeInTheDocument();
+  });
+
+  it("should display the month name of the locale when pickerType is month, the short name only for the MMM month format", () => {
+    const { getInput, rerender } = renderExt(<InputDate pickerType="month" value={4} />);
+    expect(getInput()).toHaveValue(getDateLocale(t).months[4]);
+
+    rerender(<InputDate pickerType="month" value={4} format={{ order: ["month"], monthFormat: "MM" }} />);
+    expect(getInput()).toHaveValue(getDateLocale(t).months[4]);
+
+    rerender(<InputDate pickerType="month" value={4} format={{ order: ["month"], monthFormat: "MMM" }} />);
+    expect(getInput()).toHaveValue(getDateLocale(t).monthsShort[4]);
+  });
+
+  it("should display and parse the month name given in the format prop when pickerType is month-year", () => {
+    const onChange = jest.fn();
+    const { months, monthsShort } = getDateLocale(t);
+    const format = { order: ["month", "year"] as ("month" | "year")[], monthFormat: "MMMM" as const, delimiter: " " };
+    const { getInput, rerender } = renderExt(
+      <InputDate pickerType="month-year" value={{ month: 1, year: 2025 }} format={format} editable onChange={onChange} />,
+    );
+    expect(getInput()).toHaveValue(`${months[1]} 2025`);
+
+    fireEvent.change(getInput(), { target: { value: `${months[6]} 2026` } });
+    expect(onChange).toHaveBeenCalledWith({ month: 6, year: 2026 });
+
+    rerender(<InputDate pickerType="month-year" value={{ month: 1, year: 2025 }} format={{ ...format, monthFormat: "MMM" }} />);
+    expect(getInput()).toHaveValue(`${monthsShort[1]} 2025`);
+  });
+
+  it("should trigger the onChange event and close the picker when a year is selected and pickerType is year", async () => {
+    const onChange = jest.fn();
+    const { getInput, getPickerContainer } = renderExt(<InputDate pickerType="year" value={2025} onChange={onChange} />);
+
+    await userEvent.click(getInput());
+    await userEvent.click(screen.getByText("2027"));
+    expect(onChange).toHaveBeenCalledWith(2027);
+    expect(getInput()).toHaveValue("2027");
+    expect(getPickerContainer()).not.toBeInTheDocument();
+  });
 });
