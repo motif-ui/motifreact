@@ -8,6 +8,7 @@ export type DropdownProps = {
   label?: string;
   icon?: IconGlobalType;
   disabled?: boolean;
+  removeCaret?: boolean;
   /**
    * ```
    * {

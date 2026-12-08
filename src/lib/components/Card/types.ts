@@ -11,9 +11,9 @@ export type CardDropdownItem = {
   disabled?: boolean;
 };
 
-export type CardHeaderAction = {
+export type CardHeaderActionProps = {
   icon: IconGlobalType;
-  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
   items?: CardDropdownItem[];
 };
 
@@ -28,11 +28,10 @@ export type CardProps = {
   avatarIcon?: IconGlobalType;
   image?: string;
   /**
-   * Runs `onClick`, and also opens a dropdown with the given `items` when they are set.
    * ```
    * {
    *   icon: IconGlobalType;
-   *   onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+   *   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
    *   items?: {
    *     label?: string;
    *     icon?: IconGlobalType;
@@ -42,7 +41,7 @@ export type CardProps = {
    * }
    * ```
    */
-  action?: CardHeaderAction;
+  action?: CardHeaderActionProps;
   contentTitle?: string;
   contentSubtitle?: string;
   contentText?: string;

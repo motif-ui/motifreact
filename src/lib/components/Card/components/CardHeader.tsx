@@ -1,14 +1,11 @@
-"use client";
-
 import styles from "../Card.module.scss";
 import Avatar from "@/components/Avatar";
-import IconButton from "@/components/IconButton";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 import type { IconGlobalType, VariantV2 } from "../../../types";
 import ImageView from "@/components/ImageView";
 import GlobalIconWrapper from "../../Motif/GlobalIconWrapper/GlobalIconWrapper";
-import useCardActionDropdown from "../hooks/useCardActionDropdown";
-import type { CardHeaderAction } from "../types";
+import type { CardHeaderActionProps } from "../types";
+import CardHeaderAction from "./CardHeaderAction";
 
 type Props = {
   icon?: IconGlobalType;
@@ -20,12 +17,11 @@ type Props = {
   image?: string;
   imagePosition?: "left" | "right";
   variant?: VariantV2;
-  action?: CardHeaderAction;
+  action?: CardHeaderActionProps;
 };
 
 const CardHeader = (props: Props) => {
   const { icon, iconVariant, avatarIcon, avatarText, action, image, imagePosition, subtitle, title, variant } = props;
-  const { actionRef, dropdown } = useCardActionDropdown(action?.items);
 
   // A filled header shows the default Avatar; on a plain or neutral header that would blend in, so it takes primary
   const avatarVariant = !variant || variant === "neutral" ? "primary" : undefined;
@@ -50,10 +46,9 @@ const CardHeader = (props: Props) => {
                 {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
               </div>
             )}
-            {action && <IconButton ref={actionRef} name={action.icon} onClick={action.onClick} size="xxl" className={styles.action} />}
+            {action && <CardHeaderAction action={action} />}
           </div>
         )}
-        {dropdown}
       </div>
     )
   );

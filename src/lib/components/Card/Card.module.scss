@@ -265,7 +265,6 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   }
 }
 
-// Positioned, so it is painted over the caret's border (::before) and under its fill (::after), which joins the two
 .dropdownList {
   position: relative;
   overflow: hidden;
@@ -289,7 +288,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   white-space: nowrap;
   color: var(--mtf-color-text-stronger);
   cursor: pointer;
-  @include typography("label-md");
+  @include typography("label-lg");
   @include transition(background-color);
 
   li:not(:first-child) & {
