@@ -1,10 +1,10 @@
 import styles from "../InputFile.module.scss";
 import { MotifIcon, MotifIconButton } from "@/components/Motif/Icon";
 import Tooltip from "@/components/Tooltip";
-import { useMotifContext } from "../../../../motif/context/MotifProvider";
-import { sanitizeModuleClasses } from "../../../../../utils/cssUtils";
-import { InputSize } from "../../../Form/types";
-import { FileType } from "@/components/Upload/types";
+import { useMotifContext } from "../../../motif/context/MotifProvider.tsx";
+import { sanitizeModuleClasses } from "../../../../utils/cssUtils.ts";
+import { InputSize } from "../../Form/types.ts";
+import { FileType } from "@/components/Upload/types.ts";
 
 type Props = {
   files: FileType[];

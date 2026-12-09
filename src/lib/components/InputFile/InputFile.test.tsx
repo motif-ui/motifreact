@@ -1,13 +1,13 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { ReactNode } from "react";
-import InputFile from "@/components/Upload/InputFile";
+import InputFile from "@/components/InputFile/index.ts";
 import Form, { Validations } from "@/components/Form";
-import { InputSize } from "../../Form/types";
-import { simulateChooseFiles } from "@/components/Upload/testHelper";
-import { MESSAGE } from "@/components/Upload/constants";
-import { runSnapshotDefaultsAndStandardPropsTest, t } from "../../../../utils/testUtils";
-import { StandardPropsWithRef } from "../../../types";
+import { InputSize } from "../Form/types.ts";
+import { simulateChooseFiles } from "@/components/Upload/testHelper.ts";
+import { MESSAGE } from "@/components/Upload/constants.ts";
+import { runSnapshotDefaultsAndStandardPropsTest, t } from "../../../utils/testUtils.tsx";
+import { StandardPropsWithRef } from "../../types.ts";
 
 const createFile = (name: string, type: string, size = 1024) => {
   const file = new File(["x"], name, { type });

@@ -1,19 +1,19 @@
 "use client";
 import styles from "./InputFile.module.scss";
 import { useMemo, useRef, useState } from "react";
-import { useMotifContext } from "../../../motif/context/MotifProvider";
-import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDefaults";
-import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
-import { STATUS } from "@/components/Upload/constants";
-import { getFileErrors, isFileFailed } from "@/components/Upload/helper";
-import { FileType } from "@/components/Upload/types";
+import { useMotifContext } from "../../motif/context/MotifProvider.tsx";
+import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults.ts";
+import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField.tsx";
+import { STATUS } from "@/components/Upload/constants.ts";
+import { getFileErrors, isFileFailed } from "@/components/Upload/helper.ts";
+import { FileType } from "@/components/Upload/types.ts";
 import { MotifIcon } from "@/components/Motif/Icon";
-import { LibraryTranslateFn } from "../../../../i18n/types";
-import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
-import { generateUUIDV4 } from "../../../../utils/utils";
-import { PropsWithRef } from "../../../types";
-import { InputFileProps } from "./types";
-import { LabelArea } from "./components/LabelArea";
+import { LibraryTranslateFn } from "../../../i18n/types.ts";
+import { sanitizeModuleRootClasses } from "../../../utils/cssUtils.ts";
+import { generateUUIDV4 } from "../../../utils/utils.ts";
+import { PropsWithRef } from "../../types.ts";
+import { InputFileProps } from "./types.ts";
+import { LabelArea } from "./components/LabelArea.tsx";
 
 type Rules = Pick<InputFileProps, "accept" | "messages">;
 

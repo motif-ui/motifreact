@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import InputFile from "@/components/Upload/InputFile";
-import { MIME_TYPES } from "@/components/Upload/constants";
+import InputFile from "@/components/InputFile/index.ts";
+import { MIME_TYPES } from "@/components/Upload/constants.ts";
 
 const meta: Meta<typeof InputFile> = {
   title: "Components/InputFile",

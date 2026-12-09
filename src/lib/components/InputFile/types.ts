@@ -1,4 +1,4 @@
-import { InputCommonProps, InputSize } from "../../Form/types";
+import { InputCommonProps, InputSize } from "../Form/types.ts";
 
 export type InputFileProps = Omit<InputCommonProps, "value" | "readOnly"> & {
   accept?: string[];
