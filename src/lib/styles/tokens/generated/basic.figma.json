@@ -1345,6 +1345,16 @@
           }
         },
         {
+          "name": "color/palette/white-a32",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "alpha primitive",
+          "values": {
+            "Value": "#ffffff52"
+          }
+        },
+        {
           "name": "color/palette/white-a64",
           "type": "COLOR",
           "scopes": [],
@@ -1507,13 +1517,13 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "flips with the mode: Popover inverseColors",
+          "description": "the other mode, one step softer: an opposite area",
           "values": {
             "Light": {
-              "alias": "color/palette/neutral/900"
+              "alias": "color/palette/neutral/800"
             },
             "Dark": {
-              "alias": "color/palette/neutral/50"
+              "alias": "color/palette/neutral/100"
             }
           }
         },
@@ -2050,6 +2060,25 @@
           }
         },
         {
+          "name": "color/on-primary-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
+            }
+          }
+        },
+        {
           "name": "color/secondary/solid",
           "type": "COLOR",
           "scopes": [
@@ -2259,6 +2288,25 @@
             },
             "Dark": {
               "alias": "color/palette/white-a64"
+            }
+          }
+        },
+        {
+          "name": "color/on-secondary-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
             }
           }
         },
@@ -2476,6 +2524,25 @@
           }
         },
         {
+          "name": "color/on-accent-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
+            }
+          }
+        },
+        {
           "name": "color/neutral/solid",
           "type": "COLOR",
           "scopes": [
@@ -2685,6 +2752,25 @@
             },
             "Dark": {
               "alias": "color/palette/neutral/950-a64"
+            }
+          }
+        },
+        {
+          "name": "color/on-neutral-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/neutral/950-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
             }
           }
         },
@@ -2902,6 +2988,25 @@
           }
         },
         {
+          "name": "color/on-info-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
+            }
+          }
+        },
+        {
           "name": "color/success/solid",
           "type": "COLOR",
           "scopes": [
@@ -3111,6 +3216,25 @@
             },
             "Dark": {
               "alias": "color/palette/white-a64"
+            }
+          }
+        },
+        {
+          "name": "color/on-success-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
             }
           }
         },
@@ -3328,6 +3452,25 @@
           }
         },
         {
+          "name": "color/on-warning-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/neutral/950-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
+            }
+          }
+        },
+        {
           "name": "color/danger/solid",
           "type": "COLOR",
           "scopes": [
@@ -3537,6 +3680,25 @@
             },
             "Dark": {
               "alias": "color/palette/neutral/950-a64"
+            }
+          }
+        },
+        {
+          "name": "color/on-danger-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
             }
           }
         },

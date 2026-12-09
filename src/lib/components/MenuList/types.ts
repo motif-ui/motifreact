@@ -3,7 +3,10 @@ import type { MouseEvent } from "react";
 import { Dispatch, SetStateAction, ReactNode } from "react";
 import { Size3, VariantV2 } from "../../types";
 
-type MenuListVariant = "solid" | "underline" | "textOnly";
+export type MenuListType = "solid" | "underline" | "textOnly";
+
+// The menu's surface: none is the plain menu; primary, secondary and accent fill it; opposite flips its color scheme
+export type MenuListVariant = "primary" | "secondary" | "accent" | "opposite";
 
 export type MenuListProps = {
   /**
@@ -42,8 +45,8 @@ export type MenuListProps = {
 } & MenuListDefaultableProps;
 
 export type MenuListDefaultableProps = {
+  type?: MenuListType;
   variant?: MenuListVariant;
-  darkMode?: boolean;
   enableCollapseButton?: boolean;
   size?: Size3;
   defaultCollapsed?: boolean; // uncontrolled - for the initial state
@@ -57,8 +60,8 @@ export type SubMenuProps = {
 };
 
 export type MenuListContextProps = {
-  variant: MenuListVariant;
-  darkMode?: boolean;
+  type: MenuListType;
+  variant?: MenuListVariant;
   collapsed?: boolean;
   toggle: () => void;
   openSubmenus: string[];
@@ -66,7 +69,7 @@ export type MenuListContextProps = {
 };
 
 export const menuListContextDefaultValues: MenuListContextProps = {
-  variant: "solid",
+  type: "solid",
   toggle: () => {},
   openSubmenus: [],
   setOpenSubmenus: () => {},

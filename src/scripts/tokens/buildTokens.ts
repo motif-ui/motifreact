@@ -168,7 +168,7 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     color(["surface", "subtle"], palAlpha("neutral", 950, 0.04), palAlpha("neutral", 50, 0.04), "zebra, readonly"),
     color(["surface", "field"], white, pal("neutral", 950), "input background; lighter than the page in light, darker in dark"),
     color(["surface", "disabled"], palAlpha("neutral", 950, 0.08), palAlpha("neutral", 50, 0.08), "disabled background, no intent"),
-    color(["surface", "opposite"], pal("neutral", 900), pal("neutral", 50), "flips with the mode: Popover inverseColors"),
+    color(["surface", "opposite"], pal("neutral", 800), pal("neutral", 100), "the other mode, one step softer: an opposite area"),
     // Dark in both modes; in dark one step lighter than raised, so it stands out from the page
     color(["surface", "contrast"], pal("neutral", 800), pal("neutral", 700), "tooltip · dark in both modes"),
     color(["surface", "brand"], pal("primary", STEPS[anchorOf("primary")]), undefined, "brand band"),
@@ -282,6 +282,7 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     ({ key, anchor, solidLight, darkStep, textLight, textDark, borderLight, onLight, onDark, onRatioLight, onRatioDark }) => {
       const onRef = (hex: string) => (hex === WHITE ? white : pal("neutral", 950));
       const onSoftRef = (hex: string) => (hex === WHITE ? literalAlpha("white", 0.64) : palAlpha("neutral", 950, 0.64));
+      const onDisabledRef = (hex: string) => (hex === WHITE ? literalAlpha("white", 0.32) : palAlpha("neutral", 950, 0.32));
       const borderNote = (index: number, background: string) =>
         `${index === anchor ? "= solid" : `solid ${STEPS[anchor]} → ${STEPS[index]}`} · ${contrast(hexOf(key, STEPS[index]), background)}:1`;
       return [
@@ -326,6 +327,8 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
         color([`on-${key}`], onRef(onLight), onRef(onDark), `on solid ${onRatioLight}:1 · dark ${onRatioDark}:1`),
         // The on-color one step softer: the hover of an icon button that keeps the fill's text color (Card header)
         color([`on-${key}-soft`], onSoftRef(onLight), onSoftRef(onDark), "on solid, softer: hover"),
+        // A disabled item on the fill (a filled MenuList): the generic text-disabled is a dark tint that muddies the color
+        color([`on-${key}-disabled`], onDisabledRef(onLight), onDisabledRef(onDark), "on solid, disabled"),
       ];
     },
   );

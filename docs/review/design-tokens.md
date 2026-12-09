@@ -131,6 +131,9 @@ danger`). Flag a component that redefines this union, uses `string`, or uses the
   asks for it (see below). Flag a component whose SCSS relies on "no variant class" for its default look, unless "no
   color" is a look of its own: Card has no default variant, its base rules are the plain card and `neutral` is the gray
   header.
+- MenuList's `variant` is the menu's surface, not `VariantV2`: none (the plain menu, default), `primary`, `secondary`,
+  `accent` (the menu filled, `on-{variant}` content) and `opposite` (`data-mtf-surface="opposite"`). Status colors
+  (info, success, warning, danger) make no sense for a whole side menu.
 - SCSS defines a rule for each variant, neutral included, usually from a map of variant to token that sets the property
   directly (ProgressCircle: `.primary .circle { stroke: … }`). See css.md section 4 for when a custom property is justified.
 - The variant is named `accent`, not `alternate`.
