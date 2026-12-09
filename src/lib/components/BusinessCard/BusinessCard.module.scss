@@ -83,7 +83,7 @@
 @each $variant in $variants-v2 {
   .#{$variant} {
     &:where(.clickable):not(.solid, .elevated):hover {
-      background-color: var(--mtf-color-#{$variant}-soft);
+      background-color: var(--mtf-color-#{$variant}-overlay);
     }
   }
 

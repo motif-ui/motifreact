@@ -80,11 +80,11 @@ $sizes: (("xxs", 2, 4), ("xs", 4, 8), ("sm", 6, 12), ("md", 8, 16), ("lg", 10, 2
 
     &.textonly {
       &:hover {
-        background-color: var(--mtf-color-#{$variant}-soft);
+        background-color: var(--mtf-color-#{$variant}-overlay);
       }
 
       &:active {
-        background-color: var(--mtf-color-#{$variant}-soft-hover);
+        background-color: var(--mtf-color-#{$variant}-overlay-hover);
       }
     }
 
@@ -94,11 +94,11 @@ $sizes: (("xxs", 2, 4), ("xs", 4, 8), ("sm", 6, 12), ("md", 8, 16), ("lg", 10, 2
 
       // The soft tones are translucent: layered over the surface fill, so the fill stays opaque
       &:hover {
-        background-image: linear-gradient(var(--mtf-color-#{$variant}-soft), var(--mtf-color-#{$variant}-soft));
+        background-image: linear-gradient(var(--mtf-color-#{$variant}-overlay), var(--mtf-color-#{$variant}-overlay));
       }
 
       &:active {
-        background-image: linear-gradient(var(--mtf-color-#{$variant}-soft-hover), var(--mtf-color-#{$variant}-soft-hover));
+        background-image: linear-gradient(var(--mtf-color-#{$variant}-overlay-hover), var(--mtf-color-#{$variant}-overlay-hover));
       }
     }
   }
