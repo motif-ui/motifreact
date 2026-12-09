@@ -10,7 +10,7 @@ $filled-classes: ();
   $filled-classes: if(sass($variant == "neutral"): $filled-classes; else: list.append($filled-classes, ".#{$variant}", $separator: comma));
 }
 
-$caret-margin: var(--mtf-sizing-12);
+$caret-margin: var(--mtf-sizing-space-12);
 
 // The action dropdown's caret points to the action's center. It is kept in the dropdown, e.g. when the dropdown is
 // shifted into the screen.

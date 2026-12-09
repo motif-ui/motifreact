@@ -2,12 +2,12 @@
 
 import styles from "@/components/Card/Card.module.scss";
 import IconButton from "@/components/IconButton";
-import { type CardDropdownItem, CardHeaderActionProps } from "@/components/Card/types";
-import useAnchoredOverlay from "src/lib/hooks/useAnchoredOverlay";
+import type { CardDropdownItem, CardHeaderActionProps } from "@/components/Card/types";
+import useAnchoredOverlay from "../../../hooks/useAnchoredOverlay";
 import { type MouseEvent, useRef } from "react";
 import { createPortal } from "react-dom";
 import GlobalIconWrapper from "@/components/Motif/GlobalIconWrapper/GlobalIconWrapper";
-import { sanitizeModuleClasses } from "src/utils/cssUtils.ts";
+import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 
 const CardHeaderAction = ({ action: { onClick, icon, items } }: { action: CardHeaderActionProps }) => {
   const anchorRef = useRef<HTMLButtonElement>(null);
