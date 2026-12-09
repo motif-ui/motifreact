@@ -46,6 +46,8 @@ describe("InputDate", () => {
         .mockReturnValue({ top: 100, bottom: 140, left: 50, right: 250, width: 200, height: 40, x: 50, y: 100, toJSON: () => {} });
       await userEvent.click(getInput());
       expect(getPickerContainer()).toHaveStyle({ top: "140px", left: "50px" });
+      // pickerType = date (default), the picker opens on the day grid
+      expect(screen.getByTestId("DatePickerDayContainer")).toBeInTheDocument();
     },
   });
 

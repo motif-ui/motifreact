@@ -284,6 +284,8 @@ describe("DatePicker", () => {
         expect(getByText(getDateLocale(t).months[new Date(2000, 1).getMonth()])).toBeInTheDocument();
         // size: md
         expect(getByTestId("Picker")).toHaveClass("md");
+        // pickerType: date
+        expect(getByTestId("DatePickerDayContainer")).toBeInTheDocument();
       },
     },
   );
@@ -492,14 +494,18 @@ describe("DatePicker", () => {
     expect(getByTestId("DatePickerYearsContainer").querySelector(".selected")).toBeNull();
   });
 
-  it("should call onDateChange and onOkClick with only the year and stay on the Year Picker when pickerType is year", () => {
+  it("should call onDateChange and onOkClick with only the year and stay on the Year Picker when pickerType is year, but not call onDateChange when the selected year is clicked", () => {
     const onDateChange = jest.fn();
     const onOkClick = jest.fn();
     const { getByText, getByTestId } = render(
       <DatePicker pickerType="year" value={2013} onDateChange={onDateChange} onOkClick={onOkClick} />,
     );
 
+    act(() => getByText(2013).click());
+    expect(onDateChange).not.toHaveBeenCalled();
+
     act(() => getByText(2018).click());
+    expect(onDateChange).toHaveBeenCalledTimes(1);
     expect(onDateChange).toHaveBeenCalledWith(2018);
     expect(getByText(2018)).toHaveClass("selected");
     expect(getByTestId("DatePickerYearsContainer").firstElementChild).toHaveTextContent("2005");
@@ -536,5 +542,31 @@ describe("DatePicker", () => {
 
     act(() => getByText("OK").click());
     expect(onOkClick).toHaveBeenCalledWith({ month: 1, year: 2016 });
+  });
+
+  it("should keep the shown month when the parent renders again with an equal inline Date value", () => {
+    const { rerender, getByText } = render(<DatePicker value={new Date(2013, 1, 18)} />);
+
+    act(() => getByText("arrow_forward").click());
+    rerender(<DatePicker value={new Date(2013, 1, 18)} />);
+    expect(getByText(getDateLocale(t).months[2])).toBeInTheDocument();
+
+    rerender(<DatePicker value={new Date(2016, 5, 1)} />);
+    expect(getByText(getDateLocale(t).months[5])).toBeInTheDocument();
+    expect(getByText(2016)).toBeInTheDocument();
+  });
+
+  it("should keep the selection when pickerType is month-year and the parent renders again with an equal value object", () => {
+    const { rerender, getByText } = render(<DatePicker pickerType="month-year" value={{ month: 1, year: 2013 }} />);
+
+    act(() => getByText(getDateLocale(t).monthsShort[5]).click());
+    rerender(<DatePicker pickerType="month-year" value={{ month: 1, year: 2013 }} />);
+    expect(getByText(getDateLocale(t).monthsShort[5])).toHaveClass("selected");
+    expect(getByText(getDateLocale(t).monthsShort[1])).not.toHaveClass("selected");
+  });
+
+  it("should select nothing instead of crashing when pickerType is month-year and the value is not an object", () => {
+    const { getByTestId } = render(<DatePicker pickerType="month-year" value={2013 as unknown as { month: number; year: number }} />);
+    expect(getByTestId("DatePickerMonthsContainer").querySelector(".selected")).toBeNull();
   });
 });

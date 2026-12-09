@@ -46,6 +46,7 @@ export default meta;
 type Story = StoryObj<StoryArgs>;
 
 export const Primary: Story = {
+  render: args => <DatePicker key={args.pickerType} {...args} />,
   parameters: {
     chromatic: { disableSnapshot: true },
   },

@@ -28,7 +28,8 @@ export const DatePickerProvider = <T extends DatePickerType = "date">(props: Pro
     pickerType,
     onOkClick,
   } = props;
-  const value = useMemo(() => DateUtils.getDateTimeless(pickerValueToDate(rawValue, pickerType)), [rawValue, pickerType]);
+  const valueTime = DateUtils.getDateTimeless(pickerValueToDate(rawValue, pickerType))?.getTime();
+  const value = useMemo(() => (valueTime === undefined ? undefined : new Date(valueTime)), [valueTime]);
 
   const [picker, setPicker] = useState<DatePickerPickerType>(
     pickerType === "date" ? "day" : pickerType === "month-year" ? "month" : pickerType,

@@ -34,7 +34,7 @@ const valueToDateMap: {
   date: val => (val instanceof Date ? val : undefined),
   month: val => (typeof val === "number" ? new Date(new Date().getFullYear(), val, 1) : undefined),
   year: val => (typeof val === "number" ? new Date(val, 0, 1) : undefined),
-  "month-year": val => ("year" in val && "month" in val ? new Date(val.year, val.month, 1) : undefined),
+  "month-year": val => (typeof val === "object" && "year" in val && "month" in val ? new Date(val.year, val.month, 1) : undefined),
 };
 
 const dateToValueMap: {
