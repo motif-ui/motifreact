@@ -47,7 +47,7 @@ const Preview = (props: PropsWithRefAndChildren<PreviewProps, HTMLDivElement>) =
           style={{ transform, cursor }}
         />
         <button type="button" className={styles.closeBtn} onClick={onClose}>
-          <MotifIcon name="close" />
+          <MotifIcon name="close" size="sm" />
         </button>
       </div>
       <div ref={toolbarRef} className={styles.toolbar}>

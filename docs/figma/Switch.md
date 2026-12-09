@@ -23,7 +23,8 @@
 ## Decisions (user, 2026-11-19)
 
 - The off track is `color/neutral/solid` (darker than today's light gray, for contrast); the off thumb is
-  `color/surface/default` (dark in dark mode); checked: `color/primary/solid` with a `color/on-primary` thumb.
+  `color/surface/default` (dark in dark mode); checked: `color/primary/solid` with a `color/on-primary` thumb. Disabled: track `color/surface/disabled`, thumb
+  `color/text/disabled-soft`, label `color/text/disabled`.
 - Disabled and readOnly: track `color/surface/disabled`, thumb and label `color/text/disabled`.
 - The switch is keyboard accessible (role switch, Space toggles) with a 2px `color/focus-ring` ring 2px outside the
   track; the input is visually hidden and not drawn in Figma.

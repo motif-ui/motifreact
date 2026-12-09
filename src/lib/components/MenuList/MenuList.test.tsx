@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import MenuList from "./MenuList";
 import Button from "@/components/Button";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
@@ -19,12 +19,10 @@ describe("MenuList", () => {
     },
   ];
 
-  runSnapshotDefaultsAndStandardPropsTest(
-    (props: StandardPropsWithRef<HTMLDivElement>) => render(<MenuList items={items} variant="solid" {...props} />),
-    {
-      assertDefaults: ({ container }) => expect(container.firstElementChild).toHaveClass("solid"),
-    },
-  );
+  runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => render(<MenuList items={items} {...props} />), {
+    // type: solid
+    assertDefaults: ({ container }) => expect(container.firstElementChild).toHaveClass("solid"),
+  });
 
   it("should display logo given in logo prop", () => {
     const logo = "testLogo.png";
@@ -67,22 +65,93 @@ describe("MenuList", () => {
     expect(screen.getByText("SubMenu 2").closest("li")).not.toHaveClass("withDivider");
   });
 
-  it("should display menu item as given variant in variant prop", () => {
-    const { rerender, container } = render(<MenuList items={items} variant="solid" />);
+  it("should display menu item as given type in type prop", () => {
+    const { rerender, container } = render(<MenuList items={items} type="solid" />);
 
     const root = container.firstElementChild as HTMLElement;
     expect(root).toHaveClass("solid");
 
-    rerender(<MenuList items={items} variant="textOnly" />);
+    rerender(<MenuList items={items} type="textOnly" />);
     expect(root).toHaveClass("textOnly");
 
-    rerender(<MenuList items={items} variant="underline" />);
+    rerender(<MenuList items={items} type="underline" />);
     expect(root).toHaveClass("underline");
   });
 
-  it("should be rendered in dark mode when darkMode prop is true", () => {
-    const { container } = render(<MenuList items={items} darkMode />);
-    expect(container.firstElementChild).toHaveClass("dark");
+  it("should take the surface given in the variant prop, opposite flipping the color scheme", () => {
+    const { rerender, container } = render(<MenuList items={items} />);
+    const root = container.firstElementChild as HTMLElement;
+    (["primary", "secondary", "accent"] as const).forEach(variant => {
+      rerender(<MenuList items={items} variant={variant} />);
+      expect(root).toHaveClass(variant);
+      expect(root).not.toHaveAttribute("data-mtf-surface");
+    });
+
+    rerender(<MenuList items={items} variant="opposite" />);
+    expect(root).toHaveAttribute("data-mtf-surface", "opposite");
+  });
+
+  it("should make an item without a link a button reachable with the keyboard, firing its action on Enter and Space", () => {
+    const action = jest.fn();
+    render(<MenuList items={[{ label: "Run", icon: "home", action }]} />);
+    const item = screen.getByRole("button", { name: /Run/ });
+    expect(item).toHaveAttribute("tabIndex", "0");
+
+    fireEvent.keyDown(item, { key: "Enter" });
+    fireEvent.keyDown(item, { key: " " });
+    expect(action).toHaveBeenCalledTimes(1);
+    fireEvent.keyUp(item, { key: " " });
+    expect(action).toHaveBeenCalledTimes(2);
+  });
+
+  it("should expose the state of an item: open submenu, active page and disabled", async () => {
+    render(
+      <MenuList
+        items={[
+          { label: "Home", icon: "home", href: "/", active: true },
+          { label: "Off", icon: "info", href: "/off", disabled: true },
+          ...subMenuItems,
+        ]}
+      />,
+    );
+    expect(screen.getByText("Home").closest("a")).toHaveAttribute("aria-current", "page");
+    const off = screen.getByText("Off").closest("a");
+    expect(off).toHaveAttribute("aria-disabled", "true");
+    expect(off).not.toHaveAttribute("href");
+
+    const subMenu = screen.getByRole("button", { name: /SubMenu/ });
+    expect(subMenu).toHaveAttribute("aria-expanded", "false");
+    await user.click(subMenu);
+    expect(subMenu).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("should close the open submenus when collapsed and open only the active one again when expanded", async () => {
+    const withActive: MainMenuItemProps[] = [
+      { label: "Parent", icon: "home", items: [{ label: "Child", href: "#", active: true }] },
+      { label: "Other", icon: "info", items: [{ label: "Other child", href: "#" }] },
+    ];
+    render(<MenuList items={withActive} enableCollapseButton />);
+    expect(screen.getByText("Child")).toBeInTheDocument();
+    await user.click(screen.getByText("Other"));
+    expect(screen.getByText("Other child")).toBeInTheDocument();
+
+    await user.click(screen.getByTestId("menuListCollapseButton"));
+    expect(screen.queryByText("Child")).not.toBeInTheDocument();
+    expect(screen.queryByText("Other child")).not.toBeInTheDocument();
+
+    await user.click(screen.getByTestId("menuListCollapseButton"));
+    expect(screen.getByText("Child")).toBeInTheDocument();
+    expect(screen.queryByText("Other child")).not.toBeInTheDocument();
+  });
+
+  it("should name the collapse button by what it does", async () => {
+    render(<MenuList items={items} enableCollapseButton />);
+    const button = screen.getByTestId("menuListCollapseButton");
+    expect(button).toHaveAttribute("aria-label", "Collapse menu");
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    await user.click(button);
+    expect(button).toHaveAttribute("aria-label", "Expand menu");
+    expect(button).toHaveAttribute("aria-expanded", "false");
   });
 
   it("should be rendered as collapsed when collapsed prop is true", () => {

@@ -1,72 +1,71 @@
+@use "sass:list";
 @use "@styles" as *;
 
-$variants: (
-  // variant, bgColor, contentTitleColor, contentSubtitleColor, avatarBgColor, avatarTextColor
-  ("neutral", transparent, var(--theme-color-text-base-title), var(--theme-color-text-base-caption), var(--theme-color-surface-base-base7), var(--theme-color-text-base-text-light)),
-  (
-    "secondary",
-    var(--theme-color-surface-base-base3),
-    var(--theme-color-text-base-title),
-    var(--theme-color-text-base-caption),
-    var(--theme-color-surface-primary-default),
-    var(--theme-color-text-base-text-light)
-  ),
-  (
-    "primary",
-    var(--theme-color-surface-primary-default),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-surface-base-bg-light),
-    var(--theme-color-text-primary-default)
-  ),
-  (
-    "info",
-    var(--theme-color-surface-info-default),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-surface-base-bg-light),
-    var(--theme-color-text-info-default)
-  ),
-  (
-    "success",
-    var(--theme-color-surface-success-default),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-surface-base-bg-light),
-    var(--theme-color-text-success-default)
-  ),
-  (
-    "warning",
-    var(--theme-color-surface-warning-default),
-    var(--theme-color-text-base-global-dark),
-    var(--theme-color-text-base-global-dark),
-    var(--theme-color-surface-base-bg-dark),
-    var(--theme-color-text-base-text-light)
-  ),
-  (
-    "danger",
-    var(--theme-color-surface-danger-default),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-text-base-global-light),
-    var(--theme-color-surface-base-bg-light),
-    var(--theme-color-text-danger-default)
-  )
-);
+// The variant classes, and those of the variants that fill the header (all but neutral)
+$variant-classes: ();
+$filled-classes: ();
 
+@each $variant in $variants-v2 {
+  $variant-classes: list.append($variant-classes, ".#{$variant}", $separator: comma);
+  $filled-classes: if(sass($variant == "neutral"): $filled-classes; else: list.append($filled-classes, ".#{$variant}", $separator: comma));
+}
+
+$caret-margin: var(--mtf-sizing-space-12);
+
+// The action dropdown's caret points to the action's center. It is kept in the dropdown, e.g. when the dropdown is
+// shifted into the screen.
+$caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--overlay-anchor-right)) / 2), calc(100% - $caret-margin));
+
+// The caret: a bordered triangle (::before) with the dropdown's fill (::after) on it, like Dropdown's menu
+@mixin caret-tip($pos) {
+  &::after,
+  &::before {
+    border: solid transparent;
+    content: " ";
+    position: absolute;
+    left: $caret-center;
+    pointer-events: none;
+    @if $pos == bottom {
+      top: 0;
+      translate: -50% var(--mtf-sizing-2);
+    } @else {
+      bottom: 0;
+      translate: -50% calc(-1 * var(--mtf-sizing-2));
+    }
+  }
+  &::before {
+    border-#{$pos}-color: var(--mtf-color-border-default);
+    @if $pos == bottom {
+      border-width: 0 var(--mtf-sizing-6) var(--mtf-sizing-10) var(--mtf-sizing-6);
+    } @else {
+      border-width: var(--mtf-sizing-10) var(--mtf-sizing-6) 0 var(--mtf-sizing-6);
+    }
+  }
+  &::after {
+    border-#{$pos}-color: var(--mtf-color-surface-raised);
+    @if $pos == bottom {
+      border-width: var(--mtf-sizing-2) var(--mtf-sizing-4) var(--mtf-sizing-10) var(--mtf-sizing-4);
+    } @else {
+      border-width: var(--mtf-sizing-10) var(--mtf-sizing-4) var(--mtf-sizing-2) var(--mtf-sizing-4);
+    }
+  }
+}
+
+// No variant is a plain card; a variant colors the header and the action button. The content keeps the card's surface.
 .Root {
-  border-radius: var(--theme-sizing-radius-default);
-  background: var(--theme-color-surface-base-bg-light);
   overflow: hidden;
+  border-radius: var(--mtf-sizing-radius-md);
+  color: var(--mtf-color-text-default);
+  background-color: var(--mtf-color-surface-default);
+}
 
-  &.elevated {
-    @include shadow(3);
-  }
+.outlined {
+  border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+}
 
-  &.outlined {
-    border-style: solid;
-    border-width: var(--base-sizing-1x);
-    border-color: var(--theme-color-border-light-default);
-  }
+.elevated {
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-3);
 }
 
 .header {
@@ -76,48 +75,68 @@ $variants: (
     flex-direction: row-reverse;
   }
 
-  .headerContainer {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    padding: var(--base-sizing-16x);
-    gap: var(--base-sizing-16x);
-    min-width: 0;
+  // The text sets the header's height; the image (80 wide, at least 80 tall) only fills it and is cropped to it. Only
+  // the header's own image: an icon given as an image element stays as it is
+  > img {
+    flex-shrink: 0;
+    min-height: var(--mtf-sizing-80);
+    border-radius: 0;
+    contain: size;
   }
+}
 
-  .headerIcon {
-    --mtf-icon-size: var(--base-sizing-40x);
-  }
+.headerContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-16);
+  min-width: 0;
+  padding: var(--mtf-sizing-space-16);
+}
 
-  .headerContent {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    overflow: hidden;
-    white-space: nowrap;
-    gap: var(--base-sizing-4x);
-  }
+.headerIcon {
+  --mtf-icon-size: var(--mtf-sizing-40);
+}
 
-  .headerTitle {
-    color: var(--theme-color-text-base-title);
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    @include font("base", "lg", "700");
-  }
+// On a filled header the action's icon carries the color (variant rules below): it fades like IconButton's own color
+.action > * {
+  @include transition(color);
+}
+
+.headerContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-4);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.headerTitle,
+.headerSubtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerTitle {
+  @include typography("heading-h5");
+}
+
+.headerSubtitle {
+  @include typography("body-md");
+}
+
+// A plain header (no variant) is parted from the content by a line, like the actions
+:where(:not(#{$variant-classes})) > .header:not(:last-child) {
+  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+}
+
+// A plain or neutral header keeps the page text colors; a filled one takes its on-color (variant rules below)
+:where(:not(#{$filled-classes})) > .header {
+  color: var(--mtf-color-text-strong);
 
   .headerSubtitle {
-    color: var(--theme-color-text-base-caption);
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    @include font("body", "md");
-  }
-
-  img {
-    border-radius: 0;
-    min-height: var(--base-sizing-80x);
-    max-height: var(--base-sizing-80x);
+    color: var(--mtf-color-text-soft);
   }
 }
 
@@ -133,43 +152,45 @@ $variants: (
 .contentContainer {
   display: flex;
   flex-direction: column;
-  padding: var(--base-sizing-16x);
-  gap: var(--base-sizing-16x);
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16);
+}
 
-  .contentTitleContainer {
-    display: flex;
-    flex-direction: column;
-    gap: var(--base-sizing-4x);
-  }
+.contentTitleContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-4);
+}
 
-  .contentTitle {
-    color: var(--theme-color-text-base-title);
-    @include font("base", "lg", "700");
-  }
-  .contentSubtitle {
-    color: var(--theme-color-text-base-subtitle-light);
-    @include font("body", "md");
-  }
-  .contentText {
-    margin: 0;
-    @include font("body", "md");
-    color: var(--theme-color-text-base-title);
-  }
-  .contentLink {
-    text-decoration: none;
-    @include font("body", "md");
-    color: var(--theme-color-text-primary-default);
-  }
+.contentTitle {
+  color: var(--mtf-color-text-strong);
+  @include typography("heading-h5");
+}
+
+.contentSubtitle {
+  color: var(--mtf-color-text-soft);
+  @include typography("body-md");
+}
+
+.contentText {
+  margin: 0;
+  @include typography("body-md");
+}
+
+// The column would stretch the link across the card; it sits at the start like the text
+.contentLink {
+  align-self: flex-start;
 }
 
 .actionsContainer {
   display: flex;
   flex-wrap: wrap;
-  padding: var(--base-sizing-16x);
-  gap: var(--base-sizing-16x);
   align-items: center;
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16);
+
   &:not(:first-child) {
-    border-top: solid var(--base-sizing-1x) var(--theme-color-surface-base-base6);
+    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
   }
 }
 
@@ -177,39 +198,109 @@ $variants: (
   &-left {
     justify-content: flex-start;
   }
+
   &-center {
     justify-content: center;
   }
+
   &-right {
     justify-content: flex-end;
   }
+
   &-spaceBetween {
     justify-content: space-between;
   }
-  &-stretch {
-    & > * {
-      flex: 1;
-    }
+
+  &-stretch > * {
+    flex: 1;
   }
 }
 
-@each $variant, $bgColor, $titleColor, $subtitleColor, $avatarBgColor, $avatarTextColor in $variants {
-  .#{$variant} {
-    background-color: $bgColor;
+.neutral .header {
+  background-color: var(--mtf-color-neutral-soft);
+}
 
-    .headerTitle,
-    .headerIcon {
-      color: $titleColor;
-    }
-    .headerSubtitle {
-      color: $subtitleColor;
-    }
-    .avatar {
-      background-color: $avatarBgColor;
-      color: $avatarTextColor;
+@each $variant in $variants-v2 {
+  @if $variant != "neutral" {
+    .#{$variant} {
+      .header {
+        background-color: var(--mtf-color-#{$variant}-solid);
+        color: var(--mtf-color-on-#{$variant});
+      }
+
+      // The action's icon takes the on-color, softer on hover. Set on the icon, not the button: IconButton's own colors
+      // stay on the button and never reach it
+      .action > * {
+        color: var(--mtf-color-on-#{$variant});
+      }
+
+      .action:hover > * {
+        color: var(--mtf-color-on-#{$variant}-soft);
+      }
     }
   }
-  .header .headerIcon.headerIcon-#{$variant} {
-    color: $bgColor;
+  .headerIcon-#{$variant} {
+    color: var(--mtf-color-#{$variant}-solid);
+  }
+}
+
+// =============================================================================
+// Action Dropdown: rendered in document.body, so it is not nested in the card
+// =============================================================================
+.dropdown {
+  z-index: z-layer("anchored");
+  position: absolute;
+  width: max-content;
+  box-sizing: border-box;
+  margin-inline: var(--mtf-sizing-space-8);
+
+  &.bottom {
+    padding-top: var(--mtf-sizing-space-10);
+    @include caret-tip(bottom);
+  }
+
+  &.top {
+    padding-bottom: var(--mtf-sizing-space-10);
+    @include caret-tip(top);
+  }
+}
+
+.dropdownList {
+  position: relative;
+  overflow: hidden;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+  border: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-2);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
+  width: 100%;
+  padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16);
+  border: 0;
+  background-color: transparent;
+  white-space: nowrap;
+  color: var(--mtf-color-text-stronger);
+  cursor: pointer;
+  @include typography("label-lg");
+  @include transition(background-color);
+
+  li:not(:first-child) & {
+    border-top: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+  }
+
+  &:enabled:hover {
+    background-color: var(--mtf-color-neutral-soft);
+  }
+
+  &:disabled {
+    cursor: default;
+    color: var(--mtf-color-text-disabled);
   }
 }

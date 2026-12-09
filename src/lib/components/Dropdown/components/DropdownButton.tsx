@@ -9,19 +9,21 @@ import { DropdownContext } from "@/components/Dropdown/context/DropdownContext";
 type Props = {
   label?: string;
   icon?: IconGlobalType;
+  removeCaret?: boolean;
   ref?: Ref<HTMLButtonElement>;
   className?: string;
   style?: CSSProperties;
 };
 
-const DropdownButton = ({ label, icon, ref, className, style }: Props) => {
+const DropdownButton = (props: Props) => {
+  const { label, icon, removeCaret, ref, className, style } = props;
   const { size, disabled } = useContext(DropdownContext);
 
   return (
     <button className={className} style={style} {...(disabled && { disabled })} type="button" ref={ref} data-testid="dropdown-button">
       {icon && <GlobalIconWrapper icon={icon} className={styles.icon} size={size} />}
       {label && <span>{label}</span>}
-      <MotifIcon name="arrow_drop_down" className={styles.arrowIcon} size={size} />
+      {!removeCaret && <MotifIcon name="arrow_drop_down" className={styles.arrowIcon} size={size} />}
     </button>
   );
 };

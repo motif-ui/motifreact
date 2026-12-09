@@ -16,6 +16,7 @@ Sibling of the ProgressCircle page: same variant rules and Color spec layout.
 - Variants: `variant` (8, default primary), `size` (sm default left-most, xs, md, lg, xl), `indeterminate`.
   Table: column `size`, blocks `indeterminate`, rows `variant` (primary first).
 - `showPercentage` (boolean) + `percentage` (text, default 65%); the text exists only on determinate variants.
+- Members hug their height: a hidden percentage takes no room, so the bar centers where it is placed (UploadInput).
 - `progress` / `maxProgress` have no property: the `fill` layer's width is the progress (65% in the set).
 - `countdown` has no property: the doc's "Not shown in Figma" note describes it.
 

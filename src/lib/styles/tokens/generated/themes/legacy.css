@@ -126,6 +126,7 @@
   --mtf-color-palette-neutral-950-a08: #11192014;
   --mtf-color-palette-neutral-950-a16: #11192029;
   --mtf-color-palette-neutral-950-a32: #11192052;
+  --mtf-color-palette-neutral-950-a64: #111920a3;
   --mtf-color-palette-primary-500-a08: #0083cb14;
   --mtf-color-palette-primary-500-a16: #0083cb29;
   --mtf-color-palette-primary-500-a32: #0083cb52;
@@ -142,6 +143,7 @@
   --mtf-color-palette-warning-200-a16: #ffc80029;
   --mtf-color-palette-warning-200-a32: #ffc80052;
   --mtf-color-palette-warning-200-a64: #ffc800a3;
+  --mtf-color-palette-white-a32: #ffffff52;
   --mtf-color-palette-white-a64: #ffffffa3;
   --mtf-color-palette-white-a80: #ffffffcc;
   --mtf-color-surface-canvas: light-dark(var(--mtf-color-palette-neutral-50), var(--mtf-color-palette-neutral-900));
@@ -151,7 +153,7 @@
   --mtf-color-surface-subtle: light-dark(var(--mtf-color-palette-neutral-950-a04), var(--mtf-color-palette-neutral-50-a04));
   --mtf-color-surface-field: light-dark(var(--mtf-color-palette-white), var(--mtf-color-palette-neutral-950));
   --mtf-color-surface-disabled: light-dark(var(--mtf-color-palette-neutral-950-a08), var(--mtf-color-palette-neutral-50-a08));
-  --mtf-color-surface-opposite: light-dark(var(--mtf-color-palette-neutral-900), var(--mtf-color-palette-neutral-50));
+  --mtf-color-surface-opposite: light-dark(var(--mtf-color-palette-neutral-800), var(--mtf-color-palette-neutral-100));
   --mtf-color-surface-contrast: light-dark(var(--mtf-color-palette-neutral-800), var(--mtf-color-palette-neutral-700));
   --mtf-color-surface-brand: var(--mtf-color-palette-primary-500);
   --mtf-color-text-stronger: light-dark(var(--mtf-color-palette-neutral-950), var(--mtf-color-palette-neutral-50));
@@ -181,6 +183,8 @@
   --mtf-color-primary-border: var(--mtf-color-palette-primary-500);
   --mtf-color-primary-border-soft: light-dark(var(--mtf-color-palette-primary-300), var(--mtf-color-palette-primary-700));
   --mtf-color-on-primary: var(--mtf-color-palette-white);
+  --mtf-color-on-primary-soft: var(--mtf-color-palette-white-a64);
+  --mtf-color-on-primary-disabled: var(--mtf-color-palette-white-a32);
   --mtf-color-secondary-solid: var(--mtf-color-palette-secondary-400);
   --mtf-color-secondary-solid-hover: light-dark(var(--mtf-color-palette-secondary-500), var(--mtf-color-palette-secondary-300));
   --mtf-color-secondary-solid-active: light-dark(var(--mtf-color-palette-secondary-600), var(--mtf-color-palette-secondary-200));
@@ -192,6 +196,8 @@
   --mtf-color-secondary-border: light-dark(var(--mtf-color-palette-secondary-500), var(--mtf-color-palette-secondary-400));
   --mtf-color-secondary-border-soft: light-dark(var(--mtf-color-palette-secondary-300), var(--mtf-color-palette-secondary-700));
   --mtf-color-on-secondary: var(--mtf-color-palette-neutral-950);
+  --mtf-color-on-secondary-soft: var(--mtf-color-palette-neutral-950-a64);
+  --mtf-color-on-secondary-disabled: var(--mtf-color-palette-neutral-950-a32);
   --mtf-color-accent-solid: light-dark(var(--mtf-color-palette-accent-700), var(--mtf-color-palette-accent-500));
   --mtf-color-accent-solid-hover: light-dark(var(--mtf-color-palette-accent-800), var(--mtf-color-palette-accent-400));
   --mtf-color-accent-solid-active: light-dark(var(--mtf-color-palette-accent-900), var(--mtf-color-palette-accent-300));
@@ -203,6 +209,8 @@
   --mtf-color-accent-border: light-dark(var(--mtf-color-palette-accent-700), var(--mtf-color-palette-accent-500));
   --mtf-color-accent-border-soft: light-dark(var(--mtf-color-palette-accent-300), var(--mtf-color-palette-accent-700));
   --mtf-color-on-accent: light-dark(var(--mtf-color-palette-white), var(--mtf-color-palette-neutral-950));
+  --mtf-color-on-accent-soft: light-dark(var(--mtf-color-palette-white-a64), var(--mtf-color-palette-neutral-950-a64));
+  --mtf-color-on-accent-disabled: light-dark(var(--mtf-color-palette-white-a32), var(--mtf-color-palette-neutral-950-a32));
   --mtf-color-neutral-solid: var(--mtf-color-palette-neutral-500);
   --mtf-color-neutral-solid-hover: light-dark(var(--mtf-color-palette-neutral-600), var(--mtf-color-palette-neutral-400));
   --mtf-color-neutral-solid-active: light-dark(var(--mtf-color-palette-neutral-700), var(--mtf-color-palette-neutral-300));
@@ -214,6 +222,8 @@
   --mtf-color-neutral-border: light-dark(var(--mtf-color-palette-neutral-700), var(--mtf-color-palette-neutral-500));
   --mtf-color-neutral-border-soft: light-dark(var(--mtf-color-palette-neutral-300), var(--mtf-color-palette-neutral-700));
   --mtf-color-on-neutral: var(--mtf-color-palette-neutral-950);
+  --mtf-color-on-neutral-soft: var(--mtf-color-palette-neutral-950-a64);
+  --mtf-color-on-neutral-disabled: var(--mtf-color-palette-neutral-950-a32);
   --mtf-color-info-solid: var(--mtf-color-palette-info-500);
   --mtf-color-info-solid-hover: light-dark(var(--mtf-color-palette-info-600), var(--mtf-color-palette-info-400));
   --mtf-color-info-solid-active: light-dark(var(--mtf-color-palette-info-700), var(--mtf-color-palette-info-300));
@@ -225,6 +235,8 @@
   --mtf-color-info-border: var(--mtf-color-palette-info-500);
   --mtf-color-info-border-soft: light-dark(var(--mtf-color-palette-info-300), var(--mtf-color-palette-info-700));
   --mtf-color-on-info: var(--mtf-color-palette-white);
+  --mtf-color-on-info-soft: var(--mtf-color-palette-white-a64);
+  --mtf-color-on-info-disabled: var(--mtf-color-palette-white-a32);
   --mtf-color-success-solid: var(--mtf-color-palette-success-500);
   --mtf-color-success-solid-hover: light-dark(var(--mtf-color-palette-success-600), var(--mtf-color-palette-success-400));
   --mtf-color-success-solid-active: light-dark(var(--mtf-color-palette-success-700), var(--mtf-color-palette-success-300));
@@ -236,6 +248,8 @@
   --mtf-color-success-border: light-dark(var(--mtf-color-palette-success-600), var(--mtf-color-palette-success-500));
   --mtf-color-success-border-soft: light-dark(var(--mtf-color-palette-success-300), var(--mtf-color-palette-success-700));
   --mtf-color-on-success: var(--mtf-color-palette-white);
+  --mtf-color-on-success-soft: var(--mtf-color-palette-white-a64);
+  --mtf-color-on-success-disabled: var(--mtf-color-palette-white-a32);
   --mtf-color-warning-solid: var(--mtf-color-palette-warning-200);
   --mtf-color-warning-solid-hover: light-dark(var(--mtf-color-palette-warning-300), var(--mtf-color-palette-warning-100));
   --mtf-color-warning-solid-active: light-dark(var(--mtf-color-palette-warning-400), var(--mtf-color-palette-warning-50));
@@ -247,6 +261,8 @@
   --mtf-color-warning-border: light-dark(var(--mtf-color-palette-warning-500), var(--mtf-color-palette-warning-200));
   --mtf-color-warning-border-soft: light-dark(var(--mtf-color-palette-warning-300), var(--mtf-color-palette-warning-700));
   --mtf-color-on-warning: var(--mtf-color-palette-neutral-950);
+  --mtf-color-on-warning-soft: var(--mtf-color-palette-neutral-950-a64);
+  --mtf-color-on-warning-disabled: var(--mtf-color-palette-neutral-950-a32);
   --mtf-color-danger-solid: light-dark(var(--mtf-color-palette-danger-600), var(--mtf-color-palette-danger-500));
   --mtf-color-danger-solid-hover: light-dark(var(--mtf-color-palette-danger-700), var(--mtf-color-palette-danger-400));
   --mtf-color-danger-solid-active: light-dark(var(--mtf-color-palette-danger-800), var(--mtf-color-palette-danger-300));
@@ -258,6 +274,8 @@
   --mtf-color-danger-border: light-dark(var(--mtf-color-palette-danger-600), var(--mtf-color-palette-danger-500));
   --mtf-color-danger-border-soft: light-dark(var(--mtf-color-palette-danger-300), var(--mtf-color-palette-danger-700));
   --mtf-color-on-danger: light-dark(var(--mtf-color-palette-white), var(--mtf-color-palette-neutral-950));
+  --mtf-color-on-danger-soft: light-dark(var(--mtf-color-palette-white-a64), var(--mtf-color-palette-neutral-950-a64));
+  --mtf-color-on-danger-disabled: light-dark(var(--mtf-color-palette-white-a32), var(--mtf-color-palette-neutral-950-a32));
   --mtf-color-text-field: var(--mtf-color-text-strong);
   --mtf-color-text-field-placeholder: var(--mtf-color-text-softer);
   --mtf-color-border-field: var(--mtf-color-border-default);
@@ -403,7 +421,9 @@
   --mtf-sizing-418: 26.125rem;
   --mtf-sizing-480: 30rem;
   --mtf-sizing-512: 32rem;
+  --mtf-sizing-600: 37.5rem;
   --mtf-sizing-720: 45rem;
+  --mtf-sizing-760: 47.5rem;
   --mtf-sizing-960: 60rem;
   --mtf-sizing-radius-sm: 0.125rem;
   --mtf-sizing-radius-md: 0.25rem;
@@ -455,3 +475,4 @@
 [data-mtf-mode="system"] { color-scheme: light dark; }
 [data-mtf-surface="opposite"] { color-scheme: dark; }
 [data-mtf-mode="dark"] [data-mtf-surface="opposite"] { color-scheme: light; }
+[data-mtf-surface="opposite"] { --mtf-color-surface-default: light-dark(var(--mtf-color-palette-neutral-100), var(--mtf-color-palette-neutral-800)); --mtf-color-surface-raised: light-dark(var(--mtf-color-palette-neutral-100), var(--mtf-color-palette-neutral-800)); }

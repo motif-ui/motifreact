@@ -55,7 +55,7 @@ const TYPE_ROLES: [string, string, string][] = [
 ];
 const SIZES = [
   0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 38, 40, 44, 48, 52, 56, 64, 72, 80, 96, 120, 128, 160, 176, 190, 216,
-  256, 266, 320, 342, 360, 400, 418, 480, 512, 720, 960,
+  256, 266, 320, 342, 360, 400, 418, 480, 512, 600, 720, 760, 960,
 ];
 // Spacing is named by its px at the default space seed, so Figma values read 1:1 (space-8 = 8px);
 // the value still follows the seed (space-8 = 10px at space 5). Half-unit steps keep today's 2px, 6px and 10px paddings
@@ -168,7 +168,7 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     color(["surface", "subtle"], palAlpha("neutral", 950, 0.04), palAlpha("neutral", 50, 0.04), "zebra, readonly"),
     color(["surface", "field"], white, pal("neutral", 950), "input background; lighter than the page in light, darker in dark"),
     color(["surface", "disabled"], palAlpha("neutral", 950, 0.08), palAlpha("neutral", 50, 0.08), "disabled background, no intent"),
-    color(["surface", "opposite"], pal("neutral", 900), pal("neutral", 50), "flips with the mode: Popover inverseColors"),
+    color(["surface", "opposite"], pal("neutral", 800), pal("neutral", 100), "the other mode, one step softer: an opposite area"),
     // Dark in both modes; in dark one step lighter than raised, so it stands out from the page
     color(["surface", "contrast"], pal("neutral", 800), pal("neutral", 700), "tooltip · dark in both modes"),
     color(["surface", "brand"], pal("primary", STEPS[anchorOf("primary")]), undefined, "brand band"),
@@ -281,6 +281,8 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
   const intents = scales.flatMap(
     ({ key, anchor, solidLight, darkStep, textLight, textDark, borderLight, onLight, onDark, onRatioLight, onRatioDark }) => {
       const onRef = (hex: string) => (hex === WHITE ? white : pal("neutral", 950));
+      const onSoftRef = (hex: string) => (hex === WHITE ? literalAlpha("white", 0.64) : palAlpha("neutral", 950, 0.64));
+      const onDisabledRef = (hex: string) => (hex === WHITE ? literalAlpha("white", 0.32) : palAlpha("neutral", 950, 0.32));
       const borderNote = (index: number, background: string) =>
         `${index === anchor ? "= solid" : `solid ${STEPS[anchor]} → ${STEPS[index]}`} · ${contrast(hexOf(key, STEPS[index]), background)}:1`;
       return [
@@ -323,6 +325,10 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
           "decorative: alert edge, soft badge",
         ),
         color([`on-${key}`], onRef(onLight), onRef(onDark), `on solid ${onRatioLight}:1 · dark ${onRatioDark}:1`),
+        // The on-color one step softer: the hover of an icon button that keeps the fill's text color (Card header)
+        color([`on-${key}-soft`], onSoftRef(onLight), onSoftRef(onDark), "on solid, softer: hover"),
+        // A disabled item on the fill (a filled MenuList): the generic text-disabled is a dark tint that muddies the color
+        color([`on-${key}-disabled`], onDisabledRef(onLight), onDisabledRef(onDark), "on solid, disabled"),
       ];
     },
   );
