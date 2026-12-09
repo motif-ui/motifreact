@@ -15,7 +15,8 @@
 
 - `MenuList`: variants `variant` (undefined default, primary, secondary, accent, opposite) × `type` (solid default,
   underline, textOnly) × `collapsed`. Table: columns `variant`, blocks `collapsed=false` / `collapsed=true`, rows
-  `type`. Booleans `collapseButton`, `footer`; text `footerText`. `size` is the instance width (sizing/256 · 320 · 512);
+  `type`. Booleans `collapseButton`, `footer`; text `footerText`. The collapsed variants have no footer layer (code does not
+  render it). `size` is the instance width (sizing/256 · 320 · 512);
   logo, items and the controlled collapse are instance overrides.
 - `_MenuList/Item`: `level` (main, sub) × `state` (default, hover, active, disabled) × `type` × `surface` (plain,
   primary, secondary, accent). Booleans `showLabel` (off when collapsed), `chip`, `arrow`, `divider`, `nested` (sub:
