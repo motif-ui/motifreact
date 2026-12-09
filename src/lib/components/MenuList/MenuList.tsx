@@ -12,13 +12,13 @@ const MenuList = (p: PropsWithRef<MenuListProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("MenuList", p);
   const {
     items,
-    darkMode,
     logo,
     footer,
     enableCollapseButton,
     defaultCollapsed,
     onCollapsedChange,
-    variant = "solid",
+    type = "solid",
+    variant,
     size,
     style,
     className,
@@ -32,14 +32,14 @@ const MenuList = (p: PropsWithRef<MenuListProps, HTMLDivElement>) => {
 
   const contextValue = useMemo(
     () => ({
-      darkMode,
       collapsed,
       toggle,
+      type,
       variant,
       openSubmenus,
       setOpenSubmenus,
     }),
-    [collapsed, darkMode, openSubmenus, toggle, variant],
+    [collapsed, openSubmenus, toggle, type, variant],
   );
 
   useEffect(() => {
