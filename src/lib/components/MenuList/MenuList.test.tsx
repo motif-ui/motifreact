@@ -79,7 +79,7 @@ describe("MenuList", () => {
   });
 
   it("should take the surface given in the variant prop, opposite flipping the color scheme", () => {
-    const { rerender, container } = render(<MenuList items={items} variant="primary" />);
+    const { rerender, container } = render(<MenuList items={items} />);
     const root = container.firstElementChild as HTMLElement;
     (["primary", "secondary", "accent"] as const).forEach(variant => {
       rerender(<MenuList items={items} variant={variant} />);
@@ -125,16 +125,23 @@ describe("MenuList", () => {
     expect(subMenu).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("should close the open submenus when collapsed and open the active one again when expanded", async () => {
-    const withActive: MainMenuItemProps[] = [{ label: "Parent", icon: "home", items: [{ label: "Child", href: "#", active: true }] }];
+  it("should close the open submenus when collapsed and open only the active one again when expanded", async () => {
+    const withActive: MainMenuItemProps[] = [
+      { label: "Parent", icon: "home", items: [{ label: "Child", href: "#", active: true }] },
+      { label: "Other", icon: "info", items: [{ label: "Other child", href: "#" }] },
+    ];
     render(<MenuList items={withActive} enableCollapseButton />);
     expect(screen.getByText("Child")).toBeInTheDocument();
+    await user.click(screen.getByText("Other"));
+    expect(screen.getByText("Other child")).toBeInTheDocument();
 
     await user.click(screen.getByTestId("menuListCollapseButton"));
     expect(screen.queryByText("Child")).not.toBeInTheDocument();
+    expect(screen.queryByText("Other child")).not.toBeInTheDocument();
 
     await user.click(screen.getByTestId("menuListCollapseButton"));
     expect(screen.getByText("Child")).toBeInTheDocument();
+    expect(screen.queryByText("Other child")).not.toBeInTheDocument();
   });
 
   it("should name the collapse button by what it does", async () => {

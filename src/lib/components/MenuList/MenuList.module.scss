@@ -1,14 +1,22 @@
+@use "sass:list";
 @use "@styles" as *;
 
 // size, width
 $sizes: (("sm", 256), ("md", 320), ("lg", 512));
 
-// The variants that fill the menu. No variant is the plain menu; opposite is the plain menu in the other mode, one step
-// softer (data-mtf-surface="opposite" on the root, see the token CSS), so it needs no rules of its own.
-$filled: "primary", "secondary", "accent";
+// The variants that fill the menu: primary, secondary and accent. No variant is the plain menu; opposite is the plain
+// menu in the other mode, one step softer (data-mtf-surface="opposite" on the root, see the token CSS), so it needs no
+// rules of its own.
+@mixin filled {
+  @each $variant in $variants-v2 {
+    @if list.index(("primary", "secondary", "accent"), $variant) {
+      @content ($variant);
+    }
+  }
+}
 
-// The menu's surface sets the colors its items, lines and texts take: custom properties, so every nested item and
-// submenu inherits them (css.md section 4). Plain values here, the filled variants' below.
+// The menu's surface sets the colors its items and lines take: custom properties, so every nested item and submenu
+// inherits them (css.md section 4). Plain values here, the filled variants' below.
 .Root {
   --mtf-menu-list-item: var(--mtf-color-text-default);
   --mtf-menu-list-item-active: var(--mtf-color-primary-text);
@@ -19,10 +27,6 @@ $filled: "primary", "secondary", "accent";
   --mtf-menu-list-line-active: var(--mtf-color-primary-solid);
   --mtf-menu-list-divider: var(--mtf-color-border-strong);
   --mtf-menu-list-disabled: var(--mtf-color-text-disabled);
-  --mtf-menu-list-muted: var(--mtf-color-text-softer);
-  --mtf-menu-list-surface: var(--mtf-color-surface-raised);
-  --mtf-menu-list-text: var(--mtf-color-text-default);
-  --mtf-menu-list-background: var(--mtf-color-surface-default);
 
   display: flex;
   flex-direction: column;
@@ -30,8 +34,8 @@ $filled: "primary", "secondary", "accent";
   box-sizing: border-box;
   height: 100%;
   padding: var(--mtf-sizing-space-16);
-  color: var(--mtf-menu-list-text);
-  background-color: var(--mtf-menu-list-background);
+  color: var(--mtf-color-text-default);
+  background-color: var(--mtf-color-surface-default);
 
   &:not(.collapsed) .mainMenu {
     overflow-y: auto;
@@ -46,7 +50,7 @@ $filled: "primary", "secondary", "accent";
   }
 }
 
-@each $variant in $filled {
+@include filled using ($variant) {
   .#{$variant} {
     --mtf-menu-list-item: var(--mtf-color-on-#{$variant}-soft);
     --mtf-menu-list-item-active: var(--mtf-color-on-#{$variant});
@@ -59,10 +63,9 @@ $filled: "primary", "secondary", "accent";
     --mtf-menu-list-line-active: var(--mtf-color-on-#{$variant});
     --mtf-menu-list-divider: var(--mtf-color-on-#{$variant}-soft);
     --mtf-menu-list-disabled: var(--mtf-color-on-#{$variant}-disabled);
-    --mtf-menu-list-muted: var(--mtf-color-on-#{$variant}-soft);
-    --mtf-menu-list-surface: var(--mtf-color-#{$variant}-solid);
-    --mtf-menu-list-text: var(--mtf-color-on-#{$variant});
-    --mtf-menu-list-background: var(--mtf-color-#{$variant}-solid);
+
+    color: var(--mtf-color-on-#{$variant});
+    background-color: var(--mtf-color-#{$variant}-solid);
   }
 }
 
@@ -103,8 +106,14 @@ $filled: "primary", "secondary", "accent";
 
 .footerText {
   white-space: nowrap;
-  color: var(--mtf-menu-list-muted);
+  color: var(--mtf-color-text-softer);
   @include typography("body-xs");
+
+  @include filled using ($variant) {
+    .#{$variant} & {
+      color: var(--mtf-color-on-#{$variant}-soft);
+    }
+  }
 }
 
 .collapsed {
@@ -131,14 +140,14 @@ $filled: "primary", "secondary", "accent";
     outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
     outline-offset: var(--mtf-sizing-2);
   }
-}
 
-@each $variant in $filled {
-  .#{$variant} .collapseButton {
-    color: var(--mtf-color-on-#{$variant});
+  @include filled using ($variant) {
+    .#{$variant} & {
+      color: var(--mtf-color-on-#{$variant});
 
-    &:hover {
-      color: var(--mtf-color-on-#{$variant}-soft);
+      &:hover {
+        color: var(--mtf-color-on-#{$variant}-soft);
+      }
     }
   }
 }
@@ -153,27 +162,35 @@ $filled: "primary", "secondary", "accent";
   list-style: none;
 }
 
-.collapsed .firstLevel {
-  position: absolute;
-  top: 0;
-  left: calc(100% + var(--mtf-sizing-space-16));
-  z-index: 1;
-  min-width: var(--mtf-sizing-128);
-  padding: var(--mtf-sizing-space-8);
-  white-space: nowrap;
-  border-left: var(--mtf-sizing-2) solid var(--mtf-menu-list-line-active);
-  border-radius: 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0;
-  background-color: var(--mtf-menu-list-surface);
-  box-shadow: var(--mtf-elevation-2);
-
-  &::before {
-    content: " ";
+.firstLevel {
+  .collapsed & {
     position: absolute;
-    top: var(--mtf-sizing-space-16);
-    left: calc(-1 * var(--mtf-sizing-space-12));
-    border-top: var(--mtf-sizing-6) solid transparent;
-    border-right: var(--mtf-sizing-10) solid var(--mtf-menu-list-line-active);
-    border-bottom: var(--mtf-sizing-6) solid transparent;
+    top: 0;
+    left: calc(100% + var(--mtf-sizing-space-16));
+    z-index: 1;
+    min-width: var(--mtf-sizing-128);
+    padding: var(--mtf-sizing-space-8);
+    white-space: nowrap;
+    border-left: var(--mtf-sizing-2) solid var(--mtf-menu-list-line-active);
+    border-radius: 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0;
+    background-color: var(--mtf-color-surface-raised);
+    box-shadow: var(--mtf-elevation-2);
+
+    &::before {
+      content: " ";
+      position: absolute;
+      top: var(--mtf-sizing-space-16);
+      left: calc(-1 * var(--mtf-sizing-space-12));
+      border-top: var(--mtf-sizing-6) solid transparent;
+      border-right: var(--mtf-sizing-10) solid var(--mtf-menu-list-line-active);
+      border-bottom: var(--mtf-sizing-6) solid transparent;
+    }
+  }
+
+  @include filled using ($variant) {
+    .#{$variant}.collapsed & {
+      background-color: var(--mtf-color-#{$variant}-solid);
+    }
   }
 }
 
@@ -244,19 +261,18 @@ $filled: "primary", "secondary", "accent";
 }
 
 // A sub item's text lines up with its parent's label (padding, icon, gap); a nested one goes one step further
+$label-start: calc(var(--mtf-sizing-space-12) + var(--mtf-sizing-icon-md) + var(--mtf-sizing-space-8));
+
 .subMenuItem {
   @include typography("body-md");
 
-  &.expanded {
-    padding-left: calc(var(--mtf-sizing-space-12) + var(--mtf-sizing-icon-md) + var(--mtf-sizing-space-8));
+  &.expanded,
+  &.nestedSubMenuItem.collapsed {
+    padding-left: $label-start;
   }
 
   &.nestedSubMenuItem.expanded {
-    padding-left: calc(var(--mtf-sizing-space-12) + var(--mtf-sizing-icon-md) + var(--mtf-sizing-space-8) + var(--mtf-sizing-space-16));
-  }
-
-  &.nestedSubMenuItem.collapsed {
-    padding-left: calc(var(--mtf-sizing-space-12) + var(--mtf-sizing-icon-md) + var(--mtf-sizing-space-8));
+    padding-left: calc(#{$label-start} + var(--mtf-sizing-space-16));
   }
 }
 
@@ -282,8 +298,9 @@ $filled: "primary", "secondary", "accent";
   border-bottom: var(--mtf-sizing-1) solid var(--mtf-menu-list-line);
 }
 
-// Before the hover and active rules, with the same specificity, so they still win on a divider item
-.underline .withDivider > .menuItem {
+// Before the hover and active rules, with the same specificity, so they still win on a divider item; the last item keeps
+// its own line, as the other types draw no divider under it
+.underline .withDivider:where(:not(:last-child)) > .menuItem {
   border-bottom-color: var(--mtf-menu-list-divider);
 }
 
