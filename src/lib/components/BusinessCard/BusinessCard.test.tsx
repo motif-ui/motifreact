@@ -1,7 +1,7 @@
 import BusinessCard from "@/components/BusinessCard/BusinessCard";
 import { fireEvent, render } from "@testing-library/react";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef } from "../../../lib/types";
+import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
 describe("BusinessCard", () => {
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => render(<BusinessCard {...props} />), {
     assertDefaults: ({ container }) => {
@@ -146,7 +146,7 @@ describe("BusinessCard", () => {
   });
 
   it("should render in the variant given in the variant  prop", () => {
-    const variants = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"] as const;
+    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       const { container } = render(<BusinessCard variant={variant} />);
       expect(container.firstElementChild).toHaveClass(variant);

@@ -16,15 +16,15 @@ $filled-classes: ();
   border-radius: var(--mtf-sizing-radius-md);
   color: var(--mtf-color-text-default);
   background-color: var(--mtf-color-surface-default);
+}
 
-  &.outlined {
-    border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
-  }
+.outlined {
+  border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+}
 
-  &.elevated {
-    background-color: var(--mtf-color-surface-raised);
-    box-shadow: var(--mtf-elevation-3);
-  }
+.elevated {
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-3);
 }
 
 .header {
@@ -198,9 +198,6 @@ $filled-classes: ();
       }
     }
   }
-}
-
-@each $variant in $variants-v2 {
   .headerIcon-#{$variant} {
     color: var(--mtf-color-#{$variant}-solid);
   }
