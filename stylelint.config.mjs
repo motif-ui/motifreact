@@ -72,6 +72,7 @@ export default {
         "src/lib/components/InputTime/**/*.scss",
         "src/lib/components/Link/**/*.scss",
         "src/lib/components/ListView/**/*.scss",
+        "src/lib/components/MenuList/**/*.scss",
         "src/lib/components/Modal/**/*.scss",
         "src/lib/components/Motif/InputText/**/*.scss",
         "src/lib/components/Motif/Pickers/**/*.scss",

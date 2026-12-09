@@ -111,6 +111,12 @@ describe("Dropdown", () => {
     await waitFor(() => expect(screen.queryByText("Item 1")).not.toBeInTheDocument());
   });
 
+  it("should not render the caret tip when removeCaret is true", () => {
+    const mockAction = jest.fn();
+    const { queryByText } = render(<Dropdown label="Dropdown Menu" items={[{ label: "Item 1", action: mockAction }]} removeCaret />);
+    expect(queryByText("arrow_drop_down")).not.toBeInTheDocument();
+  });
+
   it("should be rendered as disabled when dropdown menu disabled prop is given", async () => {
     render(<Dropdown label="Dropdown Menu" items={[{ label: "Item 1" }]} disabled />);
     expect(screen.getByTestId("dropdown-button")).toBeDisabled();

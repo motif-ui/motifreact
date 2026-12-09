@@ -1,15 +1,16 @@
 import styles from "../MenuList.module.scss";
 import { MainMenuProps, SubMenuItemProps } from "@/components/MenuList/types";
-import { useContext, useEffect } from "react";
+import { useContext, useLayoutEffect } from "react";
 import { MenuListContext } from "@/components/MenuList/MenuListContext";
 import MenuItem from "@/components/MenuList/components/MenuItem";
 import { PropsWithRef } from "../../../types";
 import { subMenuRenderer } from "@/components/MenuList/components/SubMenu";
 import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
+import { MotifIcon } from "@/components/Motif/Icon";
 
 const MainMenu = (props: PropsWithRef<MainMenuProps, HTMLDivElement>) => {
   const { items, logo, footer, enableCollapseButton, ref, className, style, size } = props;
-  const { collapsed, setOpenSubmenus, darkMode, variant, toggle } = useContext(MenuListContext);
+  const { collapsed, setOpenSubmenus, type, variant, toggle } = useContext(MenuListContext);
 
   const searchActiveSubmenuTree = (items: SubMenuItemProps[], parentMenuId: string): string[] =>
     items.flatMap((item, index) => {
@@ -18,26 +19,32 @@ const MainMenu = (props: PropsWithRef<MainMenuProps, HTMLDivElement>) => {
       return item.active || childIds.length ? [id, ...childIds] : childIds;
     });
 
-  useEffect(() => {
-    const openSubMenus = searchActiveSubmenuTree(items, "0");
-    setOpenSubmenus(openSubMenus);
+  // Expanded, the active item's submenus are open; collapsed, none is: they would show beside the menu on their own.
+  // A layout effect, so they close before the collapsed menu is painted (no frame with them open)
+  useLayoutEffect(() => {
+    setOpenSubmenus(collapsed ? [] : searchActiveSubmenuTree(items, "0"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [collapsed]);
 
   const maybeLogoContainer = (!collapsed && logo) || enableCollapseButton;
 
-  const classNames = sanitizeModuleRootClasses(styles, className, [darkMode && "dark", collapsed && "collapsed", size, variant]);
+  const classNames = sanitizeModuleRootClasses(styles, className, [variant, collapsed && "collapsed", size, type]);
 
   return (
-    <div className={classNames} ref={ref} style={style}>
+    <div className={classNames} ref={ref} style={style} data-mtf-surface={variant === "opposite" ? "opposite" : undefined}>
       {maybeLogoContainer && (
         <div className={styles.logoContainer}>
           {logo && !collapsed && <img src={logo} alt="logo" className={styles.logo} />}
           {enableCollapseButton && (
-            <button className={styles.collapseButton} onClick={() => toggle()} data-testid="menuListCollapseButton">
-              <svg width="22" height="22" viewBox="1 1 22 22" fill="none">
-                <path d="M3 21V19H21V21H3ZM3 13V11H21V13H3ZM3 5V3H21V5H3Z" fill="black" />
-              </svg>
+            <button
+              type="button"
+              className={styles.collapseButton}
+              onClick={() => toggle()}
+              aria-label={collapsed ? "Expand menu" : "Collapse menu"}
+              aria-expanded={!collapsed}
+              data-testid="menuListCollapseButton"
+            >
+              <MotifIcon name="density_medium" size="xl" />
             </button>
           )}
         </div>
