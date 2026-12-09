@@ -8,7 +8,6 @@ import { simulateChooseFiles } from "@/components/Upload/testHelper";
 import { MESSAGE } from "@/components/Upload/constants";
 import { runSnapshotDefaultsAndStandardPropsTest, t } from "../../../../utils/testUtils";
 import { StandardPropsWithRef } from "../../../types";
-import { formatBytes, shortenText } from "../../../../utils/utils";
 
 const createFile = (name: string, type: string, size = 1024) => {
   const file = new File(["x"], name, { type });
@@ -19,7 +18,6 @@ const createFile = (name: string, type: string, size = 1024) => {
 const PDF = createFile("report.pdf", "application/pdf");
 const PNG = createFile("photo.png", "image/png");
 const GIF = createFile("animation.gif", "image/gif");
-const BIG_PNG = createFile("big.png", "image/png", 2_000_000);
 
 class MockDataTransfer {
   files: File[] = [];
@@ -43,13 +41,13 @@ describe("InputFile", () => {
     assertDefaults: ({ container }) => {
       // size: md
       expect(container.firstElementChild).toHaveClass("md");
-      // maxFile: 1
+      // multiple: false
       expect(container.querySelector("input")?.multiple).toBe(false);
     },
   });
 
   it("should pass name, accept and multiple to the native file input", () => {
-    const { getInput } = renderExt(<InputFile name="files" accept={["application/pdf", "image/png"]} maxFile={2} />);
+    const { getInput } = renderExt(<InputFile name="files" accept={["application/pdf", "image/png"]} multiple />);
     expect(getInput()).toHaveAttribute("name", "files");
     expect(getInput()).toHaveAttribute("accept", "application/pdf,image/png");
     expect(getInput().multiple).toBe(true);
@@ -64,9 +62,18 @@ describe("InputFile", () => {
     });
   });
 
-  it("should call onChange with the selected files and replace them on a new selection", async () => {
+  it("should call onChange with the single selected file when multiple is not set", async () => {
     const onChange = jest.fn();
-    const { getInput, getRoot } = renderExt(<InputFile maxFile={3} onChange={onChange} />);
+    const { getInput, getRoot } = renderExt(<InputFile onChange={onChange} />);
+
+    await simulateChooseFiles(getInput(), [PDF]);
+    expect(onChange).toHaveBeenLastCalledWith(PDF);
+    expect(getRoot()).toHaveTextContent(PDF.name);
+  });
+
+  it("should call onChange with the selected files when multiple and replace them on a new selection", async () => {
+    const onChange = jest.fn();
+    const { getInput, getRoot } = renderExt(<InputFile multiple onChange={onChange} />);
 
     await simulateChooseFiles(getInput(), [PDF]);
     expect(onChange).toHaveBeenLastCalledWith([PDF]);
@@ -77,52 +84,35 @@ describe("InputFile", () => {
     expect(getRoot()).toHaveTextContent(t("upload.filesSelected", { count: 2 }));
   });
 
-  it("should leave a file over maxSize out of onChange and report it to onError", async () => {
+  it("should call onChange with undefined for a single file of a wrong mime type and report it to onError", async () => {
     const onChange = jest.fn();
     const onError = jest.fn();
-    const maxSize = 1_000_000;
-    const { getInput, getRoot } = renderExt(<InputFile maxSize={maxSize} onChange={onChange} onError={onError} />);
+    const { getInput, getRoot } = renderExt(<InputFile accept={["application/pdf"]} onChange={onChange} onError={onError} />);
 
-    await simulateChooseFiles(getInput(), [BIG_PNG]);
+    await simulateChooseFiles(getInput(), [GIF]);
 
-    expect(onChange).toHaveBeenLastCalledWith([]);
-    expect(onError).toHaveBeenLastCalledWith([
-      t(MESSAGE.MAX_SIZE_ERROR, {
-        maxSize: formatBytes(maxSize),
-        fileName: shortenText(BIG_PNG.name, 30),
-        fileSize: formatBytes(BIG_PNG.size),
-      }),
-    ]);
+    expect(onChange).toHaveBeenLastCalledWith(undefined);
+    expect(onError).toHaveBeenLastCalledWith([t(MESSAGE.MIME_TYPE, { acceptType: "application/pdf", fileType: GIF.type })]);
     expect(getRoot()).toHaveClass("error");
   });
 
-  it("should check the mime type and the max file count", async () => {
+  it("should leave the files of a wrong mime type out of onChange when multiple", async () => {
     const onChange = jest.fn();
     const onError = jest.fn();
-    const { getInput } = renderExt(<InputFile accept={["application/pdf", "image/png"]} onChange={onChange} onError={onError} />);
+    const { getInput } = renderExt(<InputFile accept={["application/pdf", "image/png"]} multiple onChange={onChange} onError={onError} />);
 
     await simulateChooseFiles(getInput(), [GIF, PDF, PNG]);
 
-    expect(onChange).toHaveBeenLastCalledWith([PDF]);
-    expect(onError).toHaveBeenLastCalledWith([
-      t(MESSAGE.MIME_TYPE, { acceptType: "application/pdf,image/png", fileType: GIF.type }),
-      t(MESSAGE.MAX_FILE, { maxFile: 1, count: 1 }),
-    ]);
+    expect(onChange).toHaveBeenLastCalledWith([PDF, PNG]);
+    expect(onError).toHaveBeenLastCalledWith([t(MESSAGE.MIME_TYPE, { acceptType: "application/pdf,image/png", fileType: GIF.type })]);
   });
 
-  it("should use customValidation and the messages prop", async () => {
+  it("should use the mimeTypeMessage of the messages prop", async () => {
     const onError = jest.fn();
-    const customMessage = "Only reports";
-    const { getInput, rerender } = renderExt(
-      <InputFile customValidation={file => ({ isValid: file.name.startsWith("report"), errorMessage: customMessage })} onError={onError} />,
-    );
+    const { getInput } = renderExt(<InputFile accept={["application/pdf"]} messages={{ mimeTypeMessage: "Only PDF" }} onError={onError} />);
 
     await simulateChooseFiles(getInput(), [PNG]);
-    expect(onError).toHaveBeenLastCalledWith([customMessage]);
-
-    rerender(<InputFile maxSize={10} messages={{ maxSizeMessage: "Too big" }} onError={onError} />);
-    await simulateChooseFiles(getInput(), [PDF]);
-    expect(onError).toHaveBeenLastCalledWith(["Too big"]);
+    expect(onError).toHaveBeenLastCalledWith(["Only PDF"]);
   });
 
   it("should clear the selection with the delete button", async () => {
@@ -133,23 +123,28 @@ describe("InputFile", () => {
     await simulateChooseFiles(getInput(), [PDF]);
     await userEvent.click(getDeleteButton()!);
 
-    expect(onChange).toHaveBeenLastCalledWith([]);
+    expect(onChange).toHaveBeenLastCalledWith(undefined);
     expect(getRoot()).toHaveTextContent(t("upload.selectFile"));
   });
 
-  it("should not take files when disabled or readOnly", async () => {
+  it("should not take files when disabled", async () => {
     const onChange = jest.fn();
-    const { getInput, getRoot, getBrowseButton, rerender } = renderExt(<InputFile disabled onChange={onChange} />);
+    const { getInput, getRoot, getBrowseButton } = renderExt(<InputFile disabled onChange={onChange} />);
 
     expect(getRoot()).toHaveClass("disabled");
     expect(getInput()).toBeDisabled();
     expect(getBrowseButton()).toBeDisabled();
-
-    rerender(<InputFile readOnly onChange={onChange} />);
-    expect(getRoot()).toHaveClass("readOnly");
-    expect(getBrowseButton()).toBeDisabled();
     await simulateChooseFiles(getInput(), [PDF]);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("should show the placeholder prop while no file is selected", async () => {
+    const { getInput, getRoot } = renderExt(<InputFile placeholder="Choose a report" />);
+
+    expect(getRoot()).toHaveTextContent("Choose a report");
+    await simulateChooseFiles(getInput(), [PDF]);
+    expect(getRoot()).not.toHaveTextContent("Choose a report");
+    expect(getRoot()).toHaveTextContent(PDF.name);
   });
 
   it("should render the error and success props", () => {
@@ -164,7 +159,7 @@ describe("InputFile", () => {
     render(
       <Form onSubmit={onSubmit}>
         <Form.Field name="attachment" validations={[Validations.Required]}>
-          <InputFile name="attachment" maxSize={1_000_000} />
+          <InputFile name="attachment" accept={["application/pdf"]} />
         </Form.Field>
       </Form>,
     );
@@ -174,13 +169,13 @@ describe("InputFile", () => {
     await submit();
     expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ isValid: false }), expect.anything());
 
-    await simulateChooseFiles(input, [BIG_PNG]);
+    await simulateChooseFiles(input, [GIF]);
     await submit();
     expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ isValid: false }), expect.anything());
 
     await simulateChooseFiles(input, [PDF]);
     await submit();
-    await waitFor(() => expect(onSubmit).toHaveBeenLastCalledWith({ isValid: true, values: { attachment: [PDF] } }, expect.anything()));
+    await waitFor(() => expect(onSubmit).toHaveBeenLastCalledWith({ isValid: true, values: { attachment: PDF } }, expect.anything()));
   });
 
   it("should block form submit without Required while a mixed selection has an invalid file, until it is picked again", async () => {
@@ -188,14 +183,14 @@ describe("InputFile", () => {
     render(
       <Form onSubmit={onSubmit}>
         <Form.Field name="attachment">
-          <InputFile name="attachment" maxFile={3} maxSize={1_000_000} />
+          <InputFile name="attachment" multiple accept={["application/pdf", "image/png"]} />
         </Form.Field>
       </Form>,
     );
     const input = screen.getByTestId("inputFile").querySelector("input") as HTMLInputElement;
     const submit = () => userEvent.click(screen.getByText(t("g.submit")));
 
-    await simulateChooseFiles(input, [PDF, BIG_PNG, PNG]);
+    await simulateChooseFiles(input, [PDF, GIF, PNG]);
     await submit();
     expect(onSubmit).toHaveBeenLastCalledWith(expect.objectContaining({ isValid: false }), expect.anything());
 
@@ -208,16 +203,16 @@ describe("InputFile", () => {
 
   it("should leave nothing in the native input when only invalid files are picked (DataTransfer)", async () => {
     mockDataTransfer();
-    const { getInput } = renderExt(<InputFile maxSize={1_000_000} />);
+    const { getInput } = renderExt(<InputFile accept={["application/pdf"]} />);
 
-    await simulateChooseFiles(getInput(), [BIG_PNG]);
+    await simulateChooseFiles(getInput(), [GIF]);
 
     expect(Array.from(getInput().files!)).toEqual([]);
   });
 
   it("should leave only the valid files of a mixed selection in the native input (DataTransfer)", async () => {
     mockDataTransfer();
-    const { getInput } = renderExt(<InputFile accept={["application/pdf", "image/png"]} maxFile={2} />);
+    const { getInput } = renderExt(<InputFile accept={["application/pdf", "image/png"]} multiple />);
 
     await simulateChooseFiles(getInput(), [PDF]);
     await simulateChooseFiles(getInput(), [GIF, PDF]);
@@ -227,16 +222,16 @@ describe("InputFile", () => {
 
   it("should empty the native input when the selection is deleted (DataTransfer)", async () => {
     mockDataTransfer();
-    const { getInput, getDeleteButton } = renderExt(<InputFile maxSize={1_000_000} />);
+    const { getInput, getDeleteButton } = renderExt(<InputFile accept={["application/pdf"]} />);
 
-    await simulateChooseFiles(getInput(), [BIG_PNG]);
+    await simulateChooseFiles(getInput(), [GIF]);
     await userEvent.click(getDeleteButton()!);
 
     expect(Array.from(getInput().files!)).toEqual([]);
   });
 
   it("should clear the native input without DataTransfer when the selection has an invalid file", async () => {
-    const { getInput } = renderExt(<InputFile accept={["application/pdf"]} maxFile={2} />);
+    const { getInput } = renderExt(<InputFile accept={["application/pdf"]} multiple />);
     const setValue = jest.spyOn(getInput(), "value", "set");
 
     await simulateChooseFiles(getInput(), [PDF]);

@@ -23,11 +23,6 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
     background-color: var(--mtf-color-surface-disabled);
   }
 
-  &.readOnly {
-    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-border-soft);
-    background-color: var(--mtf-color-surface-subtle);
-  }
-
   &.error {
     box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-danger-border);
   }
@@ -68,10 +63,6 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   .disabled & {
     border-right-color: var(--mtf-color-border-disabled);
   }
-
-  .readOnly & {
-    border-right-color: var(--mtf-color-border-soft);
-  }
 }
 
 .labelArea {
@@ -93,10 +84,6 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
 
   &.placeholder {
     color: var(--mtf-color-text-field-placeholder);
-  }
-
-  &.readOnly {
-    pointer-events: none;
   }
 
   &.disabled {

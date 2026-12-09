@@ -8,7 +8,8 @@ const meta: Meta<typeof InputFile> = {
   argTypes: {
     accept: { table: { defaultValue: { summary: MIME_TYPES.ALL } } },
     size: { table: { defaultValue: { summary: "md" } } },
-    maxFile: { table: { defaultValue: { summary: "1" } } },
+    multiple: { table: { defaultValue: { summary: "false" } } },
+    placeholder: { table: { defaultValue: { summary: "Select file" } } },
     pill: { table: { defaultValue: { summary: "false" } } },
   },
 };

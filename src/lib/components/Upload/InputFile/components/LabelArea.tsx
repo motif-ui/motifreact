@@ -13,28 +13,28 @@ type Props = {
   errors: string[];
   error?: boolean;
   success?: boolean;
-  readOnly?: boolean;
+  placeholder?: string;
   onBrowse: () => void;
   onClear: () => void;
 };
 
 export const LabelArea = (props: Props) => {
-  const { files, errors, size, disabled, readOnly, error, success, onBrowse, onClear } = props;
+  const { files, errors, size, disabled, placeholder, error, success, onBrowse, onClear } = props;
   const { t } = useMotifContext();
 
   const noFiles = !files.length;
   const text = noFiles
-    ? t("upload.selectFile")
+    ? (placeholder ?? t("upload.selectFile"))
     : files.length === 1
       ? files[0].file.name
       : t("upload.filesSelected", { count: files.length });
-  const enableDelete = !disabled && !readOnly && !noFiles;
+  const enableDelete = !disabled && !noFiles;
 
-  const classNames = sanitizeModuleClasses(styles, "label", noFiles && "placeholder", disabled ? "disabled" : readOnly && "readOnly");
+  const classNames = sanitizeModuleClasses(styles, "label", noFiles && "placeholder", disabled && "disabled");
 
   return (
     <div className={styles.labelArea}>
-      <button className={classNames} onClick={onBrowse} disabled={disabled || readOnly} type="button">
+      <button className={classNames} onClick={onBrowse} disabled={disabled} type="button">
         {text}
       </button>
       {(enableDelete || error || success || !!errors.length) && (

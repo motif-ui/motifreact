@@ -15,13 +15,13 @@ import { PropsWithRef } from "../../../types";
 import { InputFileProps } from "./types";
 import { LabelArea } from "./components/LabelArea";
 
-type Rules = Pick<InputFileProps, "accept" | "maxFile" | "maxSize" | "messages" | "customValidation">;
+type Rules = Pick<InputFileProps, "accept" | "messages">;
 
 const checkFiles = (files: FileType[], rules: Rules, t: LibraryTranslateFn) =>
-  files.reduce((acc, f) => {
-    const errors = getFileErrors(f.file, acc.filter(c => !isFileFailed(c)).length, rules, t);
-    return [...acc, errors.length ? { ...f, status: STATUS.CHECK_FAIL, messages: errors } : f];
-  }, [] as FileType[]);
+  files.map(f => {
+    const errors = getFileErrors(f.file, 0, rules, t);
+    return errors.length ? { ...f, status: STATUS.CHECK_FAIL, messages: errors } : f;
+  });
 
 const toValidFiles = (files: FileType[]) => files.filter(f => !isFileFailed(f)).map(f => f.file as File);
 
@@ -41,25 +41,22 @@ const syncNativeInput = (input: HTMLInputElement | null, checkedFiles: FileType[
 
 const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("InputFile", p);
-  const { accept, maxFile = 1, maxSize, messages, customValidation, pill, ref, style, className, ...inputCommonProps } = props;
+  const { accept, multiple = false, placeholder, messages, pill, ref, style, className, ...inputCommonProps } = props;
   const { t } = useMotifContext();
   const hiddenInputRef = useRef<HTMLInputElement>(null);
   const [selectedFiles, setSelectedFiles] = useState<FileType[]>([]);
 
-  const { size, error, success, disabled, readOnly, name, onChange, onError } = useRegisterFormField({
+  const { size, error, success, disabled, name, onChange, onError } = useRegisterFormField({
     props: inputCommonProps,
-    defaultValue: [],
-    // Form clear: the native input is emptied too
-    valueStateSetter: (files: FileType[]) => {
-      setSelectedFiles(files);
-      syncNativeInput(hiddenInputRef.current, files);
+    defaultValue: multiple ? [] : undefined,
+    // Form clear: the selection and the native input are emptied
+    valueStateSetter: () => {
+      setSelectedFiles([]);
+      syncNativeInput(hiddenInputRef.current, []);
     },
   });
 
-  const rules = useMemo(
-    () => ({ accept, maxFile, maxSize, messages, customValidation }),
-    [accept, maxFile, maxSize, messages, customValidation],
-  );
+  const rules = useMemo(() => ({ accept, messages }), [accept, messages]);
   const checkedFiles = useMemo(() => checkFiles(selectedFiles, rules, t), [selectedFiles, rules, t]);
   const errors = useMemo(() => toErrors(checkedFiles), [checkedFiles]);
 
@@ -67,20 +64,21 @@ const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
     const checked = checkFiles(files, rules, t);
     setSelectedFiles(files);
     syncNativeInput(hiddenInputRef.current, checked);
-    onChange?.(toValidFiles(checked));
+    const validFiles = toValidFiles(checked);
+    onChange?.(multiple ? validFiles : validFiles[0]);
     const fileErrors = toErrors(checked);
     fileErrors.length && onError?.(fileErrors);
   };
 
   const addNewFiles = (files: FileList | null) => {
-    if (disabled || readOnly) return;
+    if (disabled) return;
     if (!files?.length) return syncNativeInput(hiddenInputRef.current, checkedFiles);
     updateFiles(Array.from(files).map(file => ({ file, id: generateUUIDV4(), status: STATUS.IDLE })));
   };
 
   const browse = () => hiddenInputRef.current?.click();
 
-  const styleVariant = disabled ? "disabled" : readOnly ? "readOnly" : error || errors.length ? "error" : success && "success";
+  const styleVariant = disabled ? "disabled" : error || errors.length ? "error" : success && "success";
   const classNames = sanitizeModuleRootClasses(styles, className, [styleVariant, size, pill && "pill"]);
 
   return (
@@ -92,10 +90,10 @@ const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
         name={name}
         disabled={disabled}
         accept={accept?.join(",")}
-        multiple={maxFile > 1}
+        multiple={multiple}
         onChange={e => addNewFiles(e.target.files)}
       />
-      <button className={styles.browseButton} onClick={browse} disabled={disabled || readOnly} type="button">
+      <button className={styles.browseButton} onClick={browse} disabled={disabled} type="button">
         <MotifIcon name="search" size={size} />
         {t("g.browse")}
       </button>
@@ -104,7 +102,7 @@ const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
         errors={errors}
         size={size}
         disabled={disabled}
-        readOnly={readOnly}
+        placeholder={placeholder}
         error={error}
         success={success}
         onBrowse={browse}
