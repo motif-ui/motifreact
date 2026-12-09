@@ -4,6 +4,19 @@ import { ButtonProps } from "../Button/types";
 import { LinkProps } from "../Link/types";
 import { IconButtonProps } from "../IconButton/types";
 
+export type CardDropdownItem = {
+  label?: string;
+  icon?: IconGlobalType;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  disabled?: boolean;
+};
+
+export type CardHeaderActionProps = {
+  icon: IconGlobalType;
+  onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+  items?: CardDropdownItem[];
+};
+
 export type CardActionButtonPosition = "left" | "center" | "right" | "spaceBetween" | "stretch";
 
 export type CardProps = {
@@ -14,7 +27,21 @@ export type CardProps = {
   iconVariant?: VariantV2;
   avatarIcon?: IconGlobalType;
   image?: string;
-  action?: { icon: IconGlobalType; onClick: (event: MouseEvent<HTMLButtonElement>) => void };
+  /**
+   * ```
+   * {
+   *   icon: IconGlobalType;
+   *   onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+   *   items?: {
+   *     label?: string;
+   *     icon?: IconGlobalType;
+   *     onClick?: (event: MouseEvent<HTMLButtonElement>) => void;
+   *     disabled?: boolean;
+   *   }[];
+   * }
+   * ```
+   */
+  action?: CardHeaderActionProps;
   contentTitle?: string;
   contentSubtitle?: string;
   contentText?: string;
