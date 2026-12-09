@@ -123,7 +123,11 @@ $gutters: (
   // TODO: Move to a Container component in the next major version, when Grid becomes fluid by default
   &:not(.fluid) {
     @include screen-width-breakpoints($grid-sizes) using ($size) {
-      max-width: if($size == "xxs", 100%, var(--mtf-sizing-container-#{$size}));
+      @if $size == "xxs" {
+        max-width: 100%;
+      } @else {
+        max-width: var(--mtf-sizing-container-#{$size});
+      }
     }
   }
 }

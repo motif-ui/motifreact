@@ -2,13 +2,14 @@ import type { Preview } from "@storybook/nextjs";
 import "../src/lib/styles/tokens/generated/themes/legacy.css";
 import type { ArgTypesEnhancer } from "storybook/internal/types";
 import { mswLoader } from "msw-storybook-addon/csf3";
+import { setupMsw } from "./mswSetup";
 import { MotifDocContainer } from "./MotifDoc/MotifDocContainer";
 import { iconOptions, iconDecorator, themeChangeDecorator } from "./utils.tsx";
 import { RESET_THEME_BUTTON_VAL } from "./constants";
 import motifTheme from "./motifTheme";
 
 const preview: Preview = {
-  loaders: [mswLoader()],
+  loaders: [mswLoader(setupMsw)],
   globalTypes: {
     theme: {
       name: "Theme",

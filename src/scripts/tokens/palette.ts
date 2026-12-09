@@ -15,7 +15,7 @@ export const BLACK = "#000000";
 
 const toHex = (color: Color) => color.clone().toGamut({ space: "srgb" }).to("srgb").toString({ format: "hex", collapse: false });
 
-export const lightnessOf = (hex: string) => new Color(hex).to("oklch").coords[0];
+export const lightnessOf = (hex: string) => new Color(hex).to("oklch").coords[0] ?? 0;
 
 export const contrast = (a: string, b: string) => Math.round(new Color(a).contrast(new Color(b), "WCAG21") * 100) / 100;
 
@@ -36,7 +36,8 @@ export const withAlpha = (hex: string, alpha: number) => `${hex}${alphaByte(alph
  * the lightness curve is bent so both ends stay fixed, and chroma decays with distance from the anchor.
  */
 export const buildRamp = (seed: string) => {
-  const [seedL, seedC, seedH] = new Color(seed).to("oklch").coords;
+  // A `none` coord (the hue of a grey seed) is null
+  const [seedL, seedC, seedH] = new Color(seed).to("oklch").coords.map(c => c ?? 0);
   const anchor = LIGHTNESS.reduce((best, l, i) => (Math.abs(l - seedL) < Math.abs(LIGHTNESS[best] - seedL) ? i : best), 0);
   const first = LIGHTNESS[0];
   const last = LIGHTNESS[LIGHTNESS.length - 1];
@@ -46,12 +47,11 @@ export const buildRamp = (seed: string) => {
       : i < anchor
         ? first + (l - first) * ((seedL - first) / (LIGHTNESS[anchor] - first || 1))
         : last + (l - last) * ((seedL - last) / (LIGHTNESS[anchor] - last || 1));
-  const hue = Number.isNaN(seedH) ? 0 : seedH;
   // A light seed (warning) keeps its chroma down to the middle step: counted from the anchor, its text and border steps
   // (500, 600) would lose most of it and turn olive. Darker than the middle, chroma decays from there.
   const decayFrom = (i: number) => (i > anchor && anchor < MIDDLE ? Math.max(0, i - MIDDLE) : Math.abs(i - anchor));
   const steps = LIGHTNESS.map((l, i) =>
-    i === anchor ? seed.toLowerCase() : toHex(new Color("oklch", [warp(l, i), seedC * CHROMA_DECAY[decayFrom(i)], hue])),
+    i === anchor ? seed.toLowerCase() : toHex(new Color("oklch", [warp(l, i), seedC * CHROMA_DECAY[decayFrom(i)], seedH])),
   );
   return { anchor, steps };
 };
