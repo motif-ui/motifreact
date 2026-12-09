@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import Stepper from "./Stepper";
-import { StepperItemInternalProps } from "./types";
+import Stepper from "../Stepper";
+import StepperItem from "./StepperItem";
 
-const meta: Meta<StepperItemInternalProps> = {
+const meta: Meta<typeof StepperItem> = {
   title: "Components/Stepper/Stepper.Item",
   component: Stepper.Item,
   parameters: {
@@ -28,7 +28,7 @@ const meta: Meta<StepperItemInternalProps> = {
 };
 
 export default meta;
-type Story = StoryObj<StepperItemInternalProps>;
+type Story = StoryObj<typeof StepperItem>;
 
 export const Primary: Story = {
   render: args => (

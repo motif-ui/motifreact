@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import MenuItem from "@/components/MenuList/components/MenuItem";
 import MenuList from "@/components/MenuList/MenuList";
-import { MainMenuItemProps } from "@/components/MenuList/types";
+import { MainMenuItemProps } from "src/lib/components/MenuList/types";
 
 const meta: Meta<typeof MenuItem> = {
   title: "Components/MenuList/MenuList.Item",
@@ -14,24 +14,27 @@ const meta: Meta<typeof MenuItem> = {
       control: { type: "boolean" },
       mapping: { false: undefined, true: { label: "New", variant: "success" } },
     },
+    items: {
+      control: { type: "boolean" },
+      mapping: {
+        false: undefined,
+        true: [
+          { label: "Sub Item 1", href: "/" },
+          { label: "Sub Item 2", href: "/" },
+        ],
+      },
+    },
   },
   args: {
     label: "Home",
     icon: "home",
-    href: "/",
+    href: "https://motif-ui.com",
   },
 };
 
 export default meta;
-type Story = StoryObj<typeof MenuItem>;
+type Story = StoryObj<MainMenuItemProps>;
 
 export const Primary: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: `A menu item is given through the \`\`items\`\` prop of the \`\`MenuList\`\`.`,
-      },
-    },
-  },
-  render: args => <MenuList items={[args as MainMenuItemProps]} />,
+  render: args => <MenuList items={[args, { label: "Settings", icon: "settings" }]} />,
 };

@@ -16,12 +16,5 @@ export default meta;
 type Story = StoryObj<typeof TabItem>;
 
 export const Primary: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: `A tab item is given through the \`\`tabs\`\` prop of the \`\`Tab\`\`.`,
-      },
-    },
-  },
   render: args => <Tab defaultTabId={args.id} tabs={[args]} />,
 };

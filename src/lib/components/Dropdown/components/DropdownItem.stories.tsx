@@ -7,6 +7,7 @@ const meta: Meta<typeof DropdownMenuItem> = {
   component: DropdownMenuItem,
   args: {
     label: "Item With Icon",
+    header: "Item Header",
     icon: "home",
     action: () => alert("Item Clicked"),
   },
@@ -16,15 +17,8 @@ export default meta;
 type Story = StoryObj<typeof DropdownMenuItem>;
 
 export const Primary: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: `A dropdown item is given through the \`\`items\`\` prop of the \`\`Dropdown\`\`.`,
-      },
-    },
-  },
-  render: args => <Dropdown label="Dropdown Menu" items={[{ ...args, header: args.header || undefined }]} />,
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button"));
+  render: args => {
+    const { header, ...argsWithoutHeader } = args;
+    return <Dropdown label="Dropdown Menu" items={[...(header ? [{ header }] : []), { ...argsWithoutHeader }]} />;
   },
 };

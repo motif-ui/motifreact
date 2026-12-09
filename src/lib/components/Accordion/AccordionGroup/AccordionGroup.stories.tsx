@@ -4,16 +4,7 @@ import Accordion from "@/components/Accordion";
 const meta: Meta<typeof Accordion.Group> = {
   title: "Components/Accordion/Accordion.Group",
   component: Accordion.Group,
-  decorators: [
-    Story => (
-      <div style={{ width: 300 }}>
-        <Story />
-      </div>
-    ),
-  ],
   argTypes: {
-    multiExpand: { table: { defaultValue: { summary: "false" } } },
-    condensed: { table: { defaultValue: { summary: "false" } } },
     children: { control: false },
   },
   args: {
@@ -39,15 +30,4 @@ const meta: Meta<typeof Accordion.Group> = {
 export default meta;
 type Story = StoryObj<typeof Accordion.Group>;
 
-export const Primary: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: `\`\`Accordion.Group\`\` is used to provide grouping functionalities such as single expand at a time and
-        condensed mode. There must be at least two \`\`Accordion\`\` items inside and each one of them should have its
-        index prop set correctly.
-          `,
-      },
-    },
-  },
-};
+export const Primary: Story = {};
