@@ -1,11 +1,11 @@
 import styles from "../Card.module.scss";
 import Avatar from "@/components/Avatar";
-import IconButton from "@/components/IconButton";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
-import type { MouseEvent } from "react";
 import type { IconGlobalType, VariantV2 } from "../../../types";
 import ImageView from "@/components/ImageView";
 import GlobalIconWrapper from "../../Motif/GlobalIconWrapper/GlobalIconWrapper";
+import type { CardHeaderActionProps } from "../types";
+import CardHeaderAction from "./CardHeaderAction";
 
 type Props = {
   icon?: IconGlobalType;
@@ -17,7 +17,7 @@ type Props = {
   image?: string;
   imagePosition?: "left" | "right";
   variant?: VariantV2;
-  action?: { icon: IconGlobalType; onClick: (event: MouseEvent<HTMLButtonElement>) => void };
+  action?: CardHeaderActionProps;
 };
 
 const CardHeader = (props: Props) => {
@@ -46,7 +46,7 @@ const CardHeader = (props: Props) => {
                 {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
               </div>
             )}
-            {action && <IconButton name={action.icon} onClick={action.onClick} size="xxl" className={styles.action} />}
+            {action && <CardHeaderAction action={action} />}
           </div>
         )}
       </div>
