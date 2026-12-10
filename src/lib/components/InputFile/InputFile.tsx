@@ -21,7 +21,16 @@ const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
   const hiddenInputRef = useRef<HTMLInputElement>(null);
   const [checkedFiles, setCheckedFiles] = useState<FileType[]>([]);
 
-  const { size, error, success, disabled, name, onChange, onError } = useRegisterFormField({
+  const {
+    size,
+    error,
+    success,
+    disabled: disabledProp,
+    readOnly,
+    name,
+    onChange,
+    onError,
+  } = useRegisterFormField({
     props: inputCommonProps,
     defaultValue: multiple ? [] : undefined,
     // Form clear: the selection and the native input are emptied
@@ -31,6 +40,7 @@ const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
     },
   });
 
+  const disabled = disabledProp || readOnly;
   const errors = useMemo(() => toErrors(checkedFiles), [checkedFiles]);
 
   const updateFiles = (files: FileType[]) => {

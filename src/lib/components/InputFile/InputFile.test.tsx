@@ -222,6 +222,33 @@ describe("InputFile", () => {
     expect(onChange).not.toHaveBeenCalled();
   });
 
+  it("should be disabled when its Form.Field or Form.FieldGroup is readOnly", async () => {
+    const onChange = jest.fn();
+    const { getInput, getRoot, getBrowseButton, unmount } = renderExt(
+      <Form>
+        <Form.Field name="attachment" readOnly>
+          <InputFile name="attachment" onChange={onChange} />
+        </Form.Field>
+      </Form>,
+    );
+
+    expect(getRoot()).toHaveClass("disabled");
+    expect(getInput()).toBeDisabled();
+    expect(getBrowseButton()).toBeDisabled();
+    await simulateChooseFiles(getInput(), [PDF]);
+    expect(onChange).not.toHaveBeenCalled();
+    unmount();
+
+    renderExt(
+      <Form>
+        <Form.FieldGroup name="group" readOnly>
+          <InputFile name="attachment" />
+        </Form.FieldGroup>
+      </Form>,
+    );
+    expect(screen.getByTestId("inputFile")).toHaveClass("disabled");
+  });
+
   it("should show the placeholder prop while no file is selected", async () => {
     const { getInput, getRoot } = renderExt(<InputFile placeholder="Choose a report" />);
 
