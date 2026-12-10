@@ -1,0 +1,10 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { MessagesDocs } from "../Upload/docs/UploadDocs";
+import * as InputFile from "./InputFile.stories";
+
+<Meta of={InputFile} />
+
+<MessagesDocs component="InputFile" />
+
+`maxFile`, and so `maxFileMessage`, applies only with the `multiple` prop. The messages of the selection are shown in the
+error icon's tooltip and passed to `onError`.

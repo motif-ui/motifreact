@@ -141,6 +141,20 @@ describe("InputFile", () => {
     expect(onError).toHaveBeenLastCalledWith(["Too big"]);
   });
 
+  it("should fill the placeholders of a custom message", async () => {
+    const onError = jest.fn();
+    const { getInput } = renderExt(
+      <InputFile
+        maxSize={MAX_SIZE}
+        messages={{ maxSizeMessage: "{{fileName}} is {{fileSize}}, the limit is {{maxSize}}" }}
+        onError={onError}
+      />,
+    );
+
+    await simulateChooseFiles(getInput(), [BIG_PDF]);
+    expect(onError).toHaveBeenLastCalledWith([`${BIG_PDF.name} is ${formatBytes(BIG_PDF.size)}, the limit is ${formatBytes(MAX_SIZE)}`]);
+  });
+
   it("should take maxSize from the component defaults of MotifProvider", async () => {
     const onError = jest.fn();
     const { getInput } = renderExt(

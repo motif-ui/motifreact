@@ -2,7 +2,8 @@ import { FileObject, FileType, FileValue, UploadProps } from "@/components/Uploa
 import { MESSAGE, MIME_TYPES, STATUS } from "@/components/Upload/constants.ts";
 import { InputSize, InputValue } from "@/components/Form/types.ts";
 import { Size4LG } from "../../types";
-import { LibraryTranslateFn } from "../../../i18n/types";
+import { LibraryTranslateFn, LocaleKey } from "../../../i18n/types";
+import { fillTemplate } from "../../../i18n/translate";
 import { formatBytes, shortenText } from "../../../utils/utils";
 
 export const mapExternalValue = (value?: InputValue) =>
@@ -54,6 +55,7 @@ export const isFileFailed = (f: Pick<FileType, "status">) =>
 /**
  * Returns the validation errors of a file: size, mime type, max file count and custom validation.
  * `validFileCount` is the number of files before it that passed, for the max file check.
+ * A custom message of `messages` gets the same {{param}} values as the default one.
  */
 export const getFileErrors = (
   file: FileType["file"],
@@ -62,28 +64,29 @@ export const getFileErrors = (
   t: LibraryTranslateFn,
 ) => {
   const { maxSize, accept, maxFile, messages, customValidation } = rules;
+  const message = (customMessage: string | undefined, key: LocaleKey, params: Record<string, unknown>) =>
+    customMessage === undefined ? t(key, params) : fillTemplate(customMessage, params);
 
   // Max Size Check
   const maxSizeError =
     maxSize &&
     file.size > maxSize &&
-    (messages?.maxSizeMessage ??
-      t(MESSAGE.MAX_SIZE_ERROR, {
-        maxSize: formatBytes(maxSize),
-        fileName: shortenText(file.name, 30),
-        fileSize: formatBytes(file.size),
-      }));
+    message(messages?.maxSizeMessage, MESSAGE.MAX_SIZE_ERROR, {
+      maxSize: formatBytes(maxSize),
+      fileName: shortenText(file.name, 30),
+      fileSize: formatBytes(file.size),
+    });
 
   // Mime Type Check
   const mimeTypeMessage =
     accept &&
     !accept.includes(MIME_TYPES.ALL) &&
     !accept.includes(file.type) &&
-    (messages?.mimeTypeMessage ?? t(MESSAGE.MIME_TYPE, { acceptType: accept.toString(), fileType: file.type }));
+    message(messages?.mimeTypeMessage, MESSAGE.MIME_TYPE, { acceptType: accept.toString(), fileType: file.type });
 
   // Max File Check
   const maxFileError =
-    maxFile && validFileCount >= maxFile && (messages?.maxFileMessage ?? t(MESSAGE.MAX_FILE, { maxFile, count: maxFile }));
+    maxFile && validFileCount >= maxFile && message(messages?.maxFileMessage, MESSAGE.MAX_FILE, { maxFile, count: maxFile });
 
   // Custom Validation
   const { errorMessage: customValidationError, isValid: customValidationValid } = customValidation?.(file as File) || {};
