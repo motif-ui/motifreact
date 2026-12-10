@@ -115,6 +115,11 @@ describe("UploadInput", () => {
     expect(getDeleteButton()).not.toBeInTheDocument();
   });
 
+  it("should keep the browse button the only tab stop", () => {
+    render(<UploadInput {...requiredProps} />);
+    expect(screen.getByText(t("upload.selectFile"))).toHaveAttribute("tabIndex", "-1");
+  });
+
   it("should be rendered as readOnly when readOnly prop is true", async () => {
     const handleChange = jest.fn();
     const { getInput, container, rerender, getFileItem, getDeleteButton } = renderExt(

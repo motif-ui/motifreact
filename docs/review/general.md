@@ -16,6 +16,12 @@ SCSS rules live in [css.md](./css.md), token rules in [design-tokens.md](./desig
 
 Do not review or comment on accessibility (a11y) concerns; this is out of scope for this review.
 
+## Figma
+
+- A PR that changes a component with a Figma page (`docs/figma/<Name>.md`) follows docs/review/figma.md section 0: a prop
+  added, removed or renamed, or a visible change, comes with the Figma page and the note in the same PR. Flag
+  `docs/figma/props.json` changing alone.
+
 ## Code
 
 - Do not allow `var` or `let`; prefer `const` and functional programming patterns.

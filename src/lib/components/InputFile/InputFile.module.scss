@@ -90,6 +90,10 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   &:disabled {
     color: var(--mtf-color-text-disabled);
   }
+
+  &.placeholder:disabled {
+    color: var(--mtf-color-text-disabled-soft);
+  }
 }
 
 .labelSuffixWrapper {

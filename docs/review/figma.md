@@ -3,6 +3,21 @@
 The Figma library "Motif UI Components" mirrors the code. Code is the source of truth for tokens and behavior; Figma is the
 visual specification of migrated components. These rules keep the two from drifting apart.
 
+## 0. Code and Figma stay in sync (blocking)
+
+A component with a Figma page (`docs/figma/<Name>.md`) changes in code and Figma in the same PR. Its props, those of its
+sub-components (`Stepper.Item`) and the fields of its object props (`action.items[].label`) are listed in
+`docs/figma/props.json`; `src/tests/figmaProps.test.ts` fails as soon as the code and that list differ.
+
+- A PR that adds, removes or renames such a prop, or changes how a value looks, updates the Figma page (`/figma-sync
+<Name>`) and `docs/figma/<Name>.md` (Properties, Decisions, node IDs), then runs `npm run figma:props`.
+- Flag as blocking: a change to `docs/figma/props.json` without a matching change to `docs/figma/<Name>.md`; a new or
+  changed visual prop (types, defaults, SCSS) of such a component with no Figma note in the PR; a description that says
+  "Figma later". A behavior-only prop (a callback, data) still goes into the note, under the props without a Figma
+  counterpart.
+- The developer does not need to know Figma: the PR may ask for the sync ("Figma sync needed: Dropdown removeCaret"), but
+  it is not merged until the page and the note are done.
+
 ## 1. Tokens
 
 - Figma uses the **basic** theme (`src/lib/styles/tokens/themes/basic.json`); the other themes exist only in code for now.
@@ -133,6 +148,8 @@ visual specification of migrated components. These rules keep the two from drift
   (`variant=neutral`, `size=md`), so a developer knows which variant the columns show.
 - Design properties list only props with a Figma counterpart or a visible effect; data props (value, min, max, step,
   data, columns) stay out.
+- The Design properties DEFAULT column shows the code's default value; a prop without one (a falsy default such as
+  `false` is not written in code) shows `-`.
 - Before handoff, run [audit-page.js](../../.claude/skills/figma-sync/scripts/audit-page.js) on the page and fix
   everything it returns: canvas color, section fill, stroke, spacing and fit, set stroke and fill, text that wraps in
   an instance, content that overflows its panel. Size panels after their content is final; re-run after any change.

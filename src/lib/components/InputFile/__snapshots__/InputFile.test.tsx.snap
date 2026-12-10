@@ -29,6 +29,7 @@ exports[`InputFile should render with only required props, have default prop val
     >
       <button
         class="label placeholder"
+        tabindex="-1"
         type="button"
       >
         Select file

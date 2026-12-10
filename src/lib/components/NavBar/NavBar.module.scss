@@ -1,31 +1,79 @@
 @use "@styles" as *;
-@use "sass:map";
 
-$variants: ("neutral", "primary", "secondary", "info", "danger", "warning", "success");
+// The brand variants fill the bar ($brand-variants). neutral is the soft gray bar; opposite is the plain bar in the other
+// mode, one step softer (data-mtf-surface="opposite" on the root, see the token CSS)
 
+// The bar's colors reach the hamburger, the menu items and, below lg, the inline submenus: custom properties
+// (css.md section 4). neutral and opposite values here, the filled variants' below.
 .Root {
+  --mtf-nav-bar-item: var(--mtf-color-text-soft);
+  --mtf-nav-bar-item-active: var(--mtf-color-text-strong);
+  --mtf-nav-bar-fill-hover: var(--mtf-color-neutral-overlay);
+  --mtf-nav-bar-line: var(--mtf-color-border-soft);
+
+  // Submenu items: the raised panel on wide screens, the bar's colors inline below lg
+  --mtf-nav-bar-sub-item: var(--mtf-color-text-soft);
+  --mtf-nav-bar-sub-item-active: var(--mtf-color-text-strong);
+  --mtf-nav-bar-sub-fill-hover: var(--mtf-color-neutral-overlay);
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  padding: var(--base-sizing-16x) var(--base-sizing-32x);
-  gap: var(--base-sizing-16x);
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16) var(--mtf-sizing-space-32);
+  color: var(--mtf-color-text-default);
 
   &.elevated {
-    @include shadow(3);
+    box-shadow: var(--mtf-elevation-2);
+  }
+}
+
+.neutral {
+  background-color: var(--mtf-color-surface-subtle);
+}
+
+.opposite {
+  background-color: var(--mtf-color-surface-default);
+}
+
+@each $variant in $brand-variants {
+  .#{$variant} {
+    --mtf-nav-bar-item: var(--mtf-color-on-#{$variant}-soft);
+    --mtf-nav-bar-item-active: var(--mtf-color-on-#{$variant});
+    --mtf-nav-bar-fill-hover: var(--mtf-color-surface-on-media);
+    --mtf-nav-bar-line: var(--mtf-color-on-#{$variant}-soft);
+
+    color: var(--mtf-color-on-#{$variant});
+    background-color: var(--mtf-color-#{$variant}-solid);
   }
 }
 
 // =============================================================================
-// Sub Components
+// Hamburger, logo, search
 // =============================================================================
+
 .hamburger {
-  @include transition(color);
+  all: unset;
   display: none;
+  border-radius: var(--mtf-sizing-radius-md);
+  color: var(--mtf-nav-bar-item);
+  cursor: pointer;
+  @include transition(color);
+
+  &:hover {
+    color: var(--mtf-nav-bar-item-active);
+  }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: var(--mtf-sizing-2);
+  }
 }
 
 .logo {
-  height: var(--base-sizing-40x);
   display: flex;
+  height: var(--mtf-sizing-40);
+
   * {
     height: 100%;
   }
@@ -33,81 +81,77 @@ $variants: ("neutral", "primary", "secondary", "info", "danger", "warning", "suc
 
 .searchBox {
   position: relative;
+}
 
-  .searchResults {
+.searchResults {
+  all: unset;
+  position: absolute;
+  top: calc(100% + var(--mtf-sizing-space-4));
+  right: 0;
+  left: 0;
+  z-index: 1;
+  list-style: none;
+  overflow-y: auto;
+  border: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-2);
+
+  .pill & {
+    right: var(--mtf-sizing-space-20);
+    left: var(--mtf-sizing-space-20);
+  }
+
+  button {
     all: unset;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + var(--base-sizing-2x));
-    list-style: none;
-    z-index: 1;
-    border-radius: var(--theme-sizing-radius-default);
-    border: solid var(--base-sizing-1x) var(--theme-color-border-light-default);
-    background-color: var(--theme-color-surface-base-global-light);
-    overflow-y: auto;
-    @include shadow(3);
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16);
+    text-align: left;
+    color: var(--mtf-color-text-default);
+    cursor: pointer;
+    @include typography("body-md");
+    @include transition(background-color);
 
-    &::-webkit-scrollbar {
-      width: var(--base-sizing-6x);
-    }
-    &::-webkit-scrollbar-track {
-      background: var(--theme-color-surface-light-disabled);
-      margin: var(--base-sizing-1x) 0;
-      border-radius: var(--theme-sizing-radius-default);
-    }
-    &::-webkit-scrollbar-thumb {
-      background: var(--theme-color-surface-light-hover);
-      border-radius: var(--theme-sizing-radius-default);
-    }
-
-    li {
-      button {
-        all: unset;
-        box-sizing: border-box;
-        display: block;
-        width: 100%;
-        text-align: left;
-        padding: var(--base-sizing-8x) var(--base-sizing-16x);
-        color: var(--theme-color-text-base-text-dark);
-        @include font("body", "md");
-        @include transition(background-color);
-
-        &:hover {
-          background-color: var(--theme-color-surface-light-default);
-        }
-      }
-      &:not(:first-child) button {
-        border-top: solid var(--base-sizing-1x) var(--theme-color-border-light-disabled);
-      }
+    &:hover,
+    &:focus-visible {
+      background-color: var(--mtf-color-neutral-overlay);
     }
   }
 
-  &.pill .searchResults {
-    left: var(--base-sizing-20x);
-    right: var(--base-sizing-20x);
+  li:not(:first-child) button {
+    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
   }
 }
 
 // =============================================================================
 // Menu
 // =============================================================================
+
 .menu {
   display: flex;
-  gap: var(--base-sizing-8x);
+  gap: var(--mtf-sizing-space-8);
 
   &,
   ul {
-    list-style: none;
     margin: 0;
     padding: 0;
+    list-style: none;
   }
+
   a {
-    user-select: none;
-    cursor: pointer;
     display: flex;
     align-items: center;
     white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+      outline-offset: calc(-1 * var(--mtf-sizing-2));
+    }
   }
 }
 
@@ -116,17 +160,40 @@ $variants: ("neutral", "primary", "secondary", "info", "danger", "warning", "suc
   max-width: 100%;
 }
 
+.menuBarItem {
+  position: relative;
+
+  > a {
+    gap: var(--mtf-sizing-space-8);
+    padding: var(--mtf-sizing-space-4) var(--mtf-sizing-space-8);
+    border-radius: var(--mtf-sizing-radius-md);
+    color: var(--mtf-nav-bar-item);
+    @include typography("label-lg", "strong");
+    @include transition(color);
+
+    &:hover {
+      color: var(--mtf-nav-bar-item-active);
+    }
+  }
+
+  // An open item, and the page's own
+  > [aria-expanded="true"],
+  &.active > a {
+    color: var(--mtf-nav-bar-item-active);
+  }
+}
+
 .subMenu {
   position: absolute;
   z-index: 1;
-  background-color: var(--theme-color-surface-base-global-light);
-  border: solid var(--base-sizing-1x) var(--theme-color-border-light-default);
-  border-radius: var(--theme-sizing-radius-default);
-  @include shadow(4);
   min-width: 100%;
+  border: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-2);
 
   .subMenu {
-    top: calc(-1 * var(--base-sizing-1x));
+    top: calc(-1 * var(--mtf-sizing-1));
   }
 }
 
@@ -134,134 +201,90 @@ $variants: ("neutral", "primary", "secondary", "info", "danger", "warning", "suc
   position: relative;
 
   &:first-child > a {
-    border-radius: var(--theme-sizing-radius-default) var(--theme-sizing-radius-default) 0 0;
+    border-radius: var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0 0;
   }
+
   &:last-child > a {
-    border-radius: 0 0 var(--theme-sizing-radius-default) var(--theme-sizing-radius-default);
+    border-radius: 0 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md);
   }
+
   &:not(:last-child) > a {
-    border-bottom: solid var(--base-sizing-1x) var(--theme-color-surface-base-base6);
+    border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
   }
 
   a {
-    padding: var(--base-sizing-12x) var(--base-sizing-8x);
-    gap: var(--base-sizing-10x);
-    color: var(--theme-color-text-base-subtitle);
+    gap: var(--mtf-sizing-space-10);
+    padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-8);
+    color: var(--mtf-nav-bar-sub-item);
     @include transition(color background-color);
 
-    .label {
-      max-width: 100%;
-      text-wrap: balance;
-      overflow: hidden;
-      flex: 1;
-      @include font("body", "sm");
-    }
-
     &:hover {
-      background-color: var(--theme-color-surface-base-base4);
-      color: var(--theme-color-text-base-text-dark);
+      color: var(--mtf-nav-bar-sub-item-active);
+      background-color: var(--mtf-nav-bar-sub-fill-hover);
     }
+  }
+
+  .label {
+    flex: 1;
+    max-width: 100%;
+    overflow: hidden;
+    text-wrap: balance;
+    @include typography("body-sm");
   }
 }
 
 .menu_left {
   .menuBarItem > .subMenu {
-    top: calc(100% + var(--base-sizing-20x));
+    top: calc(100% + var(--mtf-sizing-space-20));
     right: 0;
   }
+
   .subMenu .subMenu {
-    right: calc(100% + var(--base-sizing-12x));
+    right: calc(100% + var(--mtf-sizing-space-12));
   }
+
   .subMenuItem a {
     flex-direction: row-reverse;
     text-align: right;
-    .dropdown {
-      rotate: 90deg;
-      margin-left: calc(-1 * var(--base-sizing-10x));
-    }
+  }
+
+  .subMenu .dropdown {
+    margin-left: calc(-1 * var(--mtf-sizing-space-10));
+    rotate: 90deg;
   }
 }
 
 .menu_right {
   .menuBarItem > .subMenu {
-    top: calc(100% + var(--base-sizing-20x));
+    top: calc(100% + var(--mtf-sizing-space-20));
   }
+
   .subMenu .subMenu {
-    left: calc(100% + var(--base-sizing-12x));
+    left: calc(100% + var(--mtf-sizing-space-12));
   }
-  .subMenuItem a {
-    justify-items: flex-start;
-    .dropdown {
-      rotate: 270deg;
-      margin-right: calc(-1 * var(--base-sizing-10x));
-    }
-  }
-}
 
-.menuBarItem {
-  position: relative;
-  > a {
-    padding: var(--base-sizing-4x) var(--base-sizing-8x);
-    gap: var(--base-sizing-8x);
-    @include transition(color);
-    .label {
-      @include font("base", "md", "500");
-    }
+  .subMenu .dropdown {
+    margin-right: calc(-1 * var(--mtf-sizing-space-10));
+    rotate: 270deg;
   }
 }
 
 // =============================================================================
-// Variants
+// Below lg: the hamburger shows, the main menu is a collapsible list with inline submenus
 // =============================================================================
-@each $variant in $variants {
-  .#{$variant} {
-    background-color: if(sass($variant == "neutral"): var(--theme-color-surface-base-base4); else: var(--theme-color-surface-#{$variant}-default));
 
-    .hamburger,
-    .menuBarItem > a {
-      color: if(sass($variant == "neutral" or $variant == "warning"): var(--theme-color-text-base-subtitle); else: var(--theme-color-text-base-light-overlay75));
-    }
-    .hamburger:hover,
-    .menuBarItem > a:hover,
-    .menuBarItem.active > a {
-      color: if(sass($variant == "neutral" or $variant == "warning"): var(--theme-color-text-base-text-dark); else: var(--theme-color-text-base-global-light));
-    }
-
-    @include screen-width("below", "sm") {
-      .mainMenu {
-        :has(.subMenu) > a {
-          color: if(sass($variant == "neutral" or $variant == "warning"): var(--theme-color-text-base-text-dark); else: var(--theme-color-text-base-global-light));
-        }
-        .menuBarItem > a {
-          border-color: if(sass($variant == "neutral"): var(--theme-color-border-light-default); else: var(--theme-color-surface-base-light-overlay50));
-        }
-        .subMenuItem a {
-          color: if(sass($variant == "neutral" or $variant == "warning"): var(--theme-color-text-base-subtitle); else: var(--theme-color-text-base-light-overlay75));
-          &:hover {
-            color: if(sass($variant == "neutral" or $variant == "warning"): var(--theme-color-text-base-text-dark); else: var(--theme-color-text-base-global-light));
-            background-color: if(
-              sass($variant == "neutral"): var(--theme-color-surface-light-hover);
-                else: if(sass($variant == "warning"): var(--theme-color-surface-base-light-overlay25); else: var(--theme-color-surface-base-dark-overlay15))
-            );
-          }
-        }
-      }
-    }
-  }
-}
-
-// =============================================================================
-// Responsive
-// =============================================================================
 @include screen-width("below", "lg") {
   .hamburger {
-    display: block;
+    display: flex;
   }
+
   .logo {
     flex: 1;
   }
+
   .searchBox {
     order: 998;
+
     &,
     .searchInput {
       width: 100%;
@@ -273,61 +296,59 @@ $variants: ("neutral", "primary", "secondary", "info", "danger", "warning", "suc
   }
 
   .mainMenu {
-    gap: 0;
     flex-direction: column;
+    gap: 0;
 
-    .menuCollapsed & {
-      display: none;
+    .menuBarItem > a {
+      padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-8);
+      border-bottom: var(--mtf-sizing-1) solid var(--mtf-nav-bar-line);
+      border-radius: 0;
     }
 
-    .menuBarItem {
-      > a {
-        border-bottom: solid var(--base-sizing-1x);
-        padding: var(--base-sizing-12x) var(--base-sizing-8x);
-        .label {
-          flex: 1;
-        }
-        .dropdown {
-          @include transition(rotate);
-        }
-      }
-      &:has(.subMenu) > a {
-        border-bottom: none;
-        .dropdown {
-          rotate: 180deg;
-        }
-      }
+    > :has(.subMenu) > a {
+      border-bottom: none;
+    }
+
+    .label {
+      flex: 1;
+    }
+
+    .dropdown {
+      @include transition(rotate);
     }
 
     .subMenu {
+      --mtf-nav-bar-sub-item: var(--mtf-nav-bar-item);
+      --mtf-nav-bar-sub-item-active: var(--mtf-nav-bar-item-active);
+      --mtf-nav-bar-sub-fill-hover: var(--mtf-nav-bar-fill-hover);
+
       position: initial;
+      border: none;
       background: none;
       box-shadow: none;
-      border: none;
-      &::after,
-      &::before {
-        display: none;
-      }
-
-      .subMenuItem {
-        a {
-          padding: var(--base-sizing-8x) var(--base-sizing-16x);
-          border-radius: 0;
-          border-width: 0;
-          flex-direction: row;
-          .dropdown {
-            rotate: unset;
-          }
-        }
-        .subMenuItem {
-          a {
-            margin-left: var(--base-sizing-16x);
-          }
-          .subMenuItem a {
-            margin-left: var(--base-sizing-32x);
-          }
-        }
-      }
     }
+
+    .subMenu .subMenu {
+      padding-left: var(--mtf-sizing-space-16);
+    }
+
+    .subMenuItem a {
+      flex-direction: row;
+      padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16);
+      border-bottom: none;
+      border-radius: 0;
+    }
+  }
+
+  .menuCollapsed .mainMenu {
+    display: none;
+  }
+
+  [aria-expanded="true"] > .dropdown {
+    rotate: 180deg;
+  }
+
+  .mainMenu .subMenu .dropdown {
+    rotate: unset;
   }
 }

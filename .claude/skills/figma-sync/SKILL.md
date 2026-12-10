@@ -45,6 +45,7 @@ it; this skill does the Figma side.
    5. Playground, if the default changed.
 5. **Verify** with [scripts/audit-page.js](scripts/audit-page.js) until it returns nothing, then a page screenshot (a
    section screenshot omits grouped labels). Fix and re-check only what changed.
-6. **Record** decisions and new node IDs in `docs/figma/<Component>.md`. The file describes only the current state:
+6. **Record** decisions and new node IDs in `docs/figma/<Component>.md`. When props changed, run `npm run figma:props` so
+   `docs/figma/props.json` (and `src/tests/figmaProps.test.ts`) matches the code again. The file describes only the current state:
    rewrite a changed rule in place, with no dated change entries or old values.
 7. **Close** with a summary for the PR: what changed in Figma, and anything that needs design sign-off.

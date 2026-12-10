@@ -1,4 +1,5 @@
 import styles from "../InputFile.module.scss";
+import { useState } from "react";
 import { MotifIcon, MotifIconButton } from "@/components/Motif/Icon";
 import Tooltip from "@/components/Tooltip";
 import { useMotifContext } from "../../../motif/context/MotifProvider.tsx";
@@ -21,6 +22,8 @@ type Props = {
 export const LabelArea = (props: Props) => {
   const { files, errors, size, disabled, placeholder, error, success, onBrowse, onClear } = props;
   const { t } = useMotifContext();
+  // The hovered field colors the delete button danger, like UploadInput
+  const [hovered, setHovered] = useState(false);
 
   const noFiles = !files.length;
   const text = noFiles
@@ -33,13 +36,14 @@ export const LabelArea = (props: Props) => {
   const classNames = sanitizeModuleClasses(styles, "label", noFiles && "placeholder");
 
   return (
-    <div className={styles.labelArea}>
-      <button className={classNames} onClick={onBrowse} disabled={disabled} type="button">
+    <div className={styles.labelArea} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+      {/* The browse button is the keyboard path: one tab stop for one action */}
+      <button className={classNames} onClick={onBrowse} disabled={disabled} type="button" tabIndex={-1}>
         {text}
       </button>
       {(enableDelete || error || success || !!errors.length) && (
         <div className={styles.labelSuffixWrapper}>
-          {enableDelete && <MotifIconButton onClick={onClear} name="delete" size={size} />}
+          {enableDelete && <MotifIconButton onClick={onClear} name="delete" variant={hovered ? "danger" : "neutral"} size={size} />}
           {errors.length ? (
             <Tooltip text={errors.join("\n\n")} position="bottomRight" size={size}>
               <MotifIcon name="error" size={size} variant="danger" />
