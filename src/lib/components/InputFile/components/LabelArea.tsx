@@ -30,7 +30,7 @@ export const LabelArea = (props: Props) => {
       : t("upload.filesSelected", { count: files.length });
   const enableDelete = !disabled && !noFiles;
 
-  const classNames = sanitizeModuleClasses(styles, "label", noFiles && "placeholder", disabled && "disabled");
+  const classNames = sanitizeModuleClasses(styles, "label", noFiles && "placeholder");
 
   return (
     <div className={styles.labelArea}>

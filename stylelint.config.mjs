@@ -66,6 +66,7 @@ export default {
         "src/lib/components/InputDate/**/*.scss",
         "src/lib/components/InputDateRange/**/*.scss",
         "src/lib/components/InputDateTime/**/*.scss",
+        "src/lib/components/InputFile/**/*.scss",
         "src/lib/components/InputNumber/**/*.scss",
         "src/lib/components/InputPassword/**/*.scss",
         "src/lib/components/InputText/**/*.scss",

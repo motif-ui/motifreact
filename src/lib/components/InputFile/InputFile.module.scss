@@ -1,6 +1,6 @@
-@use "../../styles/index" as *;
+@use "@styles" as *;
 
-// size, paddingH, paddingV (the input field's)
+// size, paddingH, paddingV
 $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
 
 .Root {
@@ -86,9 +86,8 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
     color: var(--mtf-color-text-field-placeholder);
   }
 
-  &.disabled {
+  &:disabled {
     color: var(--mtf-color-text-disabled);
-    pointer-events: none;
   }
 }
 

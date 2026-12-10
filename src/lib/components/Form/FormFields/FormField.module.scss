@@ -62,6 +62,7 @@ $sizes: (("xs", "xxs", 2, 8, 4, 20), ("sm", "xxs", 4, 12, 6, 24), ("md", "xs", 6
     min-width: var(--mtf-sizing-128);
   }
 
+  .inputContainer:has([data-mtf-component="input-file"]),
   .inputContainer:has([data-mtf-component="upload-dragger"]),
   .inputContainer:has([data-mtf-component="upload-list"]),
   .inputContainer:has([data-mtf-component="upload-input"]) {

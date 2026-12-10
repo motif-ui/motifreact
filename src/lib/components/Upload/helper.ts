@@ -63,6 +63,7 @@ export const getFileErrors = (
 ) => {
   const { maxSize, accept, maxFile, messages, customValidation } = rules;
 
+  // Max Size Check
   const maxSizeError =
     maxSize &&
     file.size > maxSize &&

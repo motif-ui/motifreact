@@ -5,69 +5,41 @@ import { useMotifContext } from "../../motif/context/MotifProvider.tsx";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults.ts";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField.tsx";
 import { STATUS } from "@/components/Upload/constants.ts";
-import { getFileErrors, isFileFailed } from "@/components/Upload/helper.ts";
 import { FileType } from "@/components/Upload/types.ts";
 import { MotifIcon } from "@/components/Motif/Icon";
-import { LibraryTranslateFn } from "../../../i18n/types.ts";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils.ts";
 import { generateUUIDV4 } from "../../../utils/utils.ts";
 import { PropsWithRef } from "../../types.ts";
 import { InputFileProps } from "./types.ts";
 import { LabelArea } from "./components/LabelArea.tsx";
-
-type Rules = Pick<InputFileProps, "accept" | "messages">;
-
-const checkFiles = (files: FileType[], rules: Rules, t: LibraryTranslateFn) =>
-  files.map(f => {
-    const errors = getFileErrors(f.file, 0, rules, t);
-    return errors.length ? { ...f, status: STATUS.CHECK_FAIL, messages: errors } : f;
-  });
-
-const toValidFiles = (files: FileType[]) => files.filter(f => !isFileFailed(f)).map(f => f.file as File);
-
-const toErrors = (files: FileType[]) => [...new Set(files.flatMap(f => f.messages ?? []))];
-
-const syncNativeInput = (input: HTMLInputElement | null, checkedFiles: FileType[]) => {
-  if (!input) return;
-  const validFiles = toValidFiles(checkedFiles);
-  if (typeof DataTransfer === "undefined") {
-    (!checkedFiles.length || validFiles.length < checkedFiles.length) && (input.value = "");
-    return;
-  }
-  const dataTransfer = new DataTransfer();
-  validFiles.forEach(file => dataTransfer.items.add(file));
-  input.files = dataTransfer.files;
-};
+import { checkFiles, syncNativeInput, toErrors, toValidFiles } from "./helper.ts";
 
 const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("InputFile", p);
-  const { accept, multiple = false, placeholder, messages, pill, ref, style, className, ...inputCommonProps } = props;
+  const { accept, multiple, maxSize, maxFile, placeholder, messages, pill, ref, style, className, ...inputCommonProps } = props;
   const { t } = useMotifContext();
   const hiddenInputRef = useRef<HTMLInputElement>(null);
-  const [selectedFiles, setSelectedFiles] = useState<FileType[]>([]);
+  const [checkedFiles, setCheckedFiles] = useState<FileType[]>([]);
 
   const { size, error, success, disabled, name, onChange, onError } = useRegisterFormField({
     props: inputCommonProps,
     defaultValue: multiple ? [] : undefined,
     // Form clear: the selection and the native input are emptied
     valueStateSetter: () => {
-      setSelectedFiles([]);
+      setCheckedFiles([]);
       syncNativeInput(hiddenInputRef.current, []);
     },
   });
 
-  const rules = useMemo(() => ({ accept, messages }), [accept, messages]);
-  const checkedFiles = useMemo(() => checkFiles(selectedFiles, rules, t), [selectedFiles, rules, t]);
   const errors = useMemo(() => toErrors(checkedFiles), [checkedFiles]);
 
   const updateFiles = (files: FileType[]) => {
-    const checked = checkFiles(files, rules, t);
-    setSelectedFiles(files);
+    const checked = checkFiles(files, { accept, messages, maxSize, maxFile: multiple ? maxFile : undefined }, t);
+    setCheckedFiles(checked);
     syncNativeInput(hiddenInputRef.current, checked);
     const validFiles = toValidFiles(checked);
     onChange?.(multiple ? validFiles : validFiles[0]);
-    const fileErrors = toErrors(checked);
-    fileErrors.length && onError?.(fileErrors);
+    onError?.(toErrors(checked));
   };
 
   const addNewFiles = (files: FileList | null) => {
@@ -98,7 +70,7 @@ const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
         {t("g.browse")}
       </button>
       <LabelArea
-        files={selectedFiles}
+        files={checkedFiles}
         errors={errors}
         size={size}
         disabled={disabled}
