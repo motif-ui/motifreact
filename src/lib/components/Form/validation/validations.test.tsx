@@ -29,6 +29,10 @@ describe("Validations", () => {
     expect(checkNullEmpty(null)).toBe(false);
   });
 
+  it("should treat a single File value as filled in empty/null validation", () => {
+    expect(checkNullEmpty(new File(["x"], "report.pdf", { type: "application/pdf" }))).toBe(true);
+  });
+
   it("should be validated with empty/null items validation in an object value", () => {
     expect(checkNoPropsEmpty({ item1: "item 1", item2: "item 2", item3: "item 3" })).toBe(true);
     expect(checkNoPropsEmpty({ item1: "item 1", item2: "item 2", item3: "" })).toBe(false);

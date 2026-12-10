@@ -14,7 +14,7 @@ export const checkNullEmpty = (value: InputValue | null | undefined) => {
     value === "" ||
     (Array.isArray(value) && !value.length) ||
     value === false ||
-    (typeof value === "object" && !(value instanceof Date) && Object.values(value).every(el => !el))
+    (typeof value === "object" && !(value instanceof Date) && !(value instanceof File) && Object.values(value).every(el => !el))
   );
 };
 

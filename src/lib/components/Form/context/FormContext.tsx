@@ -281,7 +281,9 @@ export const FormProvider = (props: PropsWithChildren<FormProviderProps>) => {
   );
 
   /**
-   * This callback is used to lift the error state of inputs up to the form by updating the form state
+   * This callback is used to lift the error state of inputs up to the form by updating the form state.
+   * An empty list clears an internal error the value change did not clear (e.g. an invalid single file deleted: the value
+   * stays undefined), and validates the field again when validateOnChange is set
    *
    * @param {string} name - name of the input
    * @param {string[]} errors - list of errors to pass to the form
@@ -289,12 +291,17 @@ export const FormProvider = (props: PropsWithChildren<FormProviderProps>) => {
   const notifyFormForFieldSelfError = useCallback(
     (name: string, errors: string[]) => {
       const field = formStateRef.current.fields[name];
-      if (field && errors.length) {
+      if (!field) return;
+      if (errors.length) {
         field.hasInternalError = true;
         field.errorSetter?.(t("form.fieldError"));
+      } else if (field.hasInternalError) {
+        field.hasInternalError = undefined;
+        field.errorSetter?.(undefined);
+        validateOnChange && _validateField(name);
       }
     },
-    [t],
+    [t, validateOnChange, _validateField],
   );
 
   /**
