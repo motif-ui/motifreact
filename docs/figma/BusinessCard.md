@@ -29,7 +29,7 @@
 - Outline border `color/{variant}/border` (neutral `color/border/default`), independent of `solid`.
 - Hover and focus (clickable, `onClick`) are overrides, not variants. Color spec: columns the variants, rows default,
   default · hover, solid, solid · hover, outline, outline · hover, elevated, elevated · hover (default and outline hover
-  `color/{variant}/overlay`, solid `color/{variant}/solid-hover` (neutral `color/neutral/soft-hover`), elevated
+  `color/{variant}/overlay` over the `color/surface/default` fill (two fills, as the code layers it), solid `color/{variant}/solid-hover` (neutral `color/neutral/soft-hover`), elevated
   `elevation/4`). Focus is one cell (`variant=neutral`): a 2px `color/focus-ring` ring 2px out, the same for every look.
 - Scenarios, labelled with the shared props: Content (`variant=neutral`, `outline=true`: image, no icon, title ·
   description, title only, description only), position (center, left, right) and Surface (`variant=primary`: outline ·
