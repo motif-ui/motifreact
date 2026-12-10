@@ -1,0 +1,76 @@
+"use client";
+import { useCallback } from "react";
+import FileList from "../UploadFileList/FileList";
+import { UploadProvider } from "@/components/Upload/UploadProvider";
+import DragArea from "./components/DragArea";
+import { sanitizeModuleRootClasses } from "src/utils/cssUtils";
+import styles from "./UploadDraggerBaseline.module.scss";
+import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
+import { InputValue } from "@/components/Form/types";
+import { PropsWithRef } from "src/lib/types";
+import { UploadDraggerProps } from "./types";
+import usePropsWithThemeDefaults from "src/lib/motif/hooks/usePropsWithThemeDefaults";
+import { Validations } from "@/components/Form/validation/validations";
+import { mapExternalValue, toFormValue } from "@/components/Upload/helper";
+import { FileType } from "@/components/Upload/types.ts";
+
+const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
+  const props = usePropsWithThemeDefaults("UploadDragger", p);
+
+  const {
+    autoUpload,
+    accept,
+    maxSize,
+    maxFile,
+    messages,
+    uploadRequest,
+    deleteRequest,
+    name,
+    onChange,
+    ref,
+    customValidation,
+    onUpload,
+    value: externalValue,
+    className,
+    style,
+    fileAction,
+  } = props;
+  const mappedValue = mapExternalValue(externalValue);
+
+  const { size, error, readOnly, success, disabled, onError, onFormFieldValueUpdate } = useRegisterFormField({
+    props: { ...props, value: toFormValue(mappedValue) },
+    defaultValue: [],
+    defaultValidations: [Validations.UploadItemSyncValidation],
+    nonClearable: true,
+  });
+
+  const changeHandler = useCallback(
+    (val: InputValue) => {
+      const sanitizedValue = toFormValue(val as FileType[]);
+      onChange?.(sanitizedValue);
+      onFormFieldValueUpdate?.(sanitizedValue);
+    },
+    [onChange, onFormFieldValueUpdate],
+  );
+
+  const classes = sanitizeModuleRootClasses(styles, className, [size]);
+
+  return (
+    <UploadProvider
+      props={{ autoUpload, accept, maxSize, maxFile, messages, uploadRequest, deleteRequest, customValidation, onUpload, fileAction }}
+      value={mappedValue}
+      size={size}
+      name={name}
+      disabled={disabled}
+      readOnly={readOnly}
+    >
+      <div className={classes} style={style} ref={ref} data-testid="uploadDragger" data-mtf-component="upload-dragger">
+        <DragArea disabled={disabled || readOnly} error={error} success={success} onChange={changeHandler} onError={onError} />
+        <FileList disabled={disabled} readOnly={readOnly} />
+      </div>
+    </UploadProvider>
+  );
+};
+
+UploadDragger.displayName = "UploadDragger";
+export default UploadDragger;

@@ -30,7 +30,7 @@ const Card = (props: PropsWithRefAndChildren<CardProps, HTMLDivElement>) => {
     iconVariant,
     avatarIcon,
     buttons,
-    variant = "secondary",
+    variant,
     children,
     className,
     style,
@@ -62,6 +62,7 @@ const Card = (props: PropsWithRefAndChildren<CardProps, HTMLDivElement>) => {
         buttons={buttons}
         actionLink={contentActionLink}
         buttonsPosition={buttonsPosition}
+        variant={variant}
       />
     </div>
   );

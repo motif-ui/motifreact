@@ -1,0 +1,103 @@
+@use "@styles" as *;
+
+// size, width (left and right), height (top and bottom)
+$sizes: (("sm", 320, 256), ("md", 480, 400), ("lg", 760, 600));
+
+// The panel, as Modal's: a raised surface, rounded only on its inner edges
+.Root {
+  position: fixed;
+  inset: 0;
+  z-index: z-layer("modal");
+  background-color: var(--mtf-color-backdrop);
+  @include fade-default;
+
+  &.show {
+    @include fade-in;
+  }
+
+  &.removeBackdrop {
+    background-color: transparent;
+  }
+}
+
+.drawer {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  color: var(--mtf-color-text-default);
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-4);
+}
+
+.left .drawer {
+  @include slide-default("left");
+  inset: 0 auto 0 0;
+  border-radius: 0 var(--mtf-sizing-radius-lg) var(--mtf-sizing-radius-lg) 0;
+}
+
+.right .drawer {
+  @include slide-default("right");
+  inset: 0 0 0 auto;
+  border-radius: var(--mtf-sizing-radius-lg) 0 0 var(--mtf-sizing-radius-lg);
+}
+
+.top .drawer {
+  @include slide-default("top");
+  inset: 0 0 auto;
+  border-radius: 0 0 var(--mtf-sizing-radius-lg) var(--mtf-sizing-radius-lg);
+}
+
+.bottom .drawer {
+  @include slide-default("bottom");
+  inset: auto 0 0;
+  border-radius: var(--mtf-sizing-radius-lg) var(--mtf-sizing-radius-lg) 0 0;
+}
+
+// After the positions: same specificity, so the open state wins by order
+.show .drawer {
+  @include slide-in;
+}
+
+@each $size, $width, $height in $sizes {
+  .left.#{$size} .drawer,
+  .right.#{$size} .drawer {
+    width: min(var(--mtf-sizing-#{$width}), 85vw);
+  }
+
+  .top.#{$size} .drawer,
+  .bottom.#{$size} .drawer {
+    height: min(var(--mtf-sizing-#{$height}), 85vh);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16);
+}
+
+.headerTitle {
+  flex: 1;
+  overflow-wrap: break-word;
+  color: var(--mtf-color-text-strong);
+  @include typography("heading-h5");
+}
+
+.closeButton {
+  margin-left: auto;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: var(--mtf-color-border-strong) transparent;
+
+  .includePadding & {
+    padding: var(--mtf-sizing-space-16);
+  }
+}

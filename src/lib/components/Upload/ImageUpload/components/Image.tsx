@@ -10,7 +10,7 @@ import useToggle from "../../../../hooks/useToggle";
 import ProgressBar from "@/components/ProgressBar";
 import { FileType } from "@/components/Upload/types";
 import { BROKEN_IMG_SRC } from "src/lib/constants";
-import { isFileOnServer, isFileReady } from "@/components/Upload/helper";
+import { isFileOnServer, isFileReady, largerIconSize } from "@/components/Upload/helper";
 
 type Props = {
   file: FileType;
@@ -18,7 +18,7 @@ type Props = {
 
 export const Image = ({ file: fileItem }: Props) => {
   const { status, progress, file, src, deleting, addedByValue, download } = fileItem;
-  const { selectedFiles, removeFiles } = useContext(UploadContext);
+  const { selectedFiles, removeFiles, size } = useContext(UploadContext);
   const [image, setImage] = useState<string>();
   const [maybeBrokenSrc, setMaybeBrokenSrc] = useState(false);
   const { visible, show, hide } = useToggle();
@@ -42,7 +42,16 @@ export const Image = ({ file: fileItem }: Props) => {
     removeFiles([selectedFiles[0]]);
   };
 
-  const deleteIcon = <MotifIconButton name="delete" variant="danger" className={styles.icon} disabled={deleting} onClick={handleDelete} />;
+  const deleteIcon = (
+    <MotifIconButton
+      name="delete"
+      variant="danger"
+      size={largerIconSize(size)}
+      className={styles.icon}
+      disabled={deleting}
+      onClick={handleDelete}
+    />
+  );
   return (
     <>
       {status === STATUS.UPLOADING && (
@@ -61,7 +70,9 @@ export const Image = ({ file: fileItem }: Props) => {
             )}
           </div>
           <div className={styles.iconContainer}>
-            {!visible && !maybeBrokenSrc && <MotifIconButton className={styles.icon} variant="primary" name="visibility" onClick={show} />}
+            {!visible && !maybeBrokenSrc && (
+              <MotifIconButton className={styles.icon} variant="primary" name="visibility" size={largerIconSize(size)} onClick={show} />
+            )}
             {deleteIcon}
           </div>
         </div>

@@ -1,287 +1,320 @@
+@use "sass:list";
 @use "@styles" as *;
 
-$sizes: (
-  sm: var(--base-sizing-256x),
-  md: var(--base-sizing-320x),
-  lg: var(--base-sizing-512x)
-);
+// size, width
+$sizes: (("sm", 256), ("md", 320), ("lg", 512));
 
-// =============================================================================
-// Main Menu
-// =============================================================================
-
-.Root {
-  display: flex;
-  flex-direction: column;
-  gap: var(--base-sizing-36x);
-  height: 100%;
-  box-sizing: border-box;
-  padding: var(--base-sizing-16x);
-  background-color: var(--theme-color-surface-base-bg-light);
-
-  &:not(.collapsed) {
-    @each $size, $value in $sizes {
-      &.#{$size} {
-        width: $value;
-        min-width: $value;
-        max-width: $value;
-      }
-    }
-    .mainMenu {
-      overflow-y: auto;
+// The variants that fill the menu: primary, secondary and accent. No variant is the plain menu; opposite is the plain
+// menu in the other mode, one step softer (data-mtf-surface="opposite" on the root, see the token CSS), so it needs no
+// rules of its own.
+@mixin filled {
+  @each $variant in $variants-v2 {
+    @if list.index(("primary", "secondary", "accent"), $variant) {
+      @content ($variant);
     }
   }
 }
+
+// The menu's surface sets the colors its items and lines take: custom properties, so every nested item and submenu
+// inherits them (css.md section 4). Plain values here, the filled variants' below.
+.Root {
+  --mtf-menu-list-item: var(--mtf-color-text-default);
+  --mtf-menu-list-item-active: var(--mtf-color-primary-text);
+  --mtf-menu-list-fill-hover: var(--mtf-color-neutral-soft);
+  --mtf-menu-list-fill-active: var(--mtf-color-primary-solid);
+  --mtf-menu-list-on-fill: var(--mtf-color-on-primary);
+  --mtf-menu-list-line: var(--mtf-color-border-soft);
+  --mtf-menu-list-line-active: var(--mtf-color-primary-solid);
+  --mtf-menu-list-divider: var(--mtf-color-border-strong);
+  --mtf-menu-list-disabled: var(--mtf-color-text-disabled);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-32);
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--mtf-sizing-space-16);
+  color: var(--mtf-color-text-default);
+  background-color: var(--mtf-color-surface-default);
+
+  &:not(.collapsed) .mainMenu {
+    overflow-y: auto;
+  }
+}
+
+@each $size, $width in $sizes {
+  .Root.#{$size}:not(.collapsed) {
+    width: var(--mtf-sizing-#{$width});
+    min-width: var(--mtf-sizing-#{$width});
+    max-width: var(--mtf-sizing-#{$width});
+  }
+}
+
+@include filled using ($variant) {
+  .#{$variant} {
+    --mtf-menu-list-item: var(--mtf-color-on-#{$variant}-soft);
+    --mtf-menu-list-item-active: var(--mtf-color-on-#{$variant});
+
+    // Hover only brightens the text; the active item darkens the fill in both modes (the solid steps lighten in dark)
+    --mtf-menu-list-fill-hover: transparent;
+    --mtf-menu-list-fill-active: var(--mtf-color-surface-on-media);
+    --mtf-menu-list-on-fill: var(--mtf-color-on-#{$variant});
+    --mtf-menu-list-line: var(--mtf-color-#{$variant}-solid-hover);
+    --mtf-menu-list-line-active: var(--mtf-color-on-#{$variant});
+    --mtf-menu-list-divider: var(--mtf-color-on-#{$variant}-soft);
+    --mtf-menu-list-disabled: var(--mtf-color-on-#{$variant}-disabled);
+
+    color: var(--mtf-color-on-#{$variant});
+    background-color: var(--mtf-color-#{$variant}-solid);
+  }
+}
+
+// =============================================================================
+// Main menu, logo, footer
+// =============================================================================
 
 .mainMenu {
   &,
   ul {
-    padding: 0;
-    margin: 0;
-    list-style: none;
     flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 }
 
 .logoContainer {
-  height: var(--base-sizing-48x);
   display: flex;
   align-items: center;
-  gap: var(--base-sizing-10x);
   justify-content: flex-end;
+  gap: var(--mtf-sizing-space-10);
+  height: var(--mtf-sizing-48);
+
+  .collapsed & {
+    justify-content: center;
+  }
 }
 
 .logo {
-  padding: var(--base-sizing-4x);
   box-sizing: border-box;
-  height: 100%;
   width: 100%;
+  height: 100%;
+  padding: var(--mtf-sizing-space-4);
   object-fit: contain;
   object-position: left;
 }
 
 .footerText {
-  @include font("body", "xxs");
-  color: var(--theme-color-text-base-caption-light);
   white-space: nowrap;
-}
+  color: var(--mtf-color-text-softer);
+  @include typography("body-xs");
 
-.collapsed {
-  width: fit-content;
-
-  .logoContainer {
-    justify-content: center;
-  }
-
-  .subMenu {
-    background-color: var(--theme-color-surface-base-bg-light);
-    &.firstLevel {
-      position: absolute;
-      z-index: 1;
-      left: calc(100% + var(--base-sizing-16x));
-      top: 0;
-      padding: var(--base-sizing-8x);
-      border-top-right-radius: var(--theme-sizing-radius-default);
-      border-bottom-right-radius: var(--theme-sizing-radius-default);
-      border-left: solid var(--base-sizing-2x) var(--theme-color-border-primary-default);
-      @include shadow(3);
-      min-width: var(--base-sizing-128x);
-
-      &::before {
-        content: " ";
-        position: absolute;
-        left: calc(-1 * var(--base-sizing-12x));
-        top: var(--base-sizing-16x);
-        border-top: solid var(--base-sizing-6x) transparent;
-        border-right: solid var(--base-sizing-10x) var(--theme-color-surface-primary-default);
-        border-bottom: solid var(--base-sizing-6x) transparent;
-      }
+  @include filled using ($variant) {
+    .#{$variant} & {
+      color: var(--mtf-color-on-#{$variant}-soft);
     }
   }
 }
 
-// =============================================================================
-// Sub Menu
-// =============================================================================
-
-.subMenu {
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.collapsed {
+  width: fit-content;
 }
 
 // =============================================================================
-// Collapse Button
+// Collapse button: IconButton's neutral look, the item colors on a filled menu
 // =============================================================================
 
 .collapseButton {
   all: unset;
   display: flex;
-  width: var(--base-sizing-36x);
-  min-width: var(--base-sizing-36x);
-  height: var(--base-sizing-36x);
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--theme-sizing-radius-default);
+  border-radius: var(--mtf-sizing-radius-md);
+  color: var(--mtf-color-neutral-solid);
   cursor: pointer;
-  border: solid var(--base-sizing-1x) var(--theme-color-border-light-default);
-  @include transition(border-color);
-
-  path {
-    @include transition(fill);
-    fill: var(--theme-color-text-base-caption);
-  }
+  @include transition(color);
 
   &:hover {
-    border-color: var(--theme-color-border-primary-default);
-    path {
-      fill: var(--theme-color-text-primary-default);
+    color: var(--mtf-color-neutral-solid-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: var(--mtf-sizing-2);
+  }
+
+  @include filled using ($variant) {
+    .#{$variant} & {
+      color: var(--mtf-color-on-#{$variant});
+
+      &:hover {
+        color: var(--mtf-color-on-#{$variant}-soft);
+      }
     }
   }
 }
 
 // =============================================================================
-// Menu Item
+// Sub menu; collapsed, the first level opens beside the menu
+// =============================================================================
+
+.subMenu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.firstLevel {
+  .collapsed & {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--mtf-sizing-space-16));
+    z-index: 1;
+    min-width: var(--mtf-sizing-128);
+    padding: var(--mtf-sizing-space-8);
+    white-space: nowrap;
+    border-left: var(--mtf-sizing-2) solid var(--mtf-menu-list-line-active);
+    border-radius: 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0;
+    background-color: var(--mtf-color-surface-raised);
+    box-shadow: var(--mtf-elevation-2);
+
+    &::before {
+      content: " ";
+      position: absolute;
+      top: var(--mtf-sizing-space-16);
+      left: calc(-1 * var(--mtf-sizing-space-12));
+      border-top: var(--mtf-sizing-6) solid transparent;
+      border-right: var(--mtf-sizing-10) solid var(--mtf-menu-list-line-active);
+      border-bottom: var(--mtf-sizing-6) solid transparent;
+    }
+  }
+
+  @include filled using ($variant) {
+    .#{$variant}.collapsed & {
+      background-color: var(--mtf-color-#{$variant}-solid);
+    }
+  }
+}
+
+// =============================================================================
+// Menu item
 // =============================================================================
 
 .menuItemContainer {
   position: relative;
+}
 
-  &.withDivider:not(:last-child) {
-    border-bottom: solid var(--base-sizing-1x) var(--theme-color-surface-base-base6);
-    padding-bottom: var(--base-sizing-6x);
-    margin-bottom: var(--base-sizing-6x);
-  }
+// A divider is a spaced line under the item's group. Underline items already draw a line, so there the divider is
+// that line in the divider color (below, with the types), keeping every row the same height
+.Root:where(:not(.underline)) .withDivider:not(:last-child) {
+  margin-bottom: var(--mtf-sizing-space-6);
+  padding-bottom: var(--mtf-sizing-space-6);
+  border-bottom: var(--mtf-sizing-1) solid var(--mtf-menu-list-divider);
 }
 
 .menuItem {
   display: flex;
-  width: auto;
-  text-decoration: none;
   align-items: center;
-  padding: var(--base-sizing-12x);
-  gap: var(--base-sizing-8x);
+  gap: var(--mtf-sizing-space-8);
+  padding: var(--mtf-sizing-space-12);
+  color: var(--mtf-menu-list-item);
+  text-decoration: none;
   user-select: none;
-  color: var(--theme-color-text-base-title-light);
   @include transition(background-color border-bottom-color color, "fast");
 
-  .label {
-    display: inline-flex;
-    gap: var(--base-sizing-8x);
-    flex: 1;
-    align-items: center;
-  }
-  .arrowIcon {
-    @include transition(transform, "fast");
-  }
-  &.subMenuOpen .arrowIcon {
-    transform: rotate(180deg);
-  }
   &:not(.disabled, .active):hover {
     cursor: pointer;
   }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: calc(-1 * var(--mtf-sizing-2));
+  }
+
   &.active {
     pointer-events: none;
   }
+
   &.disabled {
-    color: var(--theme-color-text-light-disabled);
     pointer-events: none;
+    color: var(--mtf-menu-list-disabled);
   }
 
-  .solid & {
-    border-radius: var(--theme-sizing-radius-default);
-    &:hover {
-      background-color: var(--theme-color-surface-light-default);
-      color: var(--theme-color-border-primary-default);
-    }
-    &.active {
-      background-color: var(--theme-color-surface-primary-default);
-      color: var(--theme-color-text-base-global-light);
-    }
+  &.subMenuOpen .arrowIcon {
+    transform: rotate(180deg);
   }
-  .underline & {
-    border-bottom: solid var(--base-sizing-1x) var(--theme-color-surface-base-base6);
-    &:hover,
-    &.active {
-      border-bottom-color: var(--theme-color-border-primary-default);
-      color: var(--theme-color-text-primary-default);
-    }
-  }
-  .textOnly & {
-    &:hover,
-    &.active {
-      color: var(--theme-color-text-primary-default);
-    }
-  }
+}
+
+.label {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
+}
+
+.arrowIcon {
+  @include transition(transform, "fast");
 }
 
 .mainMenuItem {
-  @include font;
+  // At least a text line tall, so a collapsed item (its icon only) keeps the height it has with its label
+  min-height: calc(var(--mtf-typography-label-lg-line-height) + 2 * var(--mtf-sizing-space-12));
+  @include typography("label-lg", "stronger");
 }
+
+// A sub item's text lines up with its parent's label (padding, icon, gap); a nested one goes one step further
+$label-start: calc(var(--mtf-sizing-space-12) + var(--mtf-sizing-icon-md) + var(--mtf-sizing-space-8));
 
 .subMenuItem {
-  @include font("body", "md");
+  @include typography("body-md");
 
-  &.expanded {
-    padding-left: var(--base-sizing-40x);
-    &.nestedSubMenuItem {
-      padding-left: var(--base-sizing-56x);
-    }
+  &.expanded,
+  &.nestedSubMenuItem.collapsed {
+    padding-left: $label-start;
   }
-  &.collapsed.nestedSubMenuItem {
-    padding-left: var(--base-sizing-40x);
+
+  &.nestedSubMenuItem.expanded {
+    padding-left: calc(#{$label-start} + var(--mtf-sizing-space-16));
   }
 }
 
-///////////////
-// DARK PART //
-///////////////
-.dark {
-  background: var(--theme-color-surface-secondary-default);
-  color: var(--theme-color-text-base-global-light);
+// =============================================================================
+// Types: how the active and hovered item shows
+// =============================================================================
 
-  .collapseButton {
-    border-color: var(--theme-color-border-light-active);
-    path {
-      fill: var(--theme-color-text-base-global-light);
-    }
-    &:hover {
-      border-color: var(--theme-color-text-primary-disabled);
-      path {
-        fill: var(--theme-color-text-primary-disabled);
-      }
-    }
+.solid .menuItem {
+  border-radius: var(--mtf-sizing-radius-md);
+
+  &:hover {
+    color: var(--mtf-menu-list-item-active);
+    background-color: var(--mtf-menu-list-fill-hover);
   }
 
-  .subMenu {
-    background-color: var(--theme-color-surface-secondary-default);
+  &.active {
+    color: var(--mtf-menu-list-on-fill);
+    background-color: var(--mtf-menu-list-fill-active);
   }
+}
 
-  &.solid .menuItem:hover {
-    background-color: var(--theme-color-surface-secondary-hover);
-    color: var(--theme-color-text-base-global-light);
-  }
-  &.underline .menuItem {
-    border-color: var(--theme-color-border-light-active);
-    &:hover,
-    &.active {
-      color: var(--theme-color-text-primary-disabled);
-      border-bottom-color: var(--theme-color-border-primary-default);
-    }
-  }
-  .textOnly .menuItem {
-    &:hover,
-    &.active {
-      color: var(--theme-color-text-primary-disabled);
-    }
-  }
+.underline .menuItem {
+  border-bottom: var(--mtf-sizing-1) solid var(--mtf-menu-list-line);
+}
 
-  &.disabled {
-    color: var(--theme-color-text-base-disabled);
-  }
+// Before the hover and active rules, with the same specificity, so they still win on a divider item; the last item keeps
+// its own line, as the other types draw no divider under it
+.underline .withDivider:where(:not(:last-child)) > .menuItem {
+  border-bottom-color: var(--mtf-menu-list-divider);
+}
 
-  .footerText {
-    color: var(--theme-color-text-base-disabled-light);
+.underline .menuItem {
+  &:hover,
+  &.active {
+    border-bottom-color: var(--mtf-menu-list-line-active);
+    color: var(--mtf-menu-list-item-active);
+  }
+}
+
+.textOnly .menuItem {
+  &:hover,
+  &.active {
+    color: var(--mtf-menu-list-item-active);
   }
 }

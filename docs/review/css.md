@@ -69,7 +69,11 @@ Section 0 comes first: never flatten a selector out of `.Root` if that leaves `.
   its own class when the parent holds several elements of the same tag, or the part is reused elsewhere.
 - Flag selectors deeper than needed, e.g. `.root .input .inputText` where `.inputText` alone would match the same element.
 - When a rule fails to apply, fix the order or the structure; never raise specificity to win (repeated classes, extra parent
-  classes, `:is()`/`:where()` tricks used for weight).
+  classes, `:is()` used for weight).
+- `:where()` adds no weight, so it may name a condition the selector depends on: a missing variant class
+  (`:where(:not(.neutral, .primary, …)) > .header`, Card's plain header), a state that only gates a rule
+  (`.solid:where(.clickable):hover`, Chip and BusinessCard). This is how a value is set only where it applies (section 4)
+  instead of set and then overridden. Flag `:where()` wrapped around a selector only to make another rule win.
 - Group rules that share a parent selector under one nested block instead of repeating the parent:
 
   ```scss
@@ -183,6 +187,10 @@ with another class of the same file whenever possible:
 When every entry of an SCSS list, map or table column shares the same prefix or suffix, store only the varying part and add
 the fixed part where the value is used. A one-off exception gets its own rule next to the loop, not a map entry for every item.
 
+A list that `@styles` already holds is never copied into a component: every `VariantV2` value is `$variants-v2`. Loop over
+the shared list; a component that leaves a value out skips it with `@if` inside the loop. Flag a local list (`$variants`,
+`$row-colors`…) with the same values, and check the whole file for it whenever a list or loop changes.
+
 The same goes for loops: a declaration whose value is the same in every iteration (no loop variable in it) is set once,
 outside the loop, on a class every item has (`.Root`, as `&:disabled` inside it). When the loop's rules would win over
 it, keep them off that state instead (IconButton: the variants' `&:not(:disabled):hover`, so `.Root`'s `&:disabled` color
@@ -192,10 +200,8 @@ stays); an exception for one item gets its own rule after the loop (`.negative:d
 // Flag: every value repeats "-solid"
 $variants: ("primary": "primary-solid", "secondary": "secondary-solid", …);
 
-// Prefer
-$variants: "primary", "secondary", …;
-
-@each $variant in $variants {
+// Prefer: the shared list from @styles
+@each $variant in $variants-v2 {
   .#{$variant} .circle { stroke: var(--mtf-color-#{$variant}-solid); }
 }
 ```
@@ -258,5 +264,7 @@ draws its border inside, so the border takes no room and every control of a size
   `--mtf-sizing-1` inside it.
 - An icon beside text takes `--mtf-sizing-icon-{size}` of the component's own size or text step (font × 4/3, never
   taller than the line), so it never makes a control taller and an md control has an md icon. Flag a fixed
-  `sizing-N`, a per-component icon column or a size map for such an icon; a standalone icon (AlertModal) keeps a fixed
-  size via `--mtf-icon-size`.
+  `sizing-N`, a per-component icon column or a size map for such an icon.
+- A component's `size` prop has at most seven sizes, `xxs` … `xxl`. An icon outside that scale (a standalone icon:
+  AlertModal 52, Avatar, Card) gets its size in the component's SCSS via `--mtf-icon-size: var(--mtf-sizing-N)`; flag a
+  new size beyond `xxl` instead.

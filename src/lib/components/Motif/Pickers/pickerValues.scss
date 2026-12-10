@@ -1,18 +1,19 @@
+// size: the picker's width and its vertical gap
 $size: (
   "xs": (
-    "gapV": var(--base-sizing-4x),
-    "width": var(--base-sizing-190x)
+    "gapV": var(--mtf-sizing-space-4),
+    "width": var(--mtf-sizing-190)
   ),
   "sm": (
-    "gapV": var(--base-sizing-8x),
-    "width": var(--base-sizing-266x)
+    "gapV": var(--mtf-sizing-space-8),
+    "width": var(--mtf-sizing-266)
   ),
   "md": (
-    "gapV": var(--base-sizing-12x),
-    "width": var(--base-sizing-342x)
+    "gapV": var(--mtf-sizing-space-12),
+    "width": var(--mtf-sizing-342)
   ),
   "lg": (
-    "gapV": var(--base-sizing-16x),
-    "width": var(--base-sizing-418x)
+    "gapV": var(--mtf-sizing-space-16),
+    "width": var(--mtf-sizing-418)
   )
 );

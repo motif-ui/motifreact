@@ -1,5 +1,8 @@
 .about-1 {
+  /* A round photo: Card stretches its header image to the header height, so it is kept an 80px square here */
   .ceo-card .mtf-ImageView {
+    align-self: center;
+    max-height: 80px;
     border-radius: 999px;
     background-clip: content-box;
     padding: 16px;

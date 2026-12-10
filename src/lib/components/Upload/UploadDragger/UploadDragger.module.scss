@@ -1,7 +1,7 @@
 @use "@styles" as *;
 
-// name, spacing, padding, infoFontPerc, iconSize
-$sizes: (("xs", "2x", "20x", "xxs", "32x"), ("sm", "4x", "24x", "xs", "40x"), ("md", "6x", "28x", "sm", "48x"), ("lg", "8x", "32x", "md", "56x"));
+// size, gap, padding, info text step, icon
+$sizes: (("xs", 2, 20, "xxs", 32), ("sm", 4, 24, "xs", 40), ("md", 6, 28, "sm", 48), ("lg", 8, 32, "md", 56));
 
 .Root {
   display: inline-block;
@@ -9,100 +9,117 @@ $sizes: (("xs", "2x", "20x", "xxs", "32x"), ("sm", "4x", "24x", "xs", "40x"), ("
   max-width: 100%;
   flex-grow: 1;
   box-sizing: border-box;
+}
 
-  .dragArea {
-    border: solid var(--base-sizing-1x) var(--theme-color-border-light-default);
-    border-radius: var(--theme-sizing-radius-default);
-    background-color: var(--theme-color-surface-base-base2);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    box-sizing: border-box;
-    @include transition(border-color);
+.dragArea {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border-radius: var(--mtf-sizing-radius-md);
 
-    .dragIcon {
-      color: var(--theme-color-text-base-caption-light);
-      @include transition(color);
-    }
+  // The drop target: a dashed line inside the solid frame
+  outline: var(--mtf-sizing-1) dashed var(--mtf-color-border-default);
+  outline-offset: calc(-1 * var(--mtf-sizing-space-4));
+  color: var(--mtf-color-text-softer);
+  background-color: var(--mtf-color-surface-subtle);
+  cursor: pointer;
+  @include transition(border-color outline-color background-color color);
 
-    .dragTextGroup {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+  &:not(.inactive, .readOnly, .disabled):hover,
+  &.onDrag:not(.inactive, .readOnly, .disabled) {
+    outline-color: var(--mtf-color-primary-border);
+    color: var(--mtf-color-primary-text);
+    background-color: var(--mtf-color-primary-soft);
+  }
 
-    .dragText {
-      color: var(--theme-color-text-base-subtitle);
-      text-align: center;
-    }
+  &.error {
+    border-color: var(--mtf-color-danger-border);
+  }
 
-    .dragInfo {
-      color: var(--theme-color-text-base-caption);
-      text-align: center;
-    }
+  &.success {
+    border-color: var(--mtf-color-success-border);
+  }
 
-    &.flatBottom {
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-    }
+  &.readOnly {
+    border-color: var(--mtf-color-border-soft);
+  }
 
-    &.onDrag,
-    &:hover {
-      &:not(.disabled) {
-        border-style: dashed;
-        border-color: var(--theme-color-text-primary-default);
-        .dragIcon {
-          color: var(--theme-color-text-primary-default);
-        }
-      }
-    }
+  // A zone that takes no files (readOnly, maxFile reached) fades its icon and texts
+  &.readOnly,
+  &.inactive {
+    color: var(--mtf-color-text-disabled);
+  }
 
-    &.error {
-      border-color: var(--theme-color-surface-danger-default);
-    }
+  // Joins the file list: the bottom edge is the line between them
+  &.flatBottom {
+    border-bottom-color: var(--mtf-color-border-soft);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
 
-    &.disabled {
-      cursor: default;
-      border-color: var(--theme-color-border-light-disabled);
-      .dragIcon {
-        color: var(--theme-color-text-base-disabled-light);
-      }
-      .dragText,
-      .dragInfo {
-        color: var(--theme-color-text-base-disabled);
-      }
-    }
+  &.inactive,
+  &.readOnly,
+  &.disabled {
+    cursor: default;
+  }
 
-    &.success:not(.disabled) {
-      border-color: var(--theme-color-border-success-default);
-    }
+  &.disabled {
+    border-color: var(--mtf-color-border-disabled);
+    outline-color: var(--mtf-color-border-disabled);
+    color: var(--mtf-color-text-disabled);
+    background-color: var(--mtf-color-surface-disabled);
   }
 }
 
-@each $name, $spacing, $padding, $infoFontPerc, $iconSize in $sizes {
-  .#{$name} {
+.dragTextGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.dragText {
+  color: var(--mtf-color-text-default);
+}
+
+.dragInfo {
+  color: var(--mtf-color-text-soft);
+}
+
+.readOnly,
+.inactive,
+.disabled {
+  .dragText,
+  .dragInfo {
+    color: var(--mtf-color-text-disabled);
+  }
+}
+
+@each $size, $gap, $padding, $infoStep, $icon in $sizes {
+  .#{$size} {
     .dragArea {
-      gap: var(--base-sizing-#{$spacing});
-      padding: var(--base-sizing-#{$padding});
+      gap: var(--mtf-sizing-space-#{$gap});
+      padding: var(--mtf-sizing-space-#{$padding});
+    }
 
-      .dragIcon {
-        --mtf-icon-size: var(--base-sizing-#{$iconSize});
-      }
+    .dragIcon {
+      --mtf-icon-size: var(--mtf-sizing-#{$icon});
+    }
 
-      .dragTextGroup {
-        gap: var(--base-sizing-#{$spacing});
-        padding: var(--base-sizing-#{$spacing});
-      }
+    .dragTextGroup {
+      gap: var(--mtf-sizing-space-#{$gap});
+      padding: var(--mtf-sizing-space-#{$gap});
+    }
 
-      .dragText {
-        @include font("base", $name, "500");
-      }
+    .dragText {
+      @include typography("text-#{$size}", "strong");
+    }
 
-      .dragInfo {
-        @include font("body", $infoFontPerc);
-      }
+    .dragInfo {
+      @include typography("text-#{$infoStep}", "regular");
     }
   }
 }

@@ -327,6 +327,11 @@
           "$type": "color",
           "$value": "#11192052",
           "$description": "alpha primitive"
+        },
+        "950-a64": {
+          "$type": "color",
+          "$value": "#111920a3",
+          "$description": "alpha primitive"
         }
       },
       "info": {
@@ -640,6 +645,11 @@
         "$value": "#000000cc",
         "$description": "alpha primitive"
       },
+      "white-a32": {
+        "$type": "color",
+        "$value": "#ffffff52",
+        "$description": "alpha primitive"
+      },
       "white-a64": {
         "$type": "color",
         "$value": "#ffffffa3",
@@ -724,11 +734,11 @@
       },
       "opposite": {
         "$type": "color",
-        "$value": "{color.palette.neutral.900}",
-        "$description": "flips with the mode: Popover inverseColors",
+        "$value": "{color.palette.neutral.800}",
+        "$description": "the other mode, one step softer: an opposite area",
         "$extensions": {
           "com.motif.modes": {
-            "dark": "{color.palette.neutral.50}"
+            "dark": "{color.palette.neutral.100}"
           }
         }
       },
@@ -1015,6 +1025,16 @@
       "$value": "{color.palette.white}",
       "$description": "on solid 4.11:1 · dark 4.11:1"
     },
+    "on-primary-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
+    },
+    "on-primary-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "secondary": {
       "solid": {
         "$type": "color",
@@ -1108,6 +1128,16 @@
       "$type": "color",
       "$value": "{color.palette.white}",
       "$description": "on solid 3.2:1 · dark 3.2:1"
+    },
+    "on-secondary-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
+    },
+    "on-secondary-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
     },
     "accent": {
       "solid": {
@@ -1218,6 +1248,26 @@
         }
       }
     },
+    "on-accent-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a64}"
+        }
+      }
+    },
+    "on-accent-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a32}"
+        }
+      }
+    },
     "neutral": {
       "solid": {
         "$type": "color",
@@ -1317,6 +1367,16 @@
       "$value": "{color.palette.neutral.950}",
       "$description": "on solid 5.01:1 · dark 5.01:1"
     },
+    "on-neutral-soft": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a64}",
+      "$description": "on solid, softer: hover"
+    },
+    "on-neutral-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a32}",
+      "$description": "on solid, disabled"
+    },
     "info": {
       "solid": {
         "$type": "color",
@@ -1410,6 +1470,16 @@
       "$type": "color",
       "$value": "{color.palette.white}",
       "$description": "on solid 3.9:1 · dark 3.9:1"
+    },
+    "on-info-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
+    },
+    "on-info-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
     },
     "success": {
       "solid": {
@@ -1510,6 +1580,16 @@
       "$value": "{color.palette.white}",
       "$description": "on solid 2.92:1 · dark 2.92:1"
     },
+    "on-success-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover"
+    },
+    "on-success-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "warning": {
       "solid": {
         "$type": "color",
@@ -1608,6 +1688,16 @@
       "$type": "color",
       "$value": "{color.palette.neutral.950}",
       "$description": "on solid 11.42:1 · dark 11.42:1"
+    },
+    "on-warning-soft": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a64}",
+      "$description": "on solid, softer: hover"
+    },
+    "on-warning-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a32}",
+      "$description": "on solid, disabled"
     },
     "danger": {
       "solid": {
@@ -1715,6 +1805,26 @@
       "$extensions": {
         "com.motif.modes": {
           "dark": "{color.palette.neutral.950}"
+        }
+      }
+    },
+    "on-danger-soft": {
+      "$type": "color",
+      "$value": "{color.palette.white-a64}",
+      "$description": "on solid, softer: hover",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a64}"
+        }
+      }
+    },
+    "on-danger-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a32}"
         }
       }
     },
@@ -2627,6 +2737,14 @@
       },
       "$description": "512px"
     },
+    "600": {
+      "$type": "dimension",
+      "$value": {
+        "value": 37.5,
+        "unit": "rem"
+      },
+      "$description": "600px"
+    },
     "720": {
       "$type": "dimension",
       "$value": {
@@ -2634,6 +2752,14 @@
         "unit": "rem"
       },
       "$description": "720px"
+    },
+    "760": {
+      "$type": "dimension",
+      "$value": {
+        "value": 47.5,
+        "unit": "rem"
+      },
+      "$description": "760px"
     },
     "960": {
       "$type": "dimension",
@@ -2813,6 +2939,14 @@
           "unit": "rem"
         },
         "$description": "64px · padding, margin, gap"
+      },
+      "128": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "rem"
+        },
+        "$description": "128px · padding, margin, gap"
       }
     },
     "icon": {
@@ -2871,14 +3005,6 @@
           "unit": "rem"
         },
         "$description": "32px · icon beside text-xxl"
-      },
-      "xxxl": {
-        "$type": "dimension",
-        "$value": {
-          "value": 2.25,
-          "unit": "rem"
-        },
-        "$description": "36px · icon beside text-3xl"
       }
     },
     "container": {

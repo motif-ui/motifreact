@@ -1,4 +1,4 @@
-import { MouseEvent } from "react";
+import { KeyboardEvent, MouseEvent } from "react";
 import { useContext, useRef } from "react";
 import styles from "../MenuList.module.scss";
 import GlobalIconWrapper from "../../Motif/GlobalIconWrapper/GlobalIconWrapper";
@@ -14,7 +14,7 @@ const menuItemRenderer = (props: MenuItemCommonProps) => <MenuItem key={`${props
 
 const MenuItem = (props: MenuItemCommonProps) => {
   const { label, icon, active, disabled, href, targetBlank, items, action, level, id, subMenuRenderer, chip, divider } = props;
-  const { darkMode, collapsed, setOpenSubmenus, openSubmenus } = useContext(MenuListContext);
+  const { collapsed, setOpenSubmenus, openSubmenus } = useContext(MenuListContext);
 
   const toggleSubMenu = (id: string) =>
     setOpenSubmenus(prev => (prev.some(i => i.startsWith(id)) ? prev.filter(i => !i.startsWith(id)) : [...prev, id]));
@@ -35,25 +35,37 @@ const MenuItem = (props: MenuItemCommonProps) => {
     collapsed ? "collapsed" : "expanded",
     mainMenuItem && "mainMenuItem",
     subMenuItem && "subMenuItem",
-    darkMode && "dark",
     active && !disabled && "active",
     disabled && "disabled",
     subMenuOpen && "subMenuOpen",
     nestedSubMenuItem && "nestedSubMenuItem",
   );
 
-  const itemAttributes = {
-    ...(href && { href }),
-    ...(href && targetBlank && { target: "_blank" }),
-    ...(!disabled && {
-      onClick: items
-        ? (e: MouseEvent<HTMLAnchorElement>) => {
-            action?.(e);
-            toggleSubMenu(id);
-          }
-        : action,
-    }),
+  const clickHandler = items
+    ? (e: MouseEvent<HTMLAnchorElement>) => {
+        action?.(e);
+        toggleSubMenu(id);
+      }
+    : action;
+
+  // An item without a link is a button: focusable, and like a native one Enter clicks on key down, Space on key up
+  const isButton = !href && !!clickHandler;
+  const keyDownHandler = (e: KeyboardEvent<HTMLAnchorElement>) => {
+    e.key === " " && e.preventDefault();
+    e.key === "Enter" && e.currentTarget.click();
   };
+  const keyUpHandler = (e: KeyboardEvent<HTMLAnchorElement>) => e.key === " " && e.currentTarget.click();
+
+  const itemAttributes = disabled
+    ? { "aria-disabled": true }
+    : {
+        ...(href && { href }),
+        ...(href && targetBlank && { target: "_blank" }),
+        ...(isButton && { role: "button", tabIndex: 0, onKeyDown: keyDownHandler, onKeyUp: keyUpHandler }),
+        ...(items && { "aria-expanded": !!subMenuOpen }),
+        ...(active && { "aria-current": "page" as const }),
+        onClick: clickHandler,
+      };
 
   const menuItemElement = (
     <a className={classNames} {...itemAttributes}>

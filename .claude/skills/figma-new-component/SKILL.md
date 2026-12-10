@@ -41,6 +41,7 @@ Same as [figma-sync](../figma-sync/SKILL.md#hard-rules): the only writable file 
    5. Internal parts.
    6. Put the page in its alphabetical place in the Components group: run
       [../figma-sync/scripts/sort-pages.js](../figma-sync/scripts/sort-pages.js).
+   7. Run [../figma-sync/scripts/audit-page.js](../figma-sync/scripts/audit-page.js) and fix what it returns.
 
    Use existing library components (Button, Icon, …) as nested instances.
 

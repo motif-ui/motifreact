@@ -6,7 +6,7 @@ import { useForm } from "@/components/Form/context/FormContext";
 import { FieldContext } from "@/components/Form/context/FieldContext";
 import { PropsWithRef } from "../../../types";
 import { FormFieldProps } from "@/components/Form/FormFields/types";
-import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
+import { sanitizeModuleRootClasses, sanitizeModuleClasses } from "../../../../utils/cssUtils";
 import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDefaults";
 
 const FormField = (props: PropsWithRef<FormFieldProps, HTMLDivElement>) => {
@@ -23,6 +23,7 @@ const FormField = (props: PropsWithRef<FormFieldProps, HTMLDivElement>) => {
   const [error, setError] = useState<string | undefined>(() => getInitialExternalError(name, disabled));
 
   const isRequired = validations?.some(validation => validation.requiredValidation);
+  const showMark = isRequired && !label;
   const classNames = useMemo(
     () =>
       sanitizeModuleRootClasses(styles, className, [
@@ -39,8 +40,13 @@ const FormField = (props: PropsWithRef<FormFieldProps, HTMLDivElement>) => {
     <FieldContext value={{ fieldName: name, validations, disabled, readOnly, success, setFieldError: setError, error: !!error }}>
       <div className={classNames} ref={ref} data-testid="formField" {...(label && { "data-has-label": "" })} style={style}>
         {label && <span className={styles.label}>{label}</span>}
-        <div className={styles.inputContainer}>
+        <div className={sanitizeModuleClasses(styles, "inputContainer", showMark && "withMark")}>
           {children}
+          {showMark && (
+            <span className={styles.mark} aria-hidden="true">
+              *
+            </span>
+          )}
           {(error || helperText) && <span className={styles.helper}>{error ?? helperText}</span>}
         </div>
       </div>
