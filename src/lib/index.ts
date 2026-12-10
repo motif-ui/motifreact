@@ -29,7 +29,7 @@ export { default as ImageUpload } from "./components/Upload/ImageUpload";
 export { default as InputDate } from "./components/InputDate";
 export { default as InputDateRange } from "./components/InputDateRange";
 export { default as InputDateTime } from "./components/InputDateTime";
-export { default as InputFile } from "@/components/InputFile";
+export { default as InputFile } from "./components/InputFile";
 export { default as InputNumber } from "./components/InputNumber";
 export { default as InputPassword } from "./components/InputPassword";
 export { default as InputText } from "./components/InputText";

@@ -61,7 +61,7 @@ import { UploadListDefaultableProps } from "../../components/Upload/UploadList/t
 import { UploadDefaultableProps } from "../../components/Upload/types";
 import { UploadInputDefaultableProps } from "../../components/Upload/UploadInput/types";
 import { ImageUploadDefaultableProps } from "../../components/Upload/ImageUpload/types";
-import { InputFileDefaultableProps } from "@/components/InputFile/types";
+import { InputFileDefaultableProps } from "../../components/InputFile/types";
 import { ContainerDefaultableProps } from "../../components/Container/types";
 
 export type ComponentDefaultableProps = {
