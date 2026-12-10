@@ -35,11 +35,16 @@ visual specification of migrated components. These rules keep the two from drift
     - interaction states: Scenarios or Color spec cells with fills bound to the state tokens.
   - Write each mapping in the set description and the Design properties table (Button, AlertModal).
 - Every fill, stroke, radius, spacing and text style is bound to a variable or style; no hard-coded values.
+- Every text uses a text style, or binds all four font properties to variables: font size and line height (the
+  `typography/text-*` step the SCSS uses for a size prop, the role for fixed text), weight (`typography/weight/*`) and
+  family. A raw size or a weight picked from the font menu is a hard-coded value. Check every component set before
+  closing a Figma change (Button had a raw 12px xxs label and no bound weight, 2026-11-25).
 - Figma takes the left-most variant of a set as its default. Put the column of the code's default value first in the set
   (Select: md, xs, sm, lg; ProgressCircle: sm, xs, md, lg, xl); doc page matrices keep the natural order. Figma picks
   the default row by row (a variant must sit clearly above the others to win), so there is no way to keep the natural
   order in the set. Lay the set out as a table so it scales to components with many properties:
-  - one column property (usually `size`); each variant centered in its column;
+  - one column property (usually `size`); each variant centered in its column; every column is as wide as the widest
+    (its value label or variant plus the cell padding), so the variants sit at an even pitch (user, 2026-11-20);
   - the column band has exactly the set's x and width; the column property is a chip (same as the block chips) inside
     it at its far left (8px in), at least 8px from the first column's value (widen the set's left padding if not);
     the band shows only the values, the default one as `md (default)`, in the same style as the row values
@@ -94,6 +99,8 @@ visual specification of migrated components. These rules keep the two from drift
     instance fills bound to the state tokens; focus is a ring frame with the focus-ring token.
   - Columns are as wide as their widest cell plus the cell padding, so small instances sit close together. A table
     should not run past the set's table unless its columns need the room.
+  - A panel's gap under its last row equals its side gap (24px): the last row (Dark in a transposed Color spec) never
+    touches the panel's bottom edge (user, 2026-11-19).
   - Scenarios then hold only real prop interactions (Select's `multiple` × `filterable`, Button's pill and fluid).
   - Skip a spec table whose axis does not exist (no sizes, no color variants). One group `spec tables` holds the spec
     and Scenarios tables.

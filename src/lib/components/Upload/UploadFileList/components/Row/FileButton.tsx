@@ -21,15 +21,14 @@ export const FileButton = memo(({ file, readOnly, disabled }: Props) => {
     size,
     uploadProps: { fileAction },
   } = useContext(UploadContext);
-  const iconSize = size === "xs" ? "xxs" : size === "sm" ? "xs" : size === "lg" ? "md" : "sm";
 
   return (
     <>
       {fileAction && isFileOnServer(file) && (
         <IconButton
           name={fileAction.icon}
-          variant="secondary"
-          size={iconSize}
+          variant="neutral"
+          size={size}
           className={`${styles.icon} ${styles.iconPositiveAction}`}
           onClick={() => fileAction.onClick(toFileValue(file))}
           disabled={!isFileReady(file)}
@@ -38,8 +37,8 @@ export const FileButton = memo(({ file, readOnly, disabled }: Props) => {
       {file.download && isFileOnServer(file) && (
         <MotifIconButton
           name="download"
-          variant="secondary"
-          size={iconSize}
+          variant="neutral"
+          size={size}
           className={`${styles.icon} ${styles.iconPositiveAction}`}
           onClick={file.download}
           disabled={!isFileReady(file)}
@@ -50,19 +49,19 @@ export const FileButton = memo(({ file, readOnly, disabled }: Props) => {
           {(file.status === STATUS.UPLOAD_FAIL || file.status === STATUS.ABORT) && (
             <IconButton
               name="autorenew"
-              variant="secondary"
-              size={iconSize}
+              variant="neutral"
+              size={size}
               className={`${styles.icon} ${styles.iconPositiveAction}`}
               onClick={() => reUpload(file)}
             />
           )}
           {file.status === STATUS.UPLOADING ? (
-            <IconButton name="cancel_outline" variant="secondary" size={iconSize} className={styles.icon} onClick={() => abort(file)} />
+            <IconButton name="cancel_outline" variant="neutral" size={size} className={styles.icon} onClick={() => abort(file)} />
           ) : (
             <IconButton
               name="delete"
-              variant="secondary"
-              size={iconSize}
+              variant="neutral"
+              size={size}
               className={`${styles.icon} ${styles.iconDelete}`}
               disabled={file.deleting}
               onClick={() => removeFiles([file])}
