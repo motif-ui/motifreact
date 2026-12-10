@@ -33,7 +33,7 @@
   @include transition(background-color);
 
   &:hover {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 
   // Inside the rounded, clipped root, so the ring is drawn inside the header

@@ -19,7 +19,7 @@
   `color/text/softer`. `dragTextGroup` padding and gap the zone's gap; `dragText` `typography/text-{size}` strong
   `color/text/default`, `dragInfo` `text-{xxs,xs,sm,md}` regular `color/text/soft`, both centered.
 - `dropTarget`: a dashed (3·3) 1px `color/border/default` rectangle 4px inside the zone, radius 0, constraints stretch
-  (code: a dashed outline with offset `-space-4`). onDrag: `color/primary/border`, the zone `color/primary/soft`, the
+  (code: a dashed outline with offset `-space-4`). onDrag: `color/primary/border`, the zone `color/primary/overlay`, the
   icon `color/primary/text`.
 - `fileList` as in UploadList: the frame's sides and bottom, a `color/border/soft` seam and lines between the
   `_UploadFileRow` instances, `uploadButtonArea` with Button success solid "Upload".

@@ -31,7 +31,7 @@
   solid fills, neutral `color/neutral/soft`, textOnly `color/{variant}/text` with a `{variant}/soft` hover). The code
   default variant is primary for solid and neutral for textOnly (#250).
 - The menu: `color/surface/raised`, 1px `color/border/default`, radius `sizing/radius/md`, `elevation/2`; items like
-  Select's options (`color/text/stronger`, hover `color/neutral/soft`, a `color/border/soft` divider); header
+  Select's options (`color/text/stronger`, hover `color/neutral/overlay`, a `color/border/soft` divider); header
   `color/text/softer` strong; disabled `color/text/disabled`. callout: a caret 12px from the anchor's right edge.
 - Hover, active, focus and open are in the Color spec (fills bound to the state tokens, the focus ring frame, the up
   arrow). open keeps the default colors in every variant: only the arrow turns.

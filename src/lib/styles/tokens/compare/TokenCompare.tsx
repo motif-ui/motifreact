@@ -27,7 +27,7 @@ const WIDE_DOCS = `.sbdocs-wrapper:has(.${styles.root}) { justify-content: flex-
 const PREVIEW_CSS = [
   WIDE_DOCS,
   `${listIn("[data-compare-hover]")} ${HOVERED_OPTION} { background-color: var(--theme-color-surface-light-default); }`,
-  `${listIn("[data-compare-next][data-compare-hover]")} ${HOVERED_OPTION} { background-color: var(--mtf-color-neutral-soft); }`,
+  `${listIn("[data-compare-next][data-compare-hover]")} ${HOVERED_OPTION} { background-color: var(--mtf-color-neutral-overlay); }`,
 ].join("\n");
 
 // An overlay rendered in a portal on document.body leaves its cell, so it gets the cell's theme, mode and preview attributes

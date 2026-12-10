@@ -17,7 +17,7 @@
   instance swap `icon` (default `Icon/info`). The width is 400 in the set; instances stretch to their container.
 - The open header has a `color/border/default` bottom line (the code's content overlaps it by 1px while closed); the
   arrow is `Icon/keyboard_arrow_down`, `Icon/keyboard_arrow_up` while open.
-- hover and keyboard focus are not variants: the Color spec overrides the header fill with `color/neutral/soft` for
+- hover and keyboard focus are not variants: the Color spec overrides the header fill with `color/neutral/overlay` for
   hover and turns on the hidden `focus ring` layer (2px `color/focus-ring` inside the header) for focus.
 - `children` replaces the `textContent` layer; Accordion.Group (`condensed`) is a Scenarios table: separate (gap
   `sizing/space/8`) and condensed (one frame, the accordions lose their border and radius, `sizing/1` lines between).
@@ -25,7 +25,7 @@
 
 ## Decisions (user, 2026-11-19)
 
-- Header `color/surface/subtle`, hover `color/neutral/soft`, borders `color/border/default` (the user wanted to judge
+- Header `color/surface/subtle`, hover `color/neutral/overlay`, borders `color/border/default` (the user wanted to judge
   the header tone on the compare screen).
 - Title `typography/label-lg` with weight stronger; text `typography/body-sm` in `color/text/soft`.
 - Keyboard focus draws the ring inside the header, since the rounded root clips its content.

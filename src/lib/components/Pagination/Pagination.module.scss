@@ -17,7 +17,7 @@ $sizes: (("sm", 32, 6), ("md", 40, 8), ("lg", 48, 10));
   @include transition(background-color);
 
   &:hover {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 
   &:focus-visible {

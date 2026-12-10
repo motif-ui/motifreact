@@ -20,7 +20,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
 .Root {
   --mtf-menu-list-item: var(--mtf-color-text-default);
   --mtf-menu-list-item-active: var(--mtf-color-primary-text);
-  --mtf-menu-list-fill-hover: var(--mtf-color-neutral-soft);
+  --mtf-menu-list-fill-hover: var(--mtf-color-neutral-overlay);
   --mtf-menu-list-fill-active: var(--mtf-color-primary-solid);
   --mtf-menu-list-on-fill: var(--mtf-color-on-primary);
   --mtf-menu-list-line: var(--mtf-color-border-soft);

@@ -54,7 +54,7 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
 
   &:hover {
     color: var(--mtf-color-text-strong);
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 
   &:focus-visible {
@@ -77,7 +77,7 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
     @include transition(background-color);
 
     &:hover {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
 
     &:focus-visible {
@@ -135,7 +135,7 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
     @include transition(background-color);
 
     &:hover {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
 
     &:focus-visible {
@@ -167,7 +167,7 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
     @include transition(background-color);
 
     &:hover {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
 
     &:focus-visible {
@@ -219,7 +219,7 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
       z-index: -1;
       top: 0;
       bottom: 0;
-      background-color: var(--mtf-color-primary-soft);
+      background-color: var(--mtf-color-primary-overlay);
     }
   }
 
