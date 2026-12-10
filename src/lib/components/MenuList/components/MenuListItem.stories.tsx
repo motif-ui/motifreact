@@ -9,7 +9,6 @@ const meta: Meta<typeof MenuItem> = {
   argTypes: {
     id: { table: { disable: true } },
     level: { table: { disable: true } },
-    subMenuRenderer: { table: { disable: true } },
     chip: {
       control: { type: "boolean" },
       mapping: { false: undefined, true: { label: "New", variant: "success" } },
@@ -19,8 +18,8 @@ const meta: Meta<typeof MenuItem> = {
       mapping: {
         false: undefined,
         true: [
-          { label: "Sub Item 1", href: "/" },
-          { label: "Sub Item 2", href: "/" },
+          { label: "Sub Item 1", href: "https://motif-ui.com", targetBlank: true },
+          { label: "Sub Item 2", href: "https://motif-ui.com", targetBlank: true },
         ],
       },
     },
@@ -28,7 +27,6 @@ const meta: Meta<typeof MenuItem> = {
   args: {
     label: "Home",
     icon: "home",
-    href: "https://motif-ui.com",
   },
 };
 
