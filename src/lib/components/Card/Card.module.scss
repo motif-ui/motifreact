@@ -296,7 +296,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   }
 
   &:enabled:hover {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 
   &:disabled {

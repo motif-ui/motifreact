@@ -113,11 +113,11 @@ $sizes: (("xs", 8, 4, 4), ("sm", 12, 6, 6), ("md", 16, 8, 8), ("lg", 20, 10, 10)
     }
 
     &:hover {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
 
     &:active {
-      background-color: var(--mtf-color-neutral-soft-active);
+      background-color: var(--mtf-color-neutral-overlay-active);
     }
 
     &:disabled {

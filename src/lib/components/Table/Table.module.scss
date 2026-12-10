@@ -78,7 +78,7 @@
     tr {
       &.selected {
         @include transition(background-color);
-        background-color: var(--mtf-color-primary-soft);
+        background-color: var(--mtf-color-primary-overlay);
       }
       @each $rowColor in $variants-v2 {
         &.#{$rowColor} {
@@ -127,14 +127,14 @@
   // A hovered row takes its own tone's hover step, so striped, neutral and colored rows still change
   &.hoverable tbody {
     tr:hover td:not([rowspan]) {
-      background-color: var(--mtf-color-neutral-soft-hover);
+      background-color: var(--mtf-color-neutral-overlay-hover);
     }
     tr.selected:hover td:not([rowspan]) {
-      background-color: var(--mtf-color-primary-soft-hover);
+      background-color: var(--mtf-color-primary-overlay-hover);
     }
     @each $rowColor in $variants-v2 {
       tr.#{$rowColor}:hover td:not([rowspan]) {
-        background-color: var(--mtf-color-#{$rowColor}-soft-hover);
+        background-color: var(--mtf-color-#{$rowColor}-overlay-hover);
       }
     }
   }

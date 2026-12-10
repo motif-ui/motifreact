@@ -33,7 +33,7 @@ $sizes: (
 
     &:hover {
       color: var(--mtf-color-text-strong);
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
 
     &:focus-visible {
@@ -78,7 +78,7 @@ $sizes: (
     @include transition(background-color, "fast");
 
     &:hover {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
 
     &:focus-visible {

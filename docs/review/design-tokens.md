@@ -92,7 +92,12 @@ Where the text comes from depends on whether the component has a size prop:
   `surface-sunken`, `surface-subtle`, `surface-disabled`, `surface-contrast` (tooltip, with `text-on-contrast`), `surface-opposite`.
 - Intent tokens, by job:
   - `{intent}-solid`, `-solid-hover`, `-solid-active`: filled backgrounds;
-  - `{intent}-soft`, `-soft-hover`: tinted backgrounds, ghost/outline hover;
+  - `{intent}-soft`, `-soft-hover`, `-soft-active`: opaque light fills that are an object of their own (a neutral
+    button, a chip, a badge, an alert background, a track); they keep their color on any surface, a colored bar too;
+  - `{intent}-overlay`, `-overlay-hover`, `-overlay-active`: translucent layers over whatever is below (the hover and
+    pressed state of a ghost/outline button, a menu option, a table row, a selected row, a range band, a drop zone).
+    Flag a fill that uses an overlay token (it turns into the surface below on a colored area) and a hover layer that
+    uses a soft token (it hides a colored row or bar instead of darkening it);
   - `{intent}-text`: colored text on a neutral surface;
   - `{intent}-border`: outlines and validation borders;
   - `{intent}-border-soft`: decorative edges (soft badge).
