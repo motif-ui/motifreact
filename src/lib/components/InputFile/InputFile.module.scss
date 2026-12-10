@@ -58,6 +58,7 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   &:disabled {
     cursor: default;
     color: var(--mtf-color-text-disabled);
+    background-color: var(--mtf-color-surface-disabled);
   }
 
   .disabled & {
