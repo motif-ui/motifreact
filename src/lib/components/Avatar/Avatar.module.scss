@@ -62,9 +62,8 @@ $sizes: (
   }
 }
 
-// A neutral avatar stays close to the page tones, like the neutral button. The soft tone is translucent, so it is layered
-// over the surface fill to stay opaque on images and colored areas
+// A neutral avatar stays close to the page tones, like the neutral button
 .neutral {
-  background: linear-gradient(var(--mtf-color-neutral-soft), var(--mtf-color-neutral-soft)), var(--mtf-color-surface-default);
+  background-color: var(--mtf-color-neutral-soft);
   color: var(--mtf-color-neutral-text);
 }

@@ -24,6 +24,7 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
     shape = "solid",
     spacing = "callout",
     items,
+    removeCaret,
     ref,
     overlayRef,
     style,
@@ -58,7 +59,7 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
 
   return (
     <DropdownContext value={{ size, disabled, hideMenu: hide }}>
-      <DropdownButton className={buttonClassNames} style={style} label={label} icon={icon} ref={mergedRef} />
+      <DropdownButton className={buttonClassNames} style={style} label={label} icon={icon} removeCaret={removeCaret} ref={mergedRef} />
       {attached &&
         createPortal(
           <div className={overlayClassNames} ref={menuRef} style={overlayStyle} {...insideProps} data-testid="dropdown-menu">

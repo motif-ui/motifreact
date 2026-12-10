@@ -26,7 +26,7 @@
 - `_DatePicker/Day`: `size` × `state` (default, today, selected, rangeStart, inRange, rangeEnd, previewStart, previewEnd, disabled, empty);
   previewStart / previewEnd are the ends of DateRangePicker's hover preview (strip only).
   today: `color/primary/text` + 1px `color/primary/border` inside; selected `color/primary/solid` + `color/on-primary`;
-  the range strip `color/primary/soft` reaches half the column gap to each side (code: `--mtf-date-picker-day-gap`), so
+  the range strip `color/primary/overlay` reaches half the column gap to each side (code: `--mtf-date-picker-day-gap`), so
   it is seamless; days inside the strip take no hover fill.
 - `_DatePicker/HeaderButton`: `type` (label, arrow) × `size`; text property `label`, the arrow's Icon exposed
   (arrow_back / arrow_forward). The set's headers are instances of it. The month label opens the month view, the
@@ -35,5 +35,5 @@
   the code.
 - Table rows: borderless · day/month/year, shadow · day, bordered · day, fluid=true.
 - Spec: Size spec (sizes × day, month, year), Color spec of the header buttons (default, hover, focus, not
-  clickable) and of the days (default, hover `color/neutral/soft`, focus 2px
+  clickable) and of the days (default, hover `color/neutral/overlay`, focus 2px
   `color/focus-ring` inside). Scenarios: view navigation, removeActionButtons, fluid. Dark: every color follows its token.

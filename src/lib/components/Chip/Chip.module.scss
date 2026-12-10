@@ -80,7 +80,7 @@ $sizes: (("xs", "xxs", 2, 8, 6, 4), ("sm", "xs", 4, 12, 8, 6), ("md", "sm", 4, 1
     }
 
     &.outline:where(.closable):hover {
-      background-color: var(--mtf-color-#{$variant}-soft);
+      background-color: var(--mtf-color-#{$variant}-overlay);
     }
   }
 }

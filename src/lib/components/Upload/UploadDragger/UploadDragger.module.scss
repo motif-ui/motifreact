@@ -32,7 +32,7 @@ $sizes: (("xs", 2, 20, "xxs", 32), ("sm", 4, 24, "xs", 40), ("md", 6, 28, "sm", 
   &.onDrag:not(.inactive, .readOnly, .disabled) {
     outline-color: var(--mtf-color-primary-border);
     color: var(--mtf-color-primary-text);
-    background-color: var(--mtf-color-primary-soft);
+    background-color: var(--mtf-color-primary-overlay);
   }
 
   &.error {

@@ -49,7 +49,7 @@ $sizes: (("xs", 8, 96, 120), ("sm", 16, 128, 160), ("md", 24, 160, 160), ("lg", 
     position: absolute;
     z-index: -1;
     inset: 0 calc(-0.5 * var(--mtf-date-picker-day-gap));
-    background-color: var(--mtf-color-primary-soft);
+    background-color: var(--mtf-color-primary-overlay);
   }
 
   // Days inside the strip take no hover fill of their own (DatePicker's .days button:hover)

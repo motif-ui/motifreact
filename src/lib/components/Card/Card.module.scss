@@ -10,6 +10,47 @@ $filled-classes: ();
   $filled-classes: if(sass($variant == "neutral"): $filled-classes; else: list.append($filled-classes, ".#{$variant}", $separator: comma));
 }
 
+$caret-margin: var(--mtf-sizing-space-12);
+
+// The action dropdown's caret points to the action's center. It is kept in the dropdown, e.g. when the dropdown is
+// shifted into the screen.
+$caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--overlay-anchor-right)) / 2), calc(100% - $caret-margin));
+
+// The caret: a bordered triangle (::before) with the dropdown's fill (::after) on it, like Dropdown's menu
+@mixin caret-tip($pos) {
+  &::after,
+  &::before {
+    border: solid transparent;
+    content: " ";
+    position: absolute;
+    left: $caret-center;
+    pointer-events: none;
+    @if $pos == bottom {
+      top: 0;
+      translate: -50% var(--mtf-sizing-2);
+    } @else {
+      bottom: 0;
+      translate: -50% calc(-1 * var(--mtf-sizing-2));
+    }
+  }
+  &::before {
+    border-#{$pos}-color: var(--mtf-color-border-default);
+    @if $pos == bottom {
+      border-width: 0 var(--mtf-sizing-6) var(--mtf-sizing-10) var(--mtf-sizing-6);
+    } @else {
+      border-width: var(--mtf-sizing-10) var(--mtf-sizing-6) 0 var(--mtf-sizing-6);
+    }
+  }
+  &::after {
+    border-#{$pos}-color: var(--mtf-color-surface-raised);
+    @if $pos == bottom {
+      border-width: var(--mtf-sizing-2) var(--mtf-sizing-4) var(--mtf-sizing-10) var(--mtf-sizing-4);
+    } @else {
+      border-width: var(--mtf-sizing-10) var(--mtf-sizing-4) var(--mtf-sizing-2) var(--mtf-sizing-4);
+    }
+  }
+}
+
 // No variant is a plain card; a variant colors the header and the action button. The content keeps the card's surface.
 .Root {
   overflow: hidden;
@@ -200,5 +241,66 @@ $filled-classes: ();
   }
   .headerIcon-#{$variant} {
     color: var(--mtf-color-#{$variant}-solid);
+  }
+}
+
+// =============================================================================
+// Action Dropdown: rendered in document.body, so it is not nested in the card
+// =============================================================================
+.dropdown {
+  z-index: z-layer("anchored");
+  position: absolute;
+  width: max-content;
+  box-sizing: border-box;
+  margin-inline: var(--mtf-sizing-space-8);
+
+  &.bottom {
+    padding-top: var(--mtf-sizing-space-10);
+    @include caret-tip(bottom);
+  }
+
+  &.top {
+    padding-bottom: var(--mtf-sizing-space-10);
+    @include caret-tip(top);
+  }
+}
+
+.dropdownList {
+  position: relative;
+  overflow: hidden;
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+  border: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border-radius: var(--mtf-sizing-radius-md);
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-2);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
+  width: 100%;
+  padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16);
+  border: 0;
+  background-color: transparent;
+  white-space: nowrap;
+  color: var(--mtf-color-text-stronger);
+  cursor: pointer;
+  @include typography("label-lg");
+  @include transition(background-color);
+
+  li:not(:first-child) & {
+    border-top: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+  }
+
+  &:enabled:hover {
+    background-color: var(--mtf-color-neutral-overlay);
+  }
+
+  &:disabled {
+    cursor: default;
+    color: var(--mtf-color-text-disabled);
   }
 }
