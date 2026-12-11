@@ -3,6 +3,7 @@
 import styles from "./InputDate.module.scss";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useDeepCompareMemoize } from "use-deep-compare-effect";
 import { InputDateProps } from "./types";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
 import DatePicker from "@/components/DatePicker";
@@ -43,19 +44,21 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
     icon,
     pickerType = "date",
   } = props;
-  const format = useMemo(() => resolveDateFormat(props.format, pickerType), [pickerType, props.format]);
+  const formatProp = useDeepCompareMemoize(props.format);
+  const format = useMemo(() => resolveDateFormat(formatProp, pickerType), [pickerType, formatProp]);
   const locale = useDateLocale(propsLocale);
 
   const placeholder = useMemo(
     () => props.placeholder ?? format.order.map(o => format[`${o}Format`]).join(format.delimiter),
     [format, props.placeholder],
   );
+  // Memoized on the time, not on value: an inline Date or { month, year } is a new object on every render
+  const valueTime = pickerValueToDate(value as DatePickerValueMap[DatePickerType], pickerType)?.getTime();
+  const valueByType = useMemo(() => (valueTime === undefined ? undefined : new Date(valueTime)), [valueTime]);
 
-  const [itemValue, setItemValue] = useState<Date | undefined>(() =>
-    pickerValueToDate(value as DatePickerValueMap[DatePickerType] | undefined, pickerType),
-  );
+  const [itemValue, setItemValue] = useState<Date | undefined>(valueByType);
   const [typedValue, setTypedValue] = useState<string>(formatDate(itemValue, format, locale));
-  const [isValueValid, setIsValueValid] = useState(!!value);
+  const [isValueValid, setIsValueValid] = useState(!!valueByType);
 
   const valueStateSetter = useCallback(
     (date?: Date) => {
@@ -94,12 +97,11 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
   });
 
   useEffect(() => {
-    const date = pickerValueToDate(value as DatePickerValueMap[DatePickerType] | undefined, pickerType);
-    setItemValue(date);
-    setTypedValue(formatDate(date, format, locale));
-    setIsValueValid(!!date);
-    onFormFieldValueUpdate?.(value);
-  }, [format, locale, onFormFieldValueUpdate, pickerType, value]);
+    setItemValue(valueByType);
+    setTypedValue(formatDate(valueByType, format, locale));
+    setIsValueValid(!!valueByType);
+    onFormFieldValueUpdate?.(dateToPickerValue(valueByType, pickerType));
+  }, [format, locale, onFormFieldValueUpdate, pickerType, valueByType]);
 
   const applyChanges = useCallback(
     (date?: Date) => {
@@ -117,13 +119,13 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
       setTypedValue(typedValue);
 
       // if there is a change in validation status
-      const validatedDate = parseDate(typedValue, format, locale, pickerType);
+      const validatedDate = parseDate(typedValue, format, locale);
       if (isValueValid !== !!validatedDate || (!!validatedDate && itemValue?.getTime() !== validatedDate.getTime())) {
         setIsValueValid(!!validatedDate);
         applyChanges(validatedDate);
       }
     },
-    [applyChanges, format, isValueValid, itemValue, locale, pickerType],
+    [applyChanges, format, isValueValid, itemValue, locale],
   );
 
   const dateChangeHandler = useCallback(

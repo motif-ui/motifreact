@@ -17,9 +17,5 @@ export type InputDateDefaultableProps = {
 export type InputDateProps = InputCommonProps &
   OverlayRefProps &
   InputDateDefaultableProps & {
-    /**
-     * What the input picks. The value is a Date for "date", the month index (0-11) for "month", the year for "year" and
-     * `{ month, year }` for "month-year". The format keeps only the parts the picker type shows.
-     */
     pickerType?: DatePickerType;
   };
