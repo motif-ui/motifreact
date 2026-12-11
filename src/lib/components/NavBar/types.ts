@@ -17,7 +17,7 @@ export type NavBarProps = {
    *   onClear?: () => void;
    *   searching?: boolean;
    *   onResultClick?: (value?: string) => void;
-   *   results: { text: string; value?: string; }[];
+   *   results?: { text: string; value?: string; }[];
    *   visibleContainerSize?: Size3;
    * }
    * ```
@@ -44,6 +44,7 @@ export type NavBarProps = {
    *    href?: string;
    *    onClick?: (event: MouseEvent) => void;
    *    target?: string;
+   *    active?: boolean;
    *   }[];
    *   subMenuDirection?: "left" | "right";
    * }
@@ -60,6 +61,7 @@ export type NavBarProps = {
    *    href?: string;
    *    onClick?: (event: MouseEvent) => void;
    *    target?: string;
+   *    active?: boolean;
    *   }[];
    *   subMenuDirection?: "left" | "right";
    * }

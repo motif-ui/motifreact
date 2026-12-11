@@ -4,7 +4,6 @@ import { useContext, useLayoutEffect } from "react";
 import { MenuListContext } from "@/components/MenuList/MenuListContext";
 import MenuItem from "@/components/MenuList/components/MenuItem";
 import { PropsWithRef } from "../../../types";
-import { subMenuRenderer } from "@/components/MenuList/components/SubMenu";
 import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 import { MotifIcon } from "@/components/Motif/Icon";
 
@@ -51,7 +50,7 @@ const MainMenu = (props: PropsWithRef<MainMenuProps, HTMLDivElement>) => {
       )}
       <ul className={styles.mainMenu}>
         {items.map((item, index) => (
-          <MenuItem {...item} key={index} level={0} id={`0-${index}`} subMenuRenderer={subMenuRenderer} />
+          <MenuItem {...item} key={index} level={0} id={`0-${index}`} />
         ))}
       </ul>
       {!collapsed && (typeof footer === "string" ? <div className={styles.footerText}>{footer}</div> : footer)}
