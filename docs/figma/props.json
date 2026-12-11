@@ -833,7 +833,6 @@
     "items[].icon",
     "items[].items",
     "items[].label",
-    "items[].subMenuRenderer",
     "items[].targetBlank",
     "logo",
     "onCollapsedChange",
