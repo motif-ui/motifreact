@@ -1,0 +1,76 @@
+import { PropsWithChildren, useCallback, useContext, useLayoutEffect, useRef } from "react";
+import Icon from "@/components/Icon";
+import GlobalIconWrapper from "@/components/Motif/GlobalIconWrapper/GlobalIconWrapper";
+import styles from "../StepperBaseline.module.scss";
+import { StepperContext } from "../StepperContext";
+import { StepperItemInternalProps } from "../types";
+import { sanitizeModuleClasses } from "src/utils/cssUtils";
+
+const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
+  const { index, title, icon = "motif_ui", variant: itemVariant, error, disabled } = props;
+  const {
+    activeStep,
+    visitedSteps,
+    variant: contextVariant,
+    stepType,
+    itemOrientation,
+    onStepClick,
+    goToStep,
+  } = useContext(StepperContext)!;
+
+  const variant = itemVariant ?? contextVariant;
+  const status = error
+    ? "error"
+    : index === activeStep
+      ? "active"
+      : !disabled && index < activeStep
+        ? "completed"
+        : !disabled && index > activeStep && visitedSteps.includes(index)
+          ? "visited"
+          : undefined;
+  const clickable = !disabled && (status === "completed" || status === "visited");
+
+  const itemRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    status === "active" && itemRef.current?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+  }, [status]);
+
+  const handleClick = useCallback(() => {
+    goToStep(index);
+    onStepClick?.(index);
+  }, [goToStep, onStepClick, index]);
+
+  const itemClasses = sanitizeModuleClasses(styles, "stepItem", variant, status, disabled && "disabled", clickable && "clickable");
+  const stepHeaderClass = sanitizeModuleClasses(styles, "stepHeader", `item-${itemOrientation}`);
+
+  const renderStep = () =>
+    stepType === "dot" ? (
+      status === "completed" || status === "error" ? (
+        <Icon name={status === "completed" ? "check" : "error"} className={styles.dotStatusIcon} />
+      ) : (
+        <span className={styles.stepIndicator} />
+      )
+    ) : (
+      <span className={styles.stepIndicator}>
+        {stepType !== "text" && (status === "completed" || status === "error") ? (
+          <Icon className={styles.stepIcon} name={status === "completed" ? "check" : "priority_high"} />
+        ) : stepType === "icon" ? (
+          <GlobalIconWrapper icon={icon} className={styles.stepIcon} />
+        ) : (
+          stepType === "number" && <span className={styles.stepNumber}>{index + 1}</span>
+        )}
+      </span>
+    );
+
+  return (
+    <div className={itemClasses}>
+      <div ref={itemRef} className={stepHeaderClass} {...(clickable && { tabIndex: 0, onClick: handleClick })}>
+        {stepType !== "text" && renderStep()}
+        <span className={styles.title}>{title}</span>
+      </div>
+    </div>
+  );
+};
+
+export default StepperItem;

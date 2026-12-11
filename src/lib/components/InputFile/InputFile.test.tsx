@@ -393,6 +393,29 @@ describe("InputFile", () => {
     expect(setValue).toHaveBeenLastCalledWith("");
   });
 
+  it("should keep the browse button the only tab stop", () => {
+    const { getBrowseButton } = renderExt(<InputFile />);
+    expect(getBrowseButton()).not.toHaveAttribute("tabIndex");
+    expect(screen.getByText(t("upload.selectFile"))).toHaveAttribute("tabIndex", "-1");
+  });
+
+  it("should render the delete button as danger while the field is hovered", async () => {
+    const { getInput, getDeleteButton } = renderExt(<InputFile />);
+    await simulateChooseFiles(getInput(), [PDF]);
+    expect(getDeleteButton()).toHaveClass("neutral");
+    await userEvent.hover(screen.getByText(PDF.name));
+    expect(getDeleteButton()).toHaveClass("danger");
+    await userEvent.unhover(screen.getByText(PDF.name));
+    expect(getDeleteButton()).toHaveClass("neutral");
+  });
+
+  it("should render the placeholder as disabled when disabled", () => {
+    renderExt(<InputFile disabled />);
+    const label = screen.getByText(t("upload.selectFile"));
+    expect(label).toHaveClass("placeholder");
+    expect(label).toBeDisabled();
+  });
+
   it("should round the field with the pill prop", () => {
     const { getRoot } = renderExt(<InputFile pill />);
     expect(getRoot()).toHaveClass("pill");

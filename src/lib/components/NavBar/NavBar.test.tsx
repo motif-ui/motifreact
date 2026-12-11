@@ -44,12 +44,114 @@ describe("NavBar", () => {
   });
 
   it("should be rendered in the color variant given in the variant prop", () => {
-    const variants = ["neutral", "primary", "secondary", "info", "success", "warning", "danger"] as const;
+    const variants = ["neutral", "primary", "secondary", "accent", "opposite"] as const;
     variants.forEach(variant => {
       const { container, unmount } = render(<NavBar variant={variant} />);
       expect(container.firstChild).toHaveClass(variant);
+      variant === "opposite"
+        ? expect(container.firstChild).toHaveAttribute("data-mtf-surface", "opposite")
+        : expect(container.firstChild).not.toHaveAttribute("data-mtf-surface");
       unmount();
     });
+  });
+
+  it("should render the button as primary on neutral and opposite bars and as neutral on the others", () => {
+    const LABEL = "Go";
+    const { getByRole, rerender } = render(<NavBar button={{ label: LABEL }} />);
+    expect(getByRole("button", { name: LABEL })).toHaveClass("primary");
+    rerender(<NavBar variant="opposite" button={{ label: LABEL }} />);
+    expect(getByRole("button", { name: LABEL })).toHaveClass("primary");
+    (["primary", "secondary", "accent"] as const).forEach(variant => {
+      rerender(<NavBar variant={variant} button={{ label: LABEL }} />);
+      expect(getByRole("button", { name: LABEL })).toHaveClass("neutral");
+    });
+  });
+
+  it("should render the hamburger with an open/close label and expanded state", async () => {
+    const { getByTestId } = render(<NavBar mainMenu={{ items: [{ label: "Home" }] }} />);
+    const hamburger = getByTestId("navBarHamburger");
+    expect(hamburger).toHaveAttribute("aria-label", "Open menu");
+    expect(hamburger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(hamburger);
+    expect(hamburger).toHaveAttribute("aria-label", "Close menu");
+    expect(hamburger).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("should make a menu item without a link reachable with the keyboard and expose its state", () => {
+    const onClick = jest.fn();
+    const { getByText, queryByText } = render(
+      <NavBar
+        mainMenu={{
+          items: [
+            { label: "Run", onClick },
+            { label: "More", items: [{ label: "Sub" }] },
+            { label: "Here", href: "#", active: true },
+          ],
+        }}
+      />,
+    );
+    const run = getByText("Run").closest("a")!;
+    expect(run).toHaveAttribute("tabIndex", "0");
+    fireEvent.keyDown(run, { key: "Enter" });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(run, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.keyUp(run, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(2);
+
+    const more = getByText("More").closest("a")!;
+    expect(more).toHaveAttribute("aria-haspopup", "menu");
+    expect(more).toHaveAttribute("aria-expanded", "false");
+    fireEvent.keyDown(more, { key: "Enter" });
+    expect(more).toHaveAttribute("aria-expanded", "true");
+    expect(queryByText("Sub")).toBeInTheDocument();
+
+    const here = getByText("Here").closest("a")!;
+    expect(here).toHaveAttribute("aria-current", "page");
+    expect(here).not.toHaveAttribute("tabIndex");
+  });
+
+  it("should make a submenu item without a link reachable with the keyboard and expose its state", () => {
+    const onClick = jest.fn();
+    const { getByText, queryByText } = render(
+      <NavBar
+        mainMenu={{
+          items: [
+            {
+              label: "More",
+              items: [
+                { label: "Run", onClick },
+                { label: "Deeper", items: [{ label: "Leaf" }] },
+                { label: "Link", href: "#" },
+              ],
+            },
+          ],
+        }}
+      />,
+    );
+    fireEvent.click(getByText("More"));
+
+    const run = getByText("Run").closest("a")!;
+    expect(run).toHaveAttribute("tabIndex", "0");
+    expect(run).not.toHaveAttribute("aria-haspopup");
+    fireEvent.keyDown(run, { key: "Enter" });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.click(getByText("More"));
+    const runAgain = getByText("Run").closest("a")!;
+    fireEvent.keyDown(runAgain, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.keyUp(runAgain, { key: " " });
+    expect(onClick).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(getByText("More"));
+    const deeper = getByText("Deeper").closest("a")!;
+    expect(deeper).toHaveAttribute("aria-haspopup", "menu");
+    expect(deeper).toHaveAttribute("aria-expanded", "false");
+    fireEvent.keyDown(deeper, { key: "Enter" });
+    expect(deeper).toHaveAttribute("aria-expanded", "true");
+    expect(queryByText("Leaf")).toBeInTheDocument();
+
+    expect(getByText("Link").closest("a")).not.toHaveAttribute("tabIndex");
   });
 
   it("should be rendered as elevated when elevated prop is true", () => {

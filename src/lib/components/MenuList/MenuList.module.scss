@@ -1,19 +1,11 @@
-@use "sass:list";
 @use "@styles" as *;
 
 // size, width
 $sizes: (("sm", 256), ("md", 320), ("lg", 512));
 
-// The variants that fill the menu: primary, secondary and accent. No variant is the plain menu; opposite is the plain
-// menu in the other mode, one step softer (data-mtf-surface="opposite" on the root, see the token CSS), so it needs no
-// rules of its own.
-@mixin filled {
-  @each $variant in $variants-v2 {
-    @if list.index(("primary", "secondary", "accent"), $variant) {
-      @content ($variant);
-    }
-  }
-}
+// The brand variants fill the menu ($brand-variants). No variant is the plain menu; opposite is the plain menu in the
+// other mode, one step softer (data-mtf-surface="opposite" on the root, see the token CSS), so it needs no rules of its
+// own.
 
 // The menu's surface sets the colors its items and lines take: custom properties, so every nested item and submenu
 // inherits them (css.md section 4). Plain values here, the filled variants' below.
@@ -50,7 +42,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
   }
 }
 
-@include filled using ($variant) {
+@each $variant in $brand-variants {
   .#{$variant} {
     --mtf-menu-list-item: var(--mtf-color-on-#{$variant}-soft);
     --mtf-menu-list-item-active: var(--mtf-color-on-#{$variant});
@@ -109,7 +101,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
   color: var(--mtf-color-text-softer);
   @include typography("body-xs");
 
-  @include filled using ($variant) {
+  @each $variant in $brand-variants {
     .#{$variant} & {
       color: var(--mtf-color-on-#{$variant}-soft);
     }
@@ -141,7 +133,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
     outline-offset: var(--mtf-sizing-2);
   }
 
-  @include filled using ($variant) {
+  @each $variant in $brand-variants {
     .#{$variant} & {
       color: var(--mtf-color-on-#{$variant});
 
@@ -187,7 +179,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
     }
   }
 
-  @include filled using ($variant) {
+  @each $variant in $brand-variants {
     .#{$variant}.collapsed & {
       background-color: var(--mtf-color-#{$variant}-solid);
     }

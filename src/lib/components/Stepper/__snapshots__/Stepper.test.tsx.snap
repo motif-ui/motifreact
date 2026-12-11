@@ -12,6 +12,7 @@ exports[`Stepper should render with only required props, have default prop value
         class="stepItem primary active"
       >
         <div
+          aria-current="step"
           class="stepHeader item-vertical"
         >
           <span
@@ -31,7 +32,7 @@ exports[`Stepper should render with only required props, have default prop value
         </div>
       </div>
       <div
-        class="stepItem primary"
+        class="stepItem primary upcoming"
       >
         <div
           class="stepHeader item-vertical"
@@ -53,7 +54,7 @@ exports[`Stepper should render with only required props, have default prop value
         </div>
       </div>
       <div
-        class="stepItem primary"
+        class="stepItem primary upcoming"
       >
         <div
           class="stepHeader item-vertical"

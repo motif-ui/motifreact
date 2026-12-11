@@ -4,7 +4,7 @@ import { NavBarButtonProps } from "./components/NavBarButton";
 import { MenuProps } from "./components/NavBarMenu/types";
 import { Size3 } from "../../types";
 
-export type NavBarVariant = "neutral" | "primary" | "secondary" | "info" | "success" | "warning" | "danger";
+export type NavBarVariant = "neutral" | "primary" | "secondary" | "accent" | "opposite";
 
 export type NavBarProps = {
   /**
