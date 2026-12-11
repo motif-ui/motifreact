@@ -1,14 +1,13 @@
 "use client";
 
 import styles from "../../../DatePicker.module.scss";
-import { useCallback, useContext, useState } from "react";
+import { useCallback, useContext } from "react";
 import { DatePickerContext } from "@/components/DatePicker/context/DatePickerProvider";
 import Header from "@/components/DatePicker/components/Header/Header";
-import MonthYearButton from "./MonthYearButton";
+import MonthGrid from "./MonthGrid";
 
 const MonthSelector = () => {
-  const { pickerDate, setPickerDate, setPicker, locale, onPickerChange, size } = useContext(DatePickerContext);
-  const [activeDate] = useState(pickerDate);
+  const { pickerDate, setPickerDate, size } = useContext(DatePickerContext);
 
   const prevClickHandler = useCallback(() => {
     setPickerDate(new Date(pickerDate.getFullYear() - 1, pickerDate.getMonth()));
@@ -18,28 +17,11 @@ const MonthSelector = () => {
     setPickerDate(new Date(pickerDate.getFullYear() + 1, pickerDate.getMonth()));
   }, [pickerDate, setPickerDate]);
 
-  const handleMonthClick = (month: number) => {
-    const newPickerDate = new Date(pickerDate.getTime());
-    newPickerDate.setMonth(month);
-    setPickerDate(newPickerDate);
-    setPicker("day");
-    onPickerChange?.("day");
-  };
-
   return (
     <>
-      <Header size={size} year={pickerDate.getFullYear().toString()} onPrevClick={prevClickHandler} onNextClick={nextClickHandler} />
+      <Header size={size} yearLabel={pickerDate.getFullYear().toString()} onPrevClick={prevClickHandler} onNextClick={nextClickHandler} />
       <hr className={styles.divider} />
-      <div className={styles.monthSelector} data-testid="DatePickerMonthsContainer">
-        {locale.months.map((_, mIndex) => (
-          <MonthYearButton
-            key={mIndex}
-            label={locale.monthsShort[mIndex]}
-            onClick={() => handleMonthClick(mIndex)}
-            selected={pickerDate.getMonth() === mIndex && pickerDate.getFullYear() === activeDate.getFullYear()}
-          />
-        ))}
-      </div>
+      <MonthGrid />
     </>
   );
 };

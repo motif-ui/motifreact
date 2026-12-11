@@ -1,6 +1,36 @@
-import { DateFormat } from "../Motif/Pickers/types";
+import { DateFormat, defaultDateFormat } from "../Motif/Pickers/types";
 import { DateUtils } from "../../../utils/dateUtils";
-import { DatePickerLocale } from "@/components/DatePicker/types";
+import { DatePickerLocale, DatePickerType } from "@/components/DatePicker/types";
+
+const pickerTypeParts: Record<DatePickerType, DateFormat["order"]> = {
+  date: ["day", "month", "year"],
+  "month-year": ["month", "year"],
+  month: ["month"],
+  year: ["year"],
+};
+
+/**
+ * Merges the given format with the default one and keeps only the parts the picker type allows, with their prefixes. If the
+ * filtered order misses a part the picker type needs, the picker type's parts are used in their default order, without
+ * prefixes. The month picker shows the month name of the locale: the short name for the MMM month format, the full name
+ * otherwise.
+ */
+export const resolveDateFormat = (format: Partial<DateFormat> | undefined, pickerType: DatePickerType = "date"): DateFormat => {
+  const merged = { ...defaultDateFormat, ...format };
+  if (pickerType === "date") return merged;
+
+  const { order, prefix = [] } = merged;
+  const parts = pickerTypeParts[pickerType];
+  const kept = order.flatMap((part, index) => (parts.includes(part) ? [{ part, prefix: prefix[index] ?? "" }] : []));
+  const hasAllParts = kept.length === parts.length;
+
+  return {
+    ...merged,
+    order: hasAllParts ? kept.map(k => k.part) : parts,
+    prefix: hasAllParts ? kept.map(k => k.prefix) : [],
+    ...(pickerType === "month" && { monthFormat: merged.monthFormat === "MMM" ? "MMM" : "MMMM" }),
+  };
+};
 
 type DateParts = {
   day?: string;
@@ -125,10 +155,10 @@ export const parseDate = (dateString: string, format: DateFormat, locale: DatePi
   };
 
   // Parse numeric values
-  const year = parseInt(dateValues.year ?? "", 10);
-  const fullYear = yearFormat === "YY" ? 2000 + year : year;
-  const month = parseMonth(dateValues.month ?? "");
-  const day = parseInt(dateValues.day ?? "", 10);
+  const year = dateValues.year ? parseInt(dateValues.year, 10) : new Date().getFullYear();
+  const fullYear = dateValues.year && yearFormat === "YY" ? 2000 + year : year;
+  const month = dateValues.month ? parseMonth(dateValues.month) : 1;
+  const day = dateValues.day ? parseInt(dateValues.day, 10) : 1;
 
   // Create and validate date
   const date = new Date(fullYear, month - 1, day);

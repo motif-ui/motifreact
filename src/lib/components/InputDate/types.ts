@@ -1,6 +1,6 @@
 import { InputCommonProps, InputSize } from "../Form/types";
 import { DateFormat, DaysOfWeek } from "../Motif/Pickers/types";
-import { DatePickerLocale } from "../DatePicker/types";
+import { DatePickerLocale, DatePickerType } from "../DatePicker/types";
 import type { IconGlobalType, OverlayRefProps } from "../../types";
 
 export type InputDateDefaultableProps = {
@@ -14,4 +14,8 @@ export type InputDateDefaultableProps = {
   icon?: IconGlobalType | null;
 };
 
-export type InputDateProps = InputCommonProps & OverlayRefProps & InputDateDefaultableProps;
+export type InputDateProps = InputCommonProps &
+  OverlayRefProps &
+  InputDateDefaultableProps & {
+    pickerType?: DatePickerType;
+  };
