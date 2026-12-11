@@ -807,6 +807,486 @@
           }
         },
         {
+          "name": "color/palette/accent/100-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#ece5f7"
+          }
+        },
+        {
+          "name": "color/palette/accent/300-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#cec0e5"
+          }
+        },
+        {
+          "name": "color/palette/accent/50-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#f6f2fb"
+          }
+        },
+        {
+          "name": "color/palette/accent/600-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#7960a8"
+          }
+        },
+        {
+          "name": "color/palette/accent/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#5d488d"
+          }
+        },
+        {
+          "name": "color/palette/accent/800-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#42346f"
+          }
+        },
+        {
+          "name": "color/palette/danger/200-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#fdd0cb"
+          }
+        },
+        {
+          "name": "color/palette/danger/300-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#faaba4"
+          }
+        },
+        {
+          "name": "color/palette/danger/50-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#feedea"
+          }
+        },
+        {
+          "name": "color/palette/danger/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#b21e18"
+          }
+        },
+        {
+          "name": "color/palette/danger/800-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#7e1b1a"
+          }
+        },
+        {
+          "name": "color/palette/danger/900-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#561619"
+          }
+        },
+        {
+          "name": "color/palette/info/100-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#daedfc"
+          }
+        },
+        {
+          "name": "color/palette/info/200-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#b9dbf8"
+          }
+        },
+        {
+          "name": "color/palette/info/50-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#ebf7fe"
+          }
+        },
+        {
+          "name": "color/palette/info/600-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#296aaa"
+          }
+        },
+        {
+          "name": "color/palette/info/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#1f5283"
+          }
+        },
+        {
+          "name": "color/palette/info/800-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#183e62"
+          }
+        },
+        {
+          "name": "color/palette/neutral/100-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#edf0f3"
+          }
+        },
+        {
+          "name": "color/palette/neutral/200-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#dde0e4"
+          }
+        },
+        {
+          "name": "color/palette/neutral/300-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#c2c9ce"
+          }
+        },
+        {
+          "name": "color/palette/neutral/500-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#6c7982"
+          }
+        },
+        {
+          "name": "color/palette/neutral/600-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#515e68"
+          }
+        },
+        {
+          "name": "color/palette/neutral/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#3e4b56"
+          }
+        },
+        {
+          "name": "color/palette/primary/100-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#d3eefb"
+          }
+        },
+        {
+          "name": "color/palette/primary/200-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#abdbf6"
+          }
+        },
+        {
+          "name": "color/palette/primary/50-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#e8f7fe"
+          }
+        },
+        {
+          "name": "color/palette/primary/600-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#036aa5"
+          }
+        },
+        {
+          "name": "color/palette/primary/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#075280"
+          }
+        },
+        {
+          "name": "color/palette/primary/800-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#093e60"
+          }
+        },
+        {
+          "name": "color/palette/secondary/100-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#cef5f2"
+          }
+        },
+        {
+          "name": "color/palette/secondary/200-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#a9e6e3"
+          }
+        },
+        {
+          "name": "color/palette/secondary/50-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#e3fbfa"
+          }
+        },
+        {
+          "name": "color/palette/secondary/600-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#04817d"
+          }
+        },
+        {
+          "name": "color/palette/secondary/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#096361"
+          }
+        },
+        {
+          "name": "color/palette/secondary/800-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#0b4849"
+          }
+        },
+        {
+          "name": "color/palette/success/100-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#cdf9dd"
+          }
+        },
+        {
+          "name": "color/palette/success/200-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#a9ecc2"
+          }
+        },
+        {
+          "name": "color/palette/success/50-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#e1fcea"
+          }
+        },
+        {
+          "name": "color/palette/success/600-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#028c45"
+          }
+        },
+        {
+          "name": "color/palette/success/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#006a38"
+          }
+        },
+        {
+          "name": "color/palette/success/800-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#004e2e"
+          }
+        },
+        {
+          "name": "color/palette/warning/100-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#ffedac"
+          }
+        },
+        {
+          "name": "color/palette/warning/200-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#fedc73"
+          }
+        },
+        {
+          "name": "color/palette/warning/400-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#bf9305"
+          }
+        },
+        {
+          "name": "color/palette/warning/50-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#fff8d2"
+          }
+        },
+        {
+          "name": "color/palette/warning/700-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#6c540d"
+          }
+        },
+        {
+          "name": "color/palette/warning/800-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "soft fill primitive",
+          "values": {
+            "Value": "#4d3e11"
+          }
+        },
+        {
           "name": "color/palette/white",
           "type": "COLOR",
           "scopes": [],
@@ -1345,6 +1825,16 @@
           }
         },
         {
+          "name": "color/palette/white-a32",
+          "type": "COLOR",
+          "scopes": [],
+          "hiddenFromPublishing": true,
+          "description": "alpha primitive",
+          "values": {
+            "Value": "#ffffff52"
+          }
+        },
+        {
           "name": "color/palette/white-a64",
           "type": "COLOR",
           "scopes": [],
@@ -1507,13 +1997,13 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "flips with the mode: Popover inverseColors",
+          "description": "the other mode, one step softer: an opposite area",
           "values": {
             "Light": {
-              "alias": "color/palette/neutral/900"
+              "alias": "color/palette/neutral/800"
             },
             "Dark": {
-              "alias": "color/palette/neutral/50"
+              "alias": "color/palette/neutral/100"
             }
           }
         },
@@ -1896,7 +2386,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint, ghost/outline hover",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/primary/50-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/primary/800-soft"
+            }
+          }
+        },
+        {
+          "name": "color/primary/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/primary/100-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/primary/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/primary/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/primary/200-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/primary/600-soft"
+            }
+          }
+        },
+        {
+          "name": "color/primary/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer, selected row",
           "values": {
             "Light": {
               "alias": "color/palette/primary/500-a08"
@@ -1907,7 +2450,7 @@
           }
         },
         {
-          "name": "color/primary/soft-hover",
+          "name": "color/primary/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -1924,14 +2467,14 @@
           }
         },
         {
-          "name": "color/primary/soft-active",
+          "name": "color/primary/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/primary/500-a32"
@@ -2050,6 +2593,25 @@
           }
         },
         {
+          "name": "color/on-primary-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
+            }
+          }
+        },
+        {
           "name": "color/secondary/solid",
           "type": "COLOR",
           "scopes": [
@@ -2109,7 +2671,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint, ghost/outline hover",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/secondary/50-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/secondary/800-soft"
+            }
+          }
+        },
+        {
+          "name": "color/secondary/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/secondary/100-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/secondary/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/secondary/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/secondary/200-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/secondary/600-soft"
+            }
+          }
+        },
+        {
+          "name": "color/secondary/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer, selected row",
           "values": {
             "Light": {
               "alias": "color/palette/secondary/500-a08"
@@ -2120,7 +2735,7 @@
           }
         },
         {
-          "name": "color/secondary/soft-hover",
+          "name": "color/secondary/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -2137,14 +2752,14 @@
           }
         },
         {
-          "name": "color/secondary/soft-active",
+          "name": "color/secondary/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/secondary/500-a32"
@@ -2263,6 +2878,25 @@
           }
         },
         {
+          "name": "color/on-secondary-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
+            }
+          }
+        },
+        {
           "name": "color/accent/solid",
           "type": "COLOR",
           "scopes": [
@@ -2322,7 +2956,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint · dark base 500",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/accent/50-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/accent/800-soft"
+            }
+          }
+        },
+        {
+          "name": "color/accent/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/accent/100-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/accent/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/accent/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/accent/300-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/accent/600-soft"
+            }
+          }
+        },
+        {
+          "name": "color/accent/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer · dark base 500",
           "values": {
             "Light": {
               "alias": "color/palette/accent/700-a08"
@@ -2333,7 +3020,7 @@
           }
         },
         {
-          "name": "color/accent/soft-hover",
+          "name": "color/accent/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -2350,14 +3037,14 @@
           }
         },
         {
-          "name": "color/accent/soft-active",
+          "name": "color/accent/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/accent/700-a32"
@@ -2476,6 +3163,25 @@
           }
         },
         {
+          "name": "color/on-accent-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
+            }
+          }
+        },
+        {
           "name": "color/neutral/solid",
           "type": "COLOR",
           "scopes": [
@@ -2535,7 +3241,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint · dark base 500",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/neutral/100-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/neutral/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/neutral/200-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/600-soft"
+            }
+          }
+        },
+        {
+          "name": "color/neutral/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/neutral/300-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/500-soft"
+            }
+          }
+        },
+        {
+          "name": "color/neutral/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer · dark base 500",
           "values": {
             "Light": {
               "alias": "color/palette/neutral/700-a08"
@@ -2546,7 +3305,7 @@
           }
         },
         {
-          "name": "color/neutral/soft-hover",
+          "name": "color/neutral/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -2563,14 +3322,14 @@
           }
         },
         {
-          "name": "color/neutral/soft-active",
+          "name": "color/neutral/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/neutral/700-a32"
@@ -2689,6 +3448,25 @@
           }
         },
         {
+          "name": "color/on-neutral-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/neutral/950-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
+            }
+          }
+        },
+        {
           "name": "color/info/solid",
           "type": "COLOR",
           "scopes": [
@@ -2748,7 +3526,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint, ghost/outline hover",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/info/50-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/info/800-soft"
+            }
+          }
+        },
+        {
+          "name": "color/info/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/info/100-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/info/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/info/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/info/200-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/info/600-soft"
+            }
+          }
+        },
+        {
+          "name": "color/info/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer, selected row",
           "values": {
             "Light": {
               "alias": "color/palette/info/500-a08"
@@ -2759,7 +3590,7 @@
           }
         },
         {
-          "name": "color/info/soft-hover",
+          "name": "color/info/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -2776,14 +3607,14 @@
           }
         },
         {
-          "name": "color/info/soft-active",
+          "name": "color/info/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/info/500-a32"
@@ -2902,6 +3733,25 @@
           }
         },
         {
+          "name": "color/on-info-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
+            }
+          }
+        },
+        {
           "name": "color/success/solid",
           "type": "COLOR",
           "scopes": [
@@ -2961,7 +3811,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint, ghost/outline hover",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/success/50-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/success/800-soft"
+            }
+          }
+        },
+        {
+          "name": "color/success/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/success/100-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/success/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/success/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/success/200-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/success/600-soft"
+            }
+          }
+        },
+        {
+          "name": "color/success/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer, selected row",
           "values": {
             "Light": {
               "alias": "color/palette/success/500-a08"
@@ -2972,7 +3875,7 @@
           }
         },
         {
-          "name": "color/success/soft-hover",
+          "name": "color/success/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -2989,14 +3892,14 @@
           }
         },
         {
-          "name": "color/success/soft-active",
+          "name": "color/success/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/success/500-a32"
@@ -3115,6 +4018,25 @@
           }
         },
         {
+          "name": "color/on-success-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/white-a32"
+            }
+          }
+        },
+        {
           "name": "color/warning/solid",
           "type": "COLOR",
           "scopes": [
@@ -3174,7 +4096,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint, ghost/outline hover",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/warning/50-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/warning/800-soft"
+            }
+          }
+        },
+        {
+          "name": "color/warning/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/warning/100-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/warning/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/warning/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/warning/200-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/warning/400-soft"
+            }
+          }
+        },
+        {
+          "name": "color/warning/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer, selected row",
           "values": {
             "Light": {
               "alias": "color/palette/warning/200-a08"
@@ -3185,7 +4160,7 @@
           }
         },
         {
-          "name": "color/warning/soft-hover",
+          "name": "color/warning/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -3202,14 +4177,14 @@
           }
         },
         {
-          "name": "color/warning/soft-active",
+          "name": "color/warning/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/warning/200-a32"
@@ -3328,6 +4303,25 @@
           }
         },
         {
+          "name": "color/on-warning-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/neutral/950-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
+            }
+          }
+        },
+        {
           "name": "color/danger/solid",
           "type": "COLOR",
           "scopes": [
@@ -3387,7 +4381,60 @@
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "light tint · dark base 500",
+          "description": "light fill: neutral button, chip, alert",
+          "values": {
+            "Light": {
+              "alias": "color/palette/danger/50-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/danger/900-soft"
+            }
+          }
+        },
+        {
+          "name": "color/danger/soft-hover",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "values": {
+            "Light": {
+              "alias": "color/palette/danger/200-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/danger/800-soft"
+            }
+          }
+        },
+        {
+          "name": "color/danger/soft-active",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "pressed fill",
+          "values": {
+            "Light": {
+              "alias": "color/palette/danger/300-soft"
+            },
+            "Dark": {
+              "alias": "color/palette/danger/700-soft"
+            }
+          }
+        },
+        {
+          "name": "color/danger/overlay",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "hover layer · dark base 500",
           "values": {
             "Light": {
               "alias": "color/palette/danger/600-a08"
@@ -3398,7 +4445,7 @@
           }
         },
         {
-          "name": "color/danger/soft-hover",
+          "name": "color/danger/overlay-hover",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -3415,14 +4462,14 @@
           }
         },
         {
-          "name": "color/danger/soft-active",
+          "name": "color/danger/overlay-active",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
             "SHAPE_FILL"
           ],
           "hiddenFromPublishing": false,
-          "description": "pressed tint",
+          "description": "pressed layer",
           "values": {
             "Light": {
               "alias": "color/palette/danger/600-a32"
@@ -3537,6 +4584,25 @@
             },
             "Dark": {
               "alias": "color/palette/neutral/950-a64"
+            }
+          }
+        },
+        {
+          "name": "color/on-danger-disabled",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "on solid, disabled",
+          "values": {
+            "Light": {
+              "alias": "color/palette/white-a32"
+            },
+            "Dark": {
+              "alias": "color/palette/neutral/950-a32"
             }
           }
         },

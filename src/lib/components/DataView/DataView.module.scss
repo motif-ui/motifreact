@@ -70,8 +70,9 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
     padding-bottom: var(--mtf-sizing-space-2);
   }
 
+  // A layer over the row, so a row tint still shows under the title cell
   .solid & {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 }
 

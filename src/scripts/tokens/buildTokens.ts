@@ -1,5 +1,5 @@
 import { aliasPath } from "./formats.ts";
-import { BLACK, STEPS, WHITE, alphaSuffix, buildRamp, contrast, lightnessOf, withAlpha } from "./palette.ts";
+import { BLACK, STEPS, WHITE, alphaSuffix, blend, buildRamp, contrast, lightnessOf, mix, withAlpha } from "./palette.ts";
 import type { Dimension, Theme, Token } from "./types.ts";
 
 export const INTENTS = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "danger"];
@@ -131,6 +131,15 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
   const neutral = (step: number) => hexOf("neutral", step);
 
   const pal = (key: string, step: number) => ref(["color", "palette", key, String(step)]);
+  // The opaque step of a key that looks like its tint over a surface: the tint mixed over the surface, then the step with the
+  // nearest lightness. A soft fill keeps its color on any surface (a neutral button on a colored bar), unlike the tint
+  const tintStep = (key: string, step: number, alpha: number, surface: string) => {
+    const mixed = mix(hexOf(key, step), surface, alpha);
+    const target = lightnessOf(mixed);
+    return STEPS.reduce((best, s) =>
+      Math.abs(lightnessOf(hexOf(key, s)) - target) < Math.abs(lightnessOf(hexOf(key, best)) - target) ? s : best,
+    );
+  };
   const palAlpha = (key: string, step: number, alpha: number) => ref(["color", "palette", key, `${step}-${alphaSuffix(alpha)}`]);
   const literalAlpha = (name: string, alpha: number) => ref(["color", "palette", `${name}-${alphaSuffix(alpha)}`]);
   const white = ref(["color", "palette", "white"]);
@@ -168,7 +177,7 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     color(["surface", "subtle"], palAlpha("neutral", 950, 0.04), palAlpha("neutral", 50, 0.04), "zebra, readonly"),
     color(["surface", "field"], white, pal("neutral", 950), "input background; lighter than the page in light, darker in dark"),
     color(["surface", "disabled"], palAlpha("neutral", 950, 0.08), palAlpha("neutral", 50, 0.08), "disabled background, no intent"),
-    color(["surface", "opposite"], pal("neutral", 900), pal("neutral", 50), "flips with the mode: Popover inverseColors"),
+    color(["surface", "opposite"], pal("neutral", 800), pal("neutral", 100), "the other mode, one step softer: an opposite area"),
     // Dark in both modes; in dark one step lighter than raised, so it stands out from the page
     color(["surface", "contrast"], pal("neutral", 800), pal("neutral", 700), "tooltip · dark in both modes"),
     color(["surface", "brand"], pal("primary", STEPS[anchorOf("primary")]), undefined, "brand band"),
@@ -278,10 +287,52 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     };
   });
 
+  const softPrimitives = new Map<string, Token>();
+  const softSteps = (key: string, anchor: number, darkStep: number) => {
+    const lightBase = STEPS[anchor],
+      darkBase = STEPS[darkStep];
+    const ALPHAS: [string, number, number, string][] = [
+      ["soft", 0.08, 0.16, "light fill: neutral button, chip, alert"],
+      ["soft-hover", 0.16, 0.32, ""],
+      ["soft-active", 0.32, 0.64, "pressed fill"],
+    ];
+    const lights: number[] = [],
+      darks: number[] = [];
+    // neutral's steps are the surfaces themselves: its fill stays off canvas (neutral-50) and the dark raised surface (neutral-800)
+    const [lightMin, darkMax] = key === "neutral" ? [STEPS.indexOf(100), STEPS.indexOf(700)] : [0, STEPS.length - 1];
+    ALPHAS.forEach(([, la, da], i) => {
+      const l = Math.max(lightMin, STEPS.indexOf(tintStep(key, lightBase, la, WHITE)));
+      const d = Math.min(darkMax, STEPS.indexOf(tintStep(key, darkBase, da, neutral(900))));
+      lights.push(i === 0 ? l : Math.max(l, lights[i - 1] + 1));
+      darks.push(i === 0 ? d : Math.min(d, darks[i - 1] - 1));
+    });
+    // A palette step is more saturated than the tint it replaces: each fill sits part of the way back towards the tint as it
+    // looked on the surface (user, 2026-12-09: half way in light and for neutral, a little in dark)
+    const darkShare = key === "neutral" ? 0.5 : 0.3;
+    const fill = (step: number, base: number, alpha: number, surface: string, share: number) => {
+      const path = ["color", "palette", key, `${step}-soft`];
+      const value = blend(hexOf(key, step), mix(hexOf(key, base), surface, alpha), share);
+      const known = softPrimitives.get(ref(path));
+      if (known && known.value !== value) throw new Error(`${ref(path)} is both ${JSON.stringify(known.value)} and ${value}`);
+      softPrimitives.set(ref(path), { path, type: "color", value, description: "soft fill primitive" });
+      return ref(path);
+    };
+    return ALPHAS.map(
+      ([name, la, da, note], i) =>
+        [
+          name,
+          fill(stepAt(lights[i]), lightBase, la, WHITE, 0.5),
+          fill(stepAt(darks[i]), darkBase, da, neutral(900), darkShare),
+          note || undefined,
+        ] as const,
+    );
+  };
+
   const intents = scales.flatMap(
     ({ key, anchor, solidLight, darkStep, textLight, textDark, borderLight, onLight, onDark, onRatioLight, onRatioDark }) => {
       const onRef = (hex: string) => (hex === WHITE ? white : pal("neutral", 950));
       const onSoftRef = (hex: string) => (hex === WHITE ? literalAlpha("white", 0.64) : palAlpha("neutral", 950, 0.64));
+      const onDisabledRef = (hex: string) => (hex === WHITE ? literalAlpha("white", 0.32) : palAlpha("neutral", 950, 0.32));
       const borderNote = (index: number, background: string) =>
         `${index === anchor ? "= solid" : `solid ${STEPS[anchor]} → ${STEPS[index]}`} · ${contrast(hexOf(key, STEPS[index]), background)}:1`;
       return [
@@ -293,14 +344,18 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
         ),
         color([key, "solid-hover"], pal(key, stepAt(solidLight + 1)), pal(key, stepAt(darkStep - 1))),
         color([key, "solid-active"], pal(key, stepAt(solidLight + 2)), pal(key, stepAt(darkStep - 2))),
+        // Opaque fills (a neutral button, a chip, an alert background): the overlay steps below as they look on surface-default,
+        // so they read the same on any surface. Each state is at least one step further from the surface
+        ...softSteps(key, anchor, darkStep).map(([name, light, dark, note]) => color([key, name], light, dark, note)),
+        // Translucent layers over whatever is below (hover, pressed, a selected row, a range band)
         color(
-          [key, "soft"],
+          [key, "overlay"],
           palAlpha(key, STEPS[anchor], 0.08),
           palAlpha(key, STEPS[darkStep], 0.16),
-          darkStep === anchor ? "light tint, ghost/outline hover" : `light tint · dark base ${STEPS[darkStep]}`,
+          darkStep === anchor ? "hover layer, selected row" : `hover layer · dark base ${STEPS[darkStep]}`,
         ),
-        color([key, "soft-hover"], palAlpha(key, STEPS[anchor], 0.16), palAlpha(key, STEPS[darkStep], 0.32)),
-        color([key, "soft-active"], palAlpha(key, STEPS[anchor], 0.32), palAlpha(key, STEPS[darkStep], 0.64), "pressed tint"),
+        color([key, "overlay-hover"], palAlpha(key, STEPS[anchor], 0.16), palAlpha(key, STEPS[darkStep], 0.32)),
+        color([key, "overlay-active"], palAlpha(key, STEPS[anchor], 0.32), palAlpha(key, STEPS[darkStep], 0.64), "pressed layer"),
         color(
           [key, "text"],
           pal(key, STEPS[textLight]),
@@ -326,6 +381,8 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
         color([`on-${key}`], onRef(onLight), onRef(onDark), `on solid ${onRatioLight}:1 · dark ${onRatioDark}:1`),
         // The on-color one step softer: the hover of an icon button that keeps the fill's text color (Card header)
         color([`on-${key}-soft`], onSoftRef(onLight), onSoftRef(onDark), "on solid, softer: hover"),
+        // A disabled item on the fill (a filled MenuList): the generic text-disabled is a dark tint that muddies the color
+        color([`on-${key}-disabled`], onDisabledRef(onLight), onDisabledRef(onDark), "on solid, disabled"),
       ];
     },
   );
@@ -432,6 +489,7 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
         ...(i === anchor && { description: "seed" }),
       })),
     ),
+    ...[...softPrimitives.values()].toSorted((a, b) => a.path.join(".").localeCompare(b.path.join("."))),
     { path: ["color", "palette", "white"], type: "color", value: WHITE },
     { path: ["color", "palette", "black"], type: "color", value: BLACK },
     ...overrides,

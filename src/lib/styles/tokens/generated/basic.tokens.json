@@ -47,6 +47,36 @@
           "$type": "color",
           "$value": "#001a2e"
         },
+        "100-soft": {
+          "$type": "color",
+          "$value": "#d3eefb",
+          "$description": "soft fill primitive"
+        },
+        "200-soft": {
+          "$type": "color",
+          "$value": "#abdbf6",
+          "$description": "soft fill primitive"
+        },
+        "50-soft": {
+          "$type": "color",
+          "$value": "#e8f7fe",
+          "$description": "soft fill primitive"
+        },
+        "600-soft": {
+          "$type": "color",
+          "$value": "#036aa5",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#075280",
+          "$description": "soft fill primitive"
+        },
+        "800-soft": {
+          "$type": "color",
+          "$value": "#093e60",
+          "$description": "soft fill primitive"
+        },
         "500-a08": {
           "$type": "color",
           "$value": "#0083cb14",
@@ -114,6 +144,36 @@
           "$type": "color",
           "$value": "#001e1c"
         },
+        "100-soft": {
+          "$type": "color",
+          "$value": "#cef5f2",
+          "$description": "soft fill primitive"
+        },
+        "200-soft": {
+          "$type": "color",
+          "$value": "#a9e6e3",
+          "$description": "soft fill primitive"
+        },
+        "50-soft": {
+          "$type": "color",
+          "$value": "#e3fbfa",
+          "$description": "soft fill primitive"
+        },
+        "600-soft": {
+          "$type": "color",
+          "$value": "#04817d",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#096361",
+          "$description": "soft fill primitive"
+        },
+        "800-soft": {
+          "$type": "color",
+          "$value": "#0b4849",
+          "$description": "soft fill primitive"
+        },
         "500-a08": {
           "$type": "color",
           "$value": "#00a19a14",
@@ -180,6 +240,36 @@
         "950": {
           "$type": "color",
           "$value": "#200939"
+        },
+        "100-soft": {
+          "$type": "color",
+          "$value": "#ece5f7",
+          "$description": "soft fill primitive"
+        },
+        "300-soft": {
+          "$type": "color",
+          "$value": "#cec0e5",
+          "$description": "soft fill primitive"
+        },
+        "50-soft": {
+          "$type": "color",
+          "$value": "#f6f2fb",
+          "$description": "soft fill primitive"
+        },
+        "600-soft": {
+          "$type": "color",
+          "$value": "#7960a8",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#5d488d",
+          "$description": "soft fill primitive"
+        },
+        "800-soft": {
+          "$type": "color",
+          "$value": "#42346f",
+          "$description": "soft fill primitive"
         },
         "500-a16": {
           "$type": "color",
@@ -257,6 +347,36 @@
         "950": {
           "$type": "color",
           "$value": "#111920"
+        },
+        "100-soft": {
+          "$type": "color",
+          "$value": "#edf0f3",
+          "$description": "soft fill primitive"
+        },
+        "200-soft": {
+          "$type": "color",
+          "$value": "#dde0e4",
+          "$description": "soft fill primitive"
+        },
+        "300-soft": {
+          "$type": "color",
+          "$value": "#c2c9ce",
+          "$description": "soft fill primitive"
+        },
+        "500-soft": {
+          "$type": "color",
+          "$value": "#6c7982",
+          "$description": "soft fill primitive"
+        },
+        "600-soft": {
+          "$type": "color",
+          "$value": "#515e68",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#3e4b56",
+          "$description": "soft fill primitive"
         },
         "50-a04": {
           "$type": "color",
@@ -380,6 +500,36 @@
           "$type": "color",
           "$value": "#04192e"
         },
+        "100-soft": {
+          "$type": "color",
+          "$value": "#daedfc",
+          "$description": "soft fill primitive"
+        },
+        "200-soft": {
+          "$type": "color",
+          "$value": "#b9dbf8",
+          "$description": "soft fill primitive"
+        },
+        "50-soft": {
+          "$type": "color",
+          "$value": "#ebf7fe",
+          "$description": "soft fill primitive"
+        },
+        "600-soft": {
+          "$type": "color",
+          "$value": "#296aaa",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#1f5283",
+          "$description": "soft fill primitive"
+        },
+        "800-soft": {
+          "$type": "color",
+          "$value": "#183e62",
+          "$description": "soft fill primitive"
+        },
         "500-a08": {
           "$type": "color",
           "$value": "#3684d114",
@@ -446,6 +596,36 @@
         "950": {
           "$type": "color",
           "$value": "#002008"
+        },
+        "100-soft": {
+          "$type": "color",
+          "$value": "#cdf9dd",
+          "$description": "soft fill primitive"
+        },
+        "200-soft": {
+          "$type": "color",
+          "$value": "#a9ecc2",
+          "$description": "soft fill primitive"
+        },
+        "50-soft": {
+          "$type": "color",
+          "$value": "#e1fcea",
+          "$description": "soft fill primitive"
+        },
+        "600-soft": {
+          "$type": "color",
+          "$value": "#028c45",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#006a38",
+          "$description": "soft fill primitive"
+        },
+        "800-soft": {
+          "$type": "color",
+          "$value": "#004e2e",
+          "$description": "soft fill primitive"
         },
         "500-a08": {
           "$type": "color",
@@ -514,6 +694,36 @@
           "$type": "color",
           "$value": "#241600"
         },
+        "100-soft": {
+          "$type": "color",
+          "$value": "#ffedac",
+          "$description": "soft fill primitive"
+        },
+        "200-soft": {
+          "$type": "color",
+          "$value": "#fedc73",
+          "$description": "soft fill primitive"
+        },
+        "400-soft": {
+          "$type": "color",
+          "$value": "#bf9305",
+          "$description": "soft fill primitive"
+        },
+        "50-soft": {
+          "$type": "color",
+          "$value": "#fff8d2",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#6c540d",
+          "$description": "soft fill primitive"
+        },
+        "800-soft": {
+          "$type": "color",
+          "$value": "#4d3e11",
+          "$description": "soft fill primitive"
+        },
         "200-a08": {
           "$type": "color",
           "$value": "#ffc80014",
@@ -581,6 +791,36 @@
           "$type": "color",
           "$value": "#3c0000"
         },
+        "200-soft": {
+          "$type": "color",
+          "$value": "#fdd0cb",
+          "$description": "soft fill primitive"
+        },
+        "300-soft": {
+          "$type": "color",
+          "$value": "#faaba4",
+          "$description": "soft fill primitive"
+        },
+        "50-soft": {
+          "$type": "color",
+          "$value": "#feedea",
+          "$description": "soft fill primitive"
+        },
+        "700-soft": {
+          "$type": "color",
+          "$value": "#b21e18",
+          "$description": "soft fill primitive"
+        },
+        "800-soft": {
+          "$type": "color",
+          "$value": "#7e1b1a",
+          "$description": "soft fill primitive"
+        },
+        "900-soft": {
+          "$type": "color",
+          "$value": "#561619",
+          "$description": "soft fill primitive"
+        },
         "500-a16": {
           "$type": "color",
           "$value": "#f2443529",
@@ -643,6 +883,11 @@
       "black-a80": {
         "$type": "color",
         "$value": "#000000cc",
+        "$description": "alpha primitive"
+      },
+      "white-a32": {
+        "$type": "color",
+        "$value": "#ffffff52",
         "$description": "alpha primitive"
       },
       "white-a64": {
@@ -729,11 +974,11 @@
       },
       "opposite": {
         "$type": "color",
-        "$value": "{color.palette.neutral.900}",
-        "$description": "flips with the mode: Popover inverseColors",
+        "$value": "{color.palette.neutral.800}",
+        "$description": "the other mode, one step softer: an opposite area",
         "$extensions": {
           "com.motif.modes": {
-            "dark": "{color.palette.neutral.50}"
+            "dark": "{color.palette.neutral.100}"
           }
         }
       },
@@ -952,15 +1197,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.primary.50-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.primary.800-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.primary.100-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.primary.700-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.primary.200-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.primary.600-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.primary.500-a08}",
-        "$description": "light tint, ghost/outline hover",
+        "$description": "hover layer, selected row",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.primary.500-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.primary.500-a16}",
         "$extensions": {
@@ -969,10 +1243,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.primary.500-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.primary.500-a64}"
@@ -1025,6 +1299,11 @@
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-primary-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "secondary": {
       "solid": {
         "$type": "color",
@@ -1051,15 +1330,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.secondary.50-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.secondary.800-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.secondary.100-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.secondary.700-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.secondary.200-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.secondary.600-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.secondary.500-a08}",
-        "$description": "light tint, ghost/outline hover",
+        "$description": "hover layer, selected row",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.secondary.500-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.secondary.500-a16}",
         "$extensions": {
@@ -1068,10 +1376,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.secondary.500-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.secondary.500-a64}"
@@ -1124,6 +1432,11 @@
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-secondary-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "accent": {
       "solid": {
         "$type": "color",
@@ -1155,15 +1468,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.accent.50-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.accent.800-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.accent.100-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.accent.700-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.accent.300-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.accent.600-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.accent.700-a08}",
-        "$description": "light tint · dark base 500",
+        "$description": "hover layer · dark base 500",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.accent.500-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.accent.700-a16}",
         "$extensions": {
@@ -1172,10 +1514,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.accent.700-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.accent.500-a64}"
@@ -1243,6 +1585,16 @@
         }
       }
     },
+    "on-accent-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a32}"
+        }
+      }
+    },
     "neutral": {
       "solid": {
         "$type": "color",
@@ -1269,15 +1621,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.neutral.100-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.neutral.700-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.neutral.200-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.neutral.600-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.neutral.300-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.neutral.500-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.neutral.700-a08}",
-        "$description": "light tint · dark base 500",
+        "$description": "hover layer · dark base 500",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.neutral.500-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.neutral.700-a16}",
         "$extensions": {
@@ -1286,10 +1667,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.neutral.700-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.neutral.500-a64}"
@@ -1347,6 +1728,11 @@
       "$value": "{color.palette.neutral.950-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-neutral-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a32}",
+      "$description": "on solid, disabled"
+    },
     "info": {
       "solid": {
         "$type": "color",
@@ -1373,15 +1759,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.info.50-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.info.800-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.info.100-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.info.700-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.info.200-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.info.600-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.info.500-a08}",
-        "$description": "light tint, ghost/outline hover",
+        "$description": "hover layer, selected row",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.info.500-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.info.500-a16}",
         "$extensions": {
@@ -1390,10 +1805,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.info.500-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.info.500-a64}"
@@ -1446,6 +1861,11 @@
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-info-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "success": {
       "solid": {
         "$type": "color",
@@ -1472,15 +1892,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.success.50-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.success.800-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.success.100-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.success.700-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.success.200-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.success.600-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.success.500-a08}",
-        "$description": "light tint, ghost/outline hover",
+        "$description": "hover layer, selected row",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.success.500-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.success.500-a16}",
         "$extensions": {
@@ -1489,10 +1938,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.success.500-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.success.500-a64}"
@@ -1550,6 +1999,11 @@
       "$value": "{color.palette.white-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-success-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled"
+    },
     "warning": {
       "solid": {
         "$type": "color",
@@ -1576,15 +2030,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.warning.50-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.warning.800-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.warning.100-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.warning.700-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.warning.200-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.warning.400-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.warning.200-a08}",
-        "$description": "light tint, ghost/outline hover",
+        "$description": "hover layer, selected row",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.warning.200-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.warning.200-a16}",
         "$extensions": {
@@ -1593,10 +2076,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.warning.200-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.warning.200-a64}"
@@ -1654,6 +2137,11 @@
       "$value": "{color.palette.neutral.950-a64}",
       "$description": "on solid, softer: hover"
     },
+    "on-warning-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.neutral.950-a32}",
+      "$description": "on solid, disabled"
+    },
     "danger": {
       "solid": {
         "$type": "color",
@@ -1685,15 +2173,44 @@
       },
       "soft": {
         "$type": "color",
+        "$value": "{color.palette.danger.50-soft}",
+        "$description": "light fill: neutral button, chip, alert",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.danger.900-soft}"
+          }
+        }
+      },
+      "soft-hover": {
+        "$type": "color",
+        "$value": "{color.palette.danger.200-soft}",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.danger.800-soft}"
+          }
+        }
+      },
+      "soft-active": {
+        "$type": "color",
+        "$value": "{color.palette.danger.300-soft}",
+        "$description": "pressed fill",
+        "$extensions": {
+          "com.motif.modes": {
+            "dark": "{color.palette.danger.700-soft}"
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
         "$value": "{color.palette.danger.600-a08}",
-        "$description": "light tint · dark base 500",
+        "$description": "hover layer · dark base 500",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.danger.500-a16}"
           }
         }
       },
-      "soft-hover": {
+      "overlay-hover": {
         "$type": "color",
         "$value": "{color.palette.danger.600-a16}",
         "$extensions": {
@@ -1702,10 +2219,10 @@
           }
         }
       },
-      "soft-active": {
+      "overlay-active": {
         "$type": "color",
         "$value": "{color.palette.danger.600-a32}",
-        "$description": "pressed tint",
+        "$description": "pressed layer",
         "$extensions": {
           "com.motif.modes": {
             "dark": "{color.palette.danger.500-a64}"
@@ -1770,6 +2287,16 @@
       "$extensions": {
         "com.motif.modes": {
           "dark": "{color.palette.neutral.950-a64}"
+        }
+      }
+    },
+    "on-danger-disabled": {
+      "$type": "color",
+      "$value": "{color.palette.white-a32}",
+      "$description": "on solid, disabled",
+      "$extensions": {
+        "com.motif.modes": {
+          "dark": "{color.palette.neutral.950-a32}"
         }
       }
     },

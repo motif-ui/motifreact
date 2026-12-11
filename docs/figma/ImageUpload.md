@@ -17,7 +17,7 @@
   solid `color/border/field`, radius md, `color/surface/subtle`; failed `color/danger/border`.
 - Empty: `dropTarget` dashed (3·3) `color/border/default` 4px inside; `addIcon` add at `sizing/36 · 40 · 44 · 48` and
   `dragMessage` `text-{size}` strong, centered, both `color/text/softer`; onDrag `color/primary/*` and a
-  `color/primary/soft` box.
+  `color/primary/overlay` box.
 - Image: the thumbnail is an image fill (the ImageView sample). imageHover: a 50% black layer stands for the code's
   `filter: brightness(0.5)`; `iconContainer` (gap space 12) holds preview (IconButton primary) and delete (danger) at
   `sizing/icon/sm … xl`, each on a tile of `color/surface/default` at 80% (code: color-mix), radius md, padding space

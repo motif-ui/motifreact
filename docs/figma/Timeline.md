@@ -30,7 +30,7 @@
 ## Decisions
 
 - A filled neutral marker is
-  `color/neutral/soft` over `color/surface/default` with `color/neutral/text` (user, 2026-11-17: the solid neutral
+  `color/neutral/soft` (opaque) with `color/neutral/text` (user, 2026-11-17: the solid neutral
   was too dark).
 - Disabled is one look for every variant (filled `color/surface/disabled`, outlined `color/border/disabled`, both
   `color/text/disabled`).

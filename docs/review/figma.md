@@ -97,6 +97,10 @@ visual specification of migrated components. These rules keep the two from drift
     wide and short like a one-row Component table (ProgressCircle, AlertModal). A component without color variants
     uses its states as columns and its content as rows (Select). States that are not variants of the set are
     instance fills bound to the state tokens; focus is a ring frame with the focus-ring token.
+  - Bind each fill to the role the code uses (docs/review/design-tokens.md, Color): the fill of an object (a neutral
+    button, a chip, an avatar, an alert, a track, a row color) is `color/{intent}/soft*`, opaque; a hover, pressed,
+    selected or drag layer over something (a hovered option or row, a selected row, a range strip, a drop zone) is
+    `color/{intent}/overlay*`, translucent. Flag a layer bound to a soft token and a fill bound to an overlay token.
   - Columns are as wide as their widest cell plus the cell padding, so small instances sit close together. A table
     should not run past the set's table unless its columns need the room.
   - A panel's gap under its last row equals its side gap (24px): the last row (Dark in a transposed Color spec) never
