@@ -110,9 +110,8 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
   }
 }
 
-// Same specificity as the line above, so it wins by order
-.completed:not(:last-child)::after,
-.visited:not(:last-child)::after {
+// The line into a reached step. Same specificity as the line above, so it wins by order
+.stepItem:has(+ .reached)::after {
   background-color: var(--mtf-stepper-solid);
 }
 

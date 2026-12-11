@@ -26,7 +26,7 @@
 - `_Stepper/Indicator`: variants `stepType` (number, dot, icon) × `status` × `variant`; text `number`, instance swap
   `icon` (default `Icon/motif_ui`).
 - `_Stepper/Connector`: variants `orientation` × `completed` × `variant`; sizing/80 × sizing/1. `completed=true` (the
-  variant color) follows a completed or visited step.
+  variant color) leads into a reached step: the active one, the steps before it and visited steps.
 
 ## Decisions
 
