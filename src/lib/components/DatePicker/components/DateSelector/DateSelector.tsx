@@ -5,14 +5,23 @@ import DaySelectorWithMonthYear from "@/components/DatePicker/components/DateSel
 import MonthSelector from "@/components/DatePicker/components/DateSelector/MonthYear/MonthSelector";
 import YearSelector from "@/components/DatePicker/components/DateSelector/MonthYear/YearSelector";
 import { sanitizeModuleClasses } from "../../../../../utils/cssUtils";
+import MonthGrid from "@/components/DatePicker/components/DateSelector/MonthYear/MonthGrid.tsx";
 
 const DateSelector = () => {
-  const { picker, size, fluid } = useContext(DatePickerContext);
+  const { picker, size, fluid, pickerType } = useContext(DatePickerContext);
   const classes = sanitizeModuleClasses(styles, "dateSelector", size, fluid && "fluid");
 
   return (
     <div className={classes}>
-      {picker === "day" ? <DaySelectorWithMonthYear /> : picker === "month" ? <MonthSelector /> : <YearSelector />}
+      {pickerType === "month" ? (
+        <MonthGrid />
+      ) : picker === "day" ? (
+        <DaySelectorWithMonthYear />
+      ) : picker === "month" ? (
+        <MonthSelector />
+      ) : (
+        <YearSelector />
+      )}
     </div>
   );
 };

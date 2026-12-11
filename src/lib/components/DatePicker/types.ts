@@ -2,12 +2,22 @@ import { Size4SM } from "../../types";
 import { DaysOfWeek, PickerPropsCommon } from "../Motif/Pickers/types";
 import { DateUtils } from "../../../utils/dateUtils";
 
-export type DatePickerProps = {
-  value?: Date;
-  onOkClick?: (date?: Date) => void;
+export type DatePickerType = "date" | "month" | "year" | "month-year";
+
+export type DatePickerValueMap = {
+  date: Date;
+  month: number;
+  year: number;
+  "month-year": { month: number; year: number };
+};
+
+export type DatePickerProps<T extends DatePickerType = "date"> = {
+  value?: DatePickerValueMap[T];
+  onOkClick?: (date?: DatePickerValueMap[T]) => void;
   onClearClick?: () => void;
-  onDateChange?: (date?: Date) => void;
+  onDateChange?: (date?: DatePickerValueMap[T]) => void;
   onPickerChange?: (picker: DatePickerPickerType) => void;
+  pickerType?: T;
 } & DatePickerDefaultableProps;
 
 export type DatePickerDefaultableProps = {
@@ -22,7 +32,6 @@ export type DatePickerDefaultableProps = {
    *
    *   // 2 letters
    *   weekDays: string[];
-   *
    * }
    * ```
    */
@@ -31,15 +40,17 @@ export type DatePickerDefaultableProps = {
   firstDayOfWeek?: DaysOfWeek;
 } & PickerPropsCommon;
 
-export type DatePickerProviderProps = {
+export type DatePickerProviderProps<T extends DatePickerType = "date"> = {
   size: Size4SM;
-  value: Date | undefined;
+  value?: DatePickerValueMap[T];
   locale: DatePickerLocale;
   fluid: boolean;
-  onDateChange?: (date?: Date) => void;
+  onDateChange?: (date?: DatePickerValueMap[T]) => void;
   onPickerChange?: (picker: DatePickerPickerType) => void;
   onClearClick?: () => void;
   firstDayOfWeek: DaysOfWeek;
+  onOkClick?: (date?: DatePickerValueMap[T]) => void;
+  pickerType: T;
 };
 
 export type DatePickerPickerType = "day" | "month" | "year";
@@ -59,8 +70,10 @@ export type DatePickerContextProps = {
   setSelectedDate: (date?: Date) => void;
   setPicker: (picker: DatePickerPickerType) => void;
   onYearMonthTabSelected: (nextTab: "month" | "year", previousTab: "day" | "month") => void;
-  onDateChange?: (date?: Date) => void;
+  onDateChange?: (date?: DatePickerValueMap[DatePickerType]) => void;
   onPickerChange?: (picker: DatePickerPickerType) => void;
+  handleOkClick: () => void;
+  pickerType: DatePickerType;
 };
 
 export type DatePickerLocale = {
@@ -87,4 +100,6 @@ export const datePickerContextDefaultValues: DatePickerContextProps = {
     monthsShort: [],
     weekDays: [],
   },
+  pickerType: "date",
+  handleOkClick: () => {},
 };
