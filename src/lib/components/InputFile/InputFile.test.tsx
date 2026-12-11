@@ -399,7 +399,7 @@ describe("InputFile", () => {
     expect(screen.getByText(t("upload.selectFile"))).toHaveAttribute("tabIndex", "-1");
   });
 
-  it("should color the delete button danger while the field is hovered", async () => {
+  it("should render the delete button as danger while the field is hovered", async () => {
     const { getInput, getDeleteButton } = renderExt(<InputFile />);
     await simulateChooseFiles(getInput(), [PDF]);
     expect(getDeleteButton()).toHaveClass("neutral");
@@ -409,7 +409,7 @@ describe("InputFile", () => {
     expect(getDeleteButton()).toHaveClass("neutral");
   });
 
-  it("should show the placeholder in the disabled placeholder color when disabled", () => {
+  it("should render the placeholder as disabled when disabled", () => {
     renderExt(<InputFile disabled />);
     const label = screen.getByText(t("upload.selectFile"));
     expect(label).toHaveClass("placeholder");

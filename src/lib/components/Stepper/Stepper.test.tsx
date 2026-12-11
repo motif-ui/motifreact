@@ -4,7 +4,7 @@ import { t, runSnapshotDefaultsAndStandardPropsTest } from "src/utils/testUtils"
 import Stepper from "./Stepper";
 import useStepper from "./hooks/useStepper";
 import { StepperItemProps, StepperProps } from "@/components/Stepper/types.ts";
-import { PropsWithRef, StandardPropsWithRef } from "src/lib/types.ts";
+import { PropsWithRef, StandardPropsWithRef, VariantV2 } from "src/lib/types.ts";
 
 const NEXT = t("g.next");
 const PREV = t("g.previous");
@@ -103,7 +103,8 @@ describe("Stepper", () => {
   });
 
   it("should render in the variant given in variant prop", () => {
-    (["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"] as const).forEach(variant => {
+    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    variants.forEach(variant => {
       const { container, unmount } = renderExt({ variant });
       expect(container.querySelector(".active")).toHaveClass(variant);
       unmount();
@@ -256,7 +257,7 @@ describe("Stepper", () => {
     expect(prevGetStepItems()[0]).toHaveClass("active");
   });
 
-  it("should show a disabled step in error as an error", () => {
+  it("should render a disabled step in error as error", () => {
     const { getStepItems } = renderExt({}, [{ title: "Step 1" }, { title: "Step 2", error: true, disabled: true }, { title: "Step 3" }]);
     expect(getStepItems()[1]).toHaveClass("error");
     expect(getStepItems()[1]).not.toHaveClass("disabled");
@@ -272,7 +273,7 @@ describe("Stepper", () => {
     expect(getStepItems()[1]).toHaveClass("disabled");
   });
 
-  it("should mark the steps not reached yet as upcoming", () => {
+  it("should render the steps not reached yet as upcoming", () => {
     const { getStepItems } = renderExt();
     expect(getStepItems()[0]).not.toHaveClass("upcoming");
     expect(getStepItems()[1]).toHaveClass("upcoming");

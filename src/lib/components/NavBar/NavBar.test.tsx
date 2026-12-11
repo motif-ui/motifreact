@@ -55,7 +55,7 @@ describe("NavBar", () => {
     });
   });
 
-  it("should give the button a color that reads on the bar", () => {
+  it("should render the button as primary on neutral and opposite bars and as neutral on the others", () => {
     const LABEL = "Go";
     const { getByRole, rerender } = render(<NavBar button={{ label: LABEL }} />);
     expect(getByRole("button", { name: LABEL })).toHaveClass("primary");
@@ -67,7 +67,7 @@ describe("NavBar", () => {
     });
   });
 
-  it("should name the hamburger by what it does", async () => {
+  it("should render the hamburger with an open/close label and expanded state", async () => {
     const { getByTestId } = render(<NavBar mainMenu={{ items: [{ label: "Home" }] }} />);
     const hamburger = getByTestId("navBarHamburger");
     expect(hamburger).toHaveAttribute("aria-label", "Open menu");

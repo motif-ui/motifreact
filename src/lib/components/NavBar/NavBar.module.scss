@@ -293,6 +293,10 @@
 
   .mainMenuContainer {
     order: 999;
+
+    .menuCollapsed & {
+      display: none;
+    }
   }
 
   .mainMenu {
@@ -332,6 +336,10 @@
       padding-left: var(--mtf-sizing-space-16);
     }
 
+    .subMenu .dropdown {
+      rotate: unset;
+    }
+
     .subMenuItem a {
       flex-direction: row;
       padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16);
@@ -340,15 +348,7 @@
     }
   }
 
-  .menuCollapsed .mainMenu {
-    display: none;
-  }
-
   [aria-expanded="true"] > .dropdown {
     rotate: 180deg;
-  }
-
-  .mainMenu .subMenu .dropdown {
-    rotate: unset;
   }
 }

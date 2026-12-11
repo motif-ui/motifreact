@@ -25,7 +25,8 @@
   `_Stepper/Indicator` instance carries `stepType`, `number` and `icon`.
 - `_Stepper/Indicator`: variants `stepType` (number, dot, icon) × `status` × `variant`; text `number`, instance swap
   `icon` (default `Icon/motif_ui`).
-- `_Stepper/Connector`: variants `orientation` × `completed` × `variant`; sizing/80 × sizing/1.
+- `_Stepper/Connector`: variants `orientation` × `completed` × `variant`; sizing/80 × sizing/1. `completed=true` (the
+  variant color) follows a completed or visited step.
 
 ## Decisions
 
