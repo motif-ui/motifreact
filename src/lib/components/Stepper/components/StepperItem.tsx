@@ -31,7 +31,6 @@ const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
             ? "visited"
             : "upcoming";
   const clickable = status === "completed" || status === "visited";
-  const reached = index <= activeStep || visitedSteps.includes(index);
 
   const itemRef = useRef<HTMLDivElement>(null);
 
@@ -50,7 +49,7 @@ const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
   };
   const handleKeyUp = (e: KeyboardEvent<HTMLDivElement>) => e.key === " " && handleClick();
 
-  const itemClasses = sanitizeModuleClasses(styles, "stepItem", variant, status, clickable && "clickable", reached && "reached");
+  const itemClasses = sanitizeModuleClasses(styles, "stepItem", variant, status, clickable && "clickable");
   const stepHeaderClass = sanitizeModuleClasses(styles, "stepHeader", `item-${itemOrientation}`);
 
   const renderStep = () =>

@@ -8,7 +8,7 @@
 | Component set `Stepper` (16 variants)                          | `691:1123`                             |
 | Part `_Stepper/Step` (96 variants)                             | `690:1266`                             |
 | Part `_Stepper/Indicator` (144 variants)                       | `690:816`                              |
-| Part `_Stepper/Connector` (32 variants)                        | `690:1299`                             |
+| Part `_Stepper/Connector` (2 variants)                         | `690:1299`                             |
 | Doc frame / Playground frame                                   | `692:1158` / `692:1214`                |
 | Sections: Documentation, Playground, Component, Internal parts | `690:23`, `690:24`, `690:25`, `690:26` |
 | Spec and Scenarios tables (group)                              | in `690:25`: `spec tables` `693:2109`  |
@@ -25,12 +25,11 @@
   `_Stepper/Indicator` instance carries `stepType`, `number` and `icon`.
 - `_Stepper/Indicator`: variants `stepType` (number, dot, icon) × `status` × `variant`; text `number`, instance swap
   `icon` (default `Icon/motif_ui`).
-- `_Stepper/Connector`: variants `orientation` × `completed` × `variant`; sizing/80 × sizing/1. `completed=true` (the
-  variant color) leads into a reached step: the active one, the steps before it and visited steps.
+- `_Stepper/Connector`: variant `orientation`; sizing/80 × sizing/1, `color/border/soft`.
 
 ## Decisions
 
-- `variant` is not an axis of the set (16 → 128 variants): it is set on every step and connector, like Timeline. The
+- `variant` is not an axis of the set (16 → 128 variants): it is set on every step, like Timeline. The
   counter number is drawn in `color/primary/text`; override it for another variant (doc note).
 - The step status is a variant of the step (code computes it from the active step); the set and the doc note explain
   the rule.
@@ -46,3 +45,8 @@
   steps, orientation=vertical with showCount.
 - Light & Dark uses vertical steppers without content (the horizontal one is wider than the doc panels).
 - No Examples.
+
+## Figma migration
+
+- `_Stepper/Connector` lost its `completed` and `variant` properties (the line is always `color/border/soft`): those
+  overrides on Stepper instances are dropped on library update.

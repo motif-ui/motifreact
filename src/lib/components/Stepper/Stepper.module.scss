@@ -110,11 +110,6 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
   }
 }
 
-// The line into a reached step. Same specificity as the line above, so it wins by order
-.stepItem:has(+ .reached)::after {
-  background-color: var(--mtf-stepper-solid);
-}
-
 .stepHeader {
   display: flex;
   flex-shrink: 0;

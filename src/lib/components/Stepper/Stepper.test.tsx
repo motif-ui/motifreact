@@ -280,14 +280,6 @@ describe("Stepper", () => {
     expect(getStepItems()[2]).toHaveClass("upcoming");
   });
 
-  it("should keep the steps reached before as reached after going back", () => {
-    const { getStepItems } = renderExt({}, [{ title: "Step 1" }, { title: "Step 2" }, { title: "Step 3" }, { title: "Step 4" }]);
-    fireEvent.click(screen.getByText(NEXT));
-    fireEvent.click(screen.getByText(NEXT));
-    fireEvent.click(screen.getByText(PREV));
-    expect([...getStepItems()].map(item => item.classList.contains("reached"))).toEqual([true, true, true, false]);
-  });
-
   it("should mark only the active step as the current step", () => {
     const { container } = renderExt({ defaultActiveStep: 1 });
     const headers = container.querySelectorAll(".stepHeader");

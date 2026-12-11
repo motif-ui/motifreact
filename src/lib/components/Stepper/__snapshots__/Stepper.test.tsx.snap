@@ -9,7 +9,7 @@ exports[`Stepper should render with only required props, have default prop value
       class="stepList"
     >
       <div
-        class="stepItem primary active reached"
+        class="stepItem primary active"
       >
         <div
           aria-current="step"

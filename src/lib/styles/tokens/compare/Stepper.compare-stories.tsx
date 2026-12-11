@@ -30,7 +30,7 @@ const render = (Component: AnyStepper) => (props: Props) => (
 const sections: CompareSection<Props>[] = [
   {
     title: "stepType",
-    note: "Each stepper: completed, error, active (with its ring), disabled, upcoming. Upcoming steps are a soft disc with a muted number (today white on gray); the line after a completed step takes the variant (today it stays gray).",
+    note: "Each stepper: completed, error, active (with its ring), disabled, upcoming. Upcoming steps are a soft disc with a muted number (today white on gray).",
     rows: (["number", "dot", "icon", "text"] as const).map(stepType => ({
       label: stepType === "number" ? "number (default)" : stepType,
       props: { stepType },
