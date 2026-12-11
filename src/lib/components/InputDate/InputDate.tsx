@@ -28,7 +28,7 @@ const pickerSizeMap = {
 
 const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("InputDate", p);
-  const { editable, pill, value, onChange, ref, overlayRef, style, className, locale: propsLocale, firstDayOfWeek, icon } = props;
+  const { editable, pill, value, ref, overlayRef, style, className, locale: propsLocale, firstDayOfWeek, icon } = props;
   const format = useMemo(() => ({ ...defaultDateFormat, ...props.format }), [props.format]);
   const locale = useDateLocale(propsLocale);
 
@@ -49,7 +49,7 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
     [format, locale],
   );
 
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
+  const { size, error, readOnly, success, disabled, onChange, name } = useRegisterFormField({
     props,
     defaultValue: undefined,
     valueStateSetter,
@@ -81,16 +81,14 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
     setItemValue(value as Date);
     setTypedValue(formatDate(value as Date, format, locale));
     setIsValueValid(!!value);
-    onFormFieldValueUpdate?.(value);
-  }, [format, locale, onFormFieldValueUpdate, value]);
+  }, [format, locale, value]);
 
   const applyChanges = useCallback(
     (date?: Date) => {
       setItemValue(date);
-      onFormFieldValueUpdate?.(date);
       onChange?.(date);
     },
-    [onChange, onFormFieldValueUpdate],
+    [onChange],
   );
 
   const onInputChange = useCallback(

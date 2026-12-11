@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect } from "react";
 import { useFormField } from "@/components/Form/context/FieldContext";
 import { useForm } from "@/components/Form/context/FormContext";
 import { InputValue, ItemRegisterType, UseRegisterFormFieldType } from "@/components/Form/types";
@@ -12,7 +12,7 @@ import { InputValue, ItemRegisterType, UseRegisterFormFieldType } from "@/compon
  * @returns The props of the input with the form context values if it is inside a form or the props as it is if it is standalone.
  * */
 export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
-  const { dontRegister, defaultValidations, defaultValue, props, valueStateSetter, nonClearable } = registerProps;
+  const { dontRegister, defaultValidations, defaultValue, props, valueStateSetter, nonClearable, skipOnChangeWhenReadOnly } = registerProps;
   const { name, value = defaultValue, disabled, readOnly, success, size = "md", error, onError, onChange } = props;
 
   const fieldContext = useFormField();
@@ -79,10 +79,9 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
   /**
    * Releases this field from the pending-init quarantine after all mount effects have settled.
    *
-   * Why setTimeout(0): React runs useEffect hooks in call order within a component, so this
-   * effect always fires before the input component's own mount-sync useEffect (which calls
-   * notifyFormForFieldValueChange with the initial value). Deferring to a macrotask guarantees
-   * the quarantine is only lifted after that mount-sync call has already been blocked.
+   * Why setTimeout(0): the value sync effect below fires on mount with the initial value (which calls
+   * notifyFormForFieldValueChange). Deferring to a macrotask guarantees the quarantine is only lifted after that mount
+   * sync call has already been blocked.
    */
   useEffect(() => {
     if (!shouldRegister) return;
@@ -92,13 +91,18 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const onFormFieldValueUpdate = useCallback(
-    (value?: InputValue) => {
-      fieldContext?.fieldName && formContext?.notifyFormForFieldValueChange(name ?? fieldContext.fieldName, fieldContext.groupName, value);
+  const notifyFormForFieldValueChange = shouldRegister ? formContext.notifyFormForFieldValueChange : undefined;
+  const fieldName = name ?? fieldContext?.fieldName;
+  const groupName = fieldContext?.groupName;
+  const notifyForm = useCallback(
+    (val?: InputValue) => {
+      fieldName && notifyFormForFieldValueChange?.(fieldName, groupName, val);
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [fieldContext?.fieldName, fieldContext?.groupName, name, formContext?.notifyFormForFieldValueChange],
+    [notifyFormForFieldValueChange, fieldName, groupName],
   );
+
+  const syncFormValue = useEffectEvent(() => notifyForm(value));
+  useEffect(() => syncFormValue(), [props.value]);
 
   const onFormFieldSelfError = useCallback(
     (errors: string[]) => {
@@ -111,12 +115,13 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
     [fieldContext?.fieldName, name, onError, shouldRegister],
   );
 
+  const skipOnChange = skipOnChangeWhenReadOnly && (shouldRegister ? fieldContext.readOnly : readOnly);
   const onChangeWithFormFieldUpdate = useCallback(
     (val?: InputValue) => {
-      onChange?.(val);
-      onFormFieldValueUpdate(val);
+      !skipOnChange && onChange?.(val);
+      notifyForm(val);
     },
-    [onChange, onFormFieldValueUpdate],
+    [onChange, notifyForm, skipOnChange],
   );
 
   return shouldRegister
@@ -127,7 +132,6 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
         size: formContext.size,
         error: fieldContext.error,
         onError: onFormFieldSelfError,
-        onFormFieldValueUpdate,
         inFormField: true,
         name: name ?? fieldContext.fieldName,
         onChange: onChangeWithFormFieldUpdate,
@@ -140,6 +144,6 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
         error,
         onError,
         name,
-        onChange,
+        onChange: onChangeWithFormFieldUpdate,
       };
 };

@@ -57,6 +57,7 @@ type UseRegisterFormFieldInputProps = {
   defaultValidations?: InputValidation[];
   dontRegister?: boolean; // This is sometimes required if there is a nested input usage and the children inputs should not be registered
   nonClearable?: boolean;
+  skipOnChangeWhenReadOnly?: boolean;
   // eslint-disable-next-line
   valueStateSetter?: Dispatch<SetStateAction<any>>;
 };
@@ -71,7 +72,6 @@ type UseRegisterFormFieldReturnType = {
   error?: boolean;
   onChange?: (value?: InputValue) => void;
   onError?: (errors: string[]) => void; // Only for components that can have their own errors like upload components
-  onFormFieldValueUpdate?: (value?: InputValue) => void;
   inFormField?: boolean;
 };
 
