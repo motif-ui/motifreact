@@ -1,12 +1,12 @@
 import Picker from "../Motif/Pickers/Picker";
-import { DatePickerProps } from "./types";
+import { DatePickerProps, DatePickerType } from "./types";
 import { DatePickerProvider } from "@/components/DatePicker/context/DatePickerProvider";
 import DatePickerContainer from "@/components/DatePicker/components/DatePickerContainer";
 import { PropsWithRef } from "../../types";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { useDateLocale } from "src/i18n/useDateLocale.ts";
 
-export const DatePicker = (props: PropsWithRef<DatePickerProps, HTMLDivElement>) => {
+export const DatePicker = <T extends DatePickerType = "date">(props: PropsWithRef<DatePickerProps<T>, HTMLDivElement>) => {
   const {
     size = "md",
     variant = "borderless",
@@ -19,6 +19,7 @@ export const DatePicker = (props: PropsWithRef<DatePickerProps, HTMLDivElement>)
     onClearClick,
     removeActionButtons,
     firstDayOfWeek = 1,
+    pickerType = "date",
     className,
     style,
     ref,
@@ -35,8 +36,10 @@ export const DatePicker = (props: PropsWithRef<DatePickerProps, HTMLDivElement>)
         onDateChange={onDateChange}
         onPickerChange={onPickerChange}
         onClearClick={onClearClick}
+        pickerType={pickerType as T}
+        onOkClick={onOkClick}
       >
-        <DatePickerContainer onOkClick={onOkClick} removeActionButtons={removeActionButtons} />
+        <DatePickerContainer removeActionButtons={removeActionButtons} />
       </DatePickerProvider>
     </Picker>
   );

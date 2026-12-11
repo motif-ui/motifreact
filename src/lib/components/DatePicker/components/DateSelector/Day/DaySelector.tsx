@@ -46,7 +46,7 @@ const DaySelector = (props: Props) => {
     <div className={`${styles.daySelector} ${styles[size]}`} inert={nonInteractive}>
       <Header
         month={locale.months[month]}
-        year={year.toString()}
+        yearLabel={year.toString()}
         onPrevClick={onPrevClick}
         onNextClick={onNextClick}
         nextButtonClassName={nextButtonClassName}
