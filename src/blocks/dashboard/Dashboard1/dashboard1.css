@@ -1,0 +1,19 @@
+.dashboard-1 {
+  display: flex;
+  padding: 32px;
+
+  .content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .headerActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .headerSearch {
+    flex: 1;
+  }
+}
