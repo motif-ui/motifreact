@@ -3,9 +3,9 @@
 General rules for SCSS, independent of the design tokens (those are in [design-tokens.md](./design-tokens.md)).
 Apply them to the lines a change adds or modifies in any `.scss` file. Do not flag untouched lines of existing files.
 
-Stylelint enforces part of this: no ID selectors everywhere, and for migrated components (the `overrides` list in
-`stylelint.config.mjs`) no `!important`, no type-qualified selectors, specificity at most `0,3,0` and at most 3 compound
-selectors. The review covers the rest, and files outside that list.
+Stylelint enforces part of this: no ID selectors everywhere, and for components (`stylelint.config.mjs`) no `!important`,
+no type-qualified selectors, specificity at most `0,3,0` and at most 3 compound selectors (Table is exempt from the selector
+rules). The review covers the rest.
 
 Stylelint skips selectors that contain SCSS interpolation (`&.#{$size}`, `.#{$variant}`), so loops over sizes and variants
 are never checked by lint. Review them by hand: work out the compiled selector and check it against these rules.

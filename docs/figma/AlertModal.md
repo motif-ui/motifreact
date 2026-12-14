@@ -1,7 +1,5 @@
 # AlertModal: Figma notes (maintained by AI, do not edit by hand)
 
-Figma and code match; the pre-migration AlertModal is in `compare/baseline/AlertModal`.
-
 ## Nodes
 
 | What                                                           | ID                                                      |
