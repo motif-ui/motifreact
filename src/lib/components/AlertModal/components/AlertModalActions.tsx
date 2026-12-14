@@ -1,13 +1,13 @@
 import { memo } from "react";
 import Button from "../../Button";
-import { VariantV2 } from "../../../types";
+import { Variant } from "../../../types";
 import { AlertModalButtonProps } from "../types";
 import styles from "../AlertModal.module.scss";
 
 type Props = {
   actionButton?: AlertModalButtonProps;
   alternateButton?: AlertModalButtonProps;
-  variant?: VariantV2;
+  variant?: Variant;
 };
 
 const AlertModalActions = memo((props: Props) => {

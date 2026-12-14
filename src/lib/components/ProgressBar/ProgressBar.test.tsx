@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { Size5, StandardPropsWithRef, VariantV2 } from "../../../lib/types";
+import { Size5, StandardPropsWithRef, Variant } from "../../../lib/types";
 describe("ProgressBar", () => {
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => render(<ProgressBar {...props} />), {
     assertDefaults: ({ container }) => {
@@ -17,7 +17,7 @@ describe("ProgressBar", () => {
   });
 
   it("should be rendered in different color scheme based on the variant prop", () => {
-    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       expect(render(<ProgressBar variant={variant} />).container.firstChild).toHaveClass(variant);
     });

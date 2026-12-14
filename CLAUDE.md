@@ -10,7 +10,7 @@ When reviewing changes (`/code-review`, "review this branch", a PR review), appl
 - [docs/review/tests.md](docs/review/tests.md): for component tests and changed default prop values.
 - [docs/review/css.md](docs/review/css.md): for added or modified lines in `.scss` files.
 - [docs/review/design-tokens.md](docs/review/design-tokens.md): only for components migrated to the new tokens (`--mtf-*`
-  variables, `VariantV2`) and for `src/scripts/tokens`; see its Scope note.
+  variables, `Variant`) and for `src/scripts/tokens`; see its Scope note.
 
 ## Code and Figma stay in sync
 

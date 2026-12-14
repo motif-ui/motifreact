@@ -4,7 +4,7 @@ They cover what stylelint cannot see: whether the chosen token fits the element'
 
 **Scope (during the migration):** apply these rules only to migrated components, plus the token generator
 (`src/scripts/tokens`). A component is migrated when its SCSS uses `--mtf-*` variables after the change (this includes a PR
-that migrates it) or its variant prop uses `VariantV2`. Do not apply them to components that still use only the old
+that migrates it) or its variant prop uses `Variant`. Do not apply them to components that still use only the old
 `--theme-*` / `--base-sizing-*` / `--typography-*` layer, and do not ask those to migrate. Once every component has migrated,
 this scope note is removed and the rules apply everywhere.
 
@@ -27,7 +27,7 @@ on a theme: they only read token names, so a rule that holds for one theme holds
   Flag a generated file that changed without a matching generator change.
 - Shared files only gain new names during the migration: `src/lib/styles/*.scss` (mixins, functions), `src/lib/types.ts`
   and the theme CSS. Flag a change to the behavior of an existing mixin, function, type or variable; the migration adds
-  a new one next to it (`typography` next to `font`, `number-to-px` next to `add-unit`, `VariantV2` next to `Variant`), and
+  a new one next to it (`typography` next to `font`, `number-to-px` next to `add-unit`), and
   the old one is removed once every component has migrated.
 - A migration changes the component in place, in one PR: the pre-migration code moves to
   `src/lib/styles/tokens/compare/baseline/<Name>` (styles renamed `<Name>Baseline.module.scss`) so the compare screen
@@ -124,19 +124,19 @@ Where the text comes from depends on whether the component has a size prop:
   old `--base-radius-sm` / `--theme-sizing-radius-default` (4px) is new `radius-md`, old `md` (8px) is new `radius-lg`.
   Flag a migration that keeps the old step name and silently halves the corner (Button had this).
 
-## 7. Color variants (`VariantV2`)
+## 7. Color variants (`Variant`)
 
 For components moved to the new variant API:
 
-- The prop type is `VariantV2` from `src/lib/types.ts` (`neutral | primary | secondary | accent | info | success | warning |
-danger`). Flag a component that redefines this union, uses `string`, or uses the old `Variant` after migration.
+- The prop type is `Variant` from `src/lib/types.ts` (`neutral | primary | secondary | accent | info | success | warning |
+danger`). Flag a component that redefines this union, or uses `string`.
 - Every variant gets its class, `neutral` included, and the TSX passes `variant` to the class list as is. Flag special cases
   such as `variant !== "neutral" && variant`.
 - The default is a prop default, so a class is always present: `variant = "neutral"`, or another variant when the design
   asks for it (see below). Flag a component whose SCSS relies on "no variant class" for its default look, unless "no
   color" is a look of its own: Card has no default variant, its base rules are the plain card and `neutral` is the gray
   header.
-- MenuList's `variant` is the menu's surface, not `VariantV2`: none (the plain menu, default), `primary`, `secondary`,
+- MenuList's `variant` is the menu's surface, not `Variant`: none (the plain menu, default), `primary`, `secondary`,
   `accent` (the menu filled, `on-{variant}` content) and `opposite` (`data-mtf-surface="opposite"`). Status colors
   (info, success, warning, danger) make no sense for a whole side menu.
 - SCSS defines a rule for each variant, neutral included, usually from a map of variant to token that sets the property

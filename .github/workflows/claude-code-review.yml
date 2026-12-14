@@ -43,7 +43,7 @@ jobs:
               section 0 (.Root), which applies to the whole file including removed lines. A missing .Root is blocking:
               start the summary comment with it.
             - docs/review/design-tokens.md: only for migrated components (their SCSS uses --mtf-* variables or their
-              variant uses VariantV2) and for src/scripts/tokens; see its Scope note. Skip components that still use
+              variant uses Variant) and for src/scripts/tokens; see its Scope note. Skip components that still use
               only the old --theme-* layer. Check every changed SCSS line of a migrated component against it, including
               values hidden in SCSS maps, size tables and mixin arguments. When a comment comes from one of these rules,
               name the rule section.

@@ -187,7 +187,7 @@ with another class of the same file whenever possible:
 When every entry of an SCSS list, map or table column shares the same prefix or suffix, store only the varying part and add
 the fixed part where the value is used. A one-off exception gets its own rule next to the loop, not a map entry for every item.
 
-A list that `@styles` already holds is never copied into a component: every `VariantV2` value is `$variants`, the
+A list that `@styles` already holds is never copied into a component: every `Variant` value is `$variants`, the
 brand variants that fill a surface (primary, secondary, accent) are `$brand-variants`. Loop over the shared list; a
 component that leaves a value out skips it with `@if` inside the loop. A subset two components share goes into `@styles`. Flag a local list (`$colors`,
 `$row-colors`…) with the same values, and check the whole file for it whenever a list or loop changes.

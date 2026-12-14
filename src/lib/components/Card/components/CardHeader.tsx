@@ -1,7 +1,7 @@
 import styles from "../Card.module.scss";
 import Avatar from "@/components/Avatar";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
-import type { IconGlobalType, VariantV2 } from "../../../types";
+import type { IconGlobalType, Variant } from "../../../types";
 import ImageView from "@/components/ImageView";
 import GlobalIconWrapper from "../../Motif/GlobalIconWrapper/GlobalIconWrapper";
 import type { CardHeaderActionProps } from "../types";
@@ -9,14 +9,14 @@ import CardHeaderAction from "./CardHeaderAction";
 
 type Props = {
   icon?: IconGlobalType;
-  iconVariant?: VariantV2;
+  iconVariant?: Variant;
   avatarIcon?: IconGlobalType;
   avatarText?: string;
   title?: string;
   subtitle?: string;
   image?: string;
   imagePosition?: "left" | "right";
-  variant?: VariantV2;
+  variant?: Variant;
   action?: CardHeaderActionProps;
 };
 

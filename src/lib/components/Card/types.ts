@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactElement } from "react";
-import type { IconGlobalType, VariantV2 } from "../../types";
+import type { IconGlobalType, Variant } from "../../types";
 import { ButtonProps } from "../Button/types";
 import { LinkProps } from "../Link/types";
 import { IconButtonProps } from "../IconButton/types";
@@ -24,7 +24,7 @@ export type CardProps = {
   subtitle?: string;
   avatarText?: string;
   icon?: IconGlobalType;
-  iconVariant?: VariantV2;
+  iconVariant?: Variant;
   avatarIcon?: IconGlobalType;
   image?: string;
   /**
@@ -57,6 +57,6 @@ export type CardProps = {
 export type CardDefaultableProps = {
   outlined?: boolean;
   elevated?: boolean;
-  variant?: VariantV2;
+  variant?: Variant;
   imagePosition?: "left" | "right";
 };

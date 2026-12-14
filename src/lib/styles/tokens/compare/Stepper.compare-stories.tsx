@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import { ComponentType } from "react";
 import Stepper from "@/components/Stepper";
-import { VariantV2 } from "../../../types";
+import { Variant } from "../../../types";
 import StepperBaseline from "./baseline/Batch16/Stepper";
 import { CompareSection, TokenCompare } from "./TokenCompare";
 
 type Props = Record<string, unknown>;
 type AnyStepper = ComponentType<Props> & { Item: ComponentType<Props> };
 
-const VARIANTS: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+const VARIANTS: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 
 // Every state in one stepper: completed, error, active, disabled, upcoming
 const steps: Props[] = [
@@ -38,7 +38,7 @@ const sections: CompareSection<Props>[] = [
   },
   {
     title: "variant",
-    note: "variant is VariantV2: neutral, accent and info are new (today they have no colors).",
+    note: "variant is Variant: neutral, accent and info are new (today they have no colors).",
     rows: VARIANTS.map(variant => ({ label: variant === "primary" ? "primary (default)" : variant, props: { variant } })),
   },
   {
