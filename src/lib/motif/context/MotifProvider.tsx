@@ -3,7 +3,7 @@
 import { createContext, PropsWithChildren, useContext, useInsertionEffect, useMemo, useState } from "react";
 import { DEFAULT_MOTIF_CONTEXT_VALUES, DEFAULT_LOCALE, MOTIF_ICONS_DEFAULT_CLASS } from "../../constants";
 import { ComponentDefaults, MotifContextProps, MotifProviderProps, Locale } from "../types/contextProps";
-import { convertThemeToCSSVariables } from "../helper";
+import { themeToCssVariables } from "../helper";
 import { createTranslator } from "../../../i18n/translate";
 import { DeepPartial, LocaleShape } from "../../types";
 
@@ -27,7 +27,7 @@ const MotifProvider = (props: PropsWithChildren<MotifProviderProps>) => {
   const [font, setFont] = useState(props.font);
   const [theme, setTheme] = useState(props.theme);
 
-  const themeCssVariables = useMemo(() => (theme ? convertThemeToCSSVariables(theme) : {}), [theme]);
+  const themeCssVariables = useMemo(() => (theme ? themeToCssVariables(theme) : {}), [theme]);
 
   useInsertionEffect(() => {
     const root = document.documentElement;
@@ -36,13 +36,13 @@ const MotifProvider = (props: PropsWithChildren<MotifProviderProps>) => {
       root.style.setProperty(key, value);
     });
 
-    font && root.style.setProperty("--theme-typography-font-family", font);
+    font && root.style.setProperty("--mtf-typography-font-family", font);
 
     return () => {
       Object.keys(themeCssVariables).forEach(key => {
         root.style.removeProperty(key);
       });
-      root.style.removeProperty("--theme-typography-font-family");
+      root.style.removeProperty("--mtf-typography-font-family");
     };
   }, [font, themeCssVariables]);
 

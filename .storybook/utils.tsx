@@ -2,7 +2,7 @@ import { JSX, FC, useInsertionEffect } from "react";
 import MotifProvider from "../src/lib/motif/context/MotifProvider";
 import { RESET_THEME_BUTTON_VAL } from "./constants";
 
-export const DEFAULT_THEME = "default-theme";
+export const DEFAULT_THEME = "basic";
 
 const ThemeWrapper: FC<{ story: FC; theme: string }> = ({ story: Story, theme }) => {
   useInsertionEffect(() => {

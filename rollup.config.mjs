@@ -32,22 +32,15 @@ const generateScopedCssClassName = (localClassName, moduleFilePath) => {
     : `${DEFAULT_CLASSNAME_PREFIX}${moduleName}--${localClassName}`;
 };
 
-// Ships each theme with the legacy design tokens (--mtf-*) appended, so the theme file users already import also brings
-// the tokens, with the old colors (secondary stays gray). Once every component has migrated, the generator writes the
-// theme files itself and this step goes away.
-const themesWithTokens = () => ({
-  name: "themes-with-tokens",
+// Ships the theme files the token generator writes (src/lib/styles/themes): CSS and DTCG JSON
+const themes = () => ({
+  name: "themes",
   generateBundle() {
-    const tokens = fs.readFileSync(path.resolve(__dirname, "src/lib/styles/tokens/generated/themes/legacy.css"), "utf8");
     const themesDir = path.resolve(__dirname, "src/lib/styles/themes");
     fs.readdirSync(themesDir)
-      .filter(file => file.endsWith(".css"))
+      .filter(file => file.endsWith(".css") || file.endsWith(".tokens.json"))
       .forEach(file =>
-        this.emitFile({
-          type: "asset",
-          fileName: `themes/${file}`,
-          source: `${fs.readFileSync(path.join(themesDir, file), "utf8")}\n${tokens}`,
-        }),
+        this.emitFile({ type: "asset", fileName: `themes/${file}`, source: fs.readFileSync(path.join(themesDir, file), "utf8") }),
       );
   },
 });
@@ -132,7 +125,7 @@ export default [
           wrapLayerPlugin,
         ],
       }),
-      themesWithTokens(),
+      themes(),
       terser({
         mangle: {
           keep_fnames: true,

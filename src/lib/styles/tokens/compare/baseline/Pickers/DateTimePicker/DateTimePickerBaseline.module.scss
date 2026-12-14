@@ -1,5 +1,6 @@
 @use "sass:map";
 @use "@styles" as *;
+@use "../../legacy" as *;
 @use "../Pickers/pickerValues";
 
 $sizes: (

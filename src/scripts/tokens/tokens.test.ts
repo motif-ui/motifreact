@@ -1,8 +1,7 @@
 import { describe, expect, test } from "@jest/globals";
-import { FIGMA_THEME, generate, loadTheme, staleFiles, THEMES } from "./build.ts";
+import { COMPAT_MARKER, FIGMA_THEME, generate, loadTheme, OUTPUT_DIR, staleFiles, THEME_CSS, THEMES, TOKEN_NAMES } from "./build.ts";
 import { buildTokens, iconSize, radiusScale, typeSize } from "./buildTokens.ts";
 import { toCss, toFigma } from "./formats.ts";
-import { LEGACY_MAP } from "./legacyMap.ts";
 import { alphaSuffix } from "./palette.ts";
 import { validateFigma, validateTheme, validateTokens } from "./validate.ts";
 import type { FigmaPayload, FigmaVariable, Theme, Token } from "./types.ts";
@@ -26,11 +25,6 @@ describe("token generator", () => {
 
   test("committed generated files are up to date", () => {
     expect(staleFiles(generate().files)).toEqual([]);
-  });
-
-  test("every legacy name points at an existing token", () => {
-    const css = toCss(tokens);
-    expect(Object.values(LEGACY_MAP).filter(name => !css.includes(`${name}:`))).toEqual([]);
   });
 
   test("radius derives from the seed", () => {
@@ -193,20 +187,36 @@ describe("themes", () => {
   });
 
   // Palette names follow each theme's anchor steps (e.g. the alpha ladder of secondary-400 vs -500); the rest is shared
-  test("every theme has the same token count and the same names outside the palette", () => {
-    const tokensOf = THEMES.map(name => buildTokens(loadTheme(name)).tokens);
-    const shared = tokensOf.map(tokens => tokens.filter(({ path }) => path[1] !== "palette").map(({ path }) => path.join("-")));
-    tokensOf.forEach(tokens => expect(tokens.length).toBe(tokensOf[0].length));
+  test("every theme has the same names outside the palette", () => {
+    const shared = THEMES.map(name =>
+      buildTokens(loadTheme(name))
+        .tokens.filter(({ path }) => path[1] !== "palette")
+        .map(({ path }) => path.join("-")),
+    );
     shared.forEach(names => expect(names).toEqual(shared[0]));
   });
 
-  test("legacy keeps the old gray secondary", () => {
-    expect(resolve(files["themes/legacy.css"], "--mtf-color-secondary-solid")).toBe("#aeb4ba");
+  const themeCss = (name: string) => files[`src/lib/styles/themes/${name}.css`];
+
+  test("default-theme keeps the old gray secondary", () => {
+    expect(resolve(themeCss("default-theme"), "--mtf-color-secondary-solid")).toBe("#aeb4ba");
   });
 
-  test("only the Figma theme writes the JSON exports", () => {
+  // The old variables of the deprecated default-theme.css follow the new tokens in dark mode
+  test("only default-theme keeps the old variables, and they point at existing tokens", () => {
+    const [tokensPart, compat] = themeCss("default-theme").split(COMPAT_MARKER);
+    const missing = [...compat.matchAll(/var\((--mtf-[\w-]+)\)/g)].map(([, name]) => name).filter(name => !tokensPart.includes(`${name}:`));
+    expect(missing).toEqual([]);
+    expect(THEMES.filter(name => themeCss(name).includes(COMPAT_MARKER))).toEqual(["default-theme"]);
+  });
+
+  test("every theme writes CSS and DTCG JSON, only the Figma theme the Figma payload and the token names", () => {
     expect(Object.keys(files).sort()).toEqual(
-      [...THEMES.map(name => `themes/${name}.css`), `${FIGMA_THEME}.figma.json`, `${FIGMA_THEME}.tokens.json`].sort(),
+      [
+        ...THEMES.flatMap(name => [`${THEME_CSS}/${name}.css`, `${THEME_CSS}/${name}.tokens.json`]),
+        `${OUTPUT_DIR}/${FIGMA_THEME}.figma.json`,
+        TOKEN_NAMES,
+      ].sort(),
     );
   });
 

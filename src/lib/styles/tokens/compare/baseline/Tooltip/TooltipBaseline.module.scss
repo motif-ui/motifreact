@@ -1,4 +1,5 @@
 @use "@styles" as *;
+@use "../legacy" as *;
 
 // size, horizontalPadding, verticalPadding, textSize, pointerSize
 $sizes: (("xs", "4x", "2x", "xxs", "6x"), ("sm", "8x", "4x", "xs", "8x"), ("md", "12x", "6x", "sm", "10x"), ("lg", "16x", "8x", "md", "12x"));

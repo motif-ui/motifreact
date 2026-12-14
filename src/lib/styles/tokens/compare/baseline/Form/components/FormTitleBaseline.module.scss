@@ -1,4 +1,5 @@
 @use "@styles" as *;
+@use "../../legacy" as *;
 
 $headings: (("h2", "heading6"), ("h3", "heading5"), ("h4", "heading4"), ("h5", "heading5"));
 

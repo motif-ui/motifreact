@@ -2,43 +2,6 @@
 @use "sass:meta";
 @use "sass:string";
 
-@mixin focus-ring() {
-  $focus-shadow-main: var(--theme-elevation-focusring-x) var(--theme-elevation-focusring-y) var(--theme-elevation-focusring-blur) var(--theme-elevation-focusring-spread)
-    var(--theme-color-border-primary-focus);
-  $focus-shadow-white: var(--theme-elevation-focusring-white-x) var(--theme-elevation-focusring-white-y) var(--theme-elevation-focusring-white-blur) var(--theme-elevation-focusring-white-spread)
-    var(--theme-elevation-focusring-white-shadow);
-
-  &:focus-visible {
-    z-index: 1;
-    position: relative;
-    outline: none;
-    box-shadow: $focus-shadow-white, $focus-shadow-main;
-  }
-}
-
-@mixin shadow($level: 1) {
-  box-shadow: var(--theme-elevation-elevation#{$level}-x) var(--theme-elevation-elevation#{$level}-y) var(--theme-elevation-elevation#{$level}-blur) var(--theme-elevation-elevation#{$level}-spread)
-    var(--theme-elevation-elevation#{$level}-shadow);
-}
-
-@mixin drop-shadow($level: 1) {
-  filter: drop-shadow(
-    var(--theme-elevation-elevation#{$level}-x) var(--theme-elevation-elevation#{$level}-y) var(--theme-elevation-elevation#{$level}-blur) var(--theme-elevation-elevation#{$level}-shadow)
-  );
-}
-
-@mixin font($category: "base", $size: "md", $weight: "600") {
-  @if $category == "base" {
-    font-weight: var(--typography-base-#{$size}-#{$weight}-font-weight);
-    font-size: var(--typography-base-#{$size}-#{$weight}-font-size);
-    line-height: var(--typography-base-#{$size}-#{$weight}-line-height);
-  } @else {
-    font-weight: var(--typography-#{$category}-#{$size}-font-weight);
-    font-size: var(--typography-#{$category}-#{$size}-font-size);
-    line-height: var(--typography-#{$category}-#{$size}-line-height);
-  }
-}
-
 // $role is a role (body-md, label-sm…) or a text step (text-sm…). A text step has no weight of its own, so it needs $weight.
 @mixin typography($role, $weight: null) {
   @if string.index($role, "text-") == 1 and not $weight {
@@ -59,10 +22,6 @@
     display: none;
   }
   -ms-overflow-style: none;
-}
-
-@mixin width-or-width-below-screen-size($maxWidthBreakpoint, $baseWidthVar, $belowThresholdWidth) {
-  width: clamp(var($baseWidthVar), calc((var($maxWidthBreakpoint) - 100vw) * 1000 + var($baseWidthVar)), $belowThresholdWidth);
 }
 
 @mixin flex-center($direction: null) {
@@ -100,17 +59,13 @@
   @return $number;
 }
 
-@function add-unit($value) {
-  @return calc($value * var(--base-sizing-1x));
-}
-
 // variant names (Variant)
 $variants: "neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger";
 
 // the brand variants that fill a surface with their solid color (a filled MenuList or NavBar)
 $brand-variants: "primary", "secondary", "accent";
 
-// add-unit for components on the new tokens: a multiple of the fixed 1px (--mtf-sizing-1)
+// a multiple of the fixed 1px (--mtf-sizing-1)
 @function number-to-px($value) {
   @return calc($value * var(--mtf-sizing-1));
 }
