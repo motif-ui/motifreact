@@ -25,7 +25,12 @@ const config: StorybookConfig = {
     outline: false,
     sidebarOnboardingChecklist: false,
   },
-  staticDirs: [{ from: "../src/lib/styles/themes", to: "/themes" }, "./public"],
+  staticDirs: [
+    { from: "../src/lib/styles/themes", to: "/themes" },
+    // MSW's worker straight from the installed package, so it always matches the msw version
+    { from: "../node_modules/msw/lib/mockServiceWorker.js", to: "/mockServiceWorker.js" },
+    "./public",
+  ],
   core: { disableTelemetry: true },
 
   addons:
