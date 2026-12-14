@@ -5,7 +5,7 @@
 $variant-classes: ();
 $filled-classes: ();
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   $variant-classes: list.append($variant-classes, ".#{$variant}", $separator: comma);
   $filled-classes: if(sass($variant == "neutral"): $filled-classes; else: list.append($filled-classes, ".#{$variant}", $separator: comma));
 }
@@ -220,7 +220,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   background-color: var(--mtf-color-neutral-soft);
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   @if $variant != "neutral" {
     .#{$variant} {
       .header {

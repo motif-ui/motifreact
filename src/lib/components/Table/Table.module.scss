@@ -80,7 +80,7 @@
         @include transition(background-color);
         background-color: var(--mtf-color-primary-overlay);
       }
-      @each $rowColor in $variants-v2 {
+      @each $rowColor in $variants {
         &.#{$rowColor} {
           background-color: var(--mtf-color-#{$rowColor}-soft);
         }
@@ -132,7 +132,7 @@
     tr.selected:hover td:not([rowspan]) {
       background-color: var(--mtf-color-primary-overlay-hover);
     }
-    @each $rowColor in $variants-v2 {
+    @each $rowColor in $variants {
       tr.#{$rowColor}:hover td:not([rowspan]) {
         background-color: var(--mtf-color-#{$rowColor}-overlay-hover);
       }

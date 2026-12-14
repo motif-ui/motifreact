@@ -57,7 +57,7 @@ $animation-keyframes: (
     margin-top: var(--mtf-sizing-space-2);
   }
 
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     &.#{$variant} {
       background-color: var(--mtf-color-#{$variant}-soft);
 

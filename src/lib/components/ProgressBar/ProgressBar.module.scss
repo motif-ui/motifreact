@@ -22,7 +22,7 @@ $sizes: (("xs", 2, "xs"), ("sm", 4, "sm"), ("md", 6, "md"), ("lg", 8, "lg"), ("x
     @include transition(width, "slow", ease-in-out);
     width: calc(var(--percentage, 0) * 1%);
 
-    @each $variant in $variants-v2 {
+    @each $variant in $variants {
       .#{$variant} & {
         background-color: var(--mtf-color-#{$variant}-solid);
       }

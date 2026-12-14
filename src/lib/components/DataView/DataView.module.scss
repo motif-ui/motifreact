@@ -42,7 +42,7 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
   }
 
   // An optional tint for a row; a row without a variant has none
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     &.#{$variant} {
       --mtf-data-view-tint: var(--mtf-color-#{$variant}-soft);
     }

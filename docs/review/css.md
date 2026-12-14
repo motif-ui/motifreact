@@ -39,7 +39,7 @@ are never checked by lint. Review them by hand: work out the compiled selector a
 ```scss
 @use "@styles" as *;
 
-$variants: "neutral", "primary", …;
+$icon-sizes: ("sm": 14, …);
 $sizes: (("xs", 2, 8), …);
 
 .Root { … }        // first rule
@@ -187,9 +187,9 @@ with another class of the same file whenever possible:
 When every entry of an SCSS list, map or table column shares the same prefix or suffix, store only the varying part and add
 the fixed part where the value is used. A one-off exception gets its own rule next to the loop, not a map entry for every item.
 
-A list that `@styles` already holds is never copied into a component: every `VariantV2` value is `$variants-v2`, the
+A list that `@styles` already holds is never copied into a component: every `VariantV2` value is `$variants`, the
 brand variants that fill a surface (primary, secondary, accent) are `$brand-variants`. Loop over the shared list; a
-component that leaves a value out skips it with `@if` inside the loop. A subset two components share goes into `@styles`. Flag a local list (`$variants`,
+component that leaves a value out skips it with `@if` inside the loop. A subset two components share goes into `@styles`. Flag a local list (`$colors`,
 `$row-colors`…) with the same values, and check the whole file for it whenever a list or loop changes.
 
 The same goes for loops: a declaration whose value is the same in every iteration (no loop variable in it) is set once,
@@ -199,10 +199,10 @@ stays); an exception for one item gets its own rule after the loop (`.negative:d
 
 ```scss
 // Flag: every value repeats "-solid"
-$variants: ("primary": "primary-solid", "secondary": "secondary-solid", …);
+$fills: ("primary": "primary-solid", "secondary": "secondary-solid", …);
 
 // Prefer: the shared list from @styles
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} .circle { stroke: var(--mtf-color-#{$variant}-solid); }
 }
 ```
