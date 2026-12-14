@@ -139,7 +139,6 @@ describe("token generator", () => {
       Dark: { alias: "color/palette/neutral/900" },
     });
     expect(variable("typography/font-family")?.values).toEqual({ Value: "Inter" });
-    expect(variable("typography/font-family-mono")).toBeUndefined();
     expect(figma.effectStyles[0].effects[0].color).toEqual({ alias: "elevation/1-color" });
     expect(figma.textStyles.find(({ name }) => name === "typography/heading-h1")).toEqual({
       name: "typography/heading-h1",

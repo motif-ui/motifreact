@@ -211,7 +211,6 @@
   --mtf-color-surface-disabled: light-dark(var(--mtf-color-palette-neutral-950-a08), var(--mtf-color-palette-neutral-50-a08));
   --mtf-color-surface-opposite: light-dark(var(--mtf-color-palette-neutral-800), var(--mtf-color-palette-neutral-100));
   --mtf-color-surface-contrast: light-dark(var(--mtf-color-palette-neutral-800), var(--mtf-color-palette-neutral-700));
-  --mtf-color-surface-brand: var(--mtf-color-palette-primary-600);
   --mtf-color-text-stronger: light-dark(var(--mtf-color-palette-neutral-950), var(--mtf-color-palette-neutral-50));
   --mtf-color-text-strong: light-dark(var(--mtf-color-palette-neutral-900), var(--mtf-color-palette-neutral-100));
   --mtf-color-text-default: light-dark(var(--mtf-color-palette-neutral-800), var(--mtf-color-palette-neutral-200));
@@ -365,7 +364,6 @@
   --mtf-color-surface-on-media: var(--mtf-color-palette-black-a32);
   --mtf-color-surface-on-media-strong: var(--mtf-color-palette-black-a64);
   --mtf-typography-font-family: "Inter", system-ui, sans-serif;
-  --mtf-typography-font-family-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --mtf-typography-weight-lightest: 100;
   --mtf-typography-weight-lighter: 200;
   --mtf-typography-weight-light: 300;
@@ -476,7 +474,6 @@
   --mtf-sizing-28: 1.75rem;
   --mtf-sizing-32: 2rem;
   --mtf-sizing-36: 2.25rem;
-  --mtf-sizing-38: 2.375rem;
   --mtf-sizing-40: 2.5rem;
   --mtf-sizing-44: 2.75rem;
   --mtf-sizing-48: 3rem;
@@ -489,14 +486,11 @@
   --mtf-sizing-120: 7.5rem;
   --mtf-sizing-128: 8rem;
   --mtf-sizing-160: 10rem;
-  --mtf-sizing-176: 11rem;
   --mtf-sizing-190: 11.875rem;
-  --mtf-sizing-216: 13.5rem;
   --mtf-sizing-256: 16rem;
   --mtf-sizing-266: 16.625rem;
   --mtf-sizing-320: 20rem;
   --mtf-sizing-342: 21.375rem;
-  --mtf-sizing-360: 22.5rem;
   --mtf-sizing-400: 25rem;
   --mtf-sizing-418: 26.125rem;
   --mtf-sizing-480: 30rem;

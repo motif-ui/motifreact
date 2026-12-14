@@ -992,11 +992,6 @@
           }
         }
       },
-      "brand": {
-        "$type": "color",
-        "$value": "{color.palette.primary.500}",
-        "$description": "brand band"
-      },
       "on-media": {
         "$type": "color",
         "$value": "{color.palette.black-a32}",
@@ -2311,10 +2306,6 @@
       "$type": "fontFamily",
       "$value": "\"Inter\", system-ui, sans-serif"
     },
-    "font-family-mono": {
-      "$type": "fontFamily",
-      "$value": "ui-monospace, SFMono-Regular, Menlo, monospace"
-    },
     "weight": {
       "lightest": {
         "$type": "fontWeight",
@@ -3009,14 +3000,6 @@
       },
       "$description": "36px"
     },
-    "38": {
-      "$type": "dimension",
-      "$value": {
-        "value": 2.375,
-        "unit": "rem"
-      },
-      "$description": "38px"
-    },
     "40": {
       "$type": "dimension",
       "$value": {
@@ -3113,14 +3096,6 @@
       },
       "$description": "160px"
     },
-    "176": {
-      "$type": "dimension",
-      "$value": {
-        "value": 11,
-        "unit": "rem"
-      },
-      "$description": "176px"
-    },
     "190": {
       "$type": "dimension",
       "$value": {
@@ -3128,14 +3103,6 @@
         "unit": "rem"
       },
       "$description": "190px"
-    },
-    "216": {
-      "$type": "dimension",
-      "$value": {
-        "value": 13.5,
-        "unit": "rem"
-      },
-      "$description": "216px"
     },
     "256": {
       "$type": "dimension",
@@ -3168,14 +3135,6 @@
         "unit": "rem"
       },
       "$description": "342px"
-    },
-    "360": {
-      "$type": "dimension",
-      "$value": {
-        "value": 22.5,
-        "unit": "rem"
-      },
-      "$description": "360px"
     },
     "400": {
       "$type": "dimension",

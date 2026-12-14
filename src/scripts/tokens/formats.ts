@@ -141,9 +141,6 @@ const SCOPE_RULES: [RegExp, string[]][] = [
   [/^typography\/font-family$/, ["FONT_FAMILY"]],
 ];
 
-// CSS-only tokens: font stacks with generic families have no Figma equivalent
-const FIGMA_EXCLUDED = ["typography/font-family-mono"];
-
 const scopesOf = (name: string) => SCOPE_RULES.find(([pattern]) => pattern.test(name))?.[1] ?? [];
 
 const COLLECTION_MODES = { Palette: ["Value"], Semantic: ["Light", "Dark"], Dimension: ["Value"] };
@@ -222,7 +219,7 @@ const textStyle = (role: string): FigmaTextStyle => ({
  * `{ alias: "<variable name>" }`, dimensions are px numbers (Figma variables have no units).
  */
 export const toFigma = (tokens: Token[]): FigmaPayload => {
-  const variables = tokens.filter(({ type, path }) => type !== "shadow" && !FIGMA_EXCLUDED.includes(figmaName(path)));
+  const variables = tokens.filter(({ type }) => type !== "shadow");
   return {
     collections: (Object.entries(COLLECTION_MODES) as [Collection, string[]][]).map(([name, modes]) => ({
       name,
