@@ -69,6 +69,7 @@ const meta: Meta<typeof Form> = {
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-expect-error
     onSubmit: "event",
+    onClear: () => alert("Form is cleared!"),
   },
 };
 
