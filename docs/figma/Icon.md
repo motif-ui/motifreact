@@ -17,7 +17,7 @@
 - Variant: `variant` (inherit default, neutral, primary, secondary, accent, info, success, warning, danger). `inherit`
   stands for no variant: in code the icon takes the surrounding text color; Figma draws it with `color/text/default`.
   The others: `color/{variant}/solid`.
-- `icon` (instance swap, `icon#361:0`) on the `glyph` layer, preferred values: the 40 embedded glyphs.
+- `icon` (instance swap, `icon#361:0`) on the `glyph` layer, preferred values: the 42 embedded glyphs.
 - `size` is not a variant (docs/review/figma.md: a prop that only changes the dimensions): the instance width and height
   bind to `sizing/icon/xxs … xxl` (14 · 16 · 18 · 22 · 24 · 26 · 32, md 22 default): the icon
   beside text of that size, font × 4/3 on the 2px grid, never taller than the line. The glyph scales with the box.
@@ -25,8 +25,11 @@
 
 ## Embedded icons
 
-- The 40 `Icon/<name>` glyph components (the `motif-icons-default` font in `src/lib/components/Motif/Icon`) live in this
-  page's Internal Icons section.
+- The 42 `Icon/<name>` glyph components (the `motif-icons-default` font in `src/lib/components/Motif/Icon`) live in this
+  page's Internal Icons section. `Icon/priority_high` (`689:287`, Stepper error steps) and `Icon/more_vert` (`708:907`,
+  the Card action in its Scenarios) come from the CDN set (`motif-ui.ttf`).
+- Glyph vectors take their color from the vector fill; a vector network region with a fill of its own overrides it
+  and instances cannot recolor the glyph (`Icon/motif_ui` had one; removed).
 - `src/lib/components/Icon/motif-icon-names.ts` (274 names) is the app icon set loaded from the CDN (`motif-icons.css`),
   used only by stories and tests. It is the consumer's set and is not in Figma (note on the doc page).
 

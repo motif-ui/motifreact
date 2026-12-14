@@ -31,7 +31,7 @@ $sizes: (("xs", 160, 10, 36, 4), ("sm", 190, 12, 40, 4), ("md", 256, 14, 44, 6),
     &.onDrag {
       outline-color: var(--mtf-color-primary-border);
       color: var(--mtf-color-primary-text);
-      background-color: var(--mtf-color-primary-soft);
+      background-color: var(--mtf-color-primary-overlay);
     }
   }
 

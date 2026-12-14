@@ -43,7 +43,7 @@ $sizes: (("sm", "xs", 2, 16, 8, 24), ("md", "sm", 2, 16, 12, 32), ("lg", "md", 4
 
   .link:hover &,
   .button:hover & {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 }
 

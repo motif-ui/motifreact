@@ -1,50 +1,57 @@
 "use client";
 
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { DatePickerContext } from "@/components/DatePicker/context/DatePickerProvider";
-import { calculateYears } from "@/components/DatePicker/components/helper";
 import Header from "@/components/DatePicker/components/Header/Header";
-import MonthYearButton from "./MonthYearButton";
+import useYearPage from "./useYearPage";
 import styles from "@/components/DatePicker/DatePicker.module.scss";
+import MonthYearButton from "@/components/DatePicker/components/DateSelector/MonthYear/MonthYearButton.tsx";
 
 const YearSelector = () => {
-  const { pickerDate, setPickerDate, setPicker, previousTab, onPickerChange, size } = useContext(DatePickerContext);
-  const [years, setYears] = useState<number[]>([]);
-  const displayedYearsCount = 16;
-
-  useEffect(() => {
-    setYears(calculateYears(pickerDate.getFullYear() - displayedYearsCount / 2, pickerDate.getFullYear() + displayedYearsCount / 2));
-  }, [pickerDate]);
-
-  const prevClickHandler = useCallback(() => {
-    setYears(calculateYears(years[0] - displayedYearsCount, years[0]));
-  }, [years]);
-
-  const nextClickHandler = useCallback(() => {
-    setYears(calculateYears(years[years.length - 1] + 1, years[years.length - 1] + displayedYearsCount + 1));
-  }, [years]);
+  const {
+    pickerDate,
+    setPickerDate,
+    setPicker,
+    previousTab,
+    onPickerChange,
+    size,
+    pickerType,
+    onDateChange,
+    selectedDate,
+    setSelectedDate,
+  } = useContext(DatePickerContext);
+  const { years, showPrevPage, showNextPage } = useYearPage(pickerDate.getFullYear());
 
   const handleYearClick = (year: number) => {
-    const newPickerDate = new Date(pickerDate.getTime());
-    newPickerDate.setFullYear(year);
+    const newPickerDate = new Date(year, pickerDate.getMonth(), 1);
     setPickerDate(newPickerDate);
-    setPicker(previousTab);
-    onPickerChange?.(previousTab);
+    if (pickerType === "year") {
+      selectedDate?.getFullYear() !== newPickerDate.getFullYear() && onDateChange?.(newPickerDate.getFullYear());
+      setSelectedDate(newPickerDate);
+    } else if (pickerType === "date" || pickerType === "month-year") {
+      setPicker(previousTab);
+      onPickerChange?.(previousTab);
+    }
   };
 
   return (
     <>
       <Header
         size={size}
-        year={`${pickerDate.getFullYear()}`}
-        onPrevClick={prevClickHandler}
-        onNextClick={nextClickHandler}
+        yearLabel={`${years[0]} - ${years[years.length - 1]}`}
+        onPrevClick={showPrevPage}
+        onNextClick={showNextPage}
         disableButtons
       />
       <hr className={styles.divider} />
       <div className={styles.yearSelector} data-testid="DatePickerYearsContainer">
         {years.map(year => (
-          <MonthYearButton label={year} onClick={() => handleYearClick(year)} selected={year === pickerDate.getFullYear()} key={year} />
+          <MonthYearButton
+            key={year}
+            label={year}
+            onClick={() => handleYearClick(year)}
+            selected={year === (pickerType === "year" ? selectedDate?.getFullYear() : pickerDate.getFullYear())}
+          />
         ))}
       </div>
     </>

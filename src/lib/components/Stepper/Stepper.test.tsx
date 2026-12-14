@@ -4,7 +4,7 @@ import { t, runSnapshotDefaultsAndStandardPropsTest } from "src/utils/testUtils"
 import Stepper from "./Stepper";
 import useStepper from "./hooks/useStepper";
 import { StepperItemProps, StepperProps } from "@/components/Stepper/types.ts";
-import { PropsWithRef, StandardPropsWithRef } from "src/lib/types.ts";
+import { PropsWithRef, StandardPropsWithRef, VariantV2 } from "src/lib/types.ts";
 
 const NEXT = t("g.next");
 const PREV = t("g.previous");
@@ -103,7 +103,8 @@ describe("Stepper", () => {
   });
 
   it("should render in the variant given in variant prop", () => {
-    (["primary", "secondary", "success", "warning", "danger"] as const).forEach(variant => {
+    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    variants.forEach(variant => {
       const { container, unmount } = renderExt({ variant });
       expect(container.querySelector(".active")).toHaveClass(variant);
       unmount();
@@ -256,6 +257,12 @@ describe("Stepper", () => {
     expect(prevGetStepItems()[0]).toHaveClass("active");
   });
 
+  it("should render a disabled step in error as error", () => {
+    const { getStepItems } = renderExt({}, [{ title: "Step 1" }, { title: "Step 2", error: true, disabled: true }, { title: "Step 3" }]);
+    expect(getStepItems()[1]).toHaveClass("error");
+    expect(getStepItems()[1]).not.toHaveClass("disabled");
+  });
+
   it("should not mark a disabled step as completed even when active step is beyond it", () => {
     const { getStepItems } = renderExt({ defaultActiveStep: 2 }, [
       { title: "Step 1" },
@@ -263,6 +270,22 @@ describe("Stepper", () => {
       { title: "Step 3" },
     ]);
     expect(getStepItems()[1]).not.toHaveClass("completed");
+    expect(getStepItems()[1]).toHaveClass("disabled");
+  });
+
+  it("should render the steps not reached yet as upcoming", () => {
+    const { getStepItems } = renderExt();
+    expect(getStepItems()[0]).not.toHaveClass("upcoming");
+    expect(getStepItems()[1]).toHaveClass("upcoming");
+    expect(getStepItems()[2]).toHaveClass("upcoming");
+  });
+
+  it("should mark only the active step as the current step", () => {
+    const { container } = renderExt({ defaultActiveStep: 1 });
+    const headers = container.querySelectorAll(".stepHeader");
+    expect(headers[0]).not.toHaveAttribute("aria-current");
+    expect(headers[1]).toHaveAttribute("aria-current", "step");
+    expect(headers[2]).not.toHaveAttribute("aria-current");
   });
 
   it("should render Stepper.Item as disabled when disabled prop is set true for the item", () => {
@@ -299,6 +322,24 @@ describe("Stepper", () => {
 
     fireEvent.click(getStepItems()[2].querySelector(".stepHeader")!);
     expect(onStepChange).toHaveBeenCalledWith(2);
+  });
+
+  it("should make a clickable step a button reachable with the keyboard, going to it on Enter and Space", () => {
+    const onStepChange = jest.fn();
+    const { container } = renderExt({ defaultActiveStep: 2, onStepChange });
+    const [first, second, active] = Array.from(container.querySelectorAll(".stepHeader"));
+    expect(first).toHaveAttribute("role", "button");
+    expect(first).toHaveAttribute("tabIndex", "0");
+    expect(active).not.toHaveAttribute("role");
+    expect(active).not.toHaveAttribute("tabIndex");
+
+    fireEvent.keyDown(second, { key: " " });
+    expect(onStepChange).not.toHaveBeenCalled();
+    fireEvent.keyUp(second, { key: " " });
+    expect(onStepChange).toHaveBeenLastCalledWith(1);
+
+    fireEvent.keyDown(first, { key: "Enter" });
+    expect(onStepChange).toHaveBeenLastCalledWith(0);
   });
 
   it("should not make disabled steps clickable", () => {

@@ -57,10 +57,9 @@ $animation-keyframes: (
     margin-top: var(--mtf-sizing-space-2);
   }
 
-  // The soft tones are translucent: layered over the raised fill, so the page does not show through
   @each $variant in $variants-v2 {
     &.#{$variant} {
-      background-image: linear-gradient(var(--mtf-color-#{$variant}-soft), var(--mtf-color-#{$variant}-soft));
+      background-color: var(--mtf-color-#{$variant}-soft);
 
       .title {
         color: var(--mtf-color-#{$variant}-text);

@@ -17,7 +17,7 @@ const NavBarButton = (props: NavBarButtonProps) => {
     <Button
       size="md"
       shape="solid"
-      variant={variant === "neutral" ? "primary" : "secondary"}
+      variant={variant === "neutral" || variant === "opposite" ? "primary" : "neutral"}
       label={label}
       onClick={onClick}
       icon={icon}

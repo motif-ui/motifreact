@@ -27,7 +27,7 @@ export const Primary: Story = {
       <PinCode.Item key="p1" masked disabled />
       <PinCode.Item key="p2" />
       <PinCode.Item key="p3" masked disabled />
-      <PinCode.Item key="p4" />
+      <PinCode.Item key="p4" space />
       <PinCode.Item key="p5" />
       <PinCode.Item key="p6" masked disabled />
     </PinCode>

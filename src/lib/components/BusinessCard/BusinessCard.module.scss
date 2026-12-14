@@ -82,8 +82,9 @@
 
 @each $variant in $variants-v2 {
   .#{$variant} {
+    // The overlay is translucent: layered over the surface fill, so the card stays opaque on a colored background
     &:where(.clickable):not(.solid, .elevated):hover {
-      background-color: var(--mtf-color-#{$variant}-soft);
+      background-image: linear-gradient(var(--mtf-color-#{$variant}-overlay), var(--mtf-color-#{$variant}-overlay));
     }
   }
 

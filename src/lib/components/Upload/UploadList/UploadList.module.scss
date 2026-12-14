@@ -29,7 +29,7 @@ $sizes: (("xs", 4, 8, 12, "xs"), ("sm", 6, 12, 16, "sm"), ("md", 8, 16, 20, "sm"
   &:not(.inactive, .readOnly, .disabled):hover,
   &.onDrag:not(.inactive, .readOnly, .disabled) {
     outline-color: var(--mtf-color-primary-border);
-    background-color: var(--mtf-color-primary-soft);
+    background-color: var(--mtf-color-primary-overlay);
   }
 
   &.error {

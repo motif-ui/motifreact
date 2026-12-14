@@ -22,12 +22,12 @@
   row: bottom, none):
   - `_Table/HeaderCell`: `background` × `border`; label-md strongest `color/text/strong` (opposite:
     `color/surface/contrast` + `color/text/on-contrast`); text `label`, boolean `sorting` (IconButton neutral, sm, expand_all).
-  - `_Table/Cell`: `state` (default, striped `color/surface/subtle`, selected `color/primary/soft`, a VariantV2 row color
+  - `_Table/Cell`: `state` (default, striped `color/surface/subtle`, selected `color/primary/overlay`, a VariantV2 row color
     `{variant}/soft`) × `border`; body-sm `color/text/default`; text `value`.
   - `_Table/FooterCell`: as the header cell, text to the right.
 - cellBorders: the table is clipped by a 1px `color/border/soft` outline with radius md; rowBorders: a top line.
-- Hover (hoverable) is a Scenarios override: the row's own tone one step darker (`color/neutral/soft-hover` for plain
-  and striped rows, `color/primary/soft-hover` selected, `{variant}/soft-hover` row colors), never on a rowSpan cell
+- Hover (hoverable) is a Scenarios override: the row's own tone one step darker (`color/neutral/overlay-hover` for plain
+  and striped rows, `color/primary/overlay-hover` selected, `{variant}/overlay-hover` row colors), never on a rowSpan cell
   (drawn with a rowSpan table).
 - cellBorders: the outline draws the outer edges, so the last column has no right line and the last row no bottom line
   (instance overrides); no doubled 2px edge.

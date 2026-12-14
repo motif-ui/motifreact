@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import Stepper from "./Stepper";
+import Stepper from "../Stepper";
+import StepperItem from "./StepperItem";
 
-const meta: Meta<typeof Stepper.Item> = {
+const meta: Meta<typeof StepperItem> = {
   title: "Components/Stepper/Stepper.Item",
   component: Stepper.Item,
   parameters: {
@@ -15,6 +16,7 @@ const meta: Meta<typeof Stepper.Item> = {
     ),
   ],
   argTypes: {
+    index: { table: { disable: true } },
     variant: { table: { defaultValue: { summary: "[parent variant]" } } },
     icon: { table: { defaultValue: { summary: "motif_ui" } } },
     children: { control: "text", table: { type: { summary: "ReactNode" } } },
@@ -26,7 +28,7 @@ const meta: Meta<typeof Stepper.Item> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof Stepper.Item>;
+type Story = StoryObj<typeof StepperItem>;
 
 export const Primary: Story = {
   render: args => (

@@ -27,6 +27,7 @@
     "figma:mtf-tokens": "node src/scripts/tokens/figma/bundle.ts",
     "check:scss": "npx stylelint '**/*.scss'",
     "check:type": "tsc --noemit",
+    "figma:props": "node src/scripts/figma/writeProps.ts",
     "dev": "next dev --webpack",
     "lint": "eslint",
     "lint:staged": "eslint --cache",

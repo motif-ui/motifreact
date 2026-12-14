@@ -1,21 +1,48 @@
 "use client";
 
 import { createContext, PropsWithChildren, useCallback, useEffect, useMemo, useState } from "react";
-import { datePickerContextDefaultValues, DatePickerContextProps, DatePickerProviderProps, DatePickerPickerType } from "../types";
+import {
+  datePickerContextDefaultValues,
+  DatePickerContextProps,
+  DatePickerProviderProps,
+  DatePickerPickerType,
+  DatePickerType,
+  DatePickerValueMap,
+} from "../types";
 import { DateUtils } from "../../../../utils/dateUtils";
+import { dateToPickerValue, pickerValueToDate } from "@/components/DatePicker/components/helper.ts";
 
 export const DatePickerContext = createContext<DatePickerContextProps>(datePickerContextDefaultValues);
 
-export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderProps>) => {
-  const { children, value, size, locale, fluid, onDateChange, onPickerChange, onClearClick, firstDayOfWeek } = props;
+export const DatePickerProvider = <T extends DatePickerType = "date">(props: PropsWithChildren<DatePickerProviderProps<T>>) => {
+  const {
+    children,
+    value: rawValue,
+    size,
+    locale,
+    fluid,
+    onDateChange,
+    onPickerChange,
+    onClearClick,
+    firstDayOfWeek,
+    pickerType,
+    onOkClick,
+  } = props;
+  const valueTime = DateUtils.getDateTimeless(pickerValueToDate(rawValue, pickerType))?.getTime();
+  const value = useMemo(() => (valueTime === undefined ? undefined : new Date(valueTime)), [valueTime]);
 
-  const [picker, setPicker] = useState<DatePickerPickerType>("day");
+  const [picker, setPicker] = useState<DatePickerPickerType>(
+    pickerType === "date" ? "day" : pickerType === "month-year" ? "month" : pickerType,
+  );
   const [previousTab, setPreviousTab] = useState<"day" | "month">("day");
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(DateUtils.getDateTimeless(value));
-  const [pickerDate, setPickerDate] = useState<Date>(DateUtils.getDateTimeless(value) ?? DateUtils.getTodayTimeless());
+  const [selectedDate, setSelectedDate] = useState<Date | undefined>(value);
+  const [pickerDate, setPickerDate] = useState<Date>(value ?? DateUtils.getTodayTimeless());
   const today = useMemo(() => DateUtils.getTodayTimeless(), []);
 
-  useEffect(() => setSelectedDate(value), [value]);
+  useEffect(() => {
+    setSelectedDate(value);
+    value && setPickerDate(value);
+  }, [value]);
 
   const onYearMonthTabSelected = useCallback(
     (nextTab: "year" | "month", previousTab: "month" | "day") => {
@@ -35,6 +62,8 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
     onClearClick?.();
   }, [onClearClick, onDateChange, selectedDate]);
 
+  const handleOkClick = useCallback(() => onOkClick?.(dateToPickerValue(selectedDate, pickerType)), [onOkClick, pickerType, selectedDate]);
+
   const contextValue: DatePickerContextProps = useMemo(
     () => ({
       size,
@@ -50,9 +79,11 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
       today,
       setSelectedDate,
       setPicker,
-      onDateChange,
+      onDateChange: onDateChange as ((date?: DatePickerValueMap[DatePickerType]) => void) | undefined,
       onPickerChange,
       firstDayOfWeek,
+      pickerType,
+      handleOkClick,
     }),
     [
       clearDatePicker,
@@ -68,6 +99,8 @@ export const DatePickerProvider = (props: PropsWithChildren<DatePickerProviderPr
       selectedDate,
       size,
       firstDayOfWeek,
+      pickerType,
+      handleOkClick,
     ],
   );
 

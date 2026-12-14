@@ -18,7 +18,7 @@
   padding `sizing/space` paddingV · paddingH (xs 12·8, sm 16·12, md 20·16, lg 24·20), gap 4 · 6 · 8 · 10; Browse is
   Button primary solid of the size; info `typography/text-{xs,sm,sm,sm}` regular `color/text/soft`, right aligned.
 - `dropTarget`: a dashed (3·3) 1px `color/border/default` rectangle 4px inside the zone, radius 0, constraints stretch
-  (code: a dashed outline with offset `-space-4`). onDrag: `color/primary/border` and the zone `color/primary/soft`.
+  (code: a dashed outline with offset `-space-4`). onDrag: `color/primary/border` and the zone `color/primary/overlay`.
 - `fileList` continues the frame (sides and bottom, radius md at the bottom); a `color/border/soft` seam on top and
   `color/border/soft` lines between the `_UploadFileRow` instances; `uploadButtonArea`: space 8 padding, a
   `color/border/soft` top line, Button success solid "Upload" on the right.

@@ -26,6 +26,7 @@ export type MenuListProps = {
    *
    * SubMenuItemProps: {
    *   label: string;
+   *   active?: boolean;
    *   disabled?: boolean;
    *   href?: string;
    *   action?: (event: MouseEvent) => void;
@@ -49,13 +50,6 @@ export type MenuListDefaultableProps = {
   enableCollapseButton?: boolean;
   size?: Size3;
   defaultCollapsed?: boolean; // uncontrolled - for the initial state
-};
-
-export type SubMenuProps = {
-  parentMenuId: string;
-  level: number;
-  items: SubMenuItemProps[];
-  menuItemRenderer: (props: MenuItemCommonProps) => ReactNode;
 };
 
 export type MenuListContextProps = {
@@ -85,7 +79,6 @@ export type MenuItemCommonProps = {
   id: string;
   level: number;
   active?: boolean;
-  subMenuRenderer?: (props: SubMenuProps) => ReactNode;
   chip?: { label: string; variant?: VariantV2 };
   divider?: boolean;
 };

@@ -10,7 +10,7 @@ import NavBarSearch from "./components/NavBarSearch";
 import NavBarButton from "./components/NavBarButton";
 import NavBarLogo from "./components/NavBarLogo";
 import Menu from "./components/NavBarMenu/Menu";
-import { MotifIconButton } from "@/components/Motif/Icon";
+import { MotifIcon } from "@/components/Motif/Icon";
 import { NavBarContext } from "@/components/NavBar/NavBarContext";
 
 const NavBar = (props: PropsWithRef<NavBarProps, HTMLElement>) => {
@@ -31,10 +31,19 @@ const NavBar = (props: PropsWithRef<NavBarProps, HTMLElement>) => {
 
   const classNames = sanitizeModuleRootClasses(styles, className, [variant, elevated && "elevated", menuCollapsed && "menuCollapsed"]);
   return (
-    <nav className={classNames} style={style} ref={ref}>
+    <nav className={classNames} style={style} ref={ref} data-mtf-surface={variant === "opposite" ? "opposite" : undefined}>
       <NavBarContext value={{ variant }}>
         {mainMenu && (
-          <MotifIconButton name="density_medium" size="xl" onClick={() => setMenuCollapsed(p => !p)} className={styles.hamburger} />
+          <button
+            type="button"
+            className={styles.hamburger}
+            onClick={() => setMenuCollapsed(p => !p)}
+            aria-label={menuCollapsed ? "Open menu" : "Close menu"}
+            aria-expanded={!menuCollapsed}
+            data-testid="navBarHamburger"
+          >
+            <MotifIcon name="density_medium" size="xl" />
+          </button>
         )}
         {(logo || logoSlot) && <NavBarLogo logo={logo}>{logoSlot}</NavBarLogo>}
         <div className={styles.mainMenuContainer}>{mainMenu && <Menu {...mainMenu} main />}</div>

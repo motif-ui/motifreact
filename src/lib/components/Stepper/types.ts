@@ -1,7 +1,7 @@
-import type { IconGlobalType } from "../../types";
+import type { IconGlobalType, VariantV2 } from "../../types";
 import { PropsWithChildren } from "react";
 
-export type StepperVariant = "primary" | "secondary" | "success" | "warning" | "danger";
+export type StepperVariant = VariantV2;
 export type StepperStepType = "dot" | "number" | "icon" | "text";
 export type StepperOrientation = "vertical" | "horizontal";
 

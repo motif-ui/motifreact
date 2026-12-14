@@ -11,10 +11,9 @@
     --mtf-timeline-solid: var(--mtf-color-#{$variant}-solid);
     --mtf-timeline-text: var(--mtf-color-#{$variant}-text);
 
-    // A filled neutral marker stays close to the page tones, like the neutral avatar: the translucent soft tone over
-    // the surface
+    // A filled neutral marker stays close to the page tones, like the neutral avatar
     @if $variant == "neutral" {
-      --mtf-timeline-fill: linear-gradient(var(--mtf-color-neutral-soft), var(--mtf-color-neutral-soft)), var(--mtf-color-surface-default);
+      --mtf-timeline-fill: var(--mtf-color-neutral-soft);
       --mtf-timeline-on: var(--mtf-color-neutral-text);
     } @else {
       --mtf-timeline-fill: var(--mtf-color-#{$variant}-solid);

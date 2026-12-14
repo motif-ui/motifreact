@@ -35,7 +35,9 @@ jobs:
 
             Before reviewing, read the review rules in the repository and apply them:
             - docs/review/general.md: always.
-            - docs/review/figma.md: when the PR changes generated token files or the look of a migrated component.
+            - docs/review/figma.md: when the PR changes generated token files, docs/figma/props.json, the props or
+              types of a component that has a docs/figma/<Name>.md, or the look of a migrated component (section 0 is
+              blocking).
             - docs/review/tests.md: when the PR touches any *.test.tsx file or changes a component's default prop values.
             - docs/review/css.md: when the PR touches any .scss file; only for the lines it adds or modifies, except
               section 0 (.Root), which applies to the whole file including removed lines. A missing .Root is blocking:

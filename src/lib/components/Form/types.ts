@@ -28,7 +28,7 @@ export type FormDefaultableProps = {
 //////// HELPER TYPES ////////
 //////////////////////////////
 
-export type InputValue = string | boolean | object | [] | FileType | number | undefined;
+export type InputValue = string | boolean | object | [] | FileType | File[] | number | undefined;
 export type InputSize = Size4SM;
 export type Orientation = "horizontal" | "vertical";
 export type NameInputValue = Record<string, InputValue>;

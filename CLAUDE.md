@@ -12,6 +12,12 @@ When reviewing changes (`/code-review`, "review this branch", a PR review), appl
 - [docs/review/design-tokens.md](docs/review/design-tokens.md): only for components migrated to the new tokens (`--mtf-*`
   variables, `VariantV2`) and for `src/scripts/tokens`; see its Scope note.
 
+## Code and Figma stay in sync
+
+A component with a Figma page (`docs/figma/<Name>.md`) changes in code and Figma in the same PR: a prop added, removed or
+renamed fails `src/tests/figmaProps.test.ts` until the page and the note are updated and `npm run figma:props` is run.
+See section 0 of [docs/review/figma.md](docs/review/figma.md).
+
 ## Never drop `.Root`
 
 Every component `.module.scss` used with `sanitizeModuleRootClasses` must compile a `.Root` rule (use

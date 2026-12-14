@@ -53,6 +53,7 @@ const DateTimePickerContainer = (props: Props) => {
       )}
       {activeTab === "date" ? (
         <DatePickerProvider
+          pickerType="date"
           firstDayOfWeek={firstDayOfWeek}
           onDateChange={dateChangeHandler}
           value={selectedValue}

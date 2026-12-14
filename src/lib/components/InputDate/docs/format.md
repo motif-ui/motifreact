@@ -46,3 +46,30 @@ type DateFormat = {
 }
 // Result -> 1--1--24
 ```
+
+## Picker type
+
+The **pickerType** prop sets what the input picks, and with it the type of **value** and of the **onChange** argument:
+
+| pickerType         | value                             | Default format |
+| ------------------ | --------------------------------- | -------------- |
+| `"date"` (default) | `Date`                            | DD/MM/YYYY     |
+| `"month-year"`     | `{ month: number; year: number }` | MM/YYYY        |
+| `"month"`          | `number` (month index, 0-11)      | MMMM           |
+| `"year"`           | `number`                          | YYYY           |
+
+The **format** prop keeps only the parts the picker type shows; the prefixes of the removed parts are removed with them. If
+the format misses a part the picker type needs, the picker type's parts are used in the default order, without prefixes.
+The "month" picker type always shows the month name of the current locale: the short name when
+**monthFormat** is `"MMM"`, the full name otherwise. A typed "month" value takes the current year.
+
+```tsx
+<InputDate pickerType="year" format={{ order: ["day", "month", "year"], prefix: ["*", "-", "#"] }} />
+// Result -> #2025
+
+<InputDate pickerType="month-year" format={{ order: ["year", "month"], delimiter: "-" }} />
+// Result -> 2025-02
+
+<InputDate pickerType="month-year" format={{ order: ["month", "year"], monthFormat: "MMMM", delimiter: " " }} />
+// Result -> February 2025 (month name of the current locale)
+```

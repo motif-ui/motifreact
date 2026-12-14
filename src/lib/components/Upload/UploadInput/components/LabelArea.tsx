@@ -63,7 +63,8 @@ export const LabelArea = (props: Props) => {
         <ProgressBar progress={progress} size="sm" variant="primary" className={styles.progress} />
       ) : (
         <>
-          <button className={classNames} onClick={browse} disabled={buttonDisabled} type="button">
+          {/* The browse button is the keyboard path: one tab stop for one action */}
+          <button className={classNames} onClick={browse} disabled={buttonDisabled} type="button" tabIndex={-1}>
             {text}
           </button>
           {showLabelSuffix && (

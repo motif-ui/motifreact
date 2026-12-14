@@ -95,33 +95,37 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   align-items: center;
   min-width: 0;
 
-  .label {
-    all: unset;
-    flex: 1;
-    align-self: stretch;
-    color: var(--mtf-color-text-field);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: left;
-
-    &.placeholder {
-      color: var(--mtf-color-text-field-placeholder);
-    }
-
-    &.readOnly {
-      pointer-events: none;
-    }
-
-    &.disabled {
-      color: var(--mtf-color-text-disabled);
-      pointer-events: none;
-    }
-  }
-
   .progress {
     flex: 1;
     align-self: center;
+  }
+}
+
+.label {
+  all: unset;
+  flex: 1;
+  align-self: stretch;
+  color: var(--mtf-color-text-field);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+
+  &.placeholder {
+    color: var(--mtf-color-text-field-placeholder);
+  }
+
+  &.readOnly {
+    pointer-events: none;
+  }
+
+  &.disabled {
+    color: var(--mtf-color-text-disabled);
+    pointer-events: none;
+  }
+
+  &.placeholder.disabled {
+    color: var(--mtf-color-text-disabled-soft);
   }
 }
 

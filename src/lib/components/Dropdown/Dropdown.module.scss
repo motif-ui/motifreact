@@ -109,11 +109,11 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
       color: var(--mtf-color-#{$variant}-text);
 
       &:hover {
-        background-color: var(--mtf-color-#{$variant}-soft);
+        background-color: var(--mtf-color-#{$variant}-overlay);
       }
 
       &:active {
-        background-color: var(--mtf-color-#{$variant}-soft-hover);
+        background-color: var(--mtf-color-#{$variant}-overlay-hover);
       }
     }
   }
@@ -214,7 +214,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
     cursor: pointer;
 
     &:hover {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
   }
 
