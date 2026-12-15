@@ -1,4 +1,5 @@
 @use "@styles" as *;
+@use "../legacy" as *;
 @use "sass:list";
 
 $sizes: (("sm", "320x"), ("md", "480x"), ("lg", "720x"), ("xl", "960x"));

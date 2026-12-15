@@ -13,7 +13,7 @@
 
 ## Properties
 
-- Variants: `size` (md first) × `variant` (VariantV2: neutral, primary, secondary, accent, info, success, warning,
+- Variants: `size` (md first) × `variant` (Variant: neutral, primary, secondary, accent, info, success, warning,
   danger) at fill=left; `disabled=true` at primary for every size; `fill` right and none at md primary.
 - 240 wide (the code takes its container's width), as high as the hovered thumb (16 · 20 · 22 · 28). Track and fill
   `sizing/2 · 4 · 6 · 8`, radius round; the thumb sits at 40%.

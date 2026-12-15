@@ -54,8 +54,8 @@ const TYPE_ROLES: [string, string, string][] = [
   ["label-xs", "text-xxs", "strong"],
 ];
 const SIZES = [
-  0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 38, 40, 44, 48, 52, 56, 64, 72, 80, 96, 120, 128, 160, 176, 190, 216,
-  256, 266, 320, 342, 360, 400, 418, 480, 512, 600, 720, 760, 960,
+  0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 40, 44, 48, 52, 56, 64, 72, 80, 96, 120, 128, 160, 190, 256, 266, 320,
+  342, 400, 418, 480, 512, 600, 720, 760, 960,
 ];
 // Spacing is named by its px at the default space seed, so Figma values read 1:1 (space-8 = 8px);
 // the value still follows the seed (space-8 = 10px at space 5). Half-unit steps keep today's 2px, 6px and 10px paddings
@@ -180,7 +180,6 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     color(["surface", "opposite"], pal("neutral", 800), pal("neutral", 100), "the other mode, one step softer: an opposite area"),
     // Dark in both modes; in dark one step lighter than raised, so it stands out from the page
     color(["surface", "contrast"], pal("neutral", 800), pal("neutral", 700), "tooltip · dark in both modes"),
-    color(["surface", "brand"], pal("primary", STEPS[anchorOf("primary")]), undefined, "brand band"),
   ];
 
   const textLevels: [string, number, number][] = [
@@ -410,7 +409,6 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
 
   const typography: Token[] = [
     { path: ["typography", "font-family"], type: "fontFamily", value: '"Inter", system-ui, sans-serif' },
-    { path: ["typography", "font-family-mono"], type: "fontFamily", value: "ui-monospace, SFMono-Regular, Menlo, monospace" },
     ...WEIGHTS.map(([name, weight]): Token => ({ path: ["typography", "weight", name], type: "fontWeight", value: weight })),
     ...TEXT_SCALE.flatMap(([step, baseSize, baseLineHeight]): Token[] => {
       const { size, lineHeight } = typeSize(fontSize, baseSize, baseLineHeight);

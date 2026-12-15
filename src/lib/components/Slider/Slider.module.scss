@@ -144,7 +144,7 @@
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     .fill {
       background-color: var(--mtf-color-#{$variant}-solid);

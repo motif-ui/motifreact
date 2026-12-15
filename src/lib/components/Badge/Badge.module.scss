@@ -43,7 +43,7 @@ $positions: ("top-left", "top-right", "bottom-left", "bottom-right");
     min-height: var(--mtf-sizing-12);
   }
 
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     // neutral has its own rule below
     @if $variant != "neutral" {
       .#{$variant} & {

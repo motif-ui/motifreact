@@ -1,6 +1,7 @@
 import { ComponentType, CSSProperties, Fragment, useEffect, useRef } from "react";
 import styles from "./TokenCompare.module.scss";
-import basicTokens from "../generated/themes/basic.css?raw";
+import legacyTheme from "../../themes/default-theme.css?raw";
+import basicTokens from "../../themes/basic.css?raw";
 
 export type CompareRow<P> = {
   label: string;
@@ -18,7 +19,8 @@ export type CompareSection<P> = { title: string; rows: CompareRow<P>[]; note?: s
 const listIn = (attributes: string) => `:is(${attributes} [role="listbox"], [role="listbox"]${attributes})`;
 const HOVERED_OPTION = 'li:nth-child(2 of [role="option"])';
 
-// Storybook loads the legacy tokens on :root (preview.tsx); the basic column scopes the basic tokens to itself
+// The screen puts the deprecated default theme (legacy tokens and old variables) on :root; the basic column scopes the
+// basic tokens to itself
 const BASIC_TOKENS = basicTokens.replace(":root {", '[data-mtf-theme="basic"] {');
 
 // On a docs page that holds a compare screen, Storybook's centered 1200px column gives way to the full width
@@ -130,7 +132,7 @@ export const TokenCompare = <P extends object>({ sections, current, next, column
 
   return (
     <div className={styles.root} style={columnWidth ? ({ "--compare-column": `${columnWidth}px` } as CSSProperties) : undefined}>
-      <style>{`${BASIC_TOKENS}\n${PREVIEW_CSS}`}</style>
+      <style>{`${legacyTheme}\n${BASIC_TOKENS}\n${PREVIEW_CSS}`}</style>
       {COLUMNS.map(({ key, theme, mode }, index) => (
         <div
           key={key}

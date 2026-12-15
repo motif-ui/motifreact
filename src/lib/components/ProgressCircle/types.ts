@@ -1,4 +1,4 @@
-import { VariantV2, Size5 } from "../../types";
+import { Variant, Size5 } from "../../types";
 
 export type ProgressCircleProps = {
   progress?: number;
@@ -7,7 +7,7 @@ export type ProgressCircleProps = {
 } & ProgressCircleDefaultableProps;
 
 export type ProgressCircleDefaultableProps = {
-  variant?: VariantV2;
+  variant?: Variant;
   size?: Size5;
   indeterminate?: boolean;
   showPercentage?: boolean;

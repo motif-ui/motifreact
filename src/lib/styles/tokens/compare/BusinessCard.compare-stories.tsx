@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import { ComponentType } from "react";
 import BusinessCard from "@/components/BusinessCard";
-import { VariantV2 } from "../../../types";
+import { Variant } from "../../../types";
 import BusinessCardBaseline from "./baseline/Batch14/BusinessCard";
 import { CompareSection, TokenCompare } from "./TokenCompare";
 
 type Props = Record<string, unknown>;
 type AnyCard = ComponentType<Props>;
-type Row = Props & { variant?: VariantV2; looks?: Props[] };
+type Row = Props & { variant?: Variant; looks?: Props[] };
 
 const noop = () => {};
-const VARIANTS: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+const VARIANTS: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 const LOOKS: Props[] = [{}, { outline: true }, { solid: true }];
 
 const base: Props = {

@@ -11,7 +11,7 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
 
 // An item takes the stepper's variant or its own, so the variant's colors travel as custom properties into the state
 // rules (css.md section 4). The counter takes the stepper's.
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant},
   .count-#{$variant} {
     --mtf-stepper-solid: var(--mtf-color-#{$variant}-solid);

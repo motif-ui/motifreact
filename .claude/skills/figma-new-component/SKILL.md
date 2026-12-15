@@ -1,6 +1,6 @@
 ---
 name: figma-new-component
-description: Build a new Motif UI component page in Figma from a developer's free-text description, before or while the code is written, for design review. Use when a new component is planned or a component is being migrated to the new tokens and has no Figma page yet. Argument - the component name.
+description: Build a new Motif UI component page in Figma from a developer's free-text description, before or while the code is written, for design review. Use when a new component is planned or a component has no Figma page yet. Argument - the component name.
 ---
 
 # figma-new-component <Component>

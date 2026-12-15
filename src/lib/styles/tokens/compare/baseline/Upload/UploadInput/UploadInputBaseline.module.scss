@@ -1,4 +1,5 @@
 @use "@styles" as *;
+@use "../../legacy" as *;
 
 // size, gap&paddingV, paddingH
 $sizes: (("xs", "4x", "6x"), ("sm", "6x", "12x"), ("md", "8x", "16x"), ("lg", "10x", "20x"));

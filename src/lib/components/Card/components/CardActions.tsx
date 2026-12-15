@@ -6,7 +6,7 @@ import GlobalIconWrapper from "@/components/Motif/GlobalIconWrapper/GlobalIconWr
 import { ButtonProps } from "@/components/Button/types";
 import { LinkProps } from "../../Link/types";
 import { IconButtonProps } from "../../IconButton/types";
-import type { IconGlobalType, VariantV2 } from "../../../types";
+import type { IconGlobalType, Variant } from "../../../types";
 import Link from "@/components/Link";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 import { CardActionButtonPosition } from "../types";
@@ -17,7 +17,7 @@ type Props = {
   actionLink?: { text: string; href: string; icon?: IconGlobalType; targetBlank?: boolean };
   buttons?: ReactElement<ButtonProps | LinkProps | IconButtonProps>[];
   buttonsPosition?: CardActionButtonPosition;
-  variant?: VariantV2;
+  variant?: Variant;
 };
 
 const CardActions = (props: Props) => {

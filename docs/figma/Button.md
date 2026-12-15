@@ -1,7 +1,5 @@
 # Button: Figma notes (maintained by AI, do not edit by hand)
 
-Figma and code match; the pre-migration Button is in `compare/baseline/Button`.
-
 ## Nodes
 
 | What                                           | ID                                                      |

@@ -80,7 +80,7 @@ const ThemeShowcase = () => {
               <Alert variant="warning" message="Warning: Please review your changes" />
               <Alert variant="danger" message="Error: Something went wrong" />
               <Alert variant="info" message="Information: This is an informational message" />
-              <Alert variant="secondary" message="Neutral: This is a neutral alert" />
+              <Alert variant="neutral" message="Neutral: This is a neutral alert" />
             </div>
           </Grid.Col>
         </Grid.Row>

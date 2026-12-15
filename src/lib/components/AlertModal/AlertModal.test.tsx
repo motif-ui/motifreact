@@ -2,7 +2,7 @@
 import AlertModal from "@/components/AlertModal/AlertModal";
 import { fireEvent, render, screen, cleanup, act, within } from "@testing-library/react";
 import MotifIcon from "@/components/Motif/Icon/MotifIcon";
-import { Size4LG, StandardPropsWithRef, VariantV2 } from "../../types";
+import { Size4LG, StandardPropsWithRef, Variant } from "../../types";
 import { AlertModalButtonPosition, AlertModalContentPosition, IconPosition } from "@/components/AlertModal/types";
 import { userEvent } from "@testing-library/user-event";
 import { runSnapshotDefaultsAndStandardPropsTest } from "src/utils/testUtils";
@@ -256,7 +256,7 @@ describe("AlertModal", () => {
   });
 
   it("should render with the given variant ", () => {
-    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       const { getBackdrop, getModalActions } = renderExt(
         <AlertModal
