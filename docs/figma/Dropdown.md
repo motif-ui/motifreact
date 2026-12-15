@@ -23,14 +23,13 @@
   first item).
 - `_Dropdown/Menu`: `spacing` (callout, withGap, noSpace) × `size`; the MenuList holds four items (header, two items,
   a disabled item).
-- Table: column `size`; blocks `shape` × `disabled`; rows `variant` (primary first under solid, neutral first under
-  textOnly).
+- Table: column `size`; blocks `shape` × `disabled`; rows `variant` (neutral first, the code default).
 
 ## Decisions
 
 - The button is Button's box and colors (heights 24 · 32 · 40 · 48, `text-{size}` stronger, `sizing/icon/{size}`,
   solid fills, neutral `color/neutral/soft`, textOnly `color/{variant}/text` with a `{variant}/soft` hover). The code
-  default variant is primary for solid and neutral for textOnly (#250).
+  default variant is neutral for every shape.
 - The menu: `color/surface/raised`, 1px `color/border/default`, radius `sizing/radius/md`, `elevation/2`; items like
   Select's options (`color/text/stronger`, hover `color/neutral/overlay`, a `color/border/soft` divider); header
   `color/text/softer` strong; disabled `color/text/disabled`. callout: a caret 12px from the anchor's right edge.
