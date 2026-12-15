@@ -5,6 +5,9 @@ import { RESET_THEME_BUTTON_VAL } from "./constants";
 
 export const DEFAULT_THEME = "basic";
 
+// The color-scheme of a mode, for the docs previews
+const SCHEMES: Record<ColorMode, string> = { light: "light", dark: "dark", system: "light dark" };
+
 const ThemeWrapper: FC<{ story: FC; theme: string; mode: ColorMode; storyView: boolean }> = ({ story: Story, theme, mode, storyView }) => {
   useInsertionEffect(() => {
     document.querySelectorAll("link[data-theme-css]").forEach(link => link.remove());
@@ -19,16 +22,17 @@ const ThemeWrapper: FC<{ story: FC; theme: string; mode: ColorMode; storyView: b
   }, [theme]);
 
   // The selected mode shows behind the components: a story on the page background, a docs preview on the component surface
-  // (white in light). The docs page itself keeps its own colors. Here and not in preview-head.html, which uses only the
-  // docs' own --mtfdocs-* properties
+  // (white in light). A docs page keeps its own light scheme, so Storybook's own controls (the args table's radios) stay
+  // light; only the previews take the mode. Here and not in preview-head.html, which uses only the docs' --mtfdocs-* properties
   useInsertionEffect(() => {
     const style = document.createElement("style");
     style.textContent = storyView
       ? "body { background-color: var(--mtf-color-surface-canvas); }"
-      : ".sbdocs.sbdocs-preview .docs-story { background-color: var(--mtf-color-surface-default); }";
+      : `.sbdocs.sbdocs-wrapper { color-scheme: light; }
+         .sbdocs.sbdocs-preview .docs-story { color-scheme: ${SCHEMES[mode]}; background-color: var(--mtf-color-surface-default); }`;
     document.head.appendChild(style);
     return () => style.remove();
-  }, [storyView]);
+  }, [storyView, mode]);
 
   return (
     <MotifProvider mode={mode}>
