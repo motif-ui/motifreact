@@ -1,7 +1,7 @@
 @use "@styles" as *;
 
-// size, paddingV, paddingH, counterSize
-$sizes: (("xs", 4, 8, "xxs"), ("sm", 6, 12, "xs"), ("md", 8, 16, "sm"), ("lg", 10, 20, "sm"));
+// size, paddingV, paddingH, counterStep (one step below the size)
+$sizes: (("xs", 4, 8, "xxs"), ("sm", 6, 12, "xs"), ("md", 8, 16, "sm"), ("lg", 10, 20, "md"));
 
 .Root {
   display: inline-flex;
