@@ -27,6 +27,8 @@ export const getValueByChainedKey = <T>(obj: object, key?: string) =>
 
 export const getNextItemInArray = <T>(arr: T[], item: T) => arr[(arr.indexOf(item) + 1) % arr.length];
 
+export const getRandomItemFromArray = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
+
 export const rotateArray = <T>(arr: T[], direction: "left" | "right", step: number) =>
   arr.map((_, index, a) => a[(direction === "left" ? index + step : a.length + index - step) % a.length]);
 
