@@ -603,6 +603,10 @@
       background: linear-gradient(180deg, #312845 0%, #261f38 100%);
     }
   }
+  /* A preview sits on the component surface of the selected mode (white in light), so dark mode shows on docs pages too */
+  .sbdocs.sbdocs-preview .docs-story {
+    background-color: var(--mtf-color-surface-default);
+  }
   /* A frameless preview has no edge to round, and the rounded corners would clip content that touches them */
   .sbdocs.sbdocs-preview.no-border,
   .sbdocs.sbdocs-preview.no-border .docs-story {
