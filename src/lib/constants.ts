@@ -24,6 +24,7 @@ export const DEFAULT_MOTIF_CONTEXT_VALUES: MotifContextProps = {
   setFont: () => {},
   setComponentDefaults: () => {},
   setTheme: () => {},
+  setMode: () => {},
 };
 
 export const BROKEN_IMG_SRC: string =

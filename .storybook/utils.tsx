@@ -1,10 +1,11 @@
 import { JSX, FC, useInsertionEffect } from "react";
 import MotifProvider from "../src/lib/motif/context/MotifProvider";
+import { ColorMode } from "../src/lib/motif/types/contextProps";
 import { RESET_THEME_BUTTON_VAL } from "./constants";
 
 export const DEFAULT_THEME = "basic";
 
-const ThemeWrapper: FC<{ story: FC; theme: string }> = ({ story: Story, theme }) => {
+const ThemeWrapper: FC<{ story: FC; theme: string; mode: ColorMode; storyView: boolean }> = ({ story: Story, theme, mode, storyView }) => {
   useInsertionEffect(() => {
     document.querySelectorAll("link[data-theme-css]").forEach(link => link.remove());
 
@@ -17,17 +18,25 @@ const ThemeWrapper: FC<{ story: FC; theme: string }> = ({ story: Story, theme })
     return () => link.remove();
   }, [theme]);
 
+  // A story sits on the page background of the mode; docs pages keep their own
+  useInsertionEffect(() => {
+    document.body.style.backgroundColor = storyView ? "var(--mtf-color-surface-canvas)" : "";
+  }, [storyView]);
+
   return (
-    <MotifProvider>
+    <MotifProvider mode={mode}>
       <Story />
     </MotifProvider>
   );
 };
 
-export const themeChangeDecorator = (Story: FC, context: { globals: { theme?: string } }): JSX.Element => {
+export const themeChangeDecorator = (
+  Story: FC,
+  context: { globals: { theme?: string; mode?: ColorMode }; viewMode?: string },
+): JSX.Element => {
   const themeProp = context.globals.theme as string;
   const theme = !themeProp || themeProp === RESET_THEME_BUTTON_VAL ? DEFAULT_THEME : themeProp;
-  return <ThemeWrapper story={Story} theme={theme} />;
+  return <ThemeWrapper story={Story} theme={theme} mode={context.globals.mode ?? "light"} storyView={context.viewMode === "story"} />;
 };
 
 export const iconObjects = {

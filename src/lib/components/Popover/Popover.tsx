@@ -7,6 +7,7 @@ import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 import { PopoverProps } from "./types";
+import { SurfaceProvider, useSurface } from "../../motif/context/SurfaceContext";
 
 const Popover = (props: PropsWithRefAndChildren<PopoverProps, HTMLDivElement>) => {
   const {
@@ -27,6 +28,9 @@ const Popover = (props: PropsWithRefAndChildren<PopoverProps, HTMLDivElement>) =
     style,
   } = usePropsWithThemeDefaults("Popover", props);
   const uncontrolled = open === undefined;
+  // inverseColors, else the surface of the area it opens from
+  const inheritedSurface = useSurface();
+  const surface = inverseColors ? "opposite" : inheritedSurface;
   const {
     attached,
     visible,
@@ -63,8 +67,8 @@ const Popover = (props: PropsWithRefAndChildren<PopoverProps, HTMLDivElement>) =
     attached &&
     createPortal(
       <div className={classNames} style={{ ...style, ...positionStyle }} ref={popoverRef} data-testid="popover" {...insideProps}>
-        <div className={styles.popover} data-mtf-surface={inverseColors ? "opposite" : undefined}>
-          {children}
+        <div className={styles.popover} data-mtf-surface={surface}>
+          <SurfaceProvider surface={surface}>{children}</SurfaceProvider>
         </div>
       </div>,
       document.body,

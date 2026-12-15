@@ -20,6 +20,7 @@ import InputText from "@/components/Motif/InputText/InputText";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { useDateLocale } from "src/i18n/useDateLocale.ts";
 import { MotifIcon } from "../Motif/Icon";
+import { OverlaySurface } from "../../motif/context/SurfaceContext";
 
 const pickerSizeMap = {
   xs: "xs",
@@ -172,19 +173,21 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
       />
       {attached &&
         createPortal(
-          <DatePicker
-            ref={pickerRef}
-            firstDayOfWeek={firstDayOfWeek}
-            removeActionButtons
-            variant="bordered"
-            size={pickerSizeMap[size]}
-            pickerType={pickerType}
-            value={dateToPickerValue(itemValue, pickerType)}
-            onDateChange={dateChangeHandler}
-            className={styles.datePicker}
-            style={pickerStyle}
-            locale={locale}
-          />,
+          <OverlaySurface>
+            <DatePicker
+              ref={pickerRef}
+              firstDayOfWeek={firstDayOfWeek}
+              removeActionButtons
+              variant="bordered"
+              size={pickerSizeMap[size]}
+              pickerType={pickerType}
+              value={dateToPickerValue(itemValue, pickerType)}
+              onDateChange={dateChangeHandler}
+              className={styles.datePicker}
+              style={pickerStyle}
+              locale={locale}
+            />
+          </OverlaySurface>,
           document.body,
         )}
     </>

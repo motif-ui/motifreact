@@ -9,10 +9,12 @@ import useAnchoredOverlay from "../../../../hooks/useAnchoredOverlay";
 import { sanitizeModuleClasses } from "../../../../../utils/cssUtils";
 import { ButtonGroupItemProps } from "../ButtonGroupItem/ButtonGroupItem";
 import { ButtonGroupContext } from "../../ButtonGroupContext";
+import { useSurface } from "../../../../motif/context/SurfaceContext";
 
 const ButtonWithDropdown = (props: PropsWithChildren<ButtonGroupItemProps>) => {
   const { label, icon, disabled, action, children } = props;
   const { size } = useContext(ButtonGroupContext);
+  const surface = useSurface();
   const anchorRef = useRef<HTMLButtonElement>(null);
   const {
     open,
@@ -36,7 +38,13 @@ const ButtonWithDropdown = (props: PropsWithChildren<ButtonGroupItemProps>) => {
       {attached &&
         createPortal(
           <ButtonGroupItemProvider>
-            <div className={sanitizeModuleClasses(styles, "button__dropdownItem", size)} style={style} ref={dropdownRef} {...insideProps}>
+            <div
+              className={sanitizeModuleClasses(styles, "button__dropdownItem", size)}
+              style={style}
+              ref={dropdownRef}
+              {...insideProps}
+              data-mtf-surface={surface}
+            >
               {children}
             </div>
           </ButtonGroupItemProvider>,
