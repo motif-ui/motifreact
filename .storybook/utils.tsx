@@ -18,9 +18,16 @@ const ThemeWrapper: FC<{ story: FC; theme: string; mode: ColorMode; storyView: b
     return () => link.remove();
   }, [theme]);
 
-  // A story sits on the page background of the mode; docs pages keep their own
+  // The selected mode shows behind the components: a story on the page background, a docs preview on the component surface
+  // (white in light). The docs page itself keeps its own colors. Here and not in preview-head.html, which uses only the
+  // docs' own --mtfdocs-* properties
   useInsertionEffect(() => {
-    document.body.style.backgroundColor = storyView ? "var(--mtf-color-surface-canvas)" : "";
+    const style = document.createElement("style");
+    style.textContent = storyView
+      ? "body { background-color: var(--mtf-color-surface-canvas); }"
+      : ".sbdocs.sbdocs-preview .docs-story { background-color: var(--mtf-color-surface-default); }";
+    document.head.appendChild(style);
+    return () => style.remove();
   }, [storyView]);
 
   return (
