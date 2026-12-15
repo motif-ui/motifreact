@@ -345,7 +345,7 @@ export const Header: Story = {
       <div style={{ background: "#2d2d2d", padding: 20, display: "flex", alignItems: "center", gap: 8 }}>
         <span style={{ fontWeight: "bold", color: "#FFF", flex: 1 }}>My Custom Table Header</span>
         <Button label="Export" size="xs" icon="upload" />
-        <Button label="Send Email" size="xs" icon="mail" variant="secondary" />
+        <Button label="Send Email" size="xs" icon="mail" variant="neutral" />
       </div>
     }
   />
@@ -381,7 +381,7 @@ export const Header: Story = {
           <div style={{ background: "#2d2d2d", padding: 20, display: "flex", alignItems: "center", gap: 8 }}>
             <span style={{ fontWeight: "bold", color: "#FFF", flex: 1 }}>My Custom Table Header</span>
             <Button label="Export" size="xs" icon="upload" />
-            <Button label="Send Email" size="xs" icon="mail" variant="secondary" />
+            <Button label="Send Email" size="xs" icon="mail" variant="neutral" />
           </div>
         }
       />
