@@ -11,6 +11,7 @@ import NavBar from "../../components/NavBar";
 import MenuList from "../../components/MenuList";
 import InputDate from "../../components/InputDate";
 import Button from "../../components/Button";
+import Modal from "../../components/Modal";
 
 const Probe = () => <span data-testid="probe">{useSurface() ?? "none"}</span>;
 
@@ -100,6 +101,25 @@ describe("SurfaceContext", () => {
       );
       expect(screen.getByTestId("probe")).toHaveTextContent("light");
     });
+  });
+
+  it("should give a page-level overlay's content the page's mode, not the surface around it", () => {
+    render(
+      <Carousel colorScheme="light">
+        <Carousel.Item>
+          <Modal open title="Modal">
+            <Select data={[{ label: "One", value: "1" }]} />
+            <Tooltip text="Help">
+              <Button label="Anchor" />
+            </Tooltip>
+          </Modal>
+        </Carousel.Item>
+      </Carousel>,
+    );
+    fireEvent.click(screen.getByRole("combobox"));
+    expect(screen.getByRole("listbox")).not.toHaveAttribute("data-mtf-surface");
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "Anchor" }));
+    expect(screen.getByTestId("tooltipItem")).not.toHaveAttribute("data-mtf-surface");
   });
 
   describe("overlays repeat the surface on their root", () => {

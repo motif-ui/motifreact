@@ -102,7 +102,8 @@ Where the text comes from depends on whether the component has a size prop:
   a component that sets `data-mtf-mode` on its own element.
 - An overlay rendered in a portal and opened from an anchor repeats the surface of where it opens: it sets
   `data-mtf-surface` to `useSurface()` on its root, or wraps a root that takes no data attribute in `OverlaySurface`. Flag
-  a new anchored overlay without it. Modals, drawers and toasts are page-level and take none.
+  a new anchored overlay without it. Modals, drawers and toasts are page-level: they take none and wrap their content in
+  `PageSurface`, so what opens inside them follows the page.
 
 ## 6. Elevation and radius
 

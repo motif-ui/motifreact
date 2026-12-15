@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, PropsWithChildren, useContext } from "react";
 
 /** An area of another scheme than the page: the other mode (opposite) or a fixed one (light, dark). */
@@ -31,3 +33,9 @@ export const OverlaySurface = ({ children }: PropsWithChildren) => {
     children
   );
 };
+
+/**
+ * For a page-level overlay (modal, drawer, toast): it opens in the page's mode wherever it is rendered from, so what opens
+ * inside it follows the page too, not the surface around the component that rendered it.
+ */
+export const PageSurface = ({ children }: PropsWithChildren) => <SurfaceContext value={undefined}>{children}</SurfaceContext>;
