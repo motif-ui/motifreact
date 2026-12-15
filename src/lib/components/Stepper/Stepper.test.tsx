@@ -435,6 +435,20 @@ describe("Stepper", () => {
     expect(stepItems[2]).toHaveClass("visited");
   });
 
+  it("should render the steps before defaultActiveStep as visited after going back", () => {
+    const { getStepItems } = renderExt({ defaultActiveStep: 2 });
+    fireEvent.click(screen.getByText("Step 1"));
+    expect(getStepItems()[0]).toHaveClass("active");
+    expect(getStepItems()[1]).toHaveClass("visited");
+  });
+
+  it("should render the steps skipped by a controlled jump as visited after going back", () => {
+    const { result } = renderHook(() => useStepper());
+    const { container, rerender } = render(<Stepper state={result.current}>{renderItems(3)}</Stepper>);
+    rerender(<Stepper state={{ ...result.current, activeStep: 2 }}>{renderItems(3)}</Stepper>);
+    rerender(<Stepper state={{ ...result.current, activeStep: 0 }}>{renderItems(3)}</Stepper>);
+    expect(container.querySelectorAll(".stepItem")[1]).toHaveClass("visited");
+  });
   it("should render no active step while all steps are disabled and recover when they are enabled", () => {
     const { container, rerender } = render(<Stepper showCount>{renderItems(3)}</Stepper>);
     rerender(<Stepper showCount>{renderItems(3, [0, 1, 2])}</Stepper>);
