@@ -195,7 +195,7 @@ describe("themes", () => {
     shared.forEach(names => expect(names).toEqual(shared[0]));
   });
 
-  const themeCss = (name: string) => files[`src/lib/styles/themes/${name}.css`];
+  const themeCss = (name: string) => files[`${THEME_CSS}/${name}.css`];
 
   test("default-theme keeps the old gray secondary", () => {
     expect(resolve(themeCss("default-theme"), "--mtf-color-secondary-solid")).toBe("#aeb4ba");

@@ -37,7 +37,6 @@ There are three numeric scales and they behave differently:
 - N is the px value in the basic theme for both scales (`space-8` = 8px, `sizing-8` = 8px). The value is what Figma shows.
 - Stylelint already rejects `--mtf-sizing-N` in spacing properties. Review still catches what lint cannot see:
   - spacing hidden inside `calc()`, SCSS variables, maps or mixins;
-  - `number-to-px($n)` used for spacing (it multiplies the fixed 1px and ignores the space seed);
   - `--mtf-sizing-space-N` used for a width, height or icon size.
 - `sizing-0` and `sizing-1` are allowed in spacing properties: there is no 1px spacing step, a 1px value is a hairline.
 
