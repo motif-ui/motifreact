@@ -27,8 +27,6 @@ export const getValueByChainedKey = <T>(obj: object, key?: string) =>
 
 export const getNextItemInArray = <T>(arr: T[], item: T) => arr[(arr.indexOf(item) + 1) % arr.length];
 
-export const getRandomItemFromArray = <T>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
-
 export const rotateArray = <T>(arr: T[], direction: "left" | "right", step: number) =>
   arr.map((_, index, a) => a[(direction === "left" ? index + step : a.length + index - step) % a.length]);
 
@@ -51,7 +49,6 @@ export const isNotAvailable = (value: unknown) =>
  * Converts a camelCase string to kebab-case
  * Example: "primaryDefault" -> "primary-default"
  */
-export const camelToKebab = (str: string) => str.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
 
 /** Check if value is a plain object */
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
