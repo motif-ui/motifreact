@@ -1,7 +1,7 @@
 import type { IconGlobalType } from "src/lib/types";
 import type { MouseEvent } from "react";
 import { Dispatch, SetStateAction, ReactNode } from "react";
-import { Size3, VariantV2 } from "src/lib/types";
+import { Size3, Variant } from "src/lib/types";
 
 type MenuListVariant = "solid" | "underline" | "textOnly";
 
@@ -16,7 +16,7 @@ export type MenuListProps = {
    *   href?: string;
    *   action?: (event: MouseEvent) => void;
    *   targetBlank?: boolean;
-   *   chip?: { label: string; variant?: VariantV2 };
+   *   chip?: { label: string; variant?: Variant };
    *   items?: SubMenuItemProps[];
    *   divider?: boolean;
    * }
@@ -27,7 +27,7 @@ export type MenuListProps = {
    *   href?: string;
    *   action?: (event: MouseEvent) => void;
    *   targetBlank?: boolean;
-   *   chip?: { label: string; variant?: VariantV2 };
+   *   chip?: { label: string; variant?: Variant };
    *   items?: SubMenuItemProps[];
    *   divider?: boolean;
    * }
@@ -83,7 +83,7 @@ export type MenuItemCommonProps = {
   level: number;
   active?: boolean;
   subMenuRenderer?: (props: SubMenuProps) => ReactNode;
-  chip?: { label: string; variant?: VariantV2 };
+  chip?: { label: string; variant?: Variant };
   divider?: boolean;
 };
 

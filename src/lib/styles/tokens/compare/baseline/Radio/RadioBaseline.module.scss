@@ -1,4 +1,5 @@
 @use "@styles" as *;
+@use "../legacy" as *;
 $sizes: (("xs", "16x", "6x"), ("sm", "20x", "8x"), ("md", "24x", "10x"), ("lg", "28x", "12x"));
 
 @each $name, $size, $gap in $sizes {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import Avatar from "@/components/Avatar/Avatar";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
+import { StandardPropsWithRef, Variant } from "../../../lib/types";
 describe("Avatar", () => {
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => render(<Avatar {...props} />), {
     assertDefaults: ({ container }) => {
@@ -68,7 +68,7 @@ describe("Avatar", () => {
   });
 
   it("should be rendered with different colors considering the given variant prop", () => {
-    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 
     variants.forEach(variant => {
       const { container, unmount } = render(<Avatar variant={variant} />);

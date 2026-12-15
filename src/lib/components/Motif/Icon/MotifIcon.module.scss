@@ -10,6 +10,8 @@
 }
 
 .motifIconsDefault {
+  // the icon font must win over any font the page sets on the element
+  /* stylelint-disable-next-line declaration-no-important */
   font-family: motif-icons-default, serif !important;
   speak: never;
   font-style: normal;

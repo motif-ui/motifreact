@@ -1,7 +1,5 @@
 # Grid: Figma notes (maintained by AI, do not edit by hand)
 
-Built 2026-11-24 with /figma-sync from the migrated code (Form and Grid token migration, batch 8).
-
 ## Nodes
 
 | What                   | ID        |

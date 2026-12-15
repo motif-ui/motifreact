@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import { ComponentType } from "react";
 import Card from "@/components/Card";
-import { VariantV2 } from "../../../types";
+import { Variant } from "../../../types";
 import CardBaseline from "./baseline/Batch14/Card";
 import { CompareSection, TokenCompare } from "./TokenCompare";
 
@@ -9,7 +9,7 @@ type Props = Record<string, unknown>;
 type AnyCard = ComponentType<Props>;
 
 const noop = () => {};
-const VARIANTS: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+const VARIANTS: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 
 const header: Props = {
   title: "Metin Tekin",

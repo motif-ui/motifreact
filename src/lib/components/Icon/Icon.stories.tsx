@@ -53,7 +53,7 @@ export const DefaultIcons: Story = {
             padding: 4,
           }}
         >
-          <Icon name={icon} variant="secondary" size="xs" />
+          <Icon name={icon} variant="neutral" size="xs" />
           <span style={{ fontSize: 10, color: "#555", marginLeft: 2 }}>{icon}</span>
         </div>
       ))}

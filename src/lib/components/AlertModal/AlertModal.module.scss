@@ -59,7 +59,7 @@ $content-positions: (
 .icon {
   --mtf-icon-size: var(--mtf-sizing-52);
 
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     .#{$variant} & {
       color: var(--mtf-color-#{$variant}-solid);
     }

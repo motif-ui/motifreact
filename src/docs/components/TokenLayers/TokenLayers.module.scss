@@ -1,0 +1,180 @@
+.container {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  overflow-x: auto;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 180px 24px minmax(220px, 1fr) 24px minmax(240px, 1.2fr);
+  align-items: center;
+  gap: 12px;
+  min-width: 760px;
+}
+
+.head {
+  grid-template-columns: 180px minmax(220px, 1fr) minmax(240px, 1.2fr);
+  column-gap: 60px;
+  font-size: 12px;
+  color: #6b7280;
+
+  strong {
+    display: block;
+    font-size: 14px;
+    color: #292d42;
+  }
+}
+
+.row {
+  padding: 12px 0;
+  border-top: 1px solid rgb(18 25 55 / 8%);
+}
+
+// Plain token names; Storybook's docs style gives every code a chip
+.container code {
+  font-size: 12px;
+  color: #555d77;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.container .seed {
+  justify-self: start;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
+  font-weight: 600;
+  color: #059669;
+}
+
+.arrow {
+  color: #6b7280;
+  font-size: 18px;
+  text-align: center;
+}
+
+.generated {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.line {
+  width: 100%;
+  border-top: 2px dashed rgb(107 114 128 / 30%);
+}
+
+.ramp {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 2px;
+  width: 100%;
+
+  span {
+    height: 24px;
+
+    &:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+
+    &:nth-child(11) {
+      border-radius: 0 6px 6px 0;
+    }
+  }
+
+  code {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+}
+
+.typeScale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  color: #292d42;
+  line-height: 1;
+
+  code {
+    flex-basis: 100%;
+  }
+}
+
+.roles {
+  display: grid;
+  gap: 8px;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swatch {
+  width: 28px;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.textSample {
+  width: 28px;
+  color: var(--mtf-color-primary-text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.onSample {
+  width: 28px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--mtf-color-primary-solid);
+  color: var(--mtf-color-on-primary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.heading {
+  font-size: var(--mtf-typography-heading-h5-font-size);
+  font-weight: var(--mtf-typography-heading-h5-font-weight);
+  color: #292d42;
+}
+
+.body {
+  font-size: var(--mtf-typography-body-md-font-size);
+  color: #292d42;
+}
+
+.spaces {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  span {
+    height: 20px;
+    border-radius: 2px;
+    background: rgb(139 92 246 / 35%);
+  }
+}
+
+.radii {
+  display: flex;
+  gap: 6px;
+
+  span {
+    width: 24px;
+    height: 20px;
+    border: 2px solid #8b5cf6;
+    background: #ffffff;
+  }
+}

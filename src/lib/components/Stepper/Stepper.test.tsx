@@ -4,7 +4,7 @@ import { t, runSnapshotDefaultsAndStandardPropsTest } from "src/utils/testUtils"
 import Stepper from "./Stepper";
 import useStepper from "./hooks/useStepper";
 import { StepperItemProps, StepperProps } from "@/components/Stepper/types.ts";
-import { PropsWithRef, StandardPropsWithRef, VariantV2 } from "src/lib/types.ts";
+import { PropsWithRef, StandardPropsWithRef, Variant } from "src/lib/types.ts";
 
 const NEXT = t("g.next");
 const PREV = t("g.previous");
@@ -103,7 +103,7 @@ describe("Stepper", () => {
   });
 
   it("should render in the variant given in variant prop", () => {
-    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       const { container, unmount } = renderExt({ variant });
       expect(container.querySelector(".active")).toHaveClass(variant);
