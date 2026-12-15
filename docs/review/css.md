@@ -168,15 +168,18 @@ with another class of the same file whenever possible:
 - For values that change by size, variant or state, set the property only inside the modifiers, with no base value that
   they all override (example: each ProgressCircle variant sets the arc `stroke`; there is no default stroke).
 - Use a component custom property (`--mtf-{component}-{name}`) only when:
-  - one value feeds several properties or parts (Checkbox `fill`: the border and the background);
+  - one value feeds several parts and changes in several states (FormField's helper color: the helper text, the mark and
+    the required star, for error, success and disabled);
   - it is meant as a public override point (`--mtf-icon-size`);
   - the value must inherit through nested elements, so the nearest one wins (Timeline: an item's variant replaces the
     root's);
   - it carries one axis's value (size, variant) into another axis's rule (state, appearance) whose combined selector would
     exceed the specificity limit (Checkbox `partial`, Chip `icon-color`).
 
-  Any other custom property, typically one read in a single place, is an extra indirection: set the property directly in
-  the modifier or the loop instead, and flag it.
+  Any other custom property is an extra indirection that a reader has to follow in the inspector: set the property
+  directly in the modifier or the loop instead, and flag it. This includes a value read in a single place, and two
+  properties of one element that change in one or two states (a checked Radio's border and background: write
+  `&:checked` and `.success &:where(:checked)`).
 
 - Interaction and state pseudo-classes (`:hover`, `:focus`, `:disabled`) that replace the default are acceptable.
 - Flag a property set on a class and redeclared for the same element by another class in the same file when the first value
