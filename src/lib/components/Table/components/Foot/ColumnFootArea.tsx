@@ -72,19 +72,19 @@ const ColumnFootArea = ({ background, customFooter }: Props) => {
     ? buildFooterCells(getRenderableHeaderColumns(columnsConsideringExtraCols), columnsConsideringExtraCols)
     : undefined;
 
-  if (!footerCells && !customFooter) return null;
-
   return (
-    <tfoot className={sanitizeModuleClasses(styles, "foot", background)} data-testid="TableFooter">
-      {footerCells && <tr>{footerCells}</tr>}
-      {customFooter && (
-        <tr>
-          <th className={styles.customFooter} colSpan={numberOfVisibleColumns}>
-            {customFooter()}
-          </th>
-        </tr>
-      )}
-    </tfoot>
+    (footerCells || customFooter) && (
+      <tfoot className={sanitizeModuleClasses(styles, "foot", background)} data-testid="TableFooter">
+        {footerCells && <tr>{footerCells}</tr>}
+        {customFooter && (
+          <tr>
+            <th className={styles.customFooter} colSpan={numberOfVisibleColumns}>
+              {customFooter()}
+            </th>
+          </tr>
+        )}
+      </tfoot>
+    )
   );
 };
 
