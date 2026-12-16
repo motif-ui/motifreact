@@ -148,9 +148,11 @@
 .head > :where(:first-child) > :last-child {
   border-top-right-radius: var(--mtf-sizing-radius-md);
 }
+.body:where(:last-child) > :where(:last-child) > :first-child,
 .foot > :where(:last-child) > :first-child {
   border-bottom-left-radius: var(--mtf-sizing-radius-md);
 }
+.body:where(:last-child) > :where(:last-child) > :last-child,
 .foot > :where(:last-child) > :last-child {
   border-bottom-right-radius: var(--mtf-sizing-radius-md);
 }
@@ -169,7 +171,7 @@
 .rowBorders {
   border-collapse: collapse;
 
-  :is(.head, .foot) th {
+  :is(.head, .body, .foot) :is(th, td) {
     border-radius: 0;
   }
 

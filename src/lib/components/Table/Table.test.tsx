@@ -537,10 +537,11 @@ describe("Table", () => {
 
   it("should apply correct variants for all footerColsBackground values", () => {
     const backgroundVariants = ["opposite", "transparent", "solid"] as const;
-    const { getByTestId, rerender } = renderExt(<Table columns={cols} data={data} />);
+    const footer = () => <div>Custom Footer</div>;
+    const { getByTestId, rerender } = renderExt(<Table columns={cols} data={data} footer={footer} />);
 
     backgroundVariants.forEach(variant => {
-      rerender(<Table columns={cols} data={data} footerColsBackground={variant} />);
+      rerender(<Table columns={cols} data={data} footer={footer} footerColsBackground={variant} />);
       expect(getByTestId("TableFooter")).toHaveClass(variant);
     });
   });

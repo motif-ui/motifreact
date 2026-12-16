@@ -55,10 +55,6 @@ exports[`Table should render with only required props, have default prop values 
           </td>
         </tr>
       </tbody>
-      <tfoot
-        class="foot solid"
-        data-testid="TableFooter"
-      />
     </table>
     <div
       class="footerForNumbers hasNumbers"
