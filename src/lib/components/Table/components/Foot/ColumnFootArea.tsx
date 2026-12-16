@@ -72,7 +72,6 @@ const ColumnFootArea = ({ background, customFooter }: Props) => {
     ? buildFooterCells(getRenderableHeaderColumns(columnsConsideringExtraCols), columnsConsideringExtraCols)
     : undefined;
 
-  // No empty tfoot, so the body is the last part of the table and takes the bottom corners
   if (!footerCells && !customFooter) return null;
 
   return (

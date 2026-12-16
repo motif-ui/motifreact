@@ -5,9 +5,6 @@ $sizes: (("xs", 12, 20, 2, 6), ("sm", 16, 24, 4, 8), ("md", 20, 28, 6, 12), ("lg
 
 .Root {
   flex-direction: column;
-
-  // The padding of the Grids in the Form without a padding value, so the fields line up as without a Grid
-  --mtf-form-grid-padding: 0;
 }
 
 .submitArea {
