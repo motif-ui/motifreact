@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, FC, ReactElement, cloneElement, useCallback, useEffect, useState } from "react";
+import { Children, FC, ReactElement, cloneElement, useCallback, useEffect, useMemo, useState } from "react";
 import styles from "./Stepper.module.scss";
 import { PropsWithRefAndChildren } from "../../types";
 import { StepperItemInternalProps, StepperItemProps, StepperProps } from "./types";
@@ -44,7 +44,8 @@ const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) =
 
   const stepItems = Children.toArray(children) as ReactElement<StepperItemProps>[];
   const count = stepItems.length;
-  const disabledSteps = stepItems.map(item => !!item.props.disabled);
+  const disabledKey = stepItems.map(item => !!item.props.disabled).join();
+  const disabledSteps = useMemo(() => (disabledKey ? disabledKey.split(",").map(flag => flag === "true") : []), [disabledKey]);
 
   const rawActiveStep = externalState ? externalState.activeStep : internalStep;
   const resolvedStep = disabledSteps.findIndex((d, i) => i >= rawActiveStep && !d);

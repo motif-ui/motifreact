@@ -449,6 +449,7 @@ describe("Stepper", () => {
     rerender(<Stepper state={{ ...result.current, activeStep: 0 }}>{renderItems(3)}</Stepper>);
     expect(container.querySelectorAll(".stepItem")[1]).toHaveClass("visited");
   });
+
   it("should render no active step while all steps are disabled and recover when they are enabled", () => {
     const { container, rerender } = render(<Stepper showCount>{renderItems(3)}</Stepper>);
     rerender(<Stepper showCount>{renderItems(3, [0, 1, 2])}</Stepper>);
