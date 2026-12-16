@@ -45,14 +45,5 @@ export default {
         "motif/typography-scale": true,
       },
     },
-    // Table's border and stripe selectors need more than three classes; not on these selector rules yet
-    {
-      files: ["src/lib/components/Table/**/*.scss"],
-      rules: {
-        "selector-no-qualifying-type": null,
-        "selector-max-specificity": null,
-        "selector-max-compound-selectors": null,
-      },
-    },
   ],
 };

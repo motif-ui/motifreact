@@ -1,7 +1,7 @@
 import styles from "../../Table.module.scss";
 import { MotifIconButton } from "@/components/Motif/Icon";
 import { getSpanProps } from "@/components/Table/helper";
-import { Column } from "@/components/Table/types";
+import { Column, RowBackground } from "@/components/Table/types";
 import { useContext } from "react";
 import { TableContext } from "../../TableContext";
 
@@ -9,10 +9,11 @@ type Props = {
   index: number;
   column: Column;
   colSpan?: number;
+  background: RowBackground;
 };
 
 const HeaderCell = (props: Props) => {
-  const { index, column, colSpan } = props;
+  const { index, column, colSpan, background } = props;
   const { updateSortState, columnStates } = useContext(TableContext);
 
   const lastSortDirection = columnStates[index]?.lastSortDirection;
@@ -23,7 +24,13 @@ const HeaderCell = (props: Props) => {
       <div className={styles.thContent}>
         <span>{column.title}</span>
         {column.sorting && (
-          <MotifIconButton name={iconName} className={styles.sortButton} size="sm" onClick={() => updateSortState(index)} />
+          <MotifIconButton
+            name={iconName}
+            // On the dark header, the white of an icon on an image
+            variant={background === "opposite" ? "negative" : "strong"}
+            size="sm"
+            onClick={() => updateSortState(index)}
+          />
         )}
       </div>
     </th>
