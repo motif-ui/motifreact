@@ -1,5 +1,6 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
 import ThemeCards from "../../components/ThemeCards/ThemeCards.tsx";
+import * as SurfaceDemo from "../../components/SurfaceDemo/SurfaceDemo.stories.tsx";
 
 <Meta title="Customization/Theming" />
 
@@ -34,12 +35,8 @@ To switch themes, replace the import. Use one theme at a time; two theme files w
 
 ## Light and dark mode
 
-Every theme has both modes in the same file; you do not need a second theme for dark mode. Choose the mode with
-`data-mtf-mode` on the `<html>` element:
-
-```html
-<html data-mtf-mode="dark"></html>
-```
+Every theme has both modes in the same file; you do not need a second theme for dark mode. The mode belongs to the page
+and you set it in one of two ways.
 
 <table>
   <thead>
@@ -64,8 +61,42 @@ Every theme has both modes in the same file; you do not need a second theme for 
   </tbody>
 </table>
 
-To let users switch, change the attribute at runtime, for example `document.documentElement.dataset.mtfMode = "dark"`.
-Every token, and with it every component, switches immediately. Your own CSS follows too when it uses the tokens.
+### In HTML
+
+Set `data-mtf-mode` on the `<html>` element. It works on `<html>` only, and has no effect on another element.
+
+```html
+<html data-mtf-mode="dark"></html>
+```
+
+To let users switch, change the attribute at runtime:
+
+```js
+document.documentElement.dataset.mtfMode = "dark";
+```
+
+### With MotifProvider
+
+The `mode` prop of `MotifProvider` sets the same attribute for you. It follows the prop, so you can pass your own state;
+`setMode` from `useMotifContext()` changes it from any component.
+
+```jsx
+const [mode, setMode] = useState("system");
+
+<MotifProvider mode={mode}>{/* your app's children */}</MotifProvider>;
+```
+
+Without `mode`, the provider leaves the mode set in HTML. Every token, and with it every component, switches immediately.
+Your own CSS follows too when it uses the tokens.
+
+### Surfaces
+
+Some components show an area in another scheme than the page: an `opposite` NavBar or MenuList, a Popover with
+`inverseColors`, and a Carousel's `colorScheme`. A dropdown, select, tooltip, popover or date picker opened from such an
+area opens in the same scheme, even though it is rendered at the end of the page. Modals, drawers and toasts belong to
+the page and follow its mode, and so does what opens inside them.
+
+<Canvas of={SurfaceDemo.Primary} layout="fullscreen" className="no-border story-no-margin" sourceState="none" />
 
 ## Customizing a theme
 

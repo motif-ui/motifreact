@@ -8,6 +8,7 @@ import { PropsWithRefAndChildren } from "../../types";
 import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
+import { useSurface } from "../../motif/context/SurfaceContext";
 
 const Tooltip = (props: PropsWithRefAndChildren<TooltipProps, HTMLDivElement>) => {
   const {
@@ -21,6 +22,7 @@ const Tooltip = (props: PropsWithRefAndChildren<TooltipProps, HTMLDivElement>) =
     className,
     ref,
   } = usePropsWithThemeDefaults("Tooltip", props);
+  const surface = useSurface();
 
   const anchorRef = useRef<HTMLElement>(null);
   const {
@@ -60,7 +62,14 @@ const Tooltip = (props: PropsWithRefAndChildren<TooltipProps, HTMLDivElement>) =
       {!!text.length &&
         attached &&
         createPortal(
-          <div className={classNames} data-testid="tooltipItem" style={{ ...style, ...positionStyle }} ref={tooltipRef} role="tooltip">
+          <div
+            className={classNames}
+            data-testid="tooltipItem"
+            style={{ ...style, ...positionStyle }}
+            ref={tooltipRef}
+            role="tooltip"
+            data-mtf-surface={surface}
+          >
             <div className={styles.triangle} />
             <div className={styles.textWrapper}>
               {title && <span className={styles.title}>{title}</span>}

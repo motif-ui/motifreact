@@ -33,6 +33,7 @@ function App() {
       locale="tr"
       baseIconClass="motif-icons"
       font="motif-font"
+      mode="dark"
       theme={theme} >
      {/* your app's children */ }
     </MotifProvider>
@@ -80,6 +81,13 @@ function App() {
       <td>`setLocale()`</td>
       <td>Application language</td>
       <td>"tr"</td>
+    </tr>
+    <tr>
+      <td><code>mode</code></td>
+      <td>"light" | "dark" | "system"</td>
+      <td>`setMode()`</td>
+      <td>Light or dark mode for the whole page</td>
+      <td><i>undefined</i> (the mode set in HTML, light by default)</td>
     </tr>
     <tr>
       <td><code>theme</code></td>
@@ -158,6 +166,22 @@ import { MotifProvider } from "@motif-ui/react";
 </MotifProvider>
 ```
 
+### mode
+
+Sets light or dark mode for the whole page; `system` follows the operating system. It writes `data-mtf-mode` on
+`<html>`, so it is the same as setting the attribute in HTML. The mode follows the prop, so you can pass your own state;
+`setMode` changes it from any component. Without `mode`, the page keeps the mode set in HTML.
+
+```jsx
+import { MotifProvider } from "@motif-ui/react";
+
+<MotifProvider mode="dark">
+  {/* your app's children */}
+</MotifProvider>;
+```
+
+See [Customization > Theming](?path=/docs/customization-theming--docs) for the modes and surfaces.
+
 ### theme
 
 Overrides design tokens on the whole page, on top of the theme file. Keys are token names without `--mtf-`. Use
@@ -189,7 +213,7 @@ Props might be read and consumed from any component wrapped with `MotifProvider`
 import { useMotifContext } from "@motif-ui/react";
 
 const Component = () => {
-  const { locale, baseIconClass, font, theme, componentDefaults, setLocale, setBaseIconClass, setFont, setTheme, setComponentDefaults } = useMotifContext();
+  const { locale, baseIconClass, font, mode, theme, componentDefaults, setLocale, setBaseIconClass, setFont, setMode, setTheme, setComponentDefaults } = useMotifContext();
 
   return (
     <div>
@@ -200,6 +224,7 @@ const Component = () => {
       <button onClick={() => setLocale("en")}>Switch to English</button>
       <button onClick={() => setBaseIconClass("icons-2")}>Change Icon Class</button>
       <button onClick={() => setFont("Roboto")}>Change Font</button>
+      <button onClick={() => setMode(mode === "dark" ? "light" : "dark")}>Toggle Dark Mode</button>
     </div>
   );
 };

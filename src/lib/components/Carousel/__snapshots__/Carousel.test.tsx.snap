@@ -4,7 +4,7 @@ exports[`Carousel should render with only required props, have default prop valu
 <div>
   <div
     class="Root dark"
-    data-mtf-mode="light"
+    data-mtf-surface="light"
     style="height: 400px;"
   >
     <div

@@ -9,6 +9,7 @@ import styles from "./Toast.module.scss";
 import { createPortal } from "react-dom";
 import { sanitizeModuleClasses } from "../../../utils/cssUtils";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
+import { PageSurface } from "../../motif/context/SurfaceContext";
 
 const smallScreenPositionsMapping: Record<ToastPosition, ToastPosition> = {
   bottom: "bottom",
@@ -79,11 +80,13 @@ const ToastsInPosition = memo(
     toasts &&
     toasts.length > 0 &&
     createPortal(
-      <div className={sanitizeModuleClasses(styles, "Container", position)}>
-        {toasts.map(props => (
-          <Toast key={props.id} {...props} />
-        ))}
-      </div>,
+      <PageSurface>
+        <div className={sanitizeModuleClasses(styles, "Container", position)}>
+          {toasts.map(props => (
+            <Toast key={props.id} {...props} />
+          ))}
+        </div>
+      </PageSurface>,
       document.body,
     ),
   (prevProps, nextProps) => prevProps.toasts?.map(t => t.id).join("") === nextProps.toasts?.map(t => t.id).join(""),

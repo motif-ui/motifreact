@@ -80,7 +80,7 @@ describe("Carousel", () => {
       const { container, unmount } = renderExt({ colorScheme });
       expect(container.firstChild).toHaveClass(colorScheme);
       // dark content takes the light mode tokens
-      expect(container.firstChild).toHaveAttribute("data-mtf-mode", colorScheme === "dark" ? "light" : "dark");
+      expect(container.firstChild).toHaveAttribute("data-mtf-surface", colorScheme === "dark" ? "light" : "dark");
       unmount();
     });
   });

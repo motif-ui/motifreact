@@ -27,6 +27,14 @@ export type MotifProviderProps = {
   /** Font family for the whole page, e.g. `"Roboto", sans-serif`. */
   font?: string;
   /**
+   * Light or dark mode for the whole page; system follows the operating system. Sets `data-mtf-mode` on `<html>`. Without
+   * it the page keeps the mode set in HTML or CSS (light by default).
+   *
+   * @example
+   * <MotifProvider mode="dark" />
+   */
+  mode?: ColorMode;
+  /**
    * Overrides design tokens on the whole page, on top of the theme file.
    *
    * @example
@@ -60,11 +68,13 @@ export type MotifContextProps = {
   setComponentDefaults: (defaults: ComponentDefaults) => void;
   setLocale: (locale: Locale) => void;
   setBaseIconClass: (iconClass: string) => void;
+  mode?: ColorMode;
   setFont: (font: string) => void;
   setTheme: (theme: Theme) => void;
+  setMode: (mode: ColorMode) => void;
 };
 
-export type ColorMode = "dark" | "light";
+export type ColorMode = "light" | "dark" | "system";
 
 export type { Locale };
 

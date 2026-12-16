@@ -22,6 +22,20 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    mode: {
+      name: "Mode",
+      description: "Light or dark mode, set with MotifProvider's mode prop",
+      defaultValue: "light",
+      toolbar: {
+        icon: "contrast",
+        items: [
+          { value: "light", title: "Light", right: "☀️" },
+          { value: "dark", title: "Dark", right: "🌙" },
+          { value: "system", title: "System", right: "💻" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
   decorators: [iconDecorator, themeChangeDecorator],
   parameters: {

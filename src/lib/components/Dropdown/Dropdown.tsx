@@ -12,6 +12,7 @@ import { DropdownContext } from "@/components/Dropdown/context/DropdownContext";
 import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
 import { createPortal } from "react-dom";
 import { mergeRefs } from "../../../utils/reactUtils";
+import { useSurface } from "../../motif/context/SurfaceContext";
 
 const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
   const {
@@ -30,6 +31,7 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
     style,
     className,
   } = usePropsWithThemeDefaults("Dropdown", props);
+  const surface = useSurface();
 
   const anchorRef = useRef<HTMLButtonElement>(null);
   const {
@@ -61,7 +63,14 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
       <DropdownButton className={buttonClassNames} style={style} label={label} icon={icon} removeCaret={removeCaret} ref={mergedRef} />
       {attached &&
         createPortal(
-          <div className={overlayClassNames} ref={menuRef} style={overlayStyle} {...insideProps} data-testid="dropdown-menu">
+          <div
+            className={overlayClassNames}
+            ref={menuRef}
+            style={overlayStyle}
+            {...insideProps}
+            data-mtf-surface={surface}
+            data-testid="dropdown-menu"
+          >
             <ul className={styles.MenuList}>
               {items.map((item, index) => (
                 <DropdownMenuItem key={index} {...item} />
