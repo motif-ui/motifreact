@@ -28,24 +28,6 @@ export type GridProps = {
 } & GridDefaultableProps;
 
 export type GridDefaultableProps = {
-  // TODO: In the next major version, make Grid fluid by default and remove this prop, together with the container
-  //  max-widths in Grid.module.scss, since Container covers them. It cannot be deprecated before that, as it is the only
-  //  way to fill the width until Grid becomes fluid by default
-  /**
-   * @deprecated Grid will be fluid by default in the next major version. Use Container for the container max-widths of
-   * a page. In a Container, a Col or a Panel, fluid has no effect and can be removed already
-   */
-  fluid?: boolean;
-  // TODO: Remove in the next major version, together with gutter, and make "none" the default padding. Then render no
-  //  padding class when padding is not given, and keep "none" only for turning it off in responsive values and for gap
-  //  consistency, e.g. padding={{ base: "xl", lgUp: "none" }}
-  /** @deprecated Use padding="none" instead. The default padding will be "none" in the next major version. */
-  leanToEdge?: boolean;
-  /**
-   * @deprecated Use gap and padding instead, e.g. gutter="lg" is equal to gap="lg" padding="lg". gap, rowGap, columnGap
-   * and padding take precedence over gutter
-   */
-  gutter?: Size7;
   /** Padding of the Grid, on all sides */
   padding?: GridSpacing;
 } & GapProps;
