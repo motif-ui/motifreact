@@ -30,7 +30,7 @@ const meta: Meta<typeof Grid> = {
     padding: { table: { type: gridSpacingType, defaultValue: { summary: "none" } } },
   },
   parameters: {
-    layout: "fullscreen",
+    layout: "padded",
   },
   args: {
     colProps: { style: { border: "solid 1px #CCC" } },
