@@ -26,7 +26,6 @@ const HeaderCell = (props: Props) => {
         {column.sorting && (
           <MotifIconButton
             name={iconName}
-            // On the dark header, the white of an icon on an image
             variant={background === "opposite" ? "negative" : "strong"}
             size="sm"
             onClick={() => updateSortState(index)}

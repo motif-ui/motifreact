@@ -12,7 +12,6 @@
     }
   }
 
-  // The collapse mode is set on the root (it depends on the content, see cellBorders), over the browser's own table style
   table {
     text-align: left;
     border-spacing: 0;
@@ -24,7 +23,6 @@
     padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-8);
   }
 
-  // Header and footer cells; td is only in the body
   th {
     color: var(--mtf-color-text-strong);
     @include typography("label-md", "strongest");
@@ -39,10 +37,6 @@
     hyphens: auto;
   }
 
-  .opposite th {
-    color: var(--mtf-color-text-on-contrast);
-  }
-
   .trColumnFilters th {
     padding: var(--mtf-sizing-space-8);
   }
@@ -51,17 +45,6 @@
   .customFooter {
     padding: 0;
   }
-}
-
-// Header and footer backgrounds, on thead and tfoot
-.transparent {
-  background-color: transparent;
-}
-.solid {
-  background-color: var(--mtf-color-surface-subtle);
-}
-.opposite {
-  background-color: var(--mtf-color-surface-contrast);
 }
 
 .thContent {
@@ -104,7 +87,6 @@
 
 // A hovered row takes its own tone's hover step, so striped, neutral and colored rows still change. The cells take it,
 // not the row, so a cell spanning more rows never does; :where keeps that exclusion out of the specificity
-// (hoverable is on tbody)
 .hoverable {
   > :hover > :where(:not([rowspan])) {
     background-color: var(--mtf-color-neutral-overlay-hover);
@@ -119,53 +101,49 @@
   }
 }
 
-// Spans in the header or the body need collapsed borders
-.cellBorders:has(:is(.head, .body) :is([colspan], [rowspan])) {
-  border-collapse: collapse;
-}
-
 .cellBorders {
+  // Spans in the header or the body need collapsed borders
+  &:has(:is(.head, .body) :is([colspan], [rowspan])) {
+    border-collapse: collapse;
+  }
+
   td,
   th {
     border-color: var(--mtf-color-border-soft);
     border-style: solid;
     border-width: 0 var(--mtf-sizing-1) var(--mtf-sizing-1) 0;
-  }
-  td:first-child,
-  th:first-child {
-    border-left-width: var(--mtf-sizing-1);
+
+    &:first-child {
+      border-left-width: var(--mtf-sizing-1);
+    }
   }
 }
 
 // The outer edge of the cell borders. Borders show only with cellBorders (it sets the style), so these rules need no
 // border class. :where keeps the row position out of the specificity, so rowBorders can take the radius back
-.head > :first-child > th {
-  border-top-width: var(--mtf-sizing-1);
+.head {
+  > :first-child > th {
+    border-top-width: var(--mtf-sizing-1);
+  }
+  > :where(:first-child) {
+    > :first-child {
+      border-top-left-radius: var(--mtf-sizing-radius-md);
+    }
+    > :last-child {
+      border-top-right-radius: var(--mtf-sizing-radius-md);
+    }
+  }
 }
-.head > :where(:first-child) > :first-child {
-  border-top-left-radius: var(--mtf-sizing-radius-md);
-}
-.head > :where(:first-child) > :last-child {
-  border-top-right-radius: var(--mtf-sizing-radius-md);
-}
-.body:where(:last-child) > :where(:last-child) > :first-child,
-.foot > :where(:last-child) > :first-child {
-  border-bottom-left-radius: var(--mtf-sizing-radius-md);
-}
-.body:where(:last-child) > :where(:last-child) > :last-child,
-.foot > :where(:last-child) > :last-child {
-  border-bottom-right-radius: var(--mtf-sizing-radius-md);
-}
-
-// The dark header and footer hide their outer borders
-.opposite th {
-  border-top-color: var(--mtf-color-surface-contrast);
-}
-.opposite > * > :first-child {
-  border-left-color: var(--mtf-color-surface-contrast);
-}
-.opposite > * > :last-child {
-  border-right-color: var(--mtf-color-surface-contrast);
+.body:where(:last-child),
+.foot {
+  > :where(:last-child) {
+    > :first-child {
+      border-bottom-left-radius: var(--mtf-sizing-radius-md);
+    }
+    > :last-child {
+      border-bottom-right-radius: var(--mtf-sizing-radius-md);
+    }
+  }
 }
 
 .rowBorders {
@@ -179,6 +157,30 @@
     border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
     &:first-child {
       border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    }
+  }
+}
+
+// Header and footer backgrounds, on thead and tfoot
+.transparent {
+  background-color: transparent;
+}
+.solid {
+  background-color: var(--mtf-color-surface-subtle);
+}
+.opposite {
+  background-color: var(--mtf-color-surface-contrast);
+
+  th {
+    color: var(--mtf-color-text-on-contrast);
+    border-top-color: var(--mtf-color-surface-contrast);
+  }
+  > * {
+    > :first-child {
+      border-left-color: var(--mtf-color-surface-contrast);
+    }
+    > :last-child {
+      border-right-color: var(--mtf-color-surface-contrast);
     }
   }
 }
