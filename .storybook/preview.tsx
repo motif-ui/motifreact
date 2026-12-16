@@ -22,9 +22,9 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
-    mode: {
-      name: "Mode",
-      description: "Light or dark mode, set with MotifProvider's mode prop",
+    colorMode: {
+      name: "Color mode",
+      description: "Light or dark mode, set with MotifProvider's colorMode prop",
       defaultValue: "light",
       toolbar: {
         icon: "contrast",

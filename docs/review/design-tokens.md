@@ -96,10 +96,10 @@ Where the text comes from depends on whether the component has a size prop:
   inside (Checkbox check, Radio disc, Switch knob, Slider fill and thumb ring) `text-disabled-soft`, so a disabled fill does
   not read as the neutral variant. Flag a disabled fill or mark on `text-disabled`.
 - Dark mode is handled by the tokens (`light-dark()`). Flag component-level dark overrides: `@media (prefers-color-scheme)`,
-  `[data-mtf-mode]` selectors, or separate dark variables inside a component.
-- The mode is the page's (`data-mtf-mode` on `<html>` only). A component that shows an area in another scheme sets
+  `[data-mtf-color-mode]` selectors, or separate dark variables inside a component.
+- The mode is the page's (`data-mtf-color-mode` on `<html>` only). A component that shows an area in another scheme sets
   `data-mtf-surface` on it and provides the same value with `SurfaceProvider` (NavBar, MenuList, Popover, Carousel). Flag
-  a component that sets `data-mtf-mode` on its own element.
+  a component that sets `data-mtf-color-mode` on its own element.
 - An overlay rendered in a portal and opened from an anchor repeats the surface of where it opens: it sets
   `data-mtf-surface` to `useSurface()` on its root, or wraps a root that takes no data attribute in `OverlaySurface`. Flag
   a new anchored overlay without it. Modals, drawers and toasts are page-level: they take none and wrap their content in
