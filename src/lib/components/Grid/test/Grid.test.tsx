@@ -74,4 +74,108 @@ describe("Grid", () => {
     expect(renderGrid({ padding: "xl" }).padding).toEqual(["padding-xl"]);
     expect(renderGrid({ padding: { base: "none", lgUp: "xxl" } }).padding).toEqual(["padding-lg-xxl", "padding-none"]);
   });
+
+  it("should skip the breakpoints given without a value", () => {
+    expect(renderGrid({ gap: { base: "sm", lgUp: undefined } }).gap).toEqual(["gap-sm"]);
+    expect(renderGrid({ padding: { mdUp: undefined } }).padding).toEqual([]);
+  });
+});
+
+describe("Row", () => {
+  it("should align items accordingly if justifyCols prop is set", () => {
+    const justifyCols = ["start", "center", "end", "evenly", "apart"] as const;
+
+    justifyCols.forEach(justify => {
+      const { unmount } = render(
+        <Grid>
+          <Grid.Row justifyCols={justify}>
+            <Grid.Col />
+          </Grid.Row>
+        </Grid>,
+      );
+      const row = screen.getByTestId("grid-row");
+      expect(row).toHaveClass(justify);
+      unmount();
+    });
+  });
+
+  it("should render the cols width the width of their contents when colsAuto is set true", async () => {
+    render(
+      <Grid>
+        <Grid.Row colsAuto>
+          <Grid.Col />
+        </Grid.Row>
+      </Grid>,
+    );
+    expect(await screen.findByTestId("grid-row")).toHaveClass("colsAuto");
+  });
+
+  it("should stretch the content of the cols when stretchItems is set true", () => {
+    render(
+      <Grid>
+        <Grid.Row stretchItems>
+          <Grid.Col />
+        </Grid.Row>
+      </Grid>,
+    );
+    expect(screen.getByTestId("grid-row")).toHaveClass("stretchItems");
+  });
+
+  it("should render gap classes for each breakpoint based on gap, rowGap, columnGap props, and none without them", () => {
+    expect(renderGrid({ gap: "md" }).rowGap).toEqual([]);
+    expect(renderGrid({ gap: "md" }, { gap: "xl" }).rowGap).toEqual(["gap-xl"]);
+    expect(renderGrid({ gap: "md" }, { gap: { mdUp: "xl" } }).rowGap).toEqual(["gap-md-xl"]);
+    expect(renderGrid({ gap: "md" }, { rowGap: "lg", columnGap: { base: "xs", lgUp: "xxl" } }).rowGap).toEqual([
+      "column-gap-lg-xxl",
+      "column-gap-xs",
+      "row-gap-lg",
+    ]);
+  });
+
+  it("should apply className and style", () => {
+    render(
+      <Grid>
+        <Grid.Row className="custom-row" style={{ color: "red" }}>
+          <Grid.Col />
+        </Grid.Row>
+      </Grid>,
+    );
+    const row = screen.getByTestId("grid-row");
+    expect(row).toHaveClass("row", "custom-row");
+    expect(row).toHaveStyle({ color: "rgb(255, 0, 0)" });
+  });
+});
+
+describe("Col", () => {
+  it("should apply different classes based on screen size", () => {
+    const { container } = render(
+      <Grid>
+        <Grid.Row>
+          <Grid.Col size={12} xs={6} sm={10} md={8} lg={6} xl={3} xxl={6}>
+            Column
+          </Grid.Col>
+        </Grid.Row>
+      </Grid>,
+    );
+    expect(container.querySelector(".col-size-12")).toBeInTheDocument();
+    expect(container.querySelector(".col-xxl-6")).toBeInTheDocument();
+    expect(container.querySelector(".col-xl-3")).toBeInTheDocument();
+    expect(container.querySelector(".col-lg-6")).toBeInTheDocument();
+    expect(container.querySelector(".col-md-8")).toBeInTheDocument();
+    expect(container.querySelector(".col-sm-10")).toBeInTheDocument();
+    expect(container.querySelector(".col-xs-6")).toBeInTheDocument();
+  });
+
+  it("should fill the width of [size prop] / 12", () => {
+    const { getByText } = render(
+      <Grid>
+        <Grid.Row>
+          <Grid.Col size={2}>Size-2</Grid.Col>
+          <Grid.Col size={10}>Size-10</Grid.Col>
+        </Grid.Row>
+      </Grid>,
+    );
+    expect(getByText("Size-2").parentElement).toHaveClass("col-size-2");
+    expect(getByText("Size-10").parentElement).toHaveClass("col-size-10");
+  });
 });

@@ -27,7 +27,7 @@ const meta: Meta<typeof Grid> = {
     gap: { table: { type: gridSpacingType, defaultValue: { summary: "sm" } } },
     rowGap: { table: { type: gridSpacingType } },
     columnGap: { table: { type: gridSpacingType } },
-    padding: { table: { type: gridSpacingType, defaultValue: { summary: "none" } } },
+    padding: { table: { type: gridSpacingType } },
   },
   parameters: {
     layout: "padded",

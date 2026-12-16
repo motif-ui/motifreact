@@ -1,4 +1,4 @@
-import { GapProps, GridSpacing } from "./types";
+import { GapProps, GridSpacing, GridSpacingSize } from "./types";
 
 /**
  * Converts a spacing prop to module class names, named as {prefix}-{size} for base and {prefix}-{breakpoint}-{size} for
@@ -7,10 +7,12 @@ import { GapProps, GridSpacing } from "./types";
 export const getSpacingClasses = (prefix: string, spacing: GridSpacing | undefined) => {
   // A single value already applies to all breakpoints
   if (typeof spacing === "string") return [`${prefix}-${spacing}`];
-  return Object.entries({ ...spacing }).map(([breakpoint, value]) =>
-    // Class names and CSS variables use the plain breakpoint names, e.g. lgUp => gap-lg-xl, --mtf-grid-lg-gap
-    breakpoint === "base" ? `${prefix}-${value}` : `${prefix}-${breakpoint.replace(/Up$/, "")}-${value}`,
-  );
+  return Object.entries<GridSpacingSize | undefined>(spacing ?? {})
+    .filter(([, value]) => value !== undefined)
+    .map(([breakpoint, value]) =>
+      // Class names and CSS variables use the plain breakpoint names, e.g. lgUp => gap-lg-xl, --mtf-grid-lg-gap
+      breakpoint === "base" ? `${prefix}-${value}` : `${prefix}-${breakpoint.replace(/Up$/, "")}-${value}`,
+    );
 };
 
 /**

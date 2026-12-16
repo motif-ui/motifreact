@@ -10,7 +10,7 @@ import { StandardProps, Size7 } from "../../types";
  * gap="md"
  * gap={{ base: "sm", lgUp: "xl" }}
  */
-type GridSpacingSize = Size7 | "none";
+export type GridSpacingSize = Size7 | "none";
 export type GridSpacing = GridSpacingSize | Partial<Record<"base" | "xsUp" | "smUp" | "mdUp" | "lgUp" | "xlUp" | "xxlUp", GridSpacingSize>>;
 
 export type GapProps = {
