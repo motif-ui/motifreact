@@ -6,7 +6,7 @@
 
 // The variant is set on the root and can be overridden per item, so its colors travel as custom properties. Every
 // variant sets all of them, so an item's own variant replaces the root's completely.
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     --mtf-timeline-solid: var(--mtf-color-#{$variant}-solid);
     --mtf-timeline-text: var(--mtf-color-#{$variant}-text);

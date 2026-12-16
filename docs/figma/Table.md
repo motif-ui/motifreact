@@ -22,7 +22,7 @@
   row: bottom, none):
   - `_Table/HeaderCell`: `background` × `border`; label-md strongest `color/text/strong` (opposite:
     `color/surface/contrast` + `color/text/on-contrast`); text `label`, boolean `sorting` (IconButton neutral, sm, expand_all).
-  - `_Table/Cell`: `state` (default, striped `color/surface/subtle`, selected `color/primary/overlay`, a VariantV2 row color
+  - `_Table/Cell`: `state` (default, striped `color/surface/subtle`, selected `color/primary/overlay`, a Variant row color
     `{variant}/soft`) × `border`; body-sm `color/text/default`; text `value`.
   - `_Table/FooterCell`: as the header cell, text to the right.
 - cellBorders: the table is clipped by a 1px `color/border/soft` outline with radius md; rowBorders: a top line.

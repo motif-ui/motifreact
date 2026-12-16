@@ -88,7 +88,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     @if $variant != "neutral" {
       &.solid {

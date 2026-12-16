@@ -56,7 +56,7 @@ $sizes: (("xxs", 2, 4), ("xs", 4, 8), ("sm", 6, 12), ("md", 8, 16), ("lg", 10, 2
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     @if $variant != "neutral" {
       &.solid {

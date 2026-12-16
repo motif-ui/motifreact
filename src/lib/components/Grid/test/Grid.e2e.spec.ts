@@ -31,8 +31,11 @@ const lengthOf = (page: Page, variable: string) =>
     return width;
   }, variable);
 
+// The spacing step of each gap size (Grid.module.scss $gutters)
+const GUTTERS = { xxs: 4, xs: 8, sm: 16, md: 24, lg: 32, xl: 64, xxl: 128 };
+
 // The px value of a gap token
-const token = (page: Page, size: Size) => lengthOf(page, `--theme-grid-gutter-gutter-${size}`);
+const token = (page: Page, size: Size) => lengthOf(page, `--mtf-sizing-space-${GUTTERS[size]}`);
 
 const rectsOf = (page: Page, selector: string) =>
   page.locator(selector).evaluateAll(els =>
@@ -306,7 +309,7 @@ test.describe("Container widths", () => {
       await openAt(page, "containers", viewports[viewport]);
       const [grid] = await rectsOf(page, ".container");
       const [parent] = await rectsOf(page, "#storybook-root");
-      expect(grid.width).toBeCloseTo(parseFloat(await lengthOf(page, `--theme-grid-container-${containerSizes[viewport]}`)), 0);
+      expect(grid.width).toBeCloseTo(parseFloat(await lengthOf(page, `--mtf-sizing-container-${containerSizes[viewport]}`)), 0);
       expect(grid.left - parent.left).toBeCloseTo(parent.right - grid.right, 0);
 
       const [fluid] = await rectsOf(page, ".fluid");

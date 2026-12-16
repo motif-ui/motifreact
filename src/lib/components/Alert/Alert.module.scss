@@ -23,7 +23,7 @@
 
   // A variant changes the background, the edge, the title and the icon: grouped by variant. The edge and the icon take
   // the solid tone, the title the text tone
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     &.#{$variant} {
       background-color: var(--mtf-color-#{$variant}-soft);
       border-left-color: var(--mtf-color-#{$variant}-solid);

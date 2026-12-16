@@ -92,19 +92,19 @@ export const FigmaInspect: Story = {
             <span className={styles.figmaPropertiesTitle}>Design Tokens</span>
             <div className={styles.tokenAnnotation}>
               <span className={styles.tokenLabel}>Fill</span>
-              <code className={styles.tokenValue}>color/semantic/primary/500</code>
+              <code className={styles.tokenValue}>color/primary/solid</code>
             </div>
             <div className={styles.tokenAnnotation}>
               <span className={styles.tokenLabel}>Padding</span>
-              <code className={styles.tokenValue}>sizing/4x</code>
+              <code className={styles.tokenValue}>sizing/space/12</code>
             </div>
             <div className={styles.tokenAnnotation}>
               <span className={styles.tokenLabel}>Radius</span>
-              <code className={styles.tokenValue}>sizing/radius/sm</code>
+              <code className={styles.tokenValue}>sizing/radius/md</code>
             </div>
             <div className={styles.tokenAnnotation}>
               <span className={styles.tokenLabel}>Font</span>
-              <code className={styles.tokenValue}>typography/font-size/xs</code>
+              <code className={styles.tokenValue}>typography/text-sm</code>
             </div>
           </div>
         </div>
@@ -118,24 +118,24 @@ export const FigmaDesignToken: Story = {
     <div className={styles.tokenWorkflow}>
       <div className={styles.workflowStep}>
         <span className={styles.workflowIcon}>🎨</span>
-        <span className={styles.workflowTitle}>Export from Figma</span>
-        <span className={styles.workflowDescription}>via Token Studio plugin </span>
+        <span className={styles.workflowTitle}>Theme seeds</span>
+        <span className={styles.workflowDescription}>colors, radius, space, font size</span>
       </div>
 
       <div className={styles.workflowArrow}>→</div>
 
       <div className={styles.workflowStep}>
         <span className={styles.workflowIcon}>⚙️</span>
-        <span className={styles.workflowTitle}>Transform</span>
-        <span className={styles.workflowDescriptionWithCode}>npm run build:tokens</span>
+        <span className={styles.workflowTitle}>Generate</span>
+        <span className={styles.workflowDescriptionWithCode}>npm run build:mtf-tokens</span>
       </div>
 
       <div className={styles.workflowArrow}>→</div>
 
       <div className={styles.workflowStep}>
         <span className={styles.workflowIcon}>✅</span>
-        <span className={styles.workflowTitle}>Use in Code</span>
-        <span className={styles.workflowDescription}>CSS variables</span>
+        <span className={styles.workflowTitle}>Code and Figma</span>
+        <span className={styles.workflowDescription}>CSS variables and Figma variables</span>
       </div>
     </div>
   ),

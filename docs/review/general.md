@@ -33,7 +33,7 @@ Do not review or comment on accessibility (a11y) concerns; this is out of scope 
   gets it wrong, typically when the returned object has a literal field that would widen to `string` (a discriminated union
   such as `type: "color"`, or `unit: "rem"`), or when the function is recursive. Type predicates (`value is string`) are part
   of the behavior and always stay.
-- When a prop can use an existing type such as `IconGlobalType` or `VariantV2`, do not allow `string` or a redefinition of the
+- When a prop can use an existing type such as `IconGlobalType` or `Variant`, do not allow `string` or a redefinition of the
   same type.
 
 ## Storybook

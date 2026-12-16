@@ -1,6 +1,7 @@
 @use "sass:map";
 @use "sass:string";
 @use "@styles" as *;
+@use "../legacy" as *;
 
 // variant, bg, border, text
 $variants: (

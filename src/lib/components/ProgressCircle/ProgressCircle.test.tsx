@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import ProgressCircle from "@/components/ProgressCircle/ProgressCircle";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { Size5, VariantV2, StandardPropsWithRef } from "../../../lib/types";
+import { Size5, Variant, StandardPropsWithRef } from "../../../lib/types";
 
 describe("ProgressCircle", () => {
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<SVGSVGElement>) => render(<ProgressCircle {...props} />), {
@@ -18,7 +18,7 @@ describe("ProgressCircle", () => {
   });
 
   it("should be rendered in different color scheme based on the variant prop", () => {
-    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       expect(render(<ProgressCircle variant={variant} />).container.firstChild).toHaveClass(variant);
     });

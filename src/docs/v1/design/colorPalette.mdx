@@ -1,150 +1,269 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks";
-import Button from "../../../lib/components/Button/Button";
 import * as ColorPaletteStories from "../../components/ColorPalette/ColorPalette.stories";
 
 <Meta title="Design/Color Palette" />
 
 # Color Palette
 
-The colors in Motif UI are all set into design tokens, which then converted to `CSS variables` for the components to use.
+Every color in Motif UI is a design token, a CSS variable that starts with `--mtf-color-`. The theme file sets the values;
+components only use the names.
 
-> **Note:** All color values displayed here originate from the **Default Theme**. Other themes may define different
-> values for the same token names. To explore them, visit the **[Themes](/docs/design-themes--docs)** page.
+> **Note:** The colors on this page come from the active theme. By default this is the **basic** theme. Other themes give
+> the same token names different values; switch the theme from the toolbar, or see
+> **[Design > Themes](?path=/docs/design-themes--docs)**.
 
-There are some rules and some best practices to follow for a perfect coloring. Those are stated below:
-
-- **Structure:** Every color comes from a pair of token layers—immutable **base** tokens hold the raw values, while
-  **theme-prefixed** colors representing the colors of different themes.
-- **Expectation:** In standard library usage, theme-prefixed tokens reference the matching base tokens. If required, you
-  may point a theme token to a different color other than the base colors, but components are built with the expectation
-  that the mapping exists.
-- **Tones:** Both base and theme colors are built on top of 10-tone system. Those tones refer to the states in the
-  theme token mappings. So, this is crucial to put all the tones for the color you choose to use.
-  <br />
-
-## Main Color Tokens
+## Two layers
 
 <table>
   <thead>
     <tr>
-      <th>Type</th>
-      <th>What is it</th>
-      <th style={{ minWidth: "120px" }}>Does it change?</th>
+      <th>Layer</th>
+      <th>What it is</th>
+      <th>Dark mode</th>
       <th>Example</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>`Base`</td>
-      <td>Raw, fixed values</td>
-      <td>❌ Never </td>
-      <td>`--base-colors-green-green-600: #049e4e`</td>
+      <td>Palette</td>
+      <td>Raw tones of each color, from 50 (lightest) to 950 (darkest)</td>
+      <td>❌ Same value</td>
+      <td>`--mtf-color-palette-primary-500`</td>
     </tr>
     <tr>
-      <td>`Semantic`</td>
-      <td>References to base colors</td>
-      <td>✅ Per theme</td>
-      <td>`--theme-color-semantic-success-success-600: var(--base-colors-green-green-600)`</td>
-    </tr>
-    <tr>
-      <td>`Categorized`</td>
-      <td>References to semantic colors</td>
-      <td>✅ Per theme</td>
-      <td>`--theme-color-surface-success-hover: var(--theme-color-semantic-success-success-600)`</td>
+      <td>Role</td>
+      <td>What a color is for; points at a palette tone</td>
+      <td>✅ Switches to its dark value</td>
+      <td>`--mtf-color-primary-solid`</td>
     </tr>
   </tbody>
 </table>
 
-> **Rule:** Always use theme-prefixed tokens in components. Base colors are for design system internals.
+> **Rule:** Use role tokens in your CSS. They follow the theme and dark mode. The palette is for theme authors.
 
-## Color Types
+## Color families
 
-Every theme **must** provide a full set of color tokens stated below. At minimum, each theme should define:
+<table>
+  <thead>
+    <tr>
+      <th>Family</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`primary`</td>
+      <td>The brand color: the main action and highlights</td>
+    </tr>
+    <tr>
+      <td>`secondary`</td>
+      <td>A second brand color for supporting emphasis</td>
+    </tr>
+    <tr>
+      <td>`accent`</td>
+      <td>A third brand color for a different kind of highlight</td>
+    </tr>
+    <tr>
+      <td>`neutral`</td>
+      <td>Grays: page and card backgrounds, text, borders and gray components</td>
+    </tr>
+    <tr>
+      <td>`info`</td>
+      <td>Informational messages</td>
+    </tr>
+    <tr>
+      <td>`success`</td>
+      <td>Positive results and confirmations</td>
+    </tr>
+    <tr>
+      <td>`warning`</td>
+      <td>Cautions</td>
+    </tr>
+    <tr>
+      <td>`danger`</td>
+      <td>Errors and destructive actions</td>
+    </tr>
+    <tr>
+      <td>`black`, `white`</td>
+      <td>Pure black and white, with translucent steps (`black-a08` … `black-a80`) for shadows and overlays</td>
+    </tr>
+  </tbody>
+</table>
 
-- **Primary**: `--theme-color-semantic-primary-primary-50…900` and surface/text variants
-  (default, hover, active, disabled).
-- **Secondary**: Theme-prefixed accent tokens (often mapped to grayscale base values) for supportive UI elements like ghost buttons, tab indicators, and subtle dividers.
-- **Neutral**: Base family tokens that provide the default canvas—page backgrounds, body text, dividers, and other foundational surfaces that should feel color-agnostic.
-- **Semantic states:** `success / warning / danger / info` families with 50…900 steps for backgrounds and surfaces.
-- **Base overlays:** white / black and overlay levels for scrims, modals and backdrops.
-- **Text tokens:** base text, title, subtitle, caption, disabled, plus `primary / success / warning / danger / info / secondary` text variants.
-- **Surface border tokens:** `light / secondary / primary / success / warning / danger / info ` surfaces and matching border colors for default, hover, active and disabled states.
+The first eight are also the values of a component's `variant` prop.
 
-#### Examples
+## Role tokens
 
-- `--theme-color-text-primary-default` → Primary text, normal state
-- `--theme-color-surface-danger-hover` → Danger background, hover state
-- `--theme-color-border-secondary-disabled` → Secondary border, disabled state
+### Surfaces
 
-```css
-.button {
-  background-color: var(--theme-color-semantic-primary-primary-500);
-  color: var(--theme-color-semantic-base-white);
-}
+**--mtf-color-surface-[name]**: backgrounds.
 
-.button:hover {
-  background-color: var(--theme-color-surface-primary-hover);
-}
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`canvas`</td>
+      <td>The page</td>
+    </tr>
+    <tr>
+      <td>`default`</td>
+      <td>Cards and panels</td>
+    </tr>
+    <tr>
+      <td>`raised`</td>
+      <td>Floating layers: popovers, dropdowns, modals</td>
+    </tr>
+    <tr>
+      <td>`sunken`, `subtle`</td>
+      <td>Recessed or quiet areas: wells, table headers, zebra rows</td>
+    </tr>
+    <tr>
+      <td>`field`</td>
+      <td>Inputs</td>
+    </tr>
+    <tr>
+      <td>`disabled`</td>
+      <td>Disabled controls</td>
+    </tr>
+    <tr>
+      <td>`contrast`</td>
+      <td>A surface that stays dark in both modes (tooltips); text on it is `text-on-contrast`</td>
+    </tr>
+    <tr>
+      <td>`opposite`</td>
+      <td>The other mode's surface: dark on a light page, light on a dark one</td>
+    </tr>
+    <tr>
+      <td>`on-media`, `on-media-strong`</td>
+      <td>Translucent layers over images</td>
+    </tr>
+  </tbody>
+</table>
 
-.button:disabled {
-  background-color: var(--theme-color-surface-light-disabled);
-  color: var(--theme-color-text-base-text-light);
-}
+### Text and borders
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`text-stronger` … `text-softer`</td>
+      <td>Text from strongest to softest: `stronger`, `strong`, `default`, `soft`, `softer`</td>
+    </tr>
+    <tr>
+      <td>`text-disabled`, `text-disabled-soft`</td>
+      <td>Disabled labels; the soft one for marks inside disabled controls</td>
+    </tr>
+    <tr>
+      <td>`text-field`, `text-field-placeholder`</td>
+      <td>Input values and placeholders</td>
+    </tr>
+    <tr>
+      <td>`text-on-media`, `text-on-contrast`</td>
+      <td>Text over images and on the contrast surface (each with a `-soft` step)</td>
+    </tr>
+    <tr>
+      <td>`border-soft`, `border-default`, `border-strong`</td>
+      <td>Dividers and outlines, from light to strong</td>
+    </tr>
+    <tr>
+      <td>`border-field`, `-hover`, `-focus`</td>
+      <td>Input borders</td>
+    </tr>
+    <tr>
+      <td>`border-disabled`</td>
+      <td>Disabled controls</td>
+    </tr>
+    <tr>
+      <td>`focus-ring`</td>
+      <td>The keyboard focus ring</td>
+    </tr>
+    <tr>
+      <td>`backdrop`</td>
+      <td>The dimmed layer behind modals and drawers</td>
+    </tr>
+  </tbody>
+</table>
+
+### Roles of a family
+
+**--mtf-color-[family]-[role]**: every family from `neutral` to `danger` has the same roles.
+
+<table>
+  <thead>
+    <tr>
+      <th>Role</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`solid`</td>
+      <td>Strong fill: a solid button</td>
+    </tr>
+    <tr>
+      <td>`soft`</td>
+      <td>Light, opaque fill: a badge, an alert, a neutral button</td>
+    </tr>
+    <tr>
+      <td>`overlay`</td>
+      <td>Translucent layer over any surface: hover and selected states</td>
+    </tr>
+    <tr>
+      <td>`text`</td>
+      <td>Colored text or icon on a surface</td>
+    </tr>
+    <tr>
+      <td>`border`, `border-soft`</td>
+      <td>Colored outline; the soft one for decorative edges</td>
+    </tr>
+  </tbody>
+</table>
+
+`solid`, `soft` and `overlay` also have `-hover` and `-active`, and `text` has `-hover`. Text and icons on a `solid` fill
+use **--mtf-color-on-[family]** (also `-soft` and `-disabled`).
+
+## Dark mode
+
+Role tokens hold a light and a dark value. Set `data-mtf-mode="dark"` on `<html>` and every role token switches; your CSS
+does not change. Palette tones keep the same value in both modes, so a palette tone in your CSS does not follow dark
+mode. See [Customization > Theming](?path=/docs/customization-theming--docs).
+
+## Tonal steps
+
+Each color family has 11 tones. Light tones suit backgrounds, dark tones suit text.
+
+```
+Primary (50 → 950)
+
++----+----+----+----+----+----+----+----+----+----+----+
+| 50 |100 |200 |300 |400 |500 |600 |700 |800 |900 |950 |
++----+----+----+----+----+----+----+----+----+----+----+
+Lightest                                       Darkest
 ```
 
-> For theme authors; the full checklist of required semantic families, tones, and overlays lives in the **[Design Tokens](/docs/design-design-tokens--docs)** section.
+The theme's seed color sits on the step that matches its lightness, so it is not always 500.
 
-### Tonal Steps
-
-Each color family has **10 tones**, from lightest to darkest. Lighter tones are best for backgrounds and the darker
-tones are for texts.
-
-```
-Primary (50 → 900)
-
-+----+----+----+----+----+----+----+----+----+----+
-| 50 |100 |200 |300 |400 |500 |600 |700 |800 |900 |
-+----+----+----+----+----+----+----+----+----+----+
-Lightest          Default tone (500)          Darkest
-```
-
-### State Variants
-
-Each tone has **6 states** for interactions:
-
-- `default` : Baseline rendering used for idle components
-- `hover` : Applied when the element receives pointer focus
-- `active` : Short-lived pressed state for affirmative feedback
-- `disabled` : Non-interactive appearance with reduced contrast
-- `inverse`: High-contrast variant for dark-on-light vs. light-on-dark swaps
-- `negative`: Optional contrast tone used for inverse overlays or error-on-dark treatments
-
-### Semantic Families
-
-- `primary`: Brand-leading color for the main action or highlight.
-- `secondary`: Supporting emphasis that keeps the focus on the primary action.
-- `success`: Positive confirmations (toasts, badges, status states).
-- `warning`: Cautionary feedback and alerts.
-- `danger`: Errors and destructive affordances.
-- `info`: Neutral informational callouts.
-- `base`: Neutral canvas for backgrounds, body text, and dividers.
-  <br />
-
-## Component Coloring
+## Component coloring
 
 > Which tokens color this button?
 
 <Canvas of={ColorPaletteStories.Solid} layout="fullscreen" className="no-border story-no-margin" sourceState="none" />
 
 ```
-┌─────────────┐
-│   Primary───│───▸  --theme-color-text-base-global-light
-└──|──────────┘
-   └───▸ --theme-color-surface-primary-default
-
-:hover     →  --theme-color-surface-primary-hover
-:active    →  --theme-color-surface-primary-active
-:disabled  →  --theme-color-surface-primary-disabled & --theme-color-text-base-disabled
+solid button      background  --mtf-color-primary-solid (-hover, -active)
+                  text        --mtf-color-on-primary
+disabled          background  --mtf-color-surface-disabled
+                  text        --mtf-color-text-disabled
 ```
 
 > Which tokens color this button?
@@ -152,21 +271,16 @@ Each tone has **6 states** for interactions:
 <Canvas of={ColorPaletteStories.Outline} layout="fullscreen" className="no-border story-no-margin" sourceState="none" />
 
 ```
-┌─────────────┐
-│   Primary───│───▸  --theme-color-text-primary-default
-|──|──────────┘
-|  └───▸   --theme-color-surface-base-bg-light
-|
-└──▸  --theme-color-border-primary-default
-
-:hover     →  --theme-color-border-primary-default & --theme-color-text-primary-hover
-:active    →  --theme-color-border-primary-active & --theme-color-text-primary-active
-:disabled  →  --theme-color-border-primary-disabled & --theme-color-text-primary-disabled
+outline button    text        --mtf-color-primary-text
+                  border      --mtf-color-primary-border
+                  hover       --mtf-color-primary-overlay
+disabled          border      --mtf-color-border-disabled
+                  text        --mtf-color-text-disabled
 ```
 
 ## 🎨 Full Color Palette Reference
 
-This section shows all the available semantic colors in **Default Theme**. Each theme provides its own color values for
-the same token names. If you wish to discover all available themes, please visit **[Design/Themes](/docs/design-themes--docs)** section.
+All palette tones, shown in the **basic** theme (the default). Each theme gives the same names its own values; switch
+the theme from the toolbar to see them.
 
 <Canvas of={ColorPaletteStories.Primary} layout="fullscreen" className="no-border story-no-margin" sourceState="none" />

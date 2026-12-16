@@ -52,7 +52,7 @@ $sizes: (
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   // neutral has its own rule below
   @if $variant != "neutral" {
     .#{$variant} {

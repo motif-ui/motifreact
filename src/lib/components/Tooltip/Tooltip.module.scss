@@ -22,8 +22,6 @@ $screen-edge-space: var(--mtf-sizing-space-8);
 $radius: var(--mtf-sizing-radius-md);
 
 .Root {
-  // The tooltip's surface, drawn by the text box and the pointer; inverseColors replaces it
-  --mtf-tooltip-surface: var(--mtf-color-surface-contrast);
   @include pop-default(1);
   position: absolute;
   z-index: z-layer("anchored");
@@ -38,8 +36,15 @@ $radius: var(--mtf-sizing-radius-md);
 
   // The page's own sunken surface: light gray on a light page, near black on a dark one, flat
   &.inverseColors {
-    --mtf-tooltip-surface: var(--mtf-color-surface-sunken);
     filter: none;
+
+    .triangle {
+      border-bottom-color: var(--mtf-color-surface-sunken);
+    }
+
+    .textWrapper {
+      background-color: var(--mtf-color-surface-sunken);
+    }
   }
 
   &.visible {
@@ -53,7 +58,7 @@ $radius: var(--mtf-sizing-radius-md);
     height: var(--pointer-size);
     border-left: calc(var(--pointer-size) / 2) solid transparent;
     border-right: calc(var(--pointer-size) / 2) solid transparent;
-    border-bottom: var(--pointer-size) solid var(--mtf-tooltip-surface);
+    border-bottom: var(--pointer-size) solid var(--mtf-color-surface-contrast);
     box-sizing: border-box;
   }
 
@@ -62,7 +67,7 @@ $radius: var(--mtf-sizing-radius-md);
     border-radius: $radius;
     display: flex;
     flex-direction: column;
-    background-color: var(--mtf-tooltip-surface);
+    background-color: var(--mtf-color-surface-contrast);
 
     .title,
     .text {
