@@ -18,7 +18,7 @@ type Seeds = {
   elevation?: number;
 };
 
-const THEMES: { file: string; look: string; seeds: Seeds; tag?: string }[] = [
+export const THEMES: { file: string; look: string; seeds: Seeds; tag?: string }[] = [
   { file: "basic.css", look: "Clear blue, turquoise and purple, soft corners", seeds: basic, tag: "Default" },
   { file: "motif.css", look: "The purple, orange and red of the Motif logo, rounder corners", seeds: motif },
   { file: "enterprise.css", look: "Navy and slate, compact and flat, for data-heavy screens", seeds: enterprise },
@@ -29,10 +29,10 @@ const THEMES: { file: string; look: string; seeds: Seeds; tag?: string }[] = [
   { file: "default-theme.css", look: "The previous look, for existing apps", seeds: defaultTheme, tag: "Deprecated" },
 ];
 
-const SHADOWS = ["flat", "", "deep"];
+export const SHADOWS = ["flat", "", "deep"];
 
 // The first family of the list, without quotes: '"Lora", Georgia, serif' => Lora
-const fontName = (fontFamily: string) => fontFamily.split(",")[0].replace(/"/g, "");
+export const fontName = (fontFamily: string) => fontFamily.split(",")[0].replace(/"/g, "");
 
 const ThemeCards = () => (
   <div className={styles.container}>
