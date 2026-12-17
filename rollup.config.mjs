@@ -49,7 +49,6 @@ export default [
   {
     input: {
       index: "src/lib/index.ts",
-      hooks: "src/lib/hooks/index.ts",
     },
     output: [
       {
@@ -143,7 +142,6 @@ export default [
   {
     input: {
       index: "dist/types/lib/index.d.ts",
-      hooks: "dist/types/lib/hooks/index.d.ts",
       types: "dist/types/lib/types/index.d.ts",
     },
     output: [

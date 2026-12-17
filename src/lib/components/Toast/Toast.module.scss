@@ -2,13 +2,13 @@
 
 $edge: var(--mtf-sizing-space-16);
 $positions: (
-  // position, animationIn, animationOut, top, right, bottom, left, transform
-  ("top", slideInTop, slideOutTop, $edge, null, null, 50%, translateX(-50%)),
-  ("topRight", slideInRight, slideOutRight, $edge, $edge, null, null, null),
-  ("topLeft", slideInLeft, slideOutLeft, $edge, null, null, $edge, null),
-  ("bottom", slideInBottom, slideOutBottom, null, null, $edge, 50%, translateX(-50%)),
-  ("bottomRight", slideInRight, slideOutRight, null, $edge, $edge, null, null),
-  ("bottomLeft", slideInLeft, slideOutLeft, null, null, $edge, $edge, null)
+  // position, animationIn, animationOut, inset (top right bottom left), transform
+  ("top", slideInTop, slideOutTop, $edge auto auto 50%, translateX(-50%)),
+  ("topRight", slideInRight, slideOutRight, $edge $edge auto auto, null),
+  ("topLeft", slideInLeft, slideOutLeft, $edge auto auto $edge, null),
+  ("bottom", slideInBottom, slideOutBottom, auto auto $edge 50%, translateX(-50%)),
+  ("bottomRight", slideInRight, slideOutRight, auto $edge $edge auto, null),
+  ("bottomLeft", slideInLeft, slideOutLeft, auto auto $edge $edge, null)
 );
 $animation-keyframes: (
   // animation, transform0, transform100, opacity0, $opacity100
@@ -105,14 +105,9 @@ $animation-keyframes: (
   position: fixed;
   z-index: z-layer("toast");
 
-  @each $position, $animationIn, $animationOut, $top, $right, $bottom, $left, $transform in $positions {
+  @each $position, $animationIn, $animationOut, $inset, $transform in $positions {
     &.#{$position} {
-      /* stylelint-disable declaration-block-no-redundant-longhand-properties */
-      top: $top;
-      right: $right;
-      bottom: $bottom;
-      left: $left;
-      /* stylelint-enable declaration-block-no-redundant-longhand-properties */
+      inset: $inset;
       transform: $transform;
 
       .Root:not(.closing) {

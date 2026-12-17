@@ -37,7 +37,7 @@ const base: Row = { image: BRIGHT, title: "Mountain lake", subtitle: "A slide wi
 const sections: CompareSection<Row>[] = [
   {
     title: "colorScheme",
-    note: 'theme is replaced by colorScheme, the color of the content: dark (default, was theme="light") for a bright image, light (was theme="dark") for a dark one. It sets data-mtf-mode on the root, so it holds in every page mode.',
+    note: 'theme is replaced by colorScheme, the color of the content: dark (default, was theme="light") for a bright image, light (was theme="dark") for a dark one. It sets data-mtf-color-mode on the root, so it holds in every page mode.',
     rows: [
       { label: "dark · bright image", props: { ...base, colorScheme: "dark" } },
       { label: "light · dark image", props: { ...base, image: DARK, colorScheme: "light" } },

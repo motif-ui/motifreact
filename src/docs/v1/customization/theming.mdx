@@ -63,30 +63,30 @@ and you set it in one of two ways.
 
 ### In HTML
 
-Set `data-mtf-mode` on the `<html>` element. It works on `<html>` only, and has no effect on another element.
+Set `data-mtf-color-mode` on the `<html>` element. It works on `<html>` only, and has no effect on another element.
 
 ```html
-<html data-mtf-mode="dark"></html>
+<html data-mtf-color-mode="dark"></html>
 ```
 
 To let users switch, change the attribute at runtime:
 
 ```js
-document.documentElement.dataset.mtfMode = "dark";
+document.documentElement.dataset.mtfColorMode = "dark";
 ```
 
 ### With MotifProvider
 
-The `mode` prop of `MotifProvider` sets the same attribute for you. It follows the prop, so you can pass your own state;
-`setMode` from `useMotifContext()` changes it from any component.
+The `colorMode` prop of `MotifProvider` sets the same attribute for you. It follows the prop, so you can pass your own state;
+`setColorMode` from `useMotifContext()` changes it from any component.
 
 ```jsx
-const [mode, setMode] = useState("system");
+const [colorMode, setColorMode] = useState("system");
 
-<MotifProvider mode={mode}>{/* your app's children */}</MotifProvider>;
+<MotifProvider colorMode={colorMode}>{/* your app's children */}</MotifProvider>;
 ```
 
-Without `mode`, the provider leaves the mode set in HTML. Every token, and with it every component, switches immediately.
+Without `colorMode`, the provider leaves the mode set in HTML. Every token, and with it every component, switches immediately.
 Your own CSS follows too when it uses the tokens.
 
 ### Surfaces

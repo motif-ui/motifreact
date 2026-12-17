@@ -5,23 +5,24 @@
 | What                                                     | ID                                         |
 | -------------------------------------------------------- | ------------------------------------------ |
 | Page                                                     | `597:286`                                  |
-| Component set `Table` (9 variants)                       | `597:956`                                  |
-| Part `_Table/HeaderCell` (9 variants)                    | `597:365`                                  |
-| Part `_Table/Cell` (33 variants)                         | `597:432`                                  |
-| Part `_Table/FooterCell` (9 variants)                    | `597:451`                                  |
+| Component set `Table` (6 variants)                       | `597:956`                                  |
+| Part `_Table/HeaderCell` (6 variants)                    | `597:365`                                  |
+| Part `_Table/Cell` (22 variants)                         | `597:432`                                  |
+| Part `_Table/FooterCell` (6 variants)                    | `597:451`                                  |
 | Scenarios (group)                                        | `599:907`                                  |
 | Doc frame / Playground frame                             | `601:763` / `601:819`                      |
 | Sections: Documentation, Playground, Component, Internal | `597:287`, `597:288`, `597:289`, `597:290` |
 
 ## Properties
 
-- Variants: `border` (cellBorders default, rowBorders, none) × `headerColsBackground` (solid default, transparent,
+- Variants: `border` (cellBorders default, rowBorders) × `headerColsBackground` (solid default, transparent,
   opposite; the footer takes the same). Three columns of 160 (the code sizes them by content or evenly), three rows,
   the footer row (the first two cells absorbed) and the total records line.
 - Parts, padding 12 / 8 (`sizing/space`), lines `color/border/soft` 1px included in layout (cell: right and bottom,
-  row: bottom, none):
+  row: bottom):
   - `_Table/HeaderCell`: `background` × `border`; label-md strongest `color/text/strong` (opposite:
-    `color/surface/contrast` + `color/text/on-contrast`); text `label`, boolean `sorting` (IconButton neutral, sm, expand_all).
+    `color/surface/contrast` + `color/text/on-contrast`); text `label`, boolean `sorting` (IconButton sm, expand_all: strong, negative
+    on opposite; Design properties type `Sorting`, the column's sorting object).
   - `_Table/Cell`: `state` (default, striped `color/surface/subtle`, selected `color/primary/overlay`, a Variant row color
     `{variant}/soft`) × `border`; body-sm `color/text/default`; text `value`.
   - `_Table/FooterCell`: as the header cell, text to the right.
@@ -38,5 +39,4 @@
   center / right), pagination (footer 60 high, 8 under the table), loading
   (Skeleton, three bars),
   no data.
-- The code's SCSS keeps its structure (deep th/td selectors, out of the strict stylelint list for now).
 - Dark: every color follows its token.

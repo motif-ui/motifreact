@@ -8,7 +8,12 @@ export const DEFAULT_THEME = "basic";
 // The color-scheme of a mode, for the docs previews
 const SCHEMES: Record<ColorMode, string> = { light: "light", dark: "dark", system: "light dark" };
 
-const ThemeWrapper: FC<{ story: FC; theme: string; mode: ColorMode; storyView: boolean }> = ({ story: Story, theme, mode, storyView }) => {
+const ThemeWrapper: FC<{ story: FC; theme: string; colorMode: ColorMode; storyView: boolean }> = ({
+  story: Story,
+  theme,
+  colorMode,
+  storyView,
+}) => {
   useInsertionEffect(() => {
     document.querySelectorAll("link[data-theme-css]").forEach(link => link.remove());
 
@@ -29,13 +34,13 @@ const ThemeWrapper: FC<{ story: FC; theme: string; mode: ColorMode; storyView: b
     style.textContent = storyView
       ? "body { background-color: var(--mtf-color-surface-canvas); }"
       : `.sbdocs.sbdocs-wrapper { color-scheme: light; }
-         .sbdocs.sbdocs-preview .docs-story { color-scheme: ${SCHEMES[mode]}; background-color: var(--mtf-color-surface-default); }`;
+         .sbdocs.sbdocs-preview .docs-story { color-scheme: ${SCHEMES[colorMode]}; background-color: var(--mtf-color-surface-default); }`;
     document.head.appendChild(style);
     return () => style.remove();
-  }, [storyView, mode]);
+  }, [storyView, colorMode]);
 
   return (
-    <MotifProvider mode={mode}>
+    <MotifProvider colorMode={colorMode}>
       <Story />
     </MotifProvider>
   );
@@ -43,11 +48,13 @@ const ThemeWrapper: FC<{ story: FC; theme: string; mode: ColorMode; storyView: b
 
 export const themeChangeDecorator = (
   Story: FC,
-  context: { globals: { theme?: string; mode?: ColorMode }; viewMode?: string },
+  context: { globals: { theme?: string; colorMode?: ColorMode }; viewMode?: string },
 ): JSX.Element => {
   const themeProp = context.globals.theme as string;
   const theme = !themeProp || themeProp === RESET_THEME_BUTTON_VAL ? DEFAULT_THEME : themeProp;
-  return <ThemeWrapper story={Story} theme={theme} mode={context.globals.mode ?? "light"} storyView={context.viewMode === "story"} />;
+  return (
+    <ThemeWrapper story={Story} theme={theme} colorMode={context.globals.colorMode ?? "light"} storyView={context.viewMode === "story"} />
+  );
 };
 
 export const iconObjects = {
