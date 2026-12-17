@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, FC, ReactElement, cloneElement, useCallback, useEffect, useState } from "react";
+import { Children, FC, ReactElement, cloneElement, useCallback, useEffect, useMemo, useState } from "react";
 import styles from "./Stepper.module.scss";
 import { PropsWithRefAndChildren } from "../../types";
 import { StepperItemInternalProps, StepperItemProps, StepperProps } from "./types";
@@ -44,7 +44,8 @@ const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) =
 
   const stepItems = Children.toArray(children) as ReactElement<StepperItemProps>[];
   const count = stepItems.length;
-  const disabledSteps = stepItems.map(item => !!item.props.disabled);
+  const disabledKey = stepItems.map(item => !!item.props.disabled).join();
+  const disabledSteps = useMemo(() => (disabledKey ? disabledKey.split(",").map(flag => flag === "true") : []), [disabledKey]);
 
   const rawActiveStep = externalState ? externalState.activeStep : internalStep;
   const resolvedStep = disabledSteps.findIndex((d, i) => i >= rawActiveStep && !d);
@@ -72,16 +73,15 @@ const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) =
     prev !== -1 && goToStep(prev);
   }, [activeStep, disabledSteps, goToStep]);
 
+  // Every enabled step up to the active one counts as visited, also the ones skipped by defaultActiveStep or a jump
   useEffect(() => {
     setVisitedSteps(prev => {
       const filtered = prev.filter(step => step < count);
-      return activeStep !== -1 && !filtered.includes(activeStep)
-        ? [...filtered, activeStep]
-        : filtered.length === prev.length
-          ? prev
-          : filtered;
+      const reached = disabledSteps.map((_, index) => index).filter(index => index <= activeStep && !disabledSteps[index]);
+      const added = reached.filter(index => !filtered.includes(index));
+      return added.length ? [...filtered, ...added] : filtered.length === prev.length ? prev : filtered;
     });
-  }, [activeStep, count]);
+  }, [activeStep, count, disabledSteps]);
 
   useEffect(() => {
     activeStep !== -1 && activeStep !== rawActiveStep && (externalState ? externalState.goToStep(activeStep) : setInternalStep(activeStep));
