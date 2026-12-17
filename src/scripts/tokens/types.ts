@@ -6,7 +6,6 @@ export type Theme = {
   radius: number;
   space: number;
   fontSize: number;
-  // Optional: Inter, 1px borders and today's shadows when left out
   fontFamily?: string;
   borderWidth?: number;
   elevation?: number;
