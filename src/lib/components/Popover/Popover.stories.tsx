@@ -146,13 +146,15 @@ export const UsePopover: Story = {
       source: {
         type: "code",
         code: `
+import { Button, Popover, usePopover } from "@motif-ui/react";
+
 const anchorRef = useRef(null);
 const { ref, open, toggle } = usePopover(anchorRef);
-  
-<Popover open={open} ref={ref} anchorRef={anchorRef} >
+
+<Popover open={open} ref={ref} anchorRef={anchorRef}>
   <div>Popover item...</div>
 </Popover>
-<Button label="Click" ref={anchorRef} onClick={toggle} />    
+<Button label="Click" ref={anchorRef} onClick={toggle} />
         `,
       },
     },
