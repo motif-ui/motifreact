@@ -4,9 +4,8 @@ import styles from "./Select.module.scss";
 import GlobalIconWrapper from "../Motif/GlobalIconWrapper/GlobalIconWrapper";
 import type { MouseEvent } from "react";
 import { Fragment, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { SelectGroupItem, SelectItem, SelectProps } from "./types";
-import SelectLi from "@/components/Select/SelectLi";
+import DropdownMenu from "@/components/Motif/DropdownMenu/DropdownMenu";
 import SelectedItem from "@/components/Select/components/SelectedItem";
 import { filterItems, getFilterableValue } from "@/components/Select/helper";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
@@ -14,12 +13,11 @@ import useDeepCompareEffect from "use-deep-compare-effect";
 import { PropsWithRef } from "../../types";
 import { MotifIcon } from "@/components/Motif/Icon";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
-import { sanitizeModuleClasses, sanitizeModuleRootClasses } from "../../../utils/cssUtils";
+import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 import ProgressCircle from "@/components/ProgressCircle";
 import { hasOwn, isNotAvailable } from "../../../utils/utils";
 import { useMotifContext } from "src/lib/motif/context/MotifProvider";
 import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
-import { useSurface } from "../../motif/context/SurfaceContext";
 
 const loaderSizeMap = {
   xs: "xs",
@@ -31,7 +29,6 @@ const loaderSizeMap = {
 const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
   const { t, locale } = useMotifContext();
   const props = usePropsWithThemeDefaults("Select", p);
-  const surface = useSurface();
   const {
     data = [],
     icon,
@@ -57,16 +54,7 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
   useImperativeHandle(outerRef, () => anchorRef.current!, []);
   const expandable = !disabled && !readOnly && !loading;
 
-  const {
-    open: expanded,
-    attached,
-    style: dropdownStyle,
-    placement,
-    overlayRef: dropdownRef,
-    insideProps,
-    toggle,
-    hide,
-  } = useAnchoredOverlay<HTMLUListElement>({
+  const overlay = useAnchoredOverlay({
     anchorRef,
     overlayRef,
     placement: "bottomLeft",
@@ -75,6 +63,7 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
     closeOnEscape: true,
     inactive: !expandable,
   });
+  const { open: expanded, placement, toggle, hide } = overlay;
   const dropUp = placement.startsWith("top");
 
   const [query, setQuery] = useState<string>("");
@@ -194,21 +183,13 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
     );
   };
 
-  const renderGroupLabel = (groupItem: SelectGroupItem) => (
-    <Fragment key={groupItem.groupKey}>
-      <li className={styles.optionGroup}>
-        <label>{groupItem.groupLabel}</label>
-      </li>
-      {groupItem.items.map(item => (
-        <SelectLi
-          key={item.value}
-          item={item}
-          size={size}
-          isSelected={!!selectedItems?.some(s => s.value === item.value)}
-          onChange={changeHandler}
-        />
-      ))}
-    </Fragment>
+  const renderOption = (item: SelectItem) => (
+    <DropdownMenu.Item
+      key={item.value}
+      label={getFilterableValue(item)}
+      selected={!!selectedItems?.some(s => s.value === item.value)}
+      onClick={() => changeHandler(item)}
+    />
   );
 
   const classNames = sanitizeModuleRootClasses(styles, className, [
@@ -222,39 +203,25 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
   return (
     <>
       {renderInputButton()}
-      {attached &&
-        createPortal(
-          <ul
-            ref={dropdownRef}
-            className={sanitizeModuleClasses(styles, "dropdown", size, dropUp && "dropUp")}
-            style={dropdownStyle}
-            role="listbox"
-            id={name}
-            data-mtf-surface={surface}
-            {...insideProps}
-          >
-            {dataFiltered.length ? (
-              dataFiltered.map(item =>
-                "groupLabel" in item ? (
-                  renderGroupLabel(item)
-                ) : (
-                  <SelectLi
-                    size={size}
-                    key={item.value}
-                    item={item}
-                    isSelected={!!selectedItems?.some(s => s.value === item.value)}
-                    onChange={changeHandler}
-                  />
-                ),
-              )
-            ) : (
-              <li className={styles.noData}>
-                <label>{t("g.noData")}</label>
-              </li>
-            )}
-          </ul>,
-          document.body,
+      <DropdownMenu
+        overlay={overlay}
+        size={size}
+        spacing="attached"
+        selectable
+        listId={name}
+        noDataText={dataFiltered.length ? undefined : t("g.noData")}
+      >
+        {dataFiltered.map(item =>
+          "groupLabel" in item ? (
+            <Fragment key={item.groupKey}>
+              <DropdownMenu.Header label={item.groupLabel} />
+              {item.items.map(renderOption)}
+            </Fragment>
+          ) : (
+            renderOption(item)
+          ),
         )}
+      </DropdownMenu>
     </>
   );
 };

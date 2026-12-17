@@ -5,16 +5,12 @@ import IconButton from "@/components/IconButton";
 import type { CardDropdownItem, CardHeaderActionProps } from "@/components/Card/types";
 import useAnchoredOverlay from "../../../hooks/useAnchoredOverlay";
 import { type MouseEvent, useRef } from "react";
-import { createPortal } from "react-dom";
-import GlobalIconWrapper from "@/components/Motif/GlobalIconWrapper/GlobalIconWrapper";
-import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
-import { useSurface } from "../../../motif/context/SurfaceContext";
+import DropdownMenu from "@/components/Motif/DropdownMenu/DropdownMenu";
 
 const CardHeaderAction = ({ action: { onClick, icon, items } }: { action: CardHeaderActionProps }) => {
   const anchorRef = useRef<HTMLButtonElement>(null);
   const hasItems = !!items?.length;
-  const surface = useSurface();
-  const { attached, hide, style, placement, overlayRef, insideProps } = useAnchoredOverlay({
+  const overlay = useAnchoredOverlay({
     anchorRef,
     placement: "bottomRight",
     toggleOnAnchorClick: hasItems,
@@ -26,31 +22,19 @@ const CardHeaderAction = ({ action: { onClick, icon, items } }: { action: CardHe
 
   const handleItemClick = (item: CardDropdownItem) => (event: MouseEvent<HTMLButtonElement>) => {
     item.onClick?.(event);
-    hide();
+    overlay.hide();
   };
-
-  const className = sanitizeModuleClasses(styles, "dropdown", placement.startsWith("top") ? "top" : "bottom");
 
   return (
     <>
       <IconButton ref={anchorRef} name={icon} onClick={onClick} size="xxl" className={styles.action} />
-      {hasItems &&
-        attached &&
-        createPortal(
-          <div className={className} style={style} ref={overlayRef} {...insideProps} data-mtf-surface={surface} data-testid="cardDropdown">
-            <ul className={styles.dropdownList}>
-              {items.map((item, index) => (
-                <li key={index}>
-                  <button type="button" className={styles.dropdownItem} disabled={item.disabled} onClick={handleItemClick(item)}>
-                    {item.icon && <GlobalIconWrapper icon={item.icon} />}
-                    {item.label && <span>{item.label}</span>}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>,
-          document.body,
-        )}
+      {hasItems && (
+        <DropdownMenu overlay={overlay} size="md" spacing="callout" caretPosition="center" data-testid="cardDropdown">
+          {items.map((item, index) => (
+            <DropdownMenu.Item key={index} label={item.label} icon={item.icon} disabled={item.disabled} onClick={handleItemClick(item)} />
+          ))}
+        </DropdownMenu>
+      )}
     </>
   );
 };

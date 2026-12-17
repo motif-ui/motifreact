@@ -215,10 +215,10 @@ describe("NavBar", () => {
     expect(document.querySelector(".loader")).toBeInTheDocument();
   });
 
-  it("should render the search results in the scrollable container with the height given in visibleContainerSize in search props", () => {
+  it("should render the search results in the scrollable container with the size class given in visibleContainerSize in search props", () => {
     const visibleContainerSizes: Size3[] = ["sm", "md", "lg"];
     visibleContainerSizes.forEach(size => {
-      const { getByRole, unmount } = render(
+      const { getByTestId, unmount } = render(
         <NavBar
           search={{
             results: [{ text: "Result 1" }, { text: "Result 2" }, { text: "Result 3" }, { text: "Result 4" }, { text: "Result 5" }],
@@ -226,7 +226,7 @@ describe("NavBar", () => {
           }}
         />,
       );
-      expect(getByRole("listbox")).toHaveStyle(`max-height: ${size === "sm" ? 116 : size === "md" ? 194 : 272}px`);
+      expect(getByTestId("navBarSearchResults")).toHaveClass(size);
       unmount();
     });
   });

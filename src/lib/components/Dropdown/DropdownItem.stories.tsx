@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import DropdownMenuItem from "@/components/Dropdown/components/DropdownMenuItem";
 import Dropdown from "@/components/Dropdown/Dropdown";
+import { DropdownMenuItemProps } from "@/components/Dropdown/types";
 
-const meta: Meta<typeof DropdownMenuItem> = {
+const meta: Meta<DropdownMenuItemProps> = {
   title: "Components/Dropdown/Dropdown.Item",
-  component: DropdownMenuItem,
   args: {
     label: "Item With Icon",
     header: "Item Header",
@@ -14,7 +13,7 @@ const meta: Meta<typeof DropdownMenuItem> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof DropdownMenuItem>;
+type Story = StoryObj<DropdownMenuItemProps>;
 
 export const Primary: Story = {
   render: args => {
