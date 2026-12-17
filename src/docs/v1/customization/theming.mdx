@@ -33,6 +33,43 @@ import "@motif-ui/react/themes/basic.css";
 To switch themes, replace the import. Use one theme at a time; two theme files would override each other. See
 [Next.js](?path=/docs/integrations-next-js--docs) and [Vite](?path=/docs/integrations-vite--docs) for a full setup.
 
+### Fonts
+
+A theme names its font but does not load it. Load the font of your theme in your app, for example from Google Fonts:
+
+<table>
+  <thead>
+    <tr>
+      <th>Theme</th>
+      <th>Font</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`basic`, `motif`, `papyrus`</td>
+      <td>Inter</td>
+    </tr>
+    <tr>
+      <td>`civic`</td>
+      <td>Atkinson Hyperlegible Next</td>
+    </tr>
+    <tr>
+      <td>`luxe`</td>
+      <td>Lora</td>
+    </tr>
+    <tr>
+      <td>`neon`</td>
+      <td>Sora</td>
+    </tr>
+    <tr>
+      <td>`enterprise`</td>
+      <td>The system font, nothing to load</td>
+    </tr>
+  </tbody>
+</table>
+
+Without the font, the browser falls back to the next font in the list.
+
 ## Light and dark mode
 
 Every theme has both modes in the same file; you do not need a second theme for dark mode. The mode belongs to the page
@@ -119,7 +156,7 @@ Pick the way that fits the size of the change, from a few values to a whole new 
       <td>[Theme prop in MotifProvider](#theme-prop-in-motifprovider)</td>
     </tr>
     <tr>
-      <td>Create a whole new look: colors, corners, density, font size</td>
+      <td>Create a whole new look: colors, corners, density, font, borders and shadows</td>
       <td>[Your own theme](#your-own-theme)</td>
     </tr>
   </tbody>
@@ -220,6 +257,18 @@ role, the spacing and type scales, in light and dark. Change a seed and everythi
     <tr>
       <td>`fontSize`</td>
       <td>Base font size in px (12 to 20)</td>
+    </tr>
+    <tr>
+      <td>`fontFamily`</td>
+      <td>Optional font family list; Inter when left out</td>
+    </tr>
+    <tr>
+      <td>`borderWidth`</td>
+      <td>Optional border width in px (1 or 2); 1 when left out</td>
+    </tr>
+    <tr>
+      <td>`elevation`</td>
+      <td>Optional shadow depth: 0 flat, 1 default, 2 deep</td>
     </tr>
     <tr>
       <td>`background`</td>
