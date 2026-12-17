@@ -16,7 +16,8 @@ look, in light and dark mode.
 
 - 🎨 **Design tokens:** every color, size and space is a `--mtf-*` CSS variable. See Design → Design Tokens.
 - 🌗 **Dark mode:** each theme has both modes. Set it on the page, or with the **colorMode** prop of MotifProvider.
-- 🧩 **Themes:** basic (the new look), papyrus (warm and compact) and default-theme (the previous look).
+- 🧩 **Themes:** basic (the new look), motif, enterprise, civic, luxe, neon, papyrus and default-theme (the previous look).
+  Themes can also set the font, the border width and the shadow depth.
 - 🟣 **New variants:** neutral (gray) and accent, on every component that takes a color.
 - ⌨️ **Keyboard:** focus rings and keyboard access on the interactive components.
 - 🆕 **New components:** Drawer and InputFile.
@@ -240,7 +241,7 @@ import { usePopover } from "@motif-ui/react";
 
 #### `secondary` is a brand color in `basic.css`
 
-In the basic and papyrus themes, secondary is the theme's second brand color. In the default theme it stays gray. For a
+In every new theme, secondary is the theme's second brand color. In the default theme it stays gray. For a
 gray look in any theme, use the new neutral variant.
 
 <img src="./docs/releases/v1/button-variants.png" alt="Button variants in v0.5, v1 default-theme and v1 basic" style={{ display: "block", width: 632, maxWidth: "100%", margin: "16px auto" }} />
