@@ -33,7 +33,7 @@ const PREVIEW_CSS = [
 ].join("\n");
 
 // An overlay rendered in a portal on document.body leaves its cell, so it gets the cell's theme, mode and preview attributes
-const PORTAL_ATTRIBUTES = ["data-mtf-theme", "data-mtf-mode", "data-compare-next", "data-compare-hover"];
+const PORTAL_ATTRIBUTES = ["data-mtf-theme", "data-mtf-color-mode", "data-compare-next", "data-compare-hover"];
 const opening = { queue: Promise.resolve() };
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
 
@@ -96,7 +96,7 @@ const Cell = <P extends object>({ column, row: { props, open, hover }, current: 
       style={style}
       className={`${styles.cell} ${open ? styles.tall : ""}`}
       data-mtf-theme={theme}
-      data-mtf-mode={mode}
+      data-mtf-color-mode={mode}
       data-compare-next={isNext ? "" : undefined}
       data-compare-hover={hover ? "" : undefined}
     >
@@ -138,7 +138,7 @@ export const TokenCompare = <P extends object>({ sections, current, next, column
           key={key}
           className={`${styles.panel} ${styles[key]}`}
           data-mtf-theme={theme}
-          data-mtf-mode={mode}
+          data-mtf-color-mode={mode}
           style={{ gridRow: `2 / span ${lines.length}`, gridColumn: index + 2 }}
         />
       ))}

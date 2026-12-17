@@ -36,7 +36,7 @@ const ThemeShowcase = () => {
         {/* Color Palette Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Color Palette" />
+            <Text type="heading" size="lg" text="Color Palette" />
             <div className={styles.flexHorizontal1Rem}>
               <Avatar variant="primary" size="lg" />
               <Avatar variant="secondary" size="lg" />
@@ -52,7 +52,7 @@ const ThemeShowcase = () => {
         {/* Buttons Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Buttons" />
+            <Text type="heading" size="lg" text="Buttons" />
             <div className={styles.flexHorizontal1Rem} style={{ marginBottom: "1rem" }}>
               <Button variant="primary" label="Primary" />
               <Button variant="secondary" label="Secondary" />
@@ -74,7 +74,7 @@ const ThemeShowcase = () => {
         {/* Alerts Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Alerts" />
+            <Text type="heading" size="lg" text="Alerts" />
             <div className={styles.flexVerticalHalfRem}>
               <Alert variant="success" message="Operation completed successfully!" />
               <Alert variant="warning" message="Warning: Please review your changes" />
@@ -87,7 +87,9 @@ const ThemeShowcase = () => {
         {/* Form Elements Section */}
         <Grid.Row>
           <Grid.Col className={styles.verticalPaddingNone}>
-            <Text variant="h4">Form Elements</Text>
+            <Text type="heading" size="lg">
+              Form Elements
+            </Text>
           </Grid.Col>
         </Grid.Row>
         <Grid.Row>
@@ -139,19 +141,23 @@ const ThemeShowcase = () => {
         {/* Progress&Sliders Section */}
         <Grid.Row>
           <Grid.Col className={styles.verticalPaddingNone}>
-            <Text variant="h4">Progress & Sliders</Text>
+            <Text type="heading" size="lg">
+              Progress & Sliders
+            </Text>
           </Grid.Col>
         </Grid.Row>
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h5" style={{ marginTop: 0 }} text="Bars" />
+            <Text type="heading" size="md" style={{ marginTop: 0 }} text="Bars" />
             <ProgressBar progress={75} variant="primary" style={{ marginBottom: "1rem" }} />
             <ProgressBar progress={50} variant="success" style={{ marginBottom: "1rem" }} />
             <ProgressBar progress={25} variant="warning" style={{ marginBottom: "1rem" }} />
             <ProgressBar progress={38} variant="danger" style={{ marginBottom: "1rem" }} />
             <ProgressBar progress={70} variant="info" style={{ marginBottom: "1rem" }} />
             <ProgressBar progress={90} variant="secondary" style={{ marginBottom: "1rem" }} />
-            <Text variant="h5">Circles</Text>
+            <Text type="heading" size="md">
+              Circles
+            </Text>
             <div className={styles.progressCircleContainer}>
               <ProgressCircle progress={80} size="xl" showPercentage variant="success" />
               <ProgressCircle progress={25} size="lg" showPercentage variant="secondary" />
@@ -161,7 +167,7 @@ const ThemeShowcase = () => {
             </div>
           </Grid.Col>
           <Grid.Col>
-            <Text variant="h5" style={{ marginTop: 0 }}>
+            <Text type="heading" size="md" style={{ marginTop: 0 }}>
               Sliders
             </Text>
             <Slider min={20} max={80} value={60} />
@@ -171,7 +177,7 @@ const ThemeShowcase = () => {
         {/* Pickers Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Pickers" />
+            <Text type="heading" size="lg" text="Pickers" />
             <div className={styles.flexHorizontal1Rem}>
               <DatePicker variant="bordered" value={new Date(2001, 1, 18)} />
               <TimePicker variant="bordered" secondsEnabled value={{ hours: 6, minutes: 3, seconds: 1 }} />
@@ -181,7 +187,7 @@ const ThemeShowcase = () => {
         {/* Tabs Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Tabs" />
+            <Text type="heading" size="lg" text="Tabs" />
             <Tab
               tabs={[
                 { id: "overview", title: "Overview" },
@@ -216,7 +222,7 @@ const ThemeShowcase = () => {
         {/* Cards & Panels Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Cards & Panels" />
+            <Text type="heading" size="lg" text="Cards & Panels" />
             <div className={`${styles.flexHorizontal1Rem} ${styles.cardsContainer}`}>
               <Card
                 title="Card Component"
@@ -228,7 +234,7 @@ const ThemeShowcase = () => {
                 contentAlternateButton={{ text: "Cancel", onClick: () => console.log("Cancel clicked") }}
               />
               <Panel title="Panel Component" type="solid" bordered>
-                <Text variant="body1" style={{ marginBottom: "1rem" }}>
+                <Text type="paragraph" size="lg" style={{ marginBottom: "1rem" }}>
                   Panels provide a contained surface for displaying content. They adapt their appearance based on the active theme.
                 </Text>
                 <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
@@ -251,12 +257,12 @@ const ThemeShowcase = () => {
         {/* Chips & Interactive Elements Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Chips & Interactive Elements" />
+            <Text type="heading" size="lg" text="Chips & Interactive Elements" />
           </Grid.Col>
         </Grid.Row>
         <Grid.Row>
           <Grid.Col lg={4} size={12}>
-            <Text variant="h5" text="Chips" style={{ marginTop: 0 }} />
+            <Text type="heading" size="md" text="Chips" style={{ marginTop: 0 }} />
             <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
               <Chip label="Technology" variant="primary" />
               <Chip label="Design" variant="secondary" />
@@ -267,7 +273,7 @@ const ThemeShowcase = () => {
             </div>
           </Grid.Col>
           <Grid.Col lg={4} size={12}>
-            <Text variant="h5" text="Avatars" style={{ marginTop: 0 }} />
+            <Text type="heading" size="md" text="Avatars" style={{ marginTop: 0 }} />
             <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
               <Avatar image="https://picsum.photos/seed/motifui/50/50" size="xl" />
               <Avatar icon="folder" size="lg" variant="success" />
@@ -277,7 +283,7 @@ const ThemeShowcase = () => {
             </div>
           </Grid.Col>
           <Grid.Col lg={4} size={12}>
-            <Text variant="h5" text="Tooltip" style={{ marginTop: 0 }} />
+            <Text type="heading" size="md" text="Tooltip" style={{ marginTop: 0 }} />
             <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
               <Tooltip text="I am here" position="top">
                 <Button label="Tooltip here ↑" size="sm" />
@@ -291,26 +297,22 @@ const ThemeShowcase = () => {
         {/* Typography Section */}
         <Grid.Row>
           <Grid.Col>
-            <Text variant="h4" text="Typography" />
+            <Text type="heading" size="lg" text="Typography" />
             <div className={styles.flexVertical}>
               <Text
-                variant="body1"
-                text="Body 1 - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                size="lg"
+                text="Body lg - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
               />
+              <Text text="Body md - Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." />
               <Text
-                variant="body2"
-                text="Body 2 - Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+                size="sm"
+                text="Body sm - Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
               />
-              <Text
-                variant="body3"
-                text="Body 3 - Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-              />
-              <Text variant="h1" text="Heading 1 - Main Title" />
-              <Text variant="h2" text="Heading 2 - Section Title" />
-              <Text variant="h3" text="Heading 3 - Subsection" />
-              <Text variant="h4" text="Heading 4 - Component Title" />
-              <Text variant="h5" text="Heading 5 - Small Heading" />
-              <Text variant="h6" text="Heading 6 - Smallest Heading" />
+              <Text type="heading" size="xl" text="Heading xl - Main Title" />
+              <Text type="heading" size="lg" text="Heading lg - Section Title" />
+              <Text type="heading" size="md" text="Heading md - Subsection" />
+              <Text type="heading" size="sm" text="Heading sm - Component Title" />
+              <Text type="heading" size="xs" text="Heading xs - Small Heading" />
             </div>
           </Grid.Col>
         </Grid.Row>

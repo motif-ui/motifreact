@@ -8,8 +8,8 @@ $grids: 12;
 $spacing-sizes: list.append($grid-sizes, "none");
 $gap-kinds: ("gap", "row-gap", "column-gap");
 
-// The spacing step of each gutter size
-$gutters: (
+// The spacing step of each size
+$spacing-steps: (
   "xxs": 4,
   "xs": 8,
   "sm": 16,
@@ -19,16 +19,16 @@ $gutters: (
   "xxl": 128
 );
 
-@function calculate-grid-flex-width($colIdx, $gutter) {
-  @return calc(($colIdx / $grids * 100%) - ((1 - $colIdx / $grids) * #{$gutter}));
+@function calculate-grid-flex-width($colIdx, $gap) {
+  @return calc(($colIdx / $grids * 100%) - ((1 - $colIdx / $grids) * #{$gap}));
 }
 
 @function spacing-value($size) {
+  // 0%, not a unitless 0: calculate-grid-flex-width's calc() needs a length or a percentage, and 0% is zero everywhere
   @if $size == "none" {
-    // stylelint-disable-next-line length-zero-no-unit -- a unitless 0 is invalid in calculate-grid-flex-width's calc()
-    @return 0px;
+    @return 0%;
   }
-  @return var(--mtf-sizing-space-#{map.get($gutters, $size)});
+  @return var(--mtf-sizing-space-#{map.get($spacing-steps, $size)});
 }
 
 // The smallest screen size (xxs) is "base" in the public CSS variables, e.g. --mtf-grid-base-gap
@@ -89,14 +89,12 @@ $gutters: (
 
 .Root {
   width: 100%;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   row-gap: var(--grid-resolved-row-gap);
-  padding: var(--grid-resolved-padding);
 
-  // A Grid without gap or padding values uses the ones of its Form, if any
+  // A Grid without gap values uses the ones of its Form, if any
   @include resolve-gaps("--grid-resolved-column-gap", "--grid-resolved-row-gap", var(--mtf-form-grid-column-gap, #{spacing-value("sm")}), var(--mtf-form-grid-row-gap, #{spacing-value("sm")}));
 
   // Padding works like the gaps, with the public --mtf-grid-{breakpoint}-padding variables
@@ -104,7 +102,7 @@ $gutters: (
     --mtf-grid-#{breakpoint-name($size)}-padding: initial;
   }
   @include screen-width-breakpoints($grid-sizes) using ($size) {
-    --grid-resolved-padding: #{spacing-chain("padding", $size, var(--mtf-form-grid-padding, #{spacing-value("sm")}))};
+    padding: #{spacing-chain("padding", $size, spacing-value("none"))};
   }
 
   @each $size in $grid-sizes {
@@ -112,18 +110,6 @@ $gutters: (
       &.padding#{class-infix($size)}-#{$value} {
         --mtf-grid-#{breakpoint-name($size)}-padding: #{spacing-value($value)};
       }
-    }
-  }
-
-  // TODO: Remove in the next major version, together with the leanToEdge prop
-  &.leanToEdge {
-    padding: 0;
-  }
-
-  // TODO: Move to a Container component in the next major version, when Grid becomes fluid by default
-  &:not(.fluid) {
-    @include screen-width-breakpoints($grid-sizes) using ($size) {
-      max-width: if($size == "xxs", 100%, var(--mtf-sizing-container-#{$size}));
     }
   }
 }

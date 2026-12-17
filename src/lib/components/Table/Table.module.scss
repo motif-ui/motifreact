@@ -15,214 +15,172 @@
   table {
     text-align: left;
     border-spacing: 0;
-  }
-
-  thead,
-  tfoot {
-    &.transparent {
-      background-color: transparent;
-    }
-    &.solid {
-      background-color: var(--mtf-color-surface-subtle);
-    }
-    &.opposite {
-      background-color: var(--mtf-color-surface-contrast);
-      th {
-        color: var(--mtf-color-text-on-contrast);
-        .thContent .sortButton {
-          color: var(--mtf-color-text-on-contrast);
-        }
-      }
-    }
-  }
-
-  thead {
-    tr.trColumnFilters th {
-      padding: var(--mtf-sizing-space-8);
-      .thFilterContent {
-        display: flex;
-        flex-direction: column;
-      }
-    }
-
-    th {
-      color: var(--mtf-color-text-strong);
-      @include typography("label-md", "strongest");
-      overflow: hidden;
-
-      .thContent {
-        display: inline-flex;
-        gap: var(--mtf-sizing-space-8);
-
-        .sortButton {
-          color: var(--mtf-color-text-strong);
-        }
-      }
-    }
-  }
-
-  tbody {
-    td {
-      color: var(--mtf-color-text-default);
-      @include typography("body-sm");
-      overflow-wrap: break-word;
-      word-break: break-all;
-      hyphens: auto;
-    }
-    &.striped {
-      :where(tr.stripedRow) {
-        background-color: var(--mtf-color-surface-subtle);
-      }
-    }
-
-    tr {
-      &.selected {
-        @include transition(background-color);
-        background-color: var(--mtf-color-primary-overlay);
-      }
-      @each $rowColor in $variants {
-        &.#{$rowColor} {
-          background-color: var(--mtf-color-#{$rowColor}-soft);
-        }
-      }
-    }
-  }
-
-  tr {
-    &.loading,
-    &.emptyData {
-      pointer-events: none;
-    }
-    &.headerRow th {
-      padding: 0;
-    }
+    border-collapse: inherit;
   }
 
   td,
   th {
     padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-8);
-
-    &.selectable {
-      text-align: center;
-      width: var(--mtf-sizing-32);
-    }
   }
 
-  tfoot {
-    th {
-      color: var(--mtf-color-text-strong);
-      @include typography("label-md", "strongest");
-      overflow: hidden;
-
-      &.customFooter {
-        padding: 0;
-      }
-
-      &[colspan] {
-        text-align: right;
-      }
-    }
+  th {
+    color: var(--mtf-color-text-strong);
+    @include typography("label-md", "strongest");
+    overflow: hidden;
   }
 
-  // A hovered row takes its own tone's hover step, so striped, neutral and colored rows still change
-  &.hoverable tbody {
-    tr:hover td:not([rowspan]) {
-      background-color: var(--mtf-color-neutral-overlay-hover);
-    }
-    tr.selected:hover td:not([rowspan]) {
-      background-color: var(--mtf-color-primary-overlay-hover);
-    }
-    @each $rowColor in $variants {
-      tr.#{$rowColor}:hover td:not([rowspan]) {
-        background-color: var(--mtf-color-#{$rowColor}-overlay-hover);
-      }
+  td {
+    color: var(--mtf-color-text-default);
+    @include typography("body-sm");
+    overflow-wrap: break-word;
+    word-break: break-all;
+    hyphens: auto;
+  }
+
+  .trColumnFilters th {
+    padding: var(--mtf-sizing-space-8);
+  }
+
+  .headerRow th,
+  .customFooter {
+    padding: 0;
+  }
+}
+
+.thContent {
+  display: inline-flex;
+  gap: var(--mtf-sizing-space-8);
+}
+
+.thFilterContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.selectable {
+  text-align: center;
+  width: var(--mtf-sizing-32);
+}
+
+.foot [colspan] {
+  text-align: right;
+}
+
+.loading,
+.emptyData {
+  pointer-events: none;
+}
+
+// Row backgrounds, in rising priority: a selected row over a stripe, a row color over both
+.stripedRow {
+  background-color: var(--mtf-color-surface-subtle);
+}
+.selected {
+  @include transition(background-color);
+  background-color: var(--mtf-color-primary-overlay);
+}
+@each $rowColor in $variants {
+  .#{$rowColor} {
+    background-color: var(--mtf-color-#{$rowColor}-soft);
+  }
+}
+
+// A hovered row takes its own tone's hover step, so striped, neutral and colored rows still change. The cells take it,
+// not the row, so a cell spanning more rows never does; :where keeps that exclusion out of the specificity
+.hoverable {
+  > :hover > :where(:not([rowspan])) {
+    background-color: var(--mtf-color-neutral-overlay-hover);
+  }
+  > .selected:hover > :where(:not([rowspan])) {
+    background-color: var(--mtf-color-primary-overlay-hover);
+  }
+  @each $rowColor in $variants {
+    > .#{$rowColor}:hover > :where(:not([rowspan])) {
+      background-color: var(--mtf-color-#{$rowColor}-overlay-hover);
     }
   }
 }
 
-.bordered {
-  &.cellBorders {
-    table:has(thead [colspan], thead [rowspan], tbody [colspan], tbody [rowspan]) {
-      border-collapse: collapse;
-    }
-    td,
-    th {
-      border-color: var(--mtf-color-border-soft);
-      border-style: solid;
-      border-width: 0 var(--mtf-sizing-1) var(--mtf-sizing-1) 0;
-      &:first-child {
-        border-left-width: var(--mtf-sizing-1);
-      }
-    }
-
-    tbody tr:first-child td {
-      border-top-left-radius: var(--mtf-sizing-radius-md);
-      border-top-right-radius: var(--mtf-sizing-radius-md);
-      border-top-width: var(--mtf-sizing-1);
-    }
-    thead tr:first-child th {
-      border-top-width: var(--mtf-sizing-1);
-      &:first-child {
-        border-top-left-radius: var(--mtf-sizing-radius-md);
-      }
-      &:last-child {
-        border-top-right-radius: var(--mtf-sizing-radius-md);
-      }
-    }
-
-    tbody:not(:has(+ tfoot)) tr:last-child td,
-    tfoot tr:last-child th {
-      &:first-child {
-        border-bottom-left-radius: var(--mtf-sizing-radius-md);
-      }
-      &:last-child {
-        border-bottom-right-radius: var(--mtf-sizing-radius-md);
-      }
-    }
-
-    // custom footer
-    tfoot tr:nth-child(2) th {
-      padding: 0;
-    }
-
-    thead + tbody tr:first-child td {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-      border-top-width: 0;
-    }
-
-    // Body with footer
-    tbody:has(+ tfoot) {
-      tr:last-child td {
-        border-radius: 0;
-      }
-    }
-
-    thead,
-    tfoot {
-      &.opposite {
-        th {
-          border-top-color: var(--mtf-color-surface-contrast);
-          &:first-child {
-            border-left-color: var(--mtf-color-surface-contrast);
-          }
-          &:last-child {
-            border-right-color: var(--mtf-color-surface-contrast);
-          }
-        }
-      }
-    }
+.cellBorders {
+  // Spans in the header or the body need collapsed borders
+  &:has(:is(.head, .body) :is([colspan], [rowspan])) {
+    border-collapse: collapse;
   }
 
-  &.rowBorders {
-    table {
-      border-collapse: collapse;
+  td,
+  th {
+    border-color: var(--mtf-color-border-soft);
+    border-style: solid;
+    border-width: 0 var(--mtf-sizing-1) var(--mtf-sizing-1) 0;
+
+    &:first-child {
+      border-left-width: var(--mtf-sizing-1);
     }
-    tr {
-      border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
-      &:first-child {
-        border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
-      }
+  }
+}
+
+// The outer edge of the cell borders. Borders show only with cellBorders (it sets the style), so these rules need no
+// border class. :where keeps the row position out of the specificity, so rowBorders can take the radius back
+.head {
+  > :first-child > th {
+    border-top-width: var(--mtf-sizing-1);
+  }
+  > :where(:first-child) {
+    > :first-child {
+      border-top-left-radius: var(--mtf-sizing-radius-md);
+    }
+    > :last-child {
+      border-top-right-radius: var(--mtf-sizing-radius-md);
+    }
+  }
+}
+.body:where(:last-child),
+.foot {
+  > :where(:last-child) {
+    > :first-child {
+      border-bottom-left-radius: var(--mtf-sizing-radius-md);
+    }
+    > :last-child {
+      border-bottom-right-radius: var(--mtf-sizing-radius-md);
+    }
+  }
+}
+
+.rowBorders {
+  border-collapse: collapse;
+
+  :is(.head, .body, .foot) :is(th, td) {
+    border-radius: 0;
+  }
+
+  tr {
+    border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    &:first-child {
+      border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    }
+  }
+}
+
+// Header and footer backgrounds, on thead and tfoot
+.transparent {
+  background-color: transparent;
+}
+.solid {
+  background-color: var(--mtf-color-surface-subtle);
+}
+.opposite {
+  background-color: var(--mtf-color-surface-contrast);
+
+  th {
+    color: var(--mtf-color-text-on-contrast);
+    border-top-color: var(--mtf-color-surface-contrast);
+  }
+  > * {
+    > :first-child {
+      border-left-color: var(--mtf-color-surface-contrast);
+    }
+    > :last-child {
+      border-right-color: var(--mtf-color-surface-contrast);
     }
   }
 }
@@ -268,8 +226,13 @@
   align-items: center;
   display: flex;
 
+  // The total records label is there only with hasNumbers
   &.hasPagination-center {
     justify-content: center;
+
+    .totalRecordsLabel {
+      flex: 1;
+    }
   }
   &.hasPagination-right {
     justify-content: flex-end;
@@ -279,11 +242,6 @@
     &.hasPagination-left {
       flex-direction: row-reverse;
       justify-content: space-between;
-    }
-    &.hasPagination-center {
-      .totalRecordsLabel {
-        flex: 1;
-      }
     }
     &.hasPagination-right {
       justify-content: space-between;

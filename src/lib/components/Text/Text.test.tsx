@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom";
 import { render } from "@testing-library/react";
 import Text from "@/components/Text/Text";
-import { TextProps, TextVariants } from "@/components/Text/types";
+import { TextProps } from "@/components/Text/types";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
 import { StandardPropsWithRef } from "../../../lib/types";
 describe("Text", () => {
@@ -23,32 +23,6 @@ describe("Text", () => {
     const { container } = render(<Text text="Italic and Underline Text" italic underline />);
     expect(container.firstElementChild).toHaveClass("italic");
     expect(container.firstElementChild).toHaveClass("underline");
-  });
-
-  it("should be rendered with the given variant in variant prop", () => {
-    const variants: TextVariants[] = [
-      "title1",
-      "title2",
-      "title3",
-      "body1",
-      "body2",
-      "body3",
-      "body4",
-      "body5",
-      "h1",
-      "h2",
-      "h3",
-      "h4",
-      "h5",
-      "h6",
-      "p1",
-      "p2",
-      "p3",
-    ];
-    for (const variant of variants) {
-      const { container } = render(<Text variant={variant}>Test</Text>);
-      expect(container.firstElementChild).toHaveClass(variant);
-    }
   });
 
   it("should render with the given type in type prop and with its related element", () => {
