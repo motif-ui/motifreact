@@ -4,7 +4,7 @@ import Button from "@/components/Button";
 import Popover from "@/components/Popover";
 import { useRef, useState } from "react";
 import Avatar from "@/components/Avatar";
-import { usePopover } from "../../hooks";
+import usePopover from "./hooks/usePopover";
 import { PopoverProps } from "@/components/Popover/types";
 import { formatStoryTransform } from "../../../utils/docUtils";
 

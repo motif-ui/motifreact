@@ -1,0 +1,173 @@
+.group {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 8px;
+
+  &.focus {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  // Table spans the row, the other two share the next one
+  &.ongoing {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &.later {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgb(22 27 54 / 8%);
+}
+
+.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+
+  .media {
+    flex: 0 0 52%;
+    height: 300px;
+    box-sizing: border-box;
+    padding: 20px;
+  }
+
+  .body {
+    justify-content: center;
+    padding: 24px;
+  }
+}
+
+.later .card {
+  box-shadow: none;
+  border: 1px dashed #d5d9e4;
+  background: #fbfbfd;
+}
+
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f3eef9, #eaf3fb);
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgb(22 27 54 / 12%);
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 18px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  font-size: 20px;
+}
+
+.title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  color: #292d42;
+}
+
+.pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-focus {
+  background: #ede6f6;
+  color: #7f4588;
+}
+
+.pill-ongoing {
+  background: #e3f0fb;
+  color: #1f5f99;
+}
+
+.pill-later {
+  background: #eef0f3;
+  color: #5b6773;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 22px;
+  color: #4e5d69;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  span {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f1f3f7;
+    font-size: 12px;
+    color: #4e5d69;
+  }
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 92px;
+  height: 168px;
+  padding: 18px 10px 12px;
+  border: 3px solid #292d42;
+  border-radius: 18px;
+  background: #ffffff;
+  box-sizing: border-box;
+  box-shadow: 0 6px 20px rgb(22 27 54 / 12%);
+
+  span {
+    display: block;
+    border-radius: 4px;
+  }
+}
+
+.phoneBar {
+  height: 8px;
+  background: #d5d9e4;
+}
+
+.phoneHero {
+  height: 46px;
+  background: linear-gradient(135deg, #a155a2, #0082cc);
+}
+
+.phoneLine {
+  height: 6px;
+  background: #e6e9ef;
+}
+
+.phoneButton {
+  height: 16px;
+  margin-top: auto;
+  background: #0082cc;
+}
