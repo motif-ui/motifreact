@@ -26,6 +26,22 @@ import { LocaleKey } from "src/i18n/types.ts";
 import InputNumber from "@/components/InputNumber";
 import Grid from "@/components/Grid";
 
+const onSubmitMock = (data: FormSubmitData, event: unknown) => {
+  if (data.isValid) {
+    fetch("https://jsonplaceholder.typicode.com/todos/1")
+      .then(response => response.json())
+      .then(json => {
+        alert("Form is VALID! Check for the console log.");
+        console.log(data, event);
+        alert("Server response:\n\n" + JSON.stringify(json));
+      })
+      .catch(alert);
+  } else {
+    alert("Form is NOT VALID! Check for the console log.");
+    console.log(data, event);
+  }
+};
+
 const meta: Meta<typeof Form> = {
   title: "Components/Form",
   component: Form,
@@ -46,10 +62,6 @@ const meta: Meta<typeof Form> = {
     ),
   ],
   argTypes: {
-    onSubmit: {
-      control: { type: "check" },
-      options: ["event"],
-    },
     alternateButtons: {
       control: { type: "boolean" },
       mapping: {
@@ -66,10 +78,9 @@ const meta: Meta<typeof Form> = {
     clearButtonLabel: { table: { defaultValue: { summary: "Temizle" } } },
   },
   args: {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    onSubmit: "event",
+    onSubmit: onSubmitMock,
     onClear: () => alert("Form is cleared!"),
+    enableClearButton: true,
   },
 };
 
@@ -77,8 +88,8 @@ export default meta;
 type Story = StoryObj<typeof Form>;
 
 export const Primary: Story = {
-  render: ({ onSubmit, ...args }) => (
-    <Form {...args} onSubmit={!onSubmit?.length ? undefined : onSubmitMock}>
+  render: args => (
+    <Form {...args}>
       <Form.Field name="inputName" label="Name" helperText="Your name and surname" validations={[Validations.Required]}>
         <InputText iconLeft="person" />
       </Form.Field>
@@ -305,20 +316,4 @@ export const WithGridOverrides: Story = {
       </Grid>
     </Form>
   ),
-};
-
-const onSubmitMock = (data: FormSubmitData, event: unknown) => {
-  if (data.isValid) {
-    fetch("https://jsonplaceholder.typicode.com/todos/1")
-      .then(response => response.json())
-      .then(json => {
-        alert("Form is VALID! Check for the console log.");
-        console.log(data, event);
-        alert("Server response:\n\n" + JSON.stringify(json));
-      })
-      .catch(alert);
-  } else {
-    alert("Form is NOT VALID! Check for the console log.");
-    console.log(data, event);
-  }
 };
