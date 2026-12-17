@@ -494,6 +494,8 @@
   --mtf-sizing-radius-sm: 0.125rem;
   --mtf-sizing-radius-md: 0.25rem;
   --mtf-sizing-radius-lg: 0.5rem;
+  --mtf-sizing-border: 0.0625rem;
+  --mtf-sizing-border-strong: 0.125rem;
   --mtf-sizing-radius-round: 62.4375rem;
   --mtf-sizing-space-2: 0.125rem;
   --mtf-sizing-space-4: 0.25rem;
