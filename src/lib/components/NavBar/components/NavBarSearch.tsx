@@ -1,10 +1,10 @@
-import { useState, useCallback, useEffect, useMemo, useRef } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import InputText from "@/components/Motif/InputText/InputText";
 import styles from "../NavBar.module.scss";
 import { useMotifContext } from "../../../motif/context/MotifProvider";
-import useOverlayState from "src/lib/hooks/useOverlayState";
-import { sanitizeModuleClasses } from "src/utils/cssUtils.ts";
-import NavBarSearchResults from "@/components/NavBar/components/NavBarSearchResults.tsx";
+import useAnchoredOverlay from "../../../hooks/useAnchoredOverlay";
+import DropdownMenu from "@/components/Motif/DropdownMenu/DropdownMenu";
+import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 import { NavBarSearchProps } from "@/components/NavBar/types.ts";
 
 const NavBarSearch = (props: NavBarSearchProps) => {
@@ -23,13 +23,12 @@ const NavBarSearch = (props: NavBarSearchProps) => {
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const ref = useRef<HTMLDivElement>(null);
-  const refSearchResult = useRef<HTMLUListElement>(null);
   const [maybeShowResults, setMaybeShowResults] = useState(true);
-  const insideRefs = useMemo(() => [ref, refSearchResult], []);
-  useOverlayState({
-    open: maybeShowResults,
+  const overlay = useAnchoredOverlay({
+    anchorRef: ref,
+    placement: "bottomLeft",
+    open: maybeShowResults && !!results.length,
     onClose: () => setMaybeShowResults(false),
-    insideRefs,
     closeOnOutsideClick: true,
   });
 
@@ -50,10 +49,8 @@ const NavBarSearch = (props: NavBarSearchProps) => {
     return () => inputRef.removeEventListener("keyup", onEnterPressed);
   }, [onEnterPressed, onPressEnter]);
 
-  const searchBoxClasses = sanitizeModuleClasses(styles, "searchBox", pill && "pill");
-
   return (
-    <div className={searchBoxClasses}>
+    <div className={styles.searchBox}>
       <InputText
         size="md"
         pill={pill}
@@ -76,17 +73,24 @@ const NavBarSearch = (props: NavBarSearchProps) => {
         {...(searching && { loader: true, disabled: true })}
         className={styles.searchInput}
       />
-      {!!results.length && maybeShowResults && (
-        <NavBarSearchResults
-          onResultClick={value => {
-            onResultClick?.(value);
-            setMaybeShowResults(false);
-          }}
-          results={results}
-          visibleContainerSize={visibleContainerSize}
-          ref={refSearchResult}
-        />
-      )}
+      <DropdownMenu
+        overlay={overlay}
+        size="md"
+        spacing="withSmallGap"
+        className={sanitizeModuleClasses(styles, "searchResults", pill && "searchResultsPill", visibleContainerSize)}
+        data-testid="navBarSearchResults"
+      >
+        {results.map(({ text, value }, idx) => (
+          <DropdownMenu.Item
+            key={idx}
+            label={text}
+            onClick={() => {
+              onResultClick?.(value);
+              setMaybeShowResults(false);
+            }}
+          />
+        ))}
+      </DropdownMenu>
     </div>
   );
 };

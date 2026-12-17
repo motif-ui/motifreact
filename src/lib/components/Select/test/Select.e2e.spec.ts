@@ -6,6 +6,7 @@ import { disableCssAnchor, getRect, isPainted, openStory, scrollPage, setScroll,
 test.use({ viewport: { width: 1000, height: 700 } });
 
 const listbox = '[role="listbox"]';
+const dropdown = `:has(> ${listbox})`;
 const combobox = '[role="combobox"]';
 
 test.describe("Select open/close behavior", () => {
@@ -44,7 +45,7 @@ test.describe("Select open/close behavior", () => {
 
   test("selects the item and closes on item click", async ({ page }) => {
     await page.locator(combobox).click();
-    await page.locator(`${listbox} label:has-text("Item 2")`).click();
+    await page.locator(`${listbox} button:has-text("Item 2")`).click();
     await expect(page.getByTestId("selected")).toHaveText("item2");
     await expect(page.locator(`${combobox} input`)).toHaveValue("Item 2");
     await expect(page.locator(listbox)).toHaveCount(0);
@@ -54,8 +55,8 @@ test.describe("Select open/close behavior", () => {
 test("Multiple Select stays open while the items are selected", async ({ page }) => {
   await openStory(page, "e2e-select--multiple");
   await page.locator(combobox).click();
-  await page.locator(`${listbox} label:has-text("Item 1")`).click();
-  await page.locator(`${listbox} label:has-text("Item 3")`).click();
+  await page.locator(`${listbox} button:has-text("Item 1")`).click();
+  await page.locator(`${listbox} button:has-text("Item 3")`).click();
   await expect(page.locator(listbox)).toHaveCount(1);
   await expect(page.locator(`${combobox} input`)).toHaveValue("Item 1, Item 3");
 });
@@ -78,7 +79,7 @@ test("Select dropdown flips to the top when there is not enough space below", as
   await page.locator(combobox).click();
   await waitForFrames(page);
   await expect(page.locator(combobox)).toHaveClass(/dropUp/);
-  await expect(page.locator(listbox)).toHaveClass(/dropUp/);
+  await expect(page.locator(dropdown)).toHaveClass(/top/);
   const selectRect = await getRect(page, combobox);
   const listboxRect = await getRect(page, listbox);
   expect(listboxRect.bottom).toBeLessThanOrEqual(selectRect.top + 1);
@@ -88,11 +89,11 @@ test("Select dropdown re-places when the viewport is resized", async ({ page }) 
   await openStory(page, "e2e-select--near-the-bottom-edge");
   await page.locator(combobox).click();
   await waitForFrames(page);
-  await expect(page.locator(listbox)).toHaveClass(/dropUp/);
+  await expect(page.locator(dropdown)).toHaveClass(/top/);
 
   await page.setViewportSize({ width: 1000, height: 1200 });
   await waitForFrames(page);
-  await expect(page.locator(listbox)).not.toHaveClass(/dropUp/);
+  await expect(page.locator(dropdown)).not.toHaveClass(/top/);
   await expect(page.locator(combobox)).not.toHaveClass(/dropUp/);
 });
 
@@ -127,7 +128,7 @@ test.describe("Select in a scrolling container", () => {
   });
 
   test("follows the select with CSS anchor positioning", async ({ page }) => {
-    const positionAnchor = await page.locator(listbox).evaluate(el => el.style.getPropertyValue("position-anchor"));
+    const positionAnchor = await page.locator(dropdown).evaluate(el => el.style.getPropertyValue("position-anchor"));
     expect(positionAnchor).not.toBe("");
 
     const selectBefore = await getRect(page, combobox);

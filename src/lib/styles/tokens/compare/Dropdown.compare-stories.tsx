@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { ComponentType, CSSProperties, Context } from "react";
-import nextStyles from "@/components/Dropdown/Dropdown.module.scss";
-import NextButton from "@/components/Dropdown/components/DropdownButton";
-import NextItem from "@/components/Dropdown/components/DropdownMenuItem";
-import { DropdownContext as NextContext } from "@/components/Dropdown/context/DropdownContext";
-import { DropdownContextProps, DropdownMenuItemProps, DropdownProps } from "@/components/Dropdown/types";
+import { ComponentType, CSSProperties, Context, PropsWithChildren } from "react";
+import nextStyles from "@/components/Motif/DropdownMenu/components/Dropdown.module.scss";
+import DropdownMenu from "@/components/Motif/DropdownMenu/DropdownMenu";
+import menuStyles from "@/components/Motif/DropdownMenu/DropdownMenu.module.scss";
+import { DropdownMenuContext } from "@/components/Motif/DropdownMenu/DropdownMenuContext";
+import { InternalDropdownButtonProps } from "@/components/Motif/DropdownMenu/types";
+import { DropdownMenuItemProps, DropdownProps } from "@/components/Dropdown/types";
+import { DropdownContextProps } from "./baseline/Dropdown/types";
 import Button from "@/components/Button/Button";
 import currentStyles from "./baseline/Dropdown/DropdownBaseline.module.scss";
 import CurrentButton from "./baseline/Dropdown/components/DropdownButton";
@@ -16,11 +18,19 @@ import { CompareSection, TokenCompare } from "./TokenCompare";
 
 type Row = Omit<DropdownProps, "items"> & { items?: DropdownMenuItemProps[]; menu?: boolean; besideButton?: boolean };
 
+type MenuProps = PropsWithChildren<Required<Pick<DropdownProps, "size" | "spacing">>>;
+
+type TriggerProps = Omit<InternalDropdownButtonProps, "variant"> & {
+  className?: string;
+  variant: string | false | undefined;
+};
+
 type Parts = {
   styles: Readonly<Record<string, string>>;
-  Trigger: ComponentType<{ label?: string; icon?: DropdownProps["icon"]; className?: string }>;
+  Menu: ComponentType<MenuProps>;
+  Trigger: ComponentType<TriggerProps>;
   Item: ComponentType<DropdownMenuItemProps>;
-  Ctx: Context<DropdownContextProps>;
+  Ctx?: Context<DropdownContextProps>;
   ButtonView: ComponentType<{ label: string; size: DropdownProps["size"]; variant?: string }>;
   // Today has no neutral: its light gray secondary is the new neutral. Today's textOnly has no variant by default.
   variantOf: (variant: DropdownProps["variant"], shape: DropdownProps["shape"]) => string | false | undefined;
@@ -29,7 +39,7 @@ type Parts = {
 // The menu is a portal on document.body in the component; the preview draws the button and the open menu in place with
 // each version's own parts and classes
 const preview =
-  ({ styles, Trigger, Item, Ctx, ButtonView, variantOf }: Parts) =>
+  ({ styles, Menu, Trigger, Item, Ctx, ButtonView, variantOf }: Parts) =>
   (props: Row) => {
     const {
       size = "md",
@@ -52,33 +62,80 @@ const preview =
       pill && "pill",
     ]);
 
-    return (
-      <Ctx value={{ size, disabled, hideMenu: () => undefined }}>
-        <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-end", gap: 0 }}>
-          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <Trigger className={classNames} label={label} icon={icon} />
-            {besideButton && <ButtonView label="Button" size={size} variant={variant} />}
-          </div>
-          {menu && (
-            <div
-              className={sanitizeModuleClasses(styles, "Menu", size, spacing, "bottom")}
-              style={{ position: "relative", marginInline: 0, "--overlay-anchor-right": "100%" } as CSSProperties}
-            >
-              <ul className={styles.MenuList}>
-                {items.map((item, index) => (
-                  <Item key={index} {...item} />
-                ))}
-              </ul>
-            </div>
-          )}
+    const content = (
+      <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-end", gap: 0 }}>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <Trigger
+            className={classNames}
+            size={size}
+            shape={shape}
+            variant={variantOf(variant, shape)}
+            open={menu}
+            pill={pill}
+            disabled={disabled}
+            label={label}
+            icon={icon}
+          />
+          {besideButton && <ButtonView label="Button" size={size} variant={variant} />}
         </div>
-      </Ctx>
+        {menu && (
+          <Menu size={size} spacing={spacing}>
+            {items.map((item, index) => (
+              <Item key={index} {...item} />
+            ))}
+          </Menu>
+        )}
+      </div>
     );
+
+    return Ctx ? <Ctx value={{ size, disabled, hideMenu: () => undefined }}>{content}</Ctx> : content;
   };
+
+const inPlace = { position: "relative", marginInline: 0, "--overlay-anchor-right": "100%" } as CSSProperties;
+
+const CurrentMenu = ({ size, spacing, children }: MenuProps) => (
+  <div className={sanitizeModuleClasses(currentStyles, "Menu", size, spacing, "bottom")} style={inPlace}>
+    <ul className={currentStyles.MenuList}>{children}</ul>
+  </div>
+);
+
+const NextItem = ({ header, label, icon, iconColor, disabled, action }: DropdownMenuItemProps) =>
+  header ? (
+    <DropdownMenu.Header label={header} />
+  ) : (
+    <DropdownMenu.Item label={label} icon={icon} iconColor={iconColor} disabled={disabled} onClick={action} />
+  );
+
+const NextMenu = ({ size, spacing, children }: MenuProps) => (
+  <div
+    className={sanitizeModuleRootClasses(menuStyles, undefined, [size, spacing, "bottom", spacing === "callout" && "caret-end"])}
+    style={inPlace}
+  >
+    <ul className={menuStyles.list}>
+      <DropdownMenuContext value={{ size }}>{children}</DropdownMenuContext>
+    </ul>
+  </div>
+);
+
+const CurrentTrigger = ({ className, label, icon }: TriggerProps) => <CurrentButton className={className} label={label} icon={icon} />;
+
+const NextTrigger = ({ size, shape, variant, open, pill, disabled, label, icon }: TriggerProps) => (
+  <DropdownMenu.Button
+    size={size}
+    shape={shape}
+    variant={variant as NonNullable<DropdownProps["variant"]>}
+    open={open}
+    pill={pill}
+    disabled={disabled}
+    label={label}
+    icon={icon}
+  />
+);
 
 const Current = preview({
   styles: currentStyles,
-  Trigger: CurrentButton,
+  Menu: CurrentMenu,
+  Trigger: CurrentTrigger,
   Item: CurrentItem as ComponentType<DropdownMenuItemProps>,
   Ctx: CurrentContext,
   ButtonView: ButtonBaseline as ComponentType<{ label: string; size: DropdownProps["size"]; variant?: string }>,
@@ -86,9 +143,9 @@ const Current = preview({
 });
 const Next = preview({
   styles: nextStyles,
-  Trigger: NextButton,
+  Menu: NextMenu,
+  Trigger: NextTrigger,
   Item: NextItem,
-  Ctx: NextContext,
   ButtonView: Button as ComponentType<{ label: string; size: DropdownProps["size"]; variant?: string }>,
   variantOf: (variant, shape) => variant ?? (shape === "solid" ? "primary" : "neutral"),
 });
