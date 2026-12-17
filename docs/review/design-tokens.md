@@ -31,7 +31,8 @@ There are three numeric scales and they behave differently:
 | Token                  | Use for                                                                     | Follows the theme's space seed |
 | ---------------------- | --------------------------------------------------------------------------- | ------------------------------ |
 | `--mtf-sizing-space-N` | padding, margin, gap, inset, top/right/bottom/left offsets between elements | yes                            |
-| `--mtf-sizing-N`       | an element's own size: width, height, border width, max-height              | no                             |
+| `--mtf-sizing-N`       | an element's own size: width, height, max-height                            | no                             |
+| `--mtf-sizing-border*` | border, divider and outline widths (see below)                              | no (follows the border seed)   |
 | `--mtf-sizing-icon-*`  | an icon beside text: `icon-{size}` of the component's size or text step     | no (follows the font seed)     |
 
 - N is the px value in the basic theme for both scales (`space-8` = 8px, `sizing-8` = 8px). The value is what Figma shows.
@@ -39,6 +40,11 @@ There are three numeric scales and they behave differently:
   - spacing hidden inside `calc()`, SCSS variables, maps or mixins;
   - `--mtf-sizing-space-N` used for a width, height or icon size.
 - `sizing-0` and `sizing-1` are allowed in spacing properties: there is no 1px spacing step, a 1px value is a hairline.
+- Borders take `--mtf-sizing-border` (1px in basic): borders, inset box-shadow borders, divider and connector lines, and
+  every offset that steps over a border (`calc(-1 * var(--mtf-sizing-border))`, an inner radius minus the border).
+  Thick dividers and active lines (Tab track, MenuList active line) take `--mtf-sizing-border-strong`. Flag a border
+  width written with `--mtf-sizing-1` or `-2`. Focus rings, arrows drawn with borders and decorative rings keep their
+  fixed `--mtf-sizing-N`.
 
 ## 4. Typography
 

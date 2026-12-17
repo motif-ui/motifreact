@@ -129,7 +129,7 @@ $caret-left: clamp(0px, var(--caret-left, 0px), calc(100% - 2 * #{$caret-margin}
 
 .popover {
   width: max-content;
-  border: solid var(--mtf-sizing-1) $border;
+  border: solid var(--mtf-sizing-border) $border;
   border-radius: var(--mtf-sizing-radius-md);
   background-color: $surface;
   color: var(--mtf-color-text-default);

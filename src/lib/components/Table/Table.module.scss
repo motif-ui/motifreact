@@ -111,10 +111,10 @@
   th {
     border-color: var(--mtf-color-border-soft);
     border-style: solid;
-    border-width: 0 var(--mtf-sizing-1) var(--mtf-sizing-1) 0;
+    border-width: 0 var(--mtf-sizing-border) var(--mtf-sizing-border) 0;
 
     &:first-child {
-      border-left-width: var(--mtf-sizing-1);
+      border-left-width: var(--mtf-sizing-border);
     }
   }
 }
@@ -123,7 +123,7 @@
 // border class. :where keeps the row position out of the specificity, so rowBorders can take the radius back
 .head {
   > :first-child > th {
-    border-top-width: var(--mtf-sizing-1);
+    border-top-width: var(--mtf-sizing-border);
   }
   > :where(:first-child) {
     > :first-child {
@@ -154,9 +154,9 @@
   }
 
   tr {
-    border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
     &:first-child {
-      border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+      border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
     }
   }
 }

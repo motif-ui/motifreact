@@ -98,10 +98,10 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
 
 .divider {
   width: 100%;
-  height: var(--mtf-sizing-1);
+  height: var(--mtf-sizing-border);
   margin: 0;
   border: 0;
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
 .weekDays {
@@ -204,7 +204,7 @@ $sizes: (("xs", 24, 4, 4, 2, 20, 20, 2, 44), ("sm", 32, 6, 8, 4, 24, 32, 12, 52)
   // An inside ring, so today keeps the cell's size
   .today {
     color: var(--mtf-color-primary-text);
-    box-shadow: inset 0 0 0 var(--mtf-sizing-1) var(--mtf-color-primary-border);
+    box-shadow: inset 0 0 0 var(--mtf-sizing-border) var(--mtf-color-primary-border);
   }
 
   // A range: the strip behind the cells, from the first selected day to the last

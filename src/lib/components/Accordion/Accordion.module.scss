@@ -3,7 +3,7 @@
 .Root {
   display: flex;
   flex-direction: column;
-  border: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   border-radius: var(--mtf-sizing-radius-md);
   overflow: hidden;
 
@@ -25,7 +25,7 @@
   align-items: center;
   padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16);
   border-width: 0;
-  border-bottom: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border-bottom: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   background-color: var(--mtf-color-surface-subtle);
   color: var(--mtf-color-text-strong);
   user-select: none;
@@ -56,7 +56,7 @@
 .content {
   display: grid;
   grid-template-rows: 0fr;
-  margin-top: calc(-1 * var(--mtf-sizing-1));
+  margin-top: calc(-1 * var(--mtf-sizing-border));
   @include transition(grid-template-rows);
 }
 
@@ -86,7 +86,7 @@
 // One frame around the group: the accordions lose their own and are separated by a line
 .group_condensed {
   gap: 0;
-  border: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   border-radius: var(--mtf-sizing-radius-md);
 
   > * {
@@ -95,6 +95,6 @@
   }
 
   > :not(:last-child) {
-    border-bottom: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+    border-bottom: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   }
 }
