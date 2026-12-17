@@ -33,7 +33,7 @@ function App() {
       locale="tr"
       baseIconClass="motif-icons"
       font="motif-font"
-      mode="dark"
+      colorMode="dark"
       theme={theme} >
      {/* your app's children */ }
     </MotifProvider>
@@ -83,9 +83,9 @@ function App() {
       <td>"tr"</td>
     </tr>
     <tr>
-      <td><code>mode</code></td>
+      <td><code>colorMode</code></td>
       <td>"light" | "dark" | "system"</td>
-      <td>`setMode()`</td>
+      <td>`setColorMode()`</td>
       <td>Light or dark mode for the whole page</td>
       <td><i>undefined</i> (the mode set in HTML, light by default)</td>
     </tr>
@@ -166,16 +166,16 @@ import { MotifProvider } from "@motif-ui/react";
 </MotifProvider>
 ```
 
-### mode
+### colorMode
 
-Sets light or dark mode for the whole page; `system` follows the operating system. It writes `data-mtf-mode` on
+Sets light or dark mode for the whole page; `system` follows the operating system. It writes `data-mtf-color-mode` on
 `<html>`, so it is the same as setting the attribute in HTML. The mode follows the prop, so you can pass your own state;
-`setMode` changes it from any component. Without `mode`, the page keeps the mode set in HTML.
+`setColorMode` changes it from any component. Without `colorMode`, the page keeps the mode set in HTML.
 
 ```jsx
 import { MotifProvider } from "@motif-ui/react";
 
-<MotifProvider mode="dark">
+<MotifProvider colorMode="dark">
   {/* your app's children */}
 </MotifProvider>;
 ```
@@ -213,7 +213,7 @@ Props might be read and consumed from any component wrapped with `MotifProvider`
 import { useMotifContext } from "@motif-ui/react";
 
 const Component = () => {
-  const { locale, baseIconClass, font, mode, theme, componentDefaults, setLocale, setBaseIconClass, setFont, setMode, setTheme, setComponentDefaults } = useMotifContext();
+  const { locale, baseIconClass, font, colorMode, theme, componentDefaults, setLocale, setBaseIconClass, setFont, setColorMode, setTheme, setComponentDefaults } = useMotifContext();
 
   return (
     <div>
@@ -224,7 +224,7 @@ const Component = () => {
       <button onClick={() => setLocale("en")}>Switch to English</button>
       <button onClick={() => setBaseIconClass("icons-2")}>Change Icon Class</button>
       <button onClick={() => setFont("Roboto")}>Change Font</button>
-      <button onClick={() => setMode(mode === "dark" ? "light" : "dark")}>Toggle Dark Mode</button>
+      <button onClick={() => setColorMode(colorMode === "dark" ? "light" : "dark")}>Toggle Dark Mode</button>
     </div>
   );
 };

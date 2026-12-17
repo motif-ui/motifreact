@@ -222,7 +222,6 @@
   .item {
     display: grid;
     grid-row: 1 / -1;
-    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     grid-template-rows: subgrid;
   }
 

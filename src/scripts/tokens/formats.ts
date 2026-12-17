@@ -55,12 +55,12 @@ const cssDeclaration = (token: Token) =>
 // The mode is the page's, set on <html> only. An area of another scheme is a surface (data-mtf-surface): components set it
 // on their root, and an overlay opened from that area repeats it on its own root
 const MODE_RULES = [
-  ':root[data-mtf-mode="light"] { color-scheme: light; }',
-  ':root[data-mtf-mode="dark"] { color-scheme: dark; }',
-  ':root[data-mtf-mode="system"] { color-scheme: light dark; }',
+  ':root[data-mtf-color-mode="light"] { color-scheme: light; }',
+  ':root[data-mtf-color-mode="dark"] { color-scheme: dark; }',
+  ':root[data-mtf-color-mode="system"] { color-scheme: light dark; }',
   '[data-mtf-surface="opposite"] { color-scheme: dark; }',
-  ':root[data-mtf-mode="dark"] [data-mtf-surface="opposite"] { color-scheme: light; }',
-  '@media (prefers-color-scheme: dark) { :root[data-mtf-mode="system"] [data-mtf-surface="opposite"] { color-scheme: light; } }',
+  ':root[data-mtf-color-mode="dark"] [data-mtf-surface="opposite"] { color-scheme: light; }',
+  '@media (prefers-color-scheme: dark) { :root[data-mtf-color-mode="system"] [data-mtf-surface="opposite"] { color-scheme: light; } }',
   // A fixed scheme, whatever the page's mode (Carousel content over an image)
   '[data-mtf-surface="light"] { color-scheme: light; }',
   '[data-mtf-surface="dark"] { color-scheme: dark; }',

@@ -115,12 +115,12 @@ describe("token generator", () => {
 
   test("the mode is set on <html> only; an area of another scheme is a surface", () => {
     const css = toCss(tokens);
-    expect(css).toContain(':root[data-mtf-mode="dark"] { color-scheme: dark; }');
-    expect(css).not.toMatch(/^\[data-mtf-mode=/m);
+    expect(css).toContain(':root[data-mtf-color-mode="dark"] { color-scheme: dark; }');
+    expect(css).not.toMatch(/^\[data-mtf-color-mode=/m);
     expect(css).toContain('[data-mtf-surface="opposite"] { color-scheme: dark; }');
     expect(css).toContain('[data-mtf-surface="light"] { color-scheme: light; }');
     // In system mode on a dark OS an opposite area turns light, as it does in dark mode
-    expect(css).toContain('@media (prefers-color-scheme: dark) { :root[data-mtf-mode="system"] [data-mtf-surface="opposite"]');
+    expect(css).toContain('@media (prefers-color-scheme: dark) { :root[data-mtf-color-mode="system"] [data-mtf-surface="opposite"]');
   });
 
   test("default radius seed keeps today's 4px corner", () => {
