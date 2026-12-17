@@ -109,9 +109,6 @@ export const Paddings: Story = {
       <Grid className="custom-padding" padding="lg">
         <Grid.Row>{cols(1, 12)}</Grid.Row>
       </Grid>
-      <Grid className="lean" padding="lg" leanToEdge>
-        <Grid.Row>{cols(1, 12)}</Grid.Row>
-      </Grid>
     </>
   ),
 };
@@ -195,49 +192,10 @@ export const ColsAuto: Story = {
   ),
 };
 
-export const Containers: Story = {
+export const FullWidth: Story = {
   render: () => (
-    <>
-      <Grid className="container">
-        <Grid.Row>{cols(1, 12)}</Grid.Row>
-      </Grid>
-      <Grid className="fluid" fluid>
-        <Grid.Row>{cols(1, 12)}</Grid.Row>
-      </Grid>
-    </>
-  ),
-};
-
-export const Gutter: Story = {
-  render: () => (
-    <>
-      <Grid className="gutter" gutter="lg">
-        <Grid.Row className="gutter-row">{cols(2, 6)}</Grid.Row>
-      </Grid>
-      {/* gap and padding take precedence over gutter, which remains as their base value */}
-      <Grid className="gutter-overridden" gutter="lg" gap={{ mdUp: "xl" }} padding="xs">
-        <Grid.Row className="gutter-overridden-row">{cols(2, 6)}</Grid.Row>
-      </Grid>
-    </>
-  ),
-};
-
-// The gutter of an outer Grid, and its gap and padding on the breakpoints the nested Grids have no value for, stay out
-// of the Grids nested in it, with or without their own gutter
-export const NestedGutters: Story = {
-  render: () => (
-    <Grid className="outer-gutter" gutter="md" gap={{ lgUp: "xl" }} padding={{ lgUp: "xl" }}>
-      <Grid.Row className="outer-gutter-row">
-        <Grid.Col md={8}>
-          <Grid className="inner-gutter" gutter="xs">
-            <Grid.Row className="inner-gutter-row">{cols(2, 6)}</Grid.Row>
-          </Grid>
-          <Grid className="inner-default">
-            <Grid.Row className="inner-default-row">{cols(2, 6)}</Grid.Row>
-          </Grid>
-        </Grid.Col>
-        <Grid.Col md={4}>col</Grid.Col>
-      </Grid.Row>
+    <Grid className="full-width">
+      <Grid.Row>{cols(1, 12)}</Grid.Row>
     </Grid>
   ),
 };

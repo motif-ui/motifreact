@@ -10,7 +10,7 @@ import Col from "./components/Col";
 Bootstrap, and it's grid system. It basically divides the container into **12** equal pieces. It is possible to tell
 `<Grid>` the number of columns to contain, considering the container size.
 
-Page size aliases alongside with the container sizes are:
+Page size aliases, with the max-width `<Container>` gives at each of them:
 
 <table style={{textAlign: "center"}}>
   <thead>
@@ -289,7 +289,7 @@ variables.
 ### Padding
 
 The padding of `<Grid>` is set on all sides using **padding**. It accepts the same values as **gap**, including `"none"`
-and the responsive object, and it is independent of the gaps. Default is `"sm"`.
+and the responsive object, and it is independent of the gaps. Default is `"none"`.
 
 ```tsx
 <Grid padding="xl">...</Grid>
@@ -310,40 +310,22 @@ so no media queries are needed. Below, the padding is `"lg"` up to **md**, and `
 <Grid className="hero" padding="lg">...</Grid>
 ```
 
-**The default padding will be `"none"` in the next major version.** To keep the current padding after that, or to switch
-to the new default now, set it globally with `componentDefaults` of `MotifProvider`:
+To give every Grid a padding, set it globally with `componentDefaults` of `MotifProvider`:
 
 ```tsx
-<MotifProvider componentDefaults={{ Grid: { padding: "sm" } }}>...</MotifProvider>   // keeps the current padding
-<MotifProvider componentDefaults={{ Grid: { padding: "none" } }}>...</MotifProvider> // switches to the new default
+<MotifProvider componentDefaults={{ Grid: { padding: "sm" } }}>...</MotifProvider>
 ```
 
-### Deprecated `fluid`
+### Width
 
-**fluid** prop is deprecated and will be removed in the next major version, where `<Grid>` becomes fluid by default.
-Until then, `<Grid>` limits its width to the container max-width of the screen size, unless **fluid** is set.
-
-The container max-widths are provided by `<Container>`. For the main layout of a page, use a `<Grid>` in a
-`<Container>`, which works the same before and after the change:
+`<Grid>` fills the width of its parent. For the main layout of a page, put it in a `<Container>`, which limits the width
+to the container max-width of the screen size (see the table above) and centers it:
 
 ```tsx
 <Container>
   <Grid>...</Grid>
 </Container>
 ```
-
-In a `<Container>`, a Col or any other element narrower than the container max-width, **fluid** has no effect, so it can
-already be removed there.
-
-### Deprecated `leanToEdge`
-
-**leanToEdge** prop is deprecated and will be removed in the next major version. Use `padding="none"` instead.
-
-### Deprecated `gutter`
-
-**gutter** prop is deprecated and will be removed in the next major version. It sets both the gap and the padding, so `gutter="lg"` is equal to
-`gap="lg" padding="lg"`. It is still supported as the lowest priority value: it is used only for the page sizes that
-**gap**, **rowGap**, **columnGap** and **padding** have no value for.
 
 ### A Complete Example
 
