@@ -27,7 +27,7 @@ addons.setConfig({
   theme: motifTheme,
   sidebar: {
     showRoots: false,
-    collapsedRoots: ["Integrations", "Customization", "Design", "Blocks", "Components", "Icons", "Form", "Hooks", "Utility", "Support"],
+    collapsedRoots: ["Integrations", "Customization", "Design", "Blocks", "Components", "Icons", "Form", "Releases", "Support"],
   },
 });
 
