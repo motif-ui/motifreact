@@ -165,16 +165,15 @@ export type FileAction = {
 ```tsx
 // Opening an image in a modal
 import { ImageView, Modal, UploadList } from "@motif-ui/react";
-import { useToggle } from "@motif-ui/react/hooks";
 
-const { visible, show, hide } = useToggle();
+const [visible, setVisible] = useState(false);
 const [src, setSrc] = useState<string>();
 
 const fileAction = {
   icon: "visibility",
   onClick: file => {
     setSrc(file.src);
-    show();
+    setVisible(true);
   },
 };
 
@@ -186,7 +185,7 @@ return (
       value={[{ id: "1", name: "photo.jpg", size: 245760, type: "image/jpeg", src: "/files/photo.jpg" }]}
       fileAction={fileAction}
     />
-    <Modal open={visible} onClose={hide} closable>
+    <Modal open={visible} onClose={() => setVisible(false)} closable>
       <ImageView src={src} alt="File preview" width="100%" />
     </Modal>
   </>
