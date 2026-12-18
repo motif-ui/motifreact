@@ -43,7 +43,7 @@ There are three numeric scales and they behave differently:
 - Borders take `--mtf-sizing-border` (1px in basic): borders, inset box-shadow borders, divider and connector lines, and
   every offset that steps over a border (`calc(-1 * var(--mtf-sizing-border))`, an inner radius minus the border).
   Thick dividers and active lines (Tab track, MenuList active line) take `--mtf-sizing-border-strong`. Divider sizes are
-  multiples of the border: sm 1×, md 2×, lg 3× and at least `--mtf-sizing-4`. Stylelint rejects `--mtf-sizing-1` or
+  multiples of the border: sm 1×, md 2×, lg 3×. Stylelint rejects `--mtf-sizing-1` or
   `-2` in `border`, `border-<side>`, a single-value `border(-<side>)-width` and inset `box-shadow` borders, and
   `--mtf-sizing-1` in `outline`. Focus rings, arrows drawn with borders and decorative rings keep their fixed `--mtf-sizing-N`.
 

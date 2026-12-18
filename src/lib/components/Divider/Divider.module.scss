@@ -2,9 +2,9 @@
 
 $shapes: "solid", "dashed", "dotted";
 
-// size, thickness, gap. The thickness follows the border seed: 1×, 2× and 3× (at least 4px), so 1-2-4 in the basic theme
+// size, thickness, gap. The thickness follows the border seed: 1×, 2× and 3×, so 1-2-3 in the basic theme
 $border: var(--mtf-sizing-border);
-$sizes: (("sm", $border, 6), ("md", calc($border * 2), 12), ("lg", max(var(--mtf-sizing-4), calc($border * 3)), 18));
+$sizes: (("sm", $border, 6), ("md", calc($border * 2), 12), ("lg", calc($border * 3), 18));
 
 .Root {
   position: relative;
