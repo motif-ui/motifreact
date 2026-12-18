@@ -1,8 +1,11 @@
+import React from "react";
 import { addons, types } from "storybook/manager-api";
+import { ArrowTopRightIcon } from "@storybook/icons";
 import motifTheme from "./motifTheme";
 import ExternalLinksToolbar from "./toolbar/CustomButtons";
 import Breadcrumbs from "./toolbar/Breadcrumbs";
 import VersionBadge from "./toolbar/VersionBadge";
+import { THEME_BUILDER_URL } from "./constants";
 
 addons.add("motif/breadcrumbs", {
   type: types.TOOL,
@@ -23,9 +26,23 @@ addons.add("external-links/toolbar", {
   render: ExternalLinksToolbar,
 });
 
+const openThemeBuilder = (event: React.MouseEvent) => {
+  event.preventDefault();
+  event.stopPropagation();
+  window.open(THEME_BUILDER_URL, "_blank", "noopener");
+};
+
+const ThemeBuilderLabel = ({ name }: { name: string }) => (
+  <span onClick={openThemeBuilder} style={{ display: "flex", flex: 1, alignItems: "center", gap: 6 }}>
+    {name}
+    <ArrowTopRightIcon size={11} />
+  </span>
+);
+
 addons.setConfig({
   theme: motifTheme,
   sidebar: {
+    renderLabel: item => (item.id === "customization-theme-builder--docs" ? <ThemeBuilderLabel name={item.name} /> : item.name),
     showRoots: false,
     collapsedRoots: ["Integrations", "Customization", "Design", "Blocks", "Components", "Icons", "Form", "Releases", "Support"],
   },

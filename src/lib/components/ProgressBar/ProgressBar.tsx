@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { CSSProperties } from "react";
 import styles from "./ProgressBar.module.scss";
 import { PropsWithRef } from "../../types";
 import { ProgressBarProps } from "./types";
@@ -22,14 +22,7 @@ const ProgressBar = (props: PropsWithRef<ProgressBarProps, HTMLDivElement>) => {
   } = usePropsWithThemeDefaults("ProgressBar", props);
 
   const percentage = progress < 0 ? 0 : progress > maxProgress ? 100 : Math.floor((progress / maxProgress) * 100);
-  const progressRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    progressRef.current?.style.setProperty("--percentage", percentage.toString());
-  }, [maxProgress, percentage, progress]);
-
-  useEffect(() => {
-    countdown && progressRef.current?.style.setProperty("--countdown-duration", countdown.duration + "ms");
-  }, [countdown]);
+  const fillStyle = { "--percentage": percentage, "--countdown-duration": countdown && `${countdown.duration}ms` } as CSSProperties;
 
   const classNames = sanitizeModuleRootClasses(styles, className, [
     variant,
@@ -49,7 +42,7 @@ const ProgressBar = (props: PropsWithRef<ProgressBarProps, HTMLDivElement>) => {
       style={style}
       data-testid="progressBar"
     >
-      <div className={styles.bar} ref={progressRef} />
+      <div className={styles.bar} style={fillStyle} />
       {!countdown && !indeterminate && showPercentage && <span className={styles.text}>{percentage + "%"}</span>}
     </div>
   );

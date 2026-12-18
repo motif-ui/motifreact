@@ -119,13 +119,13 @@ export const validateFigma = ({ collections, effectStyles, textStyles }: FigmaPa
 
 // [field, check, rule] for the numeric seeds; ranges keep the derived scales usable
 const NUMERIC_SEEDS: [keyof Theme, (value: number) => boolean, string][] = [
-  ["radius", value => Number.isInteger(value) && value >= 0 && value <= 12, "an integer between 0 and 12"],
-  ["space", value => value >= 3 && value <= 6, "between 3 and 6"],
-  ["fontSize", value => Number.isInteger(value) && value >= 12 && value <= 20, "an integer between 12 and 20"],
+  ["radius", value => Number.isFinite(value) && value >= 0, "0 or more"],
+  ["space", value => Number.isFinite(value) && value >= 0, "0 or more"],
+  ["fontSize", value => Number.isFinite(value) && value > 0, "above 0"],
 ];
 // The same for the optional ones, checked only when present
 const OPTIONAL_SEEDS: [keyof Theme, (value: number) => boolean, string][] = [
-  ["borderWidth", value => value === 1 || value === 2, "1 or 2"],
+  ["borderWidth", value => Number.isFinite(value) && value >= 0, "0 or more"],
   ["elevation", value => value === 0 || value === 1 || value === 2, "0, 1 or 2"],
 ];
 

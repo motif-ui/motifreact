@@ -40,6 +40,8 @@ There are three numeric scales and they behave differently:
   - spacing hidden inside `calc()`, SCSS variables, maps or mixins;
   - `--mtf-sizing-space-N` used for a width, height or icon size.
 - `sizing-0` and `sizing-1` are allowed in spacing properties: there is no 1px spacing step, a 1px value is a hairline.
+- A fixed floor is allowed when the spacing comes first: `max(var(--mtf-sizing-space-4), var(--mtf-sizing-4))` follows the
+  space seed and never drops below 4px (room for a fixed ring).
 - Borders take `--mtf-sizing-border` (1px in basic): borders, inset box-shadow borders, divider and connector lines, and
   every offset that steps over a border (`calc(-1 * var(--mtf-sizing-border))`, an inner radius minus the border).
   Thick dividers and active lines (Tab track, MenuList active line) take `--mtf-sizing-border-strong`. Divider sizes are
