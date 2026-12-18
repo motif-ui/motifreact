@@ -9,9 +9,12 @@ const PanelComponent = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElemen
   const {
     type = "default",
     bordered,
+    enableDivider,
     children,
     title,
+    subtitle,
     titleIcon,
+    titleAddon,
     titleSize = "md",
     lean,
     className,
@@ -23,7 +26,9 @@ const PanelComponent = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElemen
 
   return (
     <div className={classNames} ref={ref} style={style}>
-      {title && <PanelTitle title={title} icon={titleIcon} size={titleSize} />}
+      {title && (
+        <PanelTitle title={title} subtitle={subtitle} icon={titleIcon} addon={titleAddon} size={titleSize} enableDivider={enableDivider} />
+      )}
       {children}
     </div>
   );

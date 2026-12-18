@@ -8,7 +8,7 @@ describe("Panel", () => {
       // type: default
       expect(container.firstElementChild).toHaveClass("default");
       // titleSize: md
-      expect(getByText("title")).toHaveClass("title-md");
+      expect(getByText("title").closest(".header")).toHaveClass("md");
     },
   });
 
@@ -23,7 +23,22 @@ describe("Panel", () => {
   });
 
   it("should render an icon which is given in titleIcon prop", () => {
-    runIconPropTest(icon => render(<Panel title="title" titleIcon={icon} />), "title-icon");
+    runIconPropTest(icon => render(<Panel title="title" titleIcon={icon} />), "headerIcon");
+  });
+
+  it("should render the given subtitle prop", () => {
+    const { getByText } = render(<Panel title="title" subtitle="subtitle" />);
+    expect(getByText("subtitle")).toHaveClass("headerSubtitle");
+  });
+
+  it("should render a line under the title when enableDivider is true", () => {
+    const { getByText } = render(<Panel title="title" enableDivider />);
+    expect(getByText("title").closest(".header")).toHaveClass("divider");
+  });
+
+  it("should render the content given in titleAddon prop", () => {
+    const { getByText } = render(<Panel title="title" titleAddon={<button>addon</button>} />);
+    expect(getByText("addon").parentElement).toHaveClass("header");
   });
 
   it("should be rendered in the given type prop", () => {
@@ -39,7 +54,7 @@ describe("Panel", () => {
     const sizes = ["sm", "md", "lg"] as const;
     for (const size of sizes) {
       const { getByText } = render(<Panel title={size} titleSize={size} />);
-      expect(getByText(size)).toHaveClass("title-" + size);
+      expect(getByText(size).closest(".header")).toHaveClass(size);
     }
   });
 
@@ -91,11 +106,21 @@ describe("Panel.Title", () => {
     const sizes = ["sm", "md", "lg"] as const;
     for (const size of sizes) {
       const { getByText } = render(<Panel.Title title={size} size={size} />);
-      expect(getByText(size)).toHaveClass("title-" + size);
+      expect(getByText(size).closest(".header")).toHaveClass(size);
     }
   });
 
   it("should render the icon given in the icon prop", () => {
-    runIconPropTest(icon => render(<Panel.Title title="Panel Title" icon={icon} />), "title-icon");
+    runIconPropTest(icon => render(<Panel.Title title="Panel Title" icon={icon} />), "headerIcon");
+  });
+
+  it("should render the given subtitle prop", () => {
+    const { getByText } = render(<Panel.Title title="Panel Title" subtitle="Panel Subtitle" />);
+    expect(getByText("Panel Subtitle")).toHaveClass("headerSubtitle");
+  });
+
+  it("should render the content given in addon prop", () => {
+    const { getByText } = render(<Panel.Title title="Panel Title" addon={<button>addon</button>} />);
+    expect(getByText("addon").parentElement).toHaveClass("header");
   });
 });
