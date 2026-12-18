@@ -12,7 +12,6 @@
     }
   }
 
-  // An opaque table: it reads on gray areas too. The raised surface matches the modals and elevated panels it sits in
   table {
     text-align: left;
     border-spacing: 0;
@@ -104,7 +103,6 @@
 }
 
 .cellBorders {
-  // The background follows the rounded corners of the outer cells
   table {
     border-radius: var(--mtf-sizing-radius-md);
   }
