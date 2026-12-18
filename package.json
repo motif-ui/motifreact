@@ -109,11 +109,6 @@
       "import": "./dist/index.es.js",
       "require": "./dist/index.cjs"
     },
-    "./hooks": {
-      "types": "./dist/hooks.d.ts",
-      "import": "./dist/hooks.es.js",
-      "require": "./dist/hooks.cjs"
-    },
     "./types": {
       "types": "./dist/types.d.ts",
       "import": "./dist/types.es.js",
