@@ -27,6 +27,7 @@ export default {
           "/--mtf-sizing-(?!(0|1)\\b)\\d/",
         ],
         "/^border(-(top|right|bottom|left))?$/": ["/--mtf-sizing-(1|2)\\)/"],
+        "/^border(-(top|right|bottom|left))?-width$/": ["/^var\\(--mtf-sizing-(1|2)\\)$/"],
         outline: ["/--mtf-sizing-1\\)/"],
         "box-shadow": ["/inset 0 0 0 var\\(--mtf-sizing-(1|2)\\)/"],
       },

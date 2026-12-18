@@ -20,7 +20,10 @@
 
 ## Decisions
 
-- The line is the `line` rectangle's inside stroke on one side (top or left), weight bound to `sizing/1 · 2 · 4`,
-  color `color/border/soft` (user, 2026-11-11). The component's height (width) is bound to the same sizing token.
+- The line is the `line` rectangle's inside stroke on one side (top or left), color `color/border/soft`. The
+  component's height (width) is bound to the same value as the stroke weight.
+- The thickness is a multiple of the border seed: sm `sizing/border`, md 2×, lg 3× and at least 4px. Figma cannot
+  multiply a variable, so sm is bound to `sizing/border` and md, lg keep the basic theme values (`sizing/2`, `sizing/4`);
+  the doc rows, Size spec header and set description state the rule.
 - Dash patterns approximate the browser: dashed 3× the width, dotted 1× (not bindable).
 - No Color spec (one color, shown in Light & Dark), no Scenarios, no Examples.

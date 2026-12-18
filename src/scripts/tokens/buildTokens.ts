@@ -122,14 +122,17 @@ export const typeSize = (fontSize: number, size: number, lineHeight: number) => 
 /** An icon beside text: font × 4/3 on the 2px grid, never taller than the line, so it never makes a row taller. */
 export const iconSize = (fontSize: number, lineHeight: number) => Math.min(lineHeight, Math.round((fontSize * 4) / 3 / 2) * 2);
 
+/** A shadow alpha moved `shift` steps along the ladder, clamped to its ends. */
+export const shiftAlpha = (alpha: number, shift: number) => {
+  const index = ALPHA_LADDER.indexOf(alpha);
+  if (index < 0) throw new Error(`Alpha ${alpha} is not on the ladder (${ALPHA_LADDER.join(", ")})`);
+  return ALPHA_LADDER[Math.max(0, Math.min(ALPHA_LADDER.length - 1, index + shift))];
+};
+
 /**
  * Theme seeds (src/lib/styles/tokens/themes/*.json) → flat token list. A token is `{ path, type, value, dark?, description? }`; `value` is either a literal or a DTCG alias
  * (`{color.palette.neutral.50}`), `dark` is only present when the dark mode value differs.
  */
-/** A shadow alpha moved `shift` steps along the ladder, clamped to its ends. */
-export const shiftAlpha = (alpha: number, shift: number) =>
-  ALPHA_LADDER[Math.max(0, Math.min(ALPHA_LADDER.length - 1, ALPHA_LADDER.indexOf(alpha) + shift))];
-
 export const buildTokens = ({
   colors,
   background,
