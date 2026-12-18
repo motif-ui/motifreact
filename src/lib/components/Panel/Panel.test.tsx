@@ -31,7 +31,7 @@ describe("Panel", () => {
     expect(getByText("subtitle")).toHaveClass("headerSubtitle");
   });
 
-  it("should render a line under the title when enableDivider is true", () => {
+  it("should render divider when enableDivider is true and title is provided", () => {
     const { getByText } = render(<Panel title="title" enableDivider />);
     expect(getByText("title").closest(".header")).toHaveClass("divider");
   });
@@ -117,6 +117,11 @@ describe("Panel.Title", () => {
   it("should render the given subtitle prop", () => {
     const { getByText } = render(<Panel.Title title="Panel Title" subtitle="Panel Subtitle" />);
     expect(getByText("Panel Subtitle")).toHaveClass("headerSubtitle");
+  });
+
+  it("should render divider when enableDivider is true", () => {
+    const { getByText } = render(<Panel.Title title="Panel Title" enableDivider />);
+    expect(getByText("Panel Title").closest(".header")).toHaveClass("divider");
   });
 
   it("should render the content given in addon prop", () => {
