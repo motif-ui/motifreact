@@ -8,7 +8,7 @@ import papyrus from "../../../lib/styles/tokens/themes/papyrus.json";
 import defaultTheme from "../../../lib/styles/tokens/themes/default-theme.json";
 import styles from "./ThemeCards.module.scss";
 
-type Seeds = {
+export type Seeds = {
   colors: Record<string, string>;
   radius: number;
   space: number;

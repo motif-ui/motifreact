@@ -1,0 +1,80 @@
+@use "@styles" as *;
+
+// Masonry with fixed columns: each card stays in its column; narrower windows move whole columns to a new row
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--mtf-sizing-space-20);
+}
+
+.column {
+  display: flex;
+  flex: 1 1 min(300px, 100%);
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-20);
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-12);
+  min-width: 0;
+  padding: var(--mtf-sizing-space-20);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
+  border-radius: var(--mtf-sizing-radius-lg);
+  background: var(--mtf-color-surface-default);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
+}
+
+// Room for the badges that sit on the avatars' top edge
+.badges {
+  padding-top: var(--mtf-sizing-space-8);
+}
+
+.popover {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-4);
+  padding: var(--mtf-sizing-space-12);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-8);
+}
+
+.typography {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--mtf-sizing-space-20);
+
+  @include screen-width("below", "md") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-24);
+  min-height: 100%;
+}
+
+.filterActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--mtf-sizing-space-8);
+  margin-top: auto;
+  padding-top: var(--mtf-sizing-space-16);
+  border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
+}

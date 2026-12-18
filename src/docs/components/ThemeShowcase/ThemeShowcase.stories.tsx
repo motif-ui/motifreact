@@ -7,6 +7,7 @@ const meta: Meta<typeof ThemeShowcase> = {
   title: "_Hidden/ThemeDemo",
   component: ThemeShowcase,
   tags: ["!autodocs", "!dev"],
+  parameters: { layout: "padded" },
 };
 
 export default meta;

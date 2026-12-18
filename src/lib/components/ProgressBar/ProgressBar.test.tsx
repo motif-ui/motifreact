@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import ProgressBar from "@/components/ProgressBar/ProgressBar";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
 import { Size5, StandardPropsWithRef, Variant } from "../../../lib/types";
@@ -41,6 +42,10 @@ describe("ProgressBar", () => {
 
   it("should fill the area same with the given progress info", () => {
     expect(render(<ProgressBar progress={40} />).container.getElementsByClassName("bar")[0]).toHaveStyle("--percentage: 40");
+  });
+
+  it("should render the fill in the first markup", () => {
+    expect(renderToStaticMarkup(<ProgressBar progress={40} />)).toContain("--percentage:40");
   });
 
   it("should show percentage info and filled area in sync when percentage has changed", () => {
