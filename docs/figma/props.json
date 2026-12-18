@@ -926,17 +926,23 @@
     "bordered",
     "children",
     "className",
+    "enableDivider",
     "lean",
     "ref",
     "style",
+    "subtitle",
     "title",
+    "titleAddon",
     "titleIcon",
     "titleSize",
     "type"
   ],
   "Panel.Title": [
+    "addon",
+    "enableDivider",
     "icon",
     "size",
+    "subtitle",
     "title"
   ],
   "PinCode": [
