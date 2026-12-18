@@ -30,7 +30,7 @@ const PanelTitle = memo((props: Props) => {
         {render[size]}
         {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
       </div>
-      {!!addon && addon}
+      {addon}
     </div>
   );
 });
