@@ -26,22 +26,6 @@ import { LocaleKey } from "src/i18n/types.ts";
 import InputNumber from "@/components/InputNumber";
 import Grid from "@/components/Grid";
 
-const onSubmitMock = (data: FormSubmitData, event: unknown) => {
-  if (data.isValid) {
-    fetch("https://jsonplaceholder.typicode.com/todos/1")
-      .then(response => response.json())
-      .then(json => {
-        alert("Form is VALID! Check for the console log.");
-        console.log(data, event);
-        alert("Server response:\n\n" + JSON.stringify(json));
-      })
-      .catch(alert);
-  } else {
-    alert("Form is NOT VALID! Check for the console log.");
-    console.log(data, event);
-  }
-};
-
 const meta: Meta<typeof Form> = {
   title: "Components/Form",
   component: Form,
@@ -78,7 +62,10 @@ const meta: Meta<typeof Form> = {
     clearButtonLabel: { table: { defaultValue: { summary: "Temizle" } } },
   },
   args: {
-    onSubmit: onSubmitMock,
+    onSubmit: data => {
+      alert(`Form is ${data.isValid ? "VALID" : "NOT VALID"}! Check for the console log.`);
+      console.log(data);
+    },
     onClear: () => alert("Form is cleared!"),
     enableClearButton: true,
   },
