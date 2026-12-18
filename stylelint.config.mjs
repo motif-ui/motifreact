@@ -19,15 +19,23 @@ export default {
     "scss/dollar-variable-empty-line-before": null,
     "color-hex-length": "long",
     "custom-property-empty-line-before": null,
-    // Fixed sizing ignores the space seed, so spacing properties must use the spacing scale. The 1px hairline (sizing-0/1) has no spacing step
+    // Fixed sizing ignores the seeds: spacing must use the spacing scale (the 1px hairline, sizing-0/1, has no spacing step),
+    // and border lines must use sizing-border. Focus rings (outline 2px), arrows (border-width) and outer rings stay fixed
     "declaration-property-value-disallowed-list": [
       {
         "/^(padding|margin|gap|row-gap|column-gap|inset|top|right|bottom|left|scroll-padding|scroll-margin)/": [
           "/--mtf-sizing-(?!(0|1)\\b)\\d/",
         ],
+        "/^border(-(top|right|bottom|left))?$/": ["/--mtf-sizing-(1|2)\\)/"],
+        "/^border(-(top|right|bottom|left))?-width$/": ["/^var\\(--mtf-sizing-(1|2)\\)$/"],
+        outline: ["/--mtf-sizing-1\\)/"],
+        "box-shadow": ["/inset 0 0 0 var\\(--mtf-sizing-(1|2)\\)/"],
       },
       {
-        message: "Use --mtf-sizing-space-N for spacing (N = px in the default theme): fixed --mtf-sizing-N does not follow the space seed",
+        message: property =>
+          /^(border|outline|box-shadow)/.test(property)
+            ? "Use --mtf-sizing-border (or --mtf-sizing-border-strong) for border lines: fixed --mtf-sizing-N does not follow the border seed"
+            : "Use --mtf-sizing-space-N for spacing (N = px in the default theme): fixed --mtf-sizing-N does not follow the space seed",
       },
     ],
     "selector-max-id": 0,

@@ -6,7 +6,7 @@ $sizes: (("xs", 4, 8, "xs", "xxs"), ("sm", 6, 12, "xs", "xxs"), ("md", 8, 16, "s
 // The lower part of the drop zone's frame, in the same state colors
 .Root {
   overflow: hidden;
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   border-top: 0;
   border-radius: 0 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md);
 
@@ -31,7 +31,7 @@ $sizes: (("xs", 4, 8, "xs", "xxs"), ("sm", 6, 12, "xs", "xxs"), ("md", 8, 16, "s
   display: flex;
   justify-content: flex-end;
   padding: var(--mtf-sizing-space-8);
-  border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
 .files {
@@ -62,7 +62,7 @@ $sizes: (("xs", 4, 8, "xs", "xxs"), ("sm", 6, 12, "xs", "xxs"), ("md", 8, 16, "s
 
   // A line between the rows, lighter than the frame
   & + & {
-    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }
 

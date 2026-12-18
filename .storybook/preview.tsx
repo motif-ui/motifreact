@@ -17,6 +17,11 @@ const preview: Preview = {
         icon: "paintbrush",
         items: [
           { value: RESET_THEME_BUTTON_VAL, title: "Basic", right: "🔵" },
+          { value: "motif", title: "Motif", right: "💜" },
+          { value: "enterprise", title: "Enterprise", right: "🏢" },
+          { value: "civic", title: "Civic", right: "🏛️" },
+          { value: "luxe", title: "Luxe", right: "✨" },
+          { value: "neon", title: "Neon", right: "⚡" },
           { value: "papyrus", title: "Papyrus", right: "📜" },
         ],
         dynamicTitle: true,

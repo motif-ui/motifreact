@@ -11,7 +11,7 @@ $sizes: (("xs", 16, 6), ("sm", 20, 8), ("md", 24, 10), ("lg", 28, 12));
 .radio {
   appearance: none;
   margin: 0; // Not removed via appearance
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   border-radius: var(--mtf-sizing-radius-round);
   background-color: var(--mtf-color-surface-field);
   @include transition(background-color border-color);

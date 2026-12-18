@@ -1,5 +1,5 @@
 import { aliasPath } from "./formats.ts";
-import { BLACK, STEPS, WHITE, alphaSuffix, blend, buildRamp, contrast, lightnessOf, mix, withAlpha } from "./palette.ts";
+import { ALPHA_LADDER, BLACK, STEPS, WHITE, alphaSuffix, blend, buildRamp, contrast, lightnessOf, mix, withAlpha } from "./palette.ts";
 import type { Dimension, Theme, Token } from "./types.ts";
 
 export const INTENTS = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "danger"];
@@ -86,6 +86,9 @@ const ELEVATION: [number, [number, number, number, number], number, number, stri
   [3, [0, 6, 12, 4], 0.16, 0.64, "toast, drawer"],
   [4, [0, 8, 20, 6], 0.16, 0.64, "modal"],
 ];
+// The elevation seed moves every shadow along the alpha ladder and scales its geometry: 0 flatter, 1 today, 2 deeper
+const ELEVATION_SCALE = [0.5, 1, 1.5];
+const DEFAULT_FONT_FAMILY = '"Inter", system-ui, sans-serif';
 const ROUND_PX = 999;
 // Default border: the step closest to surface-default that still reaches BORDER_CONTRAST. Design chose a softer border
 // than WCAG 1.4.11's 3:1 (today's input border is 2.09:1); raising the constant to 3 restores the strict rule.
@@ -119,11 +122,28 @@ export const typeSize = (fontSize: number, size: number, lineHeight: number) => 
 /** An icon beside text: font × 4/3 on the 2px grid, never taller than the line, so it never makes a row taller. */
 export const iconSize = (fontSize: number, lineHeight: number) => Math.min(lineHeight, Math.round((fontSize * 4) / 3 / 2) * 2);
 
+/** A shadow alpha moved `shift` steps along the ladder, clamped to its ends. */
+export const shiftAlpha = (alpha: number, shift: number) => {
+  const index = ALPHA_LADDER.indexOf(alpha);
+  if (index < 0) throw new Error(`Alpha ${alpha} is not on the ladder (${ALPHA_LADDER.join(", ")})`);
+  return ALPHA_LADDER[Math.max(0, Math.min(ALPHA_LADDER.length - 1, index + shift))];
+};
+
 /**
  * Theme seeds (src/lib/styles/tokens/themes/*.json) → flat token list. A token is `{ path, type, value, dark?, description? }`; `value` is either a literal or a DTCG alias
  * (`{color.palette.neutral.50}`), `dark` is only present when the dark mode value differs.
  */
-export const buildTokens = ({ colors, background, text: textSeed, radius: radiusSeed, space, fontSize }: Theme) => {
+export const buildTokens = ({
+  colors,
+  background,
+  text: textSeed,
+  radius: radiusSeed,
+  space,
+  fontSize,
+  fontFamily = DEFAULT_FONT_FAMILY,
+  borderWidth = 1,
+  elevation: elevationSeed = 1,
+}: Theme) => {
   const ramps = Object.fromEntries(Object.entries(colors).map(([key, seed]) => [key, buildRamp(seed)]));
   const hexOf = (key: string, step: number) => ramps[key].steps[STEPS.indexOf(step)];
   const anchorOf = (key: string) => ramps[key].anchor;
@@ -392,23 +412,31 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     color(["surface", "on-media-strong"], literalAlpha("black", 0.64), undefined, "navbar on images"),
   ];
 
+  const shift = elevationSeed - 1;
+  const scaled = (value: number) => Math.round(value * ELEVATION_SCALE[elevationSeed]);
   const elevation = ELEVATION.flatMap(([level, [x, y, blur, spread], light, dark, description]): Token[] => [
     {
       path: ["elevation", `${level}-color`],
       type: "color",
-      value: literalAlpha("black", light),
-      dark: literalAlpha("black", dark),
+      value: literalAlpha("black", shiftAlpha(light, shift)),
+      dark: literalAlpha("black", shiftAlpha(dark, shift)),
     },
     {
       path: ["elevation", `${level}`],
       type: "shadow",
-      value: { color: ref(["elevation", `${level}-color`]), offsetX: px(x), offsetY: px(y), blur: px(blur), spread: px(spread) },
+      value: {
+        color: ref(["elevation", `${level}-color`]),
+        offsetX: px(scaled(x)),
+        offsetY: px(scaled(y)),
+        blur: px(scaled(blur)),
+        spread: px(scaled(spread)),
+      },
       description,
     },
   ]);
 
   const typography: Token[] = [
-    { path: ["typography", "font-family"], type: "fontFamily", value: '"Inter", system-ui, sans-serif' },
+    { path: ["typography", "font-family"], type: "fontFamily", value: fontFamily },
     ...WEIGHTS.map(([name, weight]): Token => ({ path: ["typography", "weight", name], type: "fontWeight", value: weight })),
     ...TEXT_SCALE.flatMap(([step, baseSize, baseLineHeight]): Token[] => {
       const { size, lineHeight } = typeSize(fontSize, baseSize, baseLineHeight);
@@ -432,6 +460,18 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
       value: rem(size),
       description: `${size}px`,
     })),
+    {
+      path: ["sizing", "border"],
+      type: "dimension",
+      value: rem(borderWidth),
+      description: `${borderWidth}px · borders, dividers, outlines`,
+    },
+    {
+      path: ["sizing", "border-strong"],
+      type: "dimension",
+      value: rem(borderWidth + 1),
+      description: `${borderWidth + 1}px · thick dividers, active lines`,
+    },
     {
       path: ["sizing", "radius", "round"],
       type: "dimension",

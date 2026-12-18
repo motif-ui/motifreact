@@ -87,7 +87,7 @@ $sizes: (("sm", 320), ("md", 480), ("lg", 720), ("xl", 960));
   display: flex;
   padding: var(--mtf-sizing-space-16);
   gap: var(--mtf-sizing-space-16);
-  border-bottom: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+  border-bottom: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
   align-items: flex-start;
 }
 
@@ -119,5 +119,5 @@ $sizes: (("sm", 320), ("md", 480), ("lg", 720), ("xl", 960));
   gap: var(--mtf-sizing-space-16);
   justify-content: flex-end;
   flex-shrink: 0;
-  border-top: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+  border-top: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
 }

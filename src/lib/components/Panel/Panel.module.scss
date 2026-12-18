@@ -11,7 +11,7 @@ $title-sizes: (("sm", "md"), ("md", "lg"), ("lg", "xl"));
   color: var(--mtf-color-text-default);
 
   &.bordered {
-    border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+    border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
   }
 
   &.default {
