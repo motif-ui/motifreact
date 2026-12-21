@@ -51,10 +51,20 @@ const ControlledStepper = ({ initial, count = 3, disabled }: { initial: number; 
 
 const scrollIntoViewMock = jest.fn();
 Element.prototype.scrollIntoView = scrollIntoViewMock;
+const scrollByMock = jest.fn();
+Element.prototype.scrollBy = scrollByMock;
+
+// The list shows x 0–100; every step header sits at x 150–200, past its right edge
+const mockStepRects = () =>
+  jest.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+    const [left, right] = this.classList.contains("stepList") ? [0, 100] : this.classList.contains("stepHeader") ? [150, 200] : [0, 0];
+    return { left, right, top: 0, bottom: 40, width: right - left, height: 40, x: left, y: 0, toJSON: () => ({}) };
+  });
 
 describe("Stepper", () => {
   beforeEach(() => {
     scrollIntoViewMock.mockClear();
+    scrollByMock.mockClear();
   });
 
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => renderExt(props), {
@@ -126,23 +136,27 @@ describe("Stepper", () => {
     expect(getStepItems()[1]).toHaveClass("active");
   });
 
-  it("should scroll the active step into view when it becomes active", () => {
-    const { getStepItems } = renderExt({ defaultActiveStep: 1 });
+  it("should scroll only the step list to bring the active step into view", () => {
+    const rects = mockStepRects();
+    const { container } = renderExt({ defaultActiveStep: 1 });
 
-    expect(scrollIntoViewMock).toHaveBeenCalledWith({ inline: "nearest", block: "nearest", behavior: "smooth" });
-    expect(scrollIntoViewMock.mock.instances[0]).toBe(getStepItems()[1].querySelector(".stepHeader"));
+    expect(scrollByMock).toHaveBeenCalledWith({ left: 100, top: 0, behavior: "smooth" });
+    expect(scrollByMock.mock.instances[0]).toBe(container.querySelector(".stepList"));
+    expect(scrollIntoViewMock).not.toHaveBeenCalled();
+    rects.mockRestore();
   });
 
-  it("should scroll the newly active step into view after navigating", () => {
-    const { getStepItems } = renderExt();
-    scrollIntoViewMock.mockClear();
+  it("should scroll the step list to the newly active step after navigating", () => {
+    const rects = mockStepRects();
+    const { container } = renderExt();
+    scrollByMock.mockClear();
 
     fireEvent.click(screen.getByText(NEXT));
 
-    expect(scrollIntoViewMock).toHaveBeenCalledWith({ inline: "nearest", block: "nearest", behavior: "smooth" });
-    expect(scrollIntoViewMock.mock.instances[scrollIntoViewMock.mock.instances.length - 1]).toBe(
-      getStepItems()[1].querySelector(".stepHeader"),
-    );
+    expect(scrollByMock).toHaveBeenCalledWith({ left: 100, top: 0, behavior: "smooth" });
+    expect(scrollByMock.mock.instances[scrollByMock.mock.instances.length - 1]).toBe(container.querySelector(".stepList"));
+    expect(scrollIntoViewMock).not.toHaveBeenCalled();
+    rects.mockRestore();
   });
 
   it("should clamp defaultActiveStep to valid range", () => {

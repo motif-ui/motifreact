@@ -246,7 +246,7 @@ describe("themes", () => {
   });
 
   test("errors and warnings name their theme", () => {
-    const broken = generate({ broken: { ...theme, radius: 16 } });
+    const broken = generate({ broken: { ...theme, radius: -1 } });
     const overridden = generate({ overridden: { ...theme, text: "#aaaaaa" } });
     expect(broken.errors.length).toBeGreaterThan(0);
     expect(broken.errors.every(error => error.startsWith("broken: "))).toBe(true);
@@ -260,14 +260,21 @@ describe("validateTheme", () => {
     expect(validateTheme(theme)).toEqual([]);
   });
 
+  test("large, zero and fractional sizes are valid", () => {
+    expect(validateTheme({ ...theme, radius: 100, space: 0, fontSize: 15.5, borderWidth: 0 })).toEqual([]);
+  });
+
   test.each([
     ["missing intent", { colors: { ...theme.colors, info: undefined } }, "colors.info"],
     ["unknown intent", { colors: { ...theme.colors, brand: "#ffffff" } }, "unknown seed"],
     ["bad override", { background: "white" }, "seed background"],
-    ["radius out of range", { radius: 16 }, "seed radius"],
-    ["fractional font size", { fontSize: 15.5 }, "seed fontSize"],
-    ["border width out of range", { borderWidth: 3 }, "seed borderWidth"],
-    ["elevation out of range", { elevation: 3 }, "seed elevation"],
+    ["negative radius", { radius: -1 }, "seed radius"],
+    ["negative space", { space: -2 }, "seed space"],
+    ["zero font size", { fontSize: 0 }, "seed fontSize"],
+    ["negative border width", { borderWidth: -1 }, "seed borderWidth"],
+    ["non-number seed", { radius: "4" }, "seed radius"],
+    ["infinite seed", { space: Infinity }, "seed space"],
+    ["elevation off the ladder", { elevation: 3 }, "seed elevation"],
     ["empty font family", { fontFamily: " " }, "seed fontFamily"],
   ])("%s", (_, overrides, message) => {
     expect(validateTheme({ ...theme, ...overrides }).join("\n")).toContain(message);
