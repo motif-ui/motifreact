@@ -160,7 +160,7 @@ borders) · `solid` `soft` `overlay` `text` `border` (families)
 ```css
 .alert {
   background-color: var(--mtf-color-info-soft);
-  border: var(--mtf-sizing-1) solid var(--mtf-color-info-border-soft);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-info-border-soft);
   color: var(--mtf-color-text-default);
 }
 ```
@@ -261,8 +261,18 @@ An element's own size. These do not follow the spacing unit.
   <tbody>
     <tr>
       <td>`--mtf-sizing-[px]`</td>
-      <td>Widths, heights, border widths</td>
+      <td>Widths and heights</td>
       <td>`0` `1` `2` … `960`; the number is the px value</td>
+    </tr>
+    <tr>
+      <td>`--mtf-sizing-border`</td>
+      <td>Borders, dividers and outlines; follows the `borderWidth` seed</td>
+      <td>1 in basic</td>
+    </tr>
+    <tr>
+      <td>`--mtf-sizing-border-strong`</td>
+      <td>Thick dividers and active lines</td>
+      <td>2 in basic (border + 1)</td>
     </tr>
     <tr>
       <td>`--mtf-sizing-icon-[size]`</td>
@@ -316,7 +326,8 @@ An element's own size. These do not follow the spacing unit.
 ### 🎯 Elevation
 
 **--mtf-elevation-**<i className={styles.tokenState}>[level]</i> is a full `box-shadow` value. Its color is
-`--mtf-elevation-[level]-color`, which is stronger in dark mode.
+`--mtf-elevation-[level]-color`, which is stronger in dark mode. The `elevation` seed makes every level flatter (0) or
+deeper (2); the values below are the default (1).
 
 <table>
   <thead>
@@ -422,7 +433,7 @@ Frequently used token combinations:
 
 /* Input */
 .input {
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   background-color: var(--mtf-color-surface-field);
   color: var(--mtf-color-text-field);
 }

@@ -3112,14 +3112,6 @@
       },
       "$description": "256px"
     },
-    "266": {
-      "$type": "dimension",
-      "$value": {
-        "value": 16.625,
-        "unit": "rem"
-      },
-      "$description": "266px"
-    },
     "320": {
       "$type": "dimension",
       "$value": {
@@ -3128,14 +3120,6 @@
       },
       "$description": "320px"
     },
-    "342": {
-      "$type": "dimension",
-      "$value": {
-        "value": 21.375,
-        "unit": "rem"
-      },
-      "$description": "342px"
-    },
     "400": {
       "$type": "dimension",
       "$value": {
@@ -3143,14 +3127,6 @@
         "unit": "rem"
       },
       "$description": "400px"
-    },
-    "418": {
-      "$type": "dimension",
-      "$value": {
-        "value": 26.125,
-        "unit": "rem"
-      },
-      "$description": "418px"
     },
     "480": {
       "$type": "dimension",
@@ -3233,6 +3209,22 @@
         },
         "$description": "999px · independent of the seed"
       }
+    },
+    "border": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.0625,
+        "unit": "rem"
+      },
+      "$description": "1px · borders, dividers, outlines"
+    },
+    "border-strong": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.125,
+        "unit": "rem"
+      },
+      "$description": "2px · thick dividers, active lines"
     },
     "space": {
       "2": {

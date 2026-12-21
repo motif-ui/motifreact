@@ -60,7 +60,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
 }
 
 .outlined {
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
 }
 
 .elevated {
@@ -128,7 +128,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
 
 // A plain header (no variant) is parted from the content by a line, like the actions
 :where(:not(#{$variant-classes})) > .header:not(:last-child) {
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
 // A plain or neutral header keeps the page text colors; a filled one takes its on-color (variant rules below)
@@ -190,7 +190,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   padding: var(--mtf-sizing-space-16);
 
   &:not(:first-child) {
-    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }
 
@@ -271,7 +271,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   margin-block: 0;
   padding: 0;
   list-style: none;
-  border: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-2);
@@ -292,7 +292,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   @include transition(background-color);
 
   li:not(:first-child) & {
-    border-top: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+    border-top: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
   }
 
   &:enabled:hover {
