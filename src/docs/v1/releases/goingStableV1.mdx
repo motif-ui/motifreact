@@ -67,6 +67,8 @@ This guide helps you upgrade from **v0.x to v1**.
     <tr><td>**Dropdown**</td><td>Default `variant` is `neutral`</td><td>Add `variant="primary"` for the blue one</td><td>❌</td></tr>
     <tr><td>**Controls**</td><td>Heights on a 4px grid</td><td>Check layouts tuned to the old heights</td><td>❌</td></tr>
     <tr><td>**Select**</td><td>Disabled leaves the tab order; chips locked when read-only</td><td>Check keyboard flows and tests</td><td>❌</td></tr>
+    <tr><td>**Table**</td><td>Has a background</td><td>Check tables on gray or colored areas</td><td>❌</td></tr>
+    <tr><td>**Toast**</td><td>320px wide (was 256px)</td><td>Check layouts and visual tests</td><td>❌</td></tr>
   </tbody>
 </table>
 
@@ -305,6 +307,8 @@ Colors and sizes were aligned across components, so many of them change slightly
   look is one gray everywhere.
 - **Sizes:** line heights are on a 4px grid, so text blocks may grow or shrink by 1–2px. Paddings follow one spacing
   scale, so some components are a few pixels wider or flatter.
+- **Table:** the table has a background (white in light mode), so it no longer takes the color of the area it sits on.
+- **Toast:** a toast is 320px wide instead of 256px, so titles and messages wrap less.
 
 These need no action, but check screenshots and visual tests after the upgrade. Chip shows both kinds of change:
 
