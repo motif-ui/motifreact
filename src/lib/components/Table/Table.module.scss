@@ -16,6 +16,7 @@
     text-align: left;
     border-spacing: 0;
     border-collapse: inherit;
+    background-color: var(--mtf-color-surface-raised);
   }
 
   td,
@@ -102,6 +103,10 @@
 }
 
 .cellBorders {
+  table {
+    border-radius: var(--mtf-sizing-radius-md);
+  }
+
   // Spans in the header or the body need collapsed borders
   &:has(:is(.head, .body) :is([colspan], [rowspan])) {
     border-collapse: collapse;
