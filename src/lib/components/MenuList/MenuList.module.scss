@@ -171,7 +171,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
     min-width: var(--mtf-sizing-128);
     padding: var(--mtf-sizing-space-8);
     white-space: nowrap;
-    border-left: var(--mtf-sizing-2) solid var(--mtf-menu-list-line-active);
+    border-left: var(--mtf-sizing-border-strong) solid var(--mtf-menu-list-line-active);
     border-radius: 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0;
     background-color: var(--mtf-color-surface-raised);
     box-shadow: var(--mtf-elevation-2);
@@ -207,7 +207,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
 .Root:where(:not(.underline)) .withDivider:not(:last-child) {
   margin-bottom: var(--mtf-sizing-space-6);
   padding-bottom: var(--mtf-sizing-space-6);
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-menu-list-divider);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-menu-list-divider);
 }
 
 .menuItem {
@@ -295,7 +295,7 @@ $label-start: calc(var(--mtf-sizing-space-12) + var(--mtf-sizing-icon-md) + var(
 }
 
 .underline .menuItem {
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
 // Before the hover and active rules, with the same specificity, so they still win on a divider item; the last item keeps

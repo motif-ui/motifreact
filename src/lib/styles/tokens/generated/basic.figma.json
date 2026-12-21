@@ -6519,6 +6519,30 @@
           }
         },
         {
+          "name": "sizing/border",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "1px · borders, dividers, outlines",
+          "values": {
+            "Value": 1
+          }
+        },
+        {
+          "name": "sizing/border-strong",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "2px · thick dividers, active lines",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
           "name": "sizing/radius/round",
           "type": "FLOAT",
           "scopes": [

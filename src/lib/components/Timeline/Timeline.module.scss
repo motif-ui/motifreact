@@ -97,7 +97,7 @@
   }
 
   .outlined & > * {
-    border: var(--mtf-sizing-2) solid var(--mtf-timeline-solid);
+    border: var(--mtf-sizing-border-strong) solid var(--mtf-timeline-solid);
     color: var(--mtf-timeline-text);
   }
 
@@ -143,10 +143,10 @@
 
   @if $orientation == "vertical" {
     min-height: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    width: var(--mtf-sizing-1);
+    width: var(--mtf-sizing-border);
   } @else {
     min-width: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    height: var(--mtf-sizing-1);
+    height: var(--mtf-sizing-border);
   }
 }
 

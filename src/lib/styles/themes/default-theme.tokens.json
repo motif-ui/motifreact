@@ -3239,6 +3239,22 @@
         "$description": "999px · independent of the seed"
       }
     },
+    "border": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.0625,
+        "unit": "rem"
+      },
+      "$description": "1px · borders, dividers, outlines"
+    },
+    "border-strong": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0.125,
+        "unit": "rem"
+      },
+      "$description": "2px · thick dividers, active lines"
+    },
     "space": {
       "2": {
         "$type": "dimension",

@@ -1,0 +1,17 @@
+{
+  "colors": {
+    "primary": "#1c4880",
+    "secondary": "#45607a",
+    "accent": "#0d7c7c",
+    "neutral": "#4b5563",
+    "info": "#2f6fbd",
+    "success": "#2e7d4f",
+    "warning": "#d99a00",
+    "danger": "#d32f2f"
+  },
+  "radius": 2,
+  "space": 3,
+  "fontSize": 14,
+  "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "elevation": 0
+}

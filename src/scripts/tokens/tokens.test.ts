@@ -35,6 +35,22 @@ describe("token generator", () => {
     expect(radiusScale(0)).toEqual({ sm: 0, md: 0, lg: 0 });
   });
 
+  test("font family, border width and elevation follow their optional seeds", () => {
+    const css = toCss(tokens);
+    expect(css).toContain('--mtf-typography-font-family: "Inter", system-ui, sans-serif;');
+    expect(css).toContain("--mtf-sizing-border: 0.0625rem;");
+    expect(css).toContain("--mtf-sizing-border-strong: 0.125rem;");
+    expect(css).toContain("--mtf-elevation-1: 0 0.125rem 0.25rem 0.0625rem var(--mtf-elevation-1-color);");
+    expect(cssOf({ fontFamily: '"Lora", serif' })).toContain('--mtf-typography-font-family: "Lora", serif;');
+    expect(cssOf({ borderWidth: 2 })).toContain("--mtf-sizing-border-strong: 0.1875rem;");
+    const deep = cssOf({ elevation: 2 });
+    expect(deep).toContain("--mtf-elevation-1: 0 0.1875rem 0.375rem 0.125rem var(--mtf-elevation-1-color);");
+    expect(deep).toContain("--mtf-elevation-1-color: light-dark(var(--mtf-color-palette-black-a16), var(--mtf-color-palette-black-a64));");
+    expect(cssOf({ elevation: 0 })).toContain(
+      "--mtf-elevation-1-color: light-dark(var(--mtf-color-palette-black-a04), var(--mtf-color-palette-black-a16));",
+    );
+  });
+
   test("seeds stay out of the output", () => {
     expect(toCss(tokens)).not.toContain("seed-");
   });
@@ -250,6 +266,9 @@ describe("validateTheme", () => {
     ["bad override", { background: "white" }, "seed background"],
     ["radius out of range", { radius: 16 }, "seed radius"],
     ["fractional font size", { fontSize: 15.5 }, "seed fontSize"],
+    ["border width out of range", { borderWidth: 3 }, "seed borderWidth"],
+    ["elevation out of range", { elevation: 3 }, "seed elevation"],
+    ["empty font family", { fontFamily: " " }, "seed fontFamily"],
   ])("%s", (_, overrides, message) => {
     expect(validateTheme({ ...theme, ...overrides }).join("\n")).toContain(message);
   });

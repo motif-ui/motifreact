@@ -100,12 +100,12 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
 .stepItem {
   display: contents;
 
-  // The line to the next step: its length is the flex basis along the list, the min size its 1px thickness across it
+  // The line to the next step: its length is the flex basis along the list, the min size its thickness across it
   &:not(:last-child)::after {
     content: "";
     flex: 0 1 var(--mtf-sizing-80);
-    min-width: var(--mtf-sizing-1);
-    min-height: var(--mtf-sizing-1);
+    min-width: var(--mtf-sizing-border);
+    min-height: var(--mtf-sizing-border);
     background-color: var(--mtf-color-border-soft);
   }
 }

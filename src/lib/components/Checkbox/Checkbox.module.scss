@@ -22,7 +22,7 @@ $sizes: (("xs", 18, 6, 4, 16, "0 0 23 23"), ("sm", 20, 8, 6, 18, "0 0 23 23"), (
   justify-content: center;
   margin: 0; // Not removed via appearance
   overflow: hidden;
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-field);
   @include transition(background-color border-color);
