@@ -1,4 +1,6 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Meta, Canvas, Story } from "@storybook/addon-docs/blocks";
+import * as LocaleShowcase from "../../components/LocaleShowcase/LocaleShowcase.stories.tsx";
+import styles from "../../components/LocaleShowcase/LocaleShowcase.module.scss";
 
 <Meta title="Getting Started/Localization" />
 
@@ -55,6 +57,19 @@ const LocaleSwitcher = () => {
 ```
 
 > `setLocale` only changes the library's internal locale. It does not affect any external i18n setup in your project.
+
+<div className={styles.header}>
+
+### Showcase
+
+<Story of={LocaleShowcase.Switcher} />
+
+</div>
+
+You can choose a language, using the buttons next to the title or the `locale switch button` located in the
+**top right corner of the page**, and see a live preview of how the built-in strings of the components change.
+
+<Canvas of={LocaleShowcase.Primary} layout="fullscreen" className="no-border" sourceState="none" />
 
 ## Overriding Specific Strings
 

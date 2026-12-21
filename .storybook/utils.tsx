@@ -1,6 +1,7 @@
-import { JSX, FC, useInsertionEffect } from "react";
-import MotifProvider from "../src/lib/motif/context/MotifProvider";
-import { ColorMode } from "../src/lib/motif/types/contextProps";
+import { JSX, FC, useEffect, useInsertionEffect } from "react";
+import MotifProvider, { useMotifContext } from "../src/lib/motif/context/MotifProvider";
+import { ColorMode, Locale } from "../src/lib/motif/types/contextProps";
+import { DEFAULT_LOCALE } from "../src/lib/constants";
 import { RESET_THEME_BUTTON_VAL } from "./constants";
 
 export const DEFAULT_THEME = "basic";
@@ -8,10 +9,17 @@ export const DEFAULT_THEME = "basic";
 // The color-scheme of a mode, for the docs previews
 const SCHEMES: Record<ColorMode, string> = { light: "light", dark: "dark", system: "light dark" };
 
-const ThemeWrapper: FC<{ story: FC; theme: string; colorMode: ColorMode; storyView: boolean }> = ({
+const LocaleSync = ({ locale }: { locale: Locale }) => {
+  const { setLocale } = useMotifContext();
+  useEffect(() => setLocale(locale), [locale, setLocale]);
+  return null;
+};
+
+const ThemeWrapper: FC<{ story: FC; theme: string; colorMode: ColorMode; locale: Locale; storyView: boolean }> = ({
   story: Story,
   theme,
   colorMode,
+  locale,
   storyView,
 }) => {
   useInsertionEffect(() => {
@@ -40,7 +48,8 @@ const ThemeWrapper: FC<{ story: FC; theme: string; colorMode: ColorMode; storyVi
   }, [storyView, colorMode]);
 
   return (
-    <MotifProvider colorMode={colorMode}>
+    <MotifProvider colorMode={colorMode} locale={locale}>
+      <LocaleSync locale={locale} />
       <Story />
     </MotifProvider>
   );
@@ -48,12 +57,18 @@ const ThemeWrapper: FC<{ story: FC; theme: string; colorMode: ColorMode; storyVi
 
 export const themeChangeDecorator = (
   Story: FC,
-  context: { globals: { theme?: string; colorMode?: ColorMode }; viewMode?: string },
+  context: { globals: { theme?: string; colorMode?: ColorMode; locale?: Locale }; viewMode?: string },
 ): JSX.Element => {
   const themeProp = context.globals.theme as string;
   const theme = !themeProp || themeProp === RESET_THEME_BUTTON_VAL ? DEFAULT_THEME : themeProp;
   return (
-    <ThemeWrapper story={Story} theme={theme} colorMode={context.globals.colorMode ?? "light"} storyView={context.viewMode === "story"} />
+    <ThemeWrapper
+      story={Story}
+      theme={theme}
+      colorMode={context.globals.colorMode ?? "light"}
+      locale={context.globals.locale ?? DEFAULT_LOCALE}
+      storyView={context.viewMode === "story"}
+    />
   );
 };
 
