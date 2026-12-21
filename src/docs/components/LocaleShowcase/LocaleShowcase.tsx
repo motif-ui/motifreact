@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import styles from "./LocaleShowcase.module.scss";
 import Text from "@/components/Text";
 import Grid from "@/components/Grid";
 import Form, { Validations } from "@/components/Form";
@@ -33,51 +32,49 @@ const LocaleShowcase = () => {
   }, [locale]);
 
   return (
-    <div className={styles.container}>
-      <Grid padding="none">
-        <Grid.Row>
-          <Grid.Col lg={6} size={12}>
-            <Text type="heading" size="sm" text="Form & Validation" />
-            <Form ref={formRef} onSubmit={() => {}} enableClearButton>
-              <Form.Field name="name" label="Name" validations={[Validations.Required]}>
-                <InputText />
-              </Form.Field>
-              <Form.Field name="email" label="E-Mail" validations={[Validations.Required, Validations.EMAIL]}>
-                <InputText />
-              </Form.Field>
-              <Form.Field name="country" label="Country">
-                <Select data={[]} />
-              </Form.Field>
-              <Form.Field name="file" label="File">
-                <InputFile />
-              </Form.Field>
-            </Form>
-          </Grid.Col>
-          <Grid.Col lg={6} size={12}>
-            <Text type="heading" size="sm" text="Table" />
-            <Table
-              columns={tableColumns}
-              data={tableData}
-              selectable
-              selectionKey="name"
-              defaultSelectedIds={[tableData[0].name]}
-              filterableTable
-              pagination={{ rowsPerPage: 3 }}
-              fluid
-            />
-          </Grid.Col>
-        </Grid.Row>
-      </Grid>
-      <div className={styles.items}>
-        <div>
+    <Grid padding="none">
+      <Grid.Row>
+        <Grid.Col lg={6} size={12}>
+          <Text type="heading" size="sm" text="Form & Validation" />
+          <Form ref={formRef} onSubmit={() => {}} enableClearButton>
+            <Form.Field name="name" label="Name" validations={[Validations.Required]}>
+              <InputText />
+            </Form.Field>
+            <Form.Field name="email" label="E-Mail" validations={[Validations.Required, Validations.EMAIL]}>
+              <InputText />
+            </Form.Field>
+            <Form.Field name="country" label="Country">
+              <Select data={[]} />
+            </Form.Field>
+            <Form.Field name="file" label="File">
+              <InputFile />
+            </Form.Field>
+          </Form>
+        </Grid.Col>
+        <Grid.Col lg={6} size={12}>
+          <Text type="heading" size="sm" text="Table" />
+          <Table
+            columns={tableColumns}
+            data={tableData}
+            selectable
+            selectionKey="name"
+            defaultSelectedIds={[tableData[0].name]}
+            filterableTable
+            pagination={{ rowsPerPage: 3 }}
+            fluid
+          />
+        </Grid.Col>
+      </Grid.Row>
+      <Grid.Row colsAuto>
+        <Grid.Col>
           <Text type="heading" size="sm" text="Date Picker" />
           <DatePicker variant="bordered" value={new Date(2001, 1, 18)} />
-        </div>
-        <div>
+        </Grid.Col>
+        <Grid.Col>
           <Text type="heading" size="sm" text="Time Picker" />
           <TimePicker variant="bordered" secondsEnabled value={{ hours: 6, minutes: 3, seconds: 1 }} />
-        </div>
-        <div className={styles.stepper}>
+        </Grid.Col>
+        <Grid.Col>
           <Text type="heading" size="sm" text="Stepper" />
           <Stepper defaultActiveStep={1}>
             <Stepper.Item title="Account" icon="person">
@@ -90,19 +87,19 @@ const LocaleShowcase = () => {
               Review
             </Stepper.Item>
           </Stepper>
-        </div>
-      </div>
-      <div className={styles.items}>
-        <div>
+        </Grid.Col>
+      </Grid.Row>
+      <Grid.Row colsAuto>
+        <Grid.Col>
           <Text type="heading" size="sm" text="Upload" />
           <UploadDragger uploadRequest={uploadRequest} deleteRequest={uploadRequest} maxFile={3} />
-        </div>
-        <div>
+        </Grid.Col>
+        <Grid.Col>
           <Text type="heading" size="sm" text="Image Upload" />
           <ImageUpload uploadRequest={uploadRequest} deleteRequest={uploadRequest} />
-        </div>
-      </div>
-    </div>
+        </Grid.Col>
+      </Grid.Row>
+    </Grid>
   );
 };
 
