@@ -96,6 +96,11 @@
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
+  margin: 0 var(--mtf-sizing-space-16) var(--mtf-sizing-space-16);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
+  border-radius: var(--mtf-sizing-radius-lg);
+  box-shadow: var(--mtf-elevation-3);
 }
 
 .stage {
@@ -108,7 +113,7 @@
 
 .toolbar {
   position: absolute;
-  bottom: 24px;
+  bottom: var(--mtf-sizing-space-24);
   left: 50%;
   z-index: 2;
   display: flex;
@@ -118,14 +123,6 @@
   background: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-3);
   transform: translateX(-50%);
-}
-
-.window {
-  overflow: hidden;
-  margin: 0 var(--mtf-sizing-space-16) var(--mtf-sizing-space-16);
-  border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
-  border-radius: var(--mtf-sizing-radius-lg);
-  box-shadow: var(--mtf-elevation-3);
 }
 
 @include screen-width("below", "xl") {
@@ -229,7 +226,7 @@
 
   .toolbar {
     position: fixed;
-    bottom: 16px;
+    bottom: var(--mtf-sizing-space-16);
   }
 
   .expand {

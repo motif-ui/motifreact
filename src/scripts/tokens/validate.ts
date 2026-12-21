@@ -117,7 +117,7 @@ export const validateFigma = ({ collections, effectStyles, textStyles }: FigmaPa
   ];
 };
 
-// [field, check, rule] for the numeric seeds; ranges keep the derived scales usable
+// [field, check, rule] for the numeric seeds
 const NUMERIC_SEEDS: [keyof Theme, (value: number) => boolean, string][] = [
   ["radius", value => Number.isFinite(value) && value >= 0, "0 or more"],
   ["space", value => Number.isFinite(value) && value >= 0, "0 or more"],

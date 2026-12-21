@@ -1,7 +1,8 @@
 # Design token rules
 
-They cover what stylelint cannot see: whether the chosen token fits the element's role. They apply to every component and
-to the token generator (`src/scripts/tokens`).
+They cover what stylelint cannot see: whether the chosen token fits the element's role. They apply to the component SCSS
+(`src/lib/components/**`) and to the token generator (`src/scripts/tokens`). The docs SCSS (`src/docs/**`, `.storybook`) is
+out of scope: it may use fixed values.
 
 The generator (`src/scripts/tokens/buildTokens.ts`) and the generated CSS (`src/lib/styles/themes/*.css`) are
 the source of truth for token names. If a rule here and the generator disagree, flag the mismatch.

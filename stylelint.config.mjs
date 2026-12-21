@@ -24,7 +24,7 @@ export default {
     "declaration-property-value-disallowed-list": [
       {
         "/^(padding|margin|gap|row-gap|column-gap|inset|top|right|bottom|left|scroll-padding|scroll-margin)/": [
-          "/^(?!max\\(var\\(--mtf-sizing-space-).*--mtf-sizing-(?!(0|1)\\b)\\d/",
+          "/^(?!max\\(var\\(--mtf-sizing-space-\\d+\\), var\\(--mtf-sizing-\\d+\\)\\)$).*--mtf-sizing-(?!(0|1)\\b)\\d/",
         ],
         "/^border(-(top|right|bottom|left))?$/": ["/--mtf-sizing-(1|2)\\)/"],
         "/^border(-(top|right|bottom|left))?-width$/": ["/^var\\(--mtf-sizing-(1|2)\\)$/"],
