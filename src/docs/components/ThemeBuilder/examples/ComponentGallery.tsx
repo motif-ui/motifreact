@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { ReactNode, useRef, useState } from "react";
 import styles from "./examples.module.scss";
 import Accordion from "@/components/Accordion";
 import Alert from "@/components/Alert";
@@ -54,7 +54,7 @@ const TOASTS = {
   danger: { title: "Payment failed", icon: "error", text: "The card was declined. Check the details and try again." },
 } as const;
 
-const Card = ({ title, children }: { title: string; children: React.ReactNode }) => (
+const Card = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className={styles.card}>
     <Text type="heading" size="xs" marginless text={title} />
     {children}

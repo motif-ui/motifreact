@@ -344,7 +344,7 @@ const ThemeExport = ({ builder: { draft, css, googleFont } }: Props) => {
 };
 
 export const GenerateModal = ({ builder, open, onClose }: ModalProps) => (
-  <Modal className={PANEL_CLASS} open={open} title="Your theme is ready" size="lg" onClose={onClose}>
+  <Modal className={PANEL_CLASS} open={open} title="Your theme is ready" size="lg" closable onClose={onClose}>
     <ThemeExport builder={builder} />
   </Modal>
 );
@@ -372,6 +372,7 @@ export const ImportModal = ({ builder: { draft, setDraft }, open, onClose }: Mod
       className={PANEL_CLASS}
       open={open}
       title="Import seeds"
+      closable
       onClose={onClose}
       actionButton={{ text: "Import", onClick: importSeeds }}
       alternateButton={{ text: "Cancel", onClick: onClose }}
