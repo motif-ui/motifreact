@@ -1,32 +1,22 @@
-@use "sass:list";
 @use "@styles" as *;
 
 // size, width
 $sizes: (("sm", 256), ("md", 320), ("lg", 512));
 
-// The variants that fill the menu: primary, secondary and accent. No variant is the plain menu; opposite is the plain
-// menu in the other mode, one step softer (data-mtf-surface="opposite" on the root, see the token CSS), so it needs no
-// rules of its own.
-@mixin filled {
-  @each $variant in $variants-v2 {
-    @if list.index(("primary", "secondary", "accent"), $variant) {
-      @content ($variant);
-    }
-  }
-}
+// The brand variants fill the menu ($brand-variants). No variant is the plain menu; opposite is the plain menu in the
+// other mode, one step softer (data-mtf-surface="opposite" on the root, see the token CSS), so it needs no rules of its
+// own.
 
-// The menu's surface sets the colors its items and lines take: custom properties, so every nested item and submenu
-// inherits them (css.md section 4). Plain values here, the filled variants' below.
+// The menu's surface sets the colors of its active and hovered items and lines: custom properties, because the type
+// rules that read them (.solid .menuItem:hover) would pass three classes with the variant added (css.md section 4).
+// Plain values here, the filled variants' below.
 .Root {
-  --mtf-menu-list-item: var(--mtf-color-text-default);
   --mtf-menu-list-item-active: var(--mtf-color-primary-text);
-  --mtf-menu-list-fill-hover: var(--mtf-color-neutral-soft);
+  --mtf-menu-list-fill-hover: var(--mtf-color-neutral-overlay);
   --mtf-menu-list-fill-active: var(--mtf-color-primary-solid);
   --mtf-menu-list-on-fill: var(--mtf-color-on-primary);
-  --mtf-menu-list-line: var(--mtf-color-border-soft);
   --mtf-menu-list-line-active: var(--mtf-color-primary-solid);
   --mtf-menu-list-divider: var(--mtf-color-border-strong);
-  --mtf-menu-list-disabled: var(--mtf-color-text-disabled);
 
   display: flex;
   flex-direction: column;
@@ -50,22 +40,32 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
   }
 }
 
-@include filled using ($variant) {
+@each $variant in $brand-variants {
   .#{$variant} {
-    --mtf-menu-list-item: var(--mtf-color-on-#{$variant}-soft);
     --mtf-menu-list-item-active: var(--mtf-color-on-#{$variant});
 
     // Hover only brightens the text; the active item darkens the fill in both modes (the solid steps lighten in dark)
     --mtf-menu-list-fill-hover: transparent;
     --mtf-menu-list-fill-active: var(--mtf-color-surface-on-media);
     --mtf-menu-list-on-fill: var(--mtf-color-on-#{$variant});
-    --mtf-menu-list-line: var(--mtf-color-#{$variant}-solid-hover);
     --mtf-menu-list-line-active: var(--mtf-color-on-#{$variant});
     --mtf-menu-list-divider: var(--mtf-color-on-#{$variant}-soft);
-    --mtf-menu-list-disabled: var(--mtf-color-on-#{$variant}-disabled);
 
     color: var(--mtf-color-on-#{$variant});
     background-color: var(--mtf-color-#{$variant}-solid);
+
+    // Before the item rules below: the same or more specificity, so disabled, divider, hover and active still win
+    .menuItem {
+      color: var(--mtf-color-on-#{$variant}-soft);
+
+      &.disabled {
+        color: var(--mtf-color-on-#{$variant}-disabled);
+      }
+    }
+
+    &.underline .menuItem {
+      border-bottom-color: var(--mtf-color-#{$variant}-solid-hover);
+    }
   }
 }
 
@@ -109,7 +109,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
   color: var(--mtf-color-text-softer);
   @include typography("body-xs");
 
-  @include filled using ($variant) {
+  @each $variant in $brand-variants {
     .#{$variant} & {
       color: var(--mtf-color-on-#{$variant}-soft);
     }
@@ -141,7 +141,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
     outline-offset: var(--mtf-sizing-2);
   }
 
-  @include filled using ($variant) {
+  @each $variant in $brand-variants {
     .#{$variant} & {
       color: var(--mtf-color-on-#{$variant});
 
@@ -171,7 +171,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
     min-width: var(--mtf-sizing-128);
     padding: var(--mtf-sizing-space-8);
     white-space: nowrap;
-    border-left: var(--mtf-sizing-2) solid var(--mtf-menu-list-line-active);
+    border-left: var(--mtf-sizing-border-strong) solid var(--mtf-menu-list-line-active);
     border-radius: 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0;
     background-color: var(--mtf-color-surface-raised);
     box-shadow: var(--mtf-elevation-2);
@@ -187,7 +187,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
     }
   }
 
-  @include filled using ($variant) {
+  @each $variant in $brand-variants {
     .#{$variant}.collapsed & {
       background-color: var(--mtf-color-#{$variant}-solid);
     }
@@ -207,7 +207,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
 .Root:where(:not(.underline)) .withDivider:not(:last-child) {
   margin-bottom: var(--mtf-sizing-space-6);
   padding-bottom: var(--mtf-sizing-space-6);
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-menu-list-divider);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-menu-list-divider);
 }
 
 .menuItem {
@@ -215,7 +215,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
   align-items: center;
   gap: var(--mtf-sizing-space-8);
   padding: var(--mtf-sizing-space-12);
-  color: var(--mtf-menu-list-item);
+  color: var(--mtf-color-text-default);
   text-decoration: none;
   user-select: none;
   @include transition(background-color border-bottom-color color, "fast");
@@ -235,7 +235,7 @@ $sizes: (("sm", 256), ("md", 320), ("lg", 512));
 
   &.disabled {
     pointer-events: none;
-    color: var(--mtf-menu-list-disabled);
+    color: var(--mtf-color-text-disabled);
   }
 
   &.subMenuOpen .arrowIcon {
@@ -295,7 +295,7 @@ $label-start: calc(var(--mtf-sizing-space-12) + var(--mtf-sizing-icon-md) + var(
 }
 
 .underline .menuItem {
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-menu-list-line);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
 // Before the hover and active rules, with the same specificity, so they still win on a divider item; the last item keeps

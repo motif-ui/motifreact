@@ -1,6 +1,6 @@
 import type { IconGlobalType } from "../../types";
 import type { MouseEvent } from "react";
-import { OverlayRefProps, Size4SM, VariantV2 } from "../../types";
+import { OverlayRefProps, Size4SM, Variant } from "../../types";
 
 export type Spacing = "withGap" | "callout" | "noSpace";
 
@@ -27,7 +27,7 @@ export type DropdownProps = {
 
 export type DropdownDefaultableProps = {
   shape?: "solid" | "textOnly";
-  variant?: VariantV2;
+  variant?: Variant;
   size?: Size4SM;
   pill?: boolean;
   spacing?: Spacing;

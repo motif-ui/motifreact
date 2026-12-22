@@ -185,10 +185,12 @@ describe("UploadDragger", () => {
       fileName: shortenText(MOCK.filePng2mb.name, 30),
       fileSize: formatBytes(MOCK.filePng2mb.size),
     });
-    const messages = { maxSizeMessage: "Maximum File Size Should Be %maxSize% MB But Got %fileSize%" };
+    const messages = { maxSizeMessage: "Maximum File Size Should Be {{maxSize}} But Got {{fileSize}}" };
     const { getInput } = renderExt(<UploadDragger {...requiredProps} maxSize={maxSize} messages={messages} />);
     await simulateChooseFiles(getInput(), [MOCK.filePng2mb]);
-    expect(screen.queryByText(messages.maxSizeMessage)).toBeInTheDocument();
+    expect(
+      screen.queryByText(`Maximum File Size Should Be ${formatBytes(maxSize)} But Got ${formatBytes(MOCK.filePng2mb.size)}`),
+    ).toBeInTheDocument();
     expect(screen.queryByText(defaultErrorMessage)).not.toBeInTheDocument();
   });
 

@@ -31,7 +31,7 @@ $tones: (("strong", "strong", "soft"), ("negative", "on-media", "on-media-soft")
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     color: var(--mtf-color-#{$variant}-solid);
 

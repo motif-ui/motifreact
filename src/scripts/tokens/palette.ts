@@ -31,6 +31,14 @@ export const alphaByte = (alpha: number) =>
 
 export const withAlpha = (hex: string, alpha: number) => `${hex}${alphaByte(alpha)}`;
 
+// A share of the way from one color to another, in OKLCH (keeps the hue, eases the chroma)
+export const blend = (from: string, to: string, share: number) =>
+  new Color(from).mix(new Color(to), share, { space: "oklch" }).to("srgb").toString({ format: "hex" });
+
+// A color laid over another at an opacity, as the browser draws it
+export const mix = (hex: string, background: string, alpha: number) =>
+  new Color(background).mix(new Color(hex), alpha, { space: "srgb" }).to("srgb").toString({ format: "hex" });
+
 /**
  * Builds an 11-step ramp around a seed. The seed lands unchanged on the step whose lightness is closest to it (the anchor),
  * the lightness curve is bent so both ends stay fixed, and chroma decays with distance from the anchor.

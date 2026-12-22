@@ -21,7 +21,8 @@
   `uploadButton` `color/neutral/soft`, `color/neutral/text`, a `color/border/default` separator, outer corners
   `sizing/radius/md`, padding 0·paddingH, gap paddingV, icon `sizing/icon/{size}`, text `typography/text-{size}` strong.
   Browse is `color/text/disabled` while files upload or are on the server, and in disabled and readOnly.
-- `label` `text-{size}` regular `color/text/field` (placeholder `color/text/field-placeholder`), truncated; uploading
+- `label` `text-{size}` regular `color/text/field` (placeholder `color/text/field-placeholder`, disabled
+  `color/text/disabled-soft`), truncated, not focusable (tabIndex -1: Browse is the tab stop); uploading
   shows ProgressBar sm instead. `labelSuffixWrapper`: IconButtons download, fileAction, delete; the error icon
   (`color/danger/solid`) or check_circle (`color/success/solid`).
 - disabled: `color/border/disabled`, `color/surface/disabled`, separators and text `color/text/disabled`, no actions.

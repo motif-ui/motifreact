@@ -55,8 +55,8 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   overflow-wrap: break-word;
 
   // Invisible, but forced colors (Windows high contrast) paint it as the button's edge
-  outline: var(--mtf-sizing-1) solid transparent;
-  outline-offset: calc(-1 * var(--mtf-sizing-1));
+  outline: var(--mtf-sizing-border) solid transparent;
+  outline-offset: calc(-1 * var(--mtf-sizing-border));
   @include transition(background-color color);
 
   cursor: pointer;
@@ -88,7 +88,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     @if $variant != "neutral" {
       &.solid {
@@ -109,11 +109,11 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
       color: var(--mtf-color-#{$variant}-text);
 
       &:hover {
-        background-color: var(--mtf-color-#{$variant}-soft);
+        background-color: var(--mtf-color-#{$variant}-overlay);
       }
 
       &:active {
-        background-color: var(--mtf-color-#{$variant}-soft-hover);
+        background-color: var(--mtf-color-#{$variant}-overlay-hover);
       }
     }
   }
@@ -179,7 +179,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   margin-block: 0;
   padding: 0;
   list-style: none;
-  border: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-2);
@@ -197,7 +197,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   @include transition(background-color);
 
   li:not(:first-child) & {
-    border-top: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+    border-top: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
   }
 
   &.MenuItem_header {
@@ -214,7 +214,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
     cursor: pointer;
 
     &:hover {
-      background-color: var(--mtf-color-neutral-soft);
+      background-color: var(--mtf-color-neutral-overlay);
     }
   }
 

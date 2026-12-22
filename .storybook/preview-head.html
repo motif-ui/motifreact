@@ -1,7 +1,10 @@
 <link rel="icon" href="/favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/motif-ui/assets/css/motif-icons.css" />
 <style>
   :root {
@@ -602,6 +605,11 @@
     pre.prismjs {
       background: linear-gradient(180deg, #312845 0%, #261f38 100%);
     }
+  }
+  /* A frameless preview has no edge to round, and the rounded corners would clip content that touches them */
+  .sbdocs.sbdocs-preview.no-border,
+  .sbdocs.sbdocs-preview.no-border .docs-story {
+    border-radius: 0;
   }
   .sbdocs.sbdocs-preview div:has(pre):last-child {
     border-bottom-left-radius: var(--mtfdocs-radius-md);

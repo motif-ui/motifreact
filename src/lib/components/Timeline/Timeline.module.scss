@@ -6,15 +6,14 @@
 
 // The variant is set on the root and can be overridden per item, so its colors travel as custom properties. Every
 // variant sets all of them, so an item's own variant replaces the root's completely.
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     --mtf-timeline-solid: var(--mtf-color-#{$variant}-solid);
     --mtf-timeline-text: var(--mtf-color-#{$variant}-text);
 
-    // A filled neutral marker stays close to the page tones, like the neutral avatar: the translucent soft tone over
-    // the surface
+    // A filled neutral marker stays close to the page tones, like the neutral avatar
     @if $variant == "neutral" {
-      --mtf-timeline-fill: linear-gradient(var(--mtf-color-neutral-soft), var(--mtf-color-neutral-soft)), var(--mtf-color-surface-default);
+      --mtf-timeline-fill: var(--mtf-color-neutral-soft);
       --mtf-timeline-on: var(--mtf-color-neutral-text);
     } @else {
       --mtf-timeline-fill: var(--mtf-color-#{$variant}-solid);
@@ -98,7 +97,7 @@
   }
 
   .outlined & > * {
-    border: var(--mtf-sizing-2) solid var(--mtf-timeline-solid);
+    border: var(--mtf-sizing-border-strong) solid var(--mtf-timeline-solid);
     color: var(--mtf-timeline-text);
   }
 
@@ -144,10 +143,10 @@
 
   @if $orientation == "vertical" {
     min-height: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    width: var(--mtf-sizing-1);
+    width: var(--mtf-sizing-border);
   } @else {
     min-width: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    height: var(--mtf-sizing-1);
+    height: var(--mtf-sizing-border);
   }
 }
 
@@ -223,7 +222,6 @@
   .item {
     display: grid;
     grid-row: 1 / -1;
-    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     grid-template-rows: subgrid;
   }
 

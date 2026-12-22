@@ -31,7 +31,7 @@
   secondary and accent are new.
 - The horizontal label takes 30% of the row, so the rows are 480px wide in Figma (360px wraps "Version" at 30%; the
   code wraps the same way in narrow columns).
-- stripe rows and the solid label cell use `color/neutral/soft`, the same tone as variant=neutral (user,
+- stripe rows use `color/neutral/soft`, the solid label cell `color/neutral/overlay` (a layer, so a row tint shows under it), the same tone as variant=neutral (user,
   2026-11-18).
 - Spec tables: Item content (orientation horizontal · vertical × label/value, icon, long value, long label,
   valueAlignment, bordered, solid, stripe) and Color spec (variants, solid, stripe × Light · Dark; orientation does

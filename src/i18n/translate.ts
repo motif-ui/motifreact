@@ -51,3 +51,8 @@ export const createTranslator =
       key;
     return interpolate(template, params) as string;
   };
+
+/**
+ * Fills the {{param}} placeholders of a text given by the consumer (e.g. an Upload message) the same way as the locale texts
+ */
+export const fillTemplate = (template: string, params: Record<string, unknown>) => interpolate(template, params) as string;

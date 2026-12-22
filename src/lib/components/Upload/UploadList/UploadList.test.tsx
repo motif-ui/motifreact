@@ -177,12 +177,12 @@ describe("UploadList", () => {
   it("should override maximum number of files error message when set explicitly", async () => {
     const maxFile = 2;
     const defaultErrorMessage = t(MESSAGE.MAX_FILE, { maxFile, count: maxFile });
-    const messages = { maxFileMessage: "Maximum %maxFile% Files Could Be Uploaded" };
+    const messages = { maxFileMessage: "Maximum {{maxFile}} Files Could Be Uploaded" };
     const { getInput } = renderExt(<UploadList {...requiredProps} maxFile={maxFile} messages={messages} />);
 
     await simulateChooseFiles(getInput(), [MOCK.filePng2mb, MOCK.filePdf1kb, MOCK.fileJpeg1kb]);
 
-    expect(screen.queryByText(messages.maxFileMessage)).toBeInTheDocument();
+    expect(screen.queryByText(`Maximum ${maxFile} Files Could Be Uploaded`)).toBeInTheDocument();
     expect(screen.queryByText(defaultErrorMessage)).not.toBeInTheDocument();
   });
 

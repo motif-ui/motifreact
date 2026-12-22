@@ -24,7 +24,7 @@
 ## Decisions
 
 - Default variant is neutral.
-- neutral is `color/neutral/soft` layered over `color/surface/default` with `color/neutral/text` (user, 2026-11-16: the
+- neutral is `color/neutral/soft` (opaque) with `color/neutral/text` (user, 2026-11-16: the
   solid neutral was too dark; neutral stays close to the page tones like the neutral button).
 - Text: the `text-*` step of each size with its weight, as code (`typography(text-*, weight)`): text-xxs strong,
   text-xs stronger, text-md stronger, text-lg stronger, text-xxl strongest, text-3xl strongest.

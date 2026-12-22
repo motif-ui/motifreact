@@ -1,10 +1,11 @@
-import { PropsWithChildren, useCallback, useContext, useLayoutEffect, useRef } from "react";
+import { KeyboardEvent, PropsWithChildren, useCallback, useContext, useLayoutEffect, useRef } from "react";
 import Icon from "../../Icon";
 import GlobalIconWrapper from "../../Motif/GlobalIconWrapper/GlobalIconWrapper";
 import styles from "../Stepper.module.scss";
 import { StepperContext } from "@/components/Stepper/StepperContext.tsx";
 import { StepperItemInternalProps } from "../types";
 import { sanitizeModuleClasses } from "src/utils/cssUtils.ts";
+import { revealInList } from "./helper";
 
 const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
   const { index, title, icon = "motif_ui", variant: itemVariant, error, disabled } = props;
@@ -23,17 +24,19 @@ const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
     ? "error"
     : index === activeStep
       ? "active"
-      : !disabled && index < activeStep
-        ? "completed"
-        : !disabled && index > activeStep && visitedSteps.includes(index)
-          ? "visited"
-          : undefined;
-  const clickable = !disabled && (status === "completed" || status === "visited");
+      : disabled
+        ? "disabled"
+        : index < activeStep
+          ? "completed"
+          : visitedSteps.includes(index)
+            ? "visited"
+            : "upcoming";
+  const clickable = status === "completed" || status === "visited";
 
   const itemRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    status === "active" && itemRef.current?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+    status === "active" && revealInList(itemRef.current);
   }, [status]);
 
   const handleClick = useCallback(() => {
@@ -41,7 +44,13 @@ const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
     onStepClick?.(index);
   }, [goToStep, onStepClick, index]);
 
-  const itemClasses = sanitizeModuleClasses(styles, "stepItem", variant, status, disabled && "disabled", clickable && "clickable");
+  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    e.key === " " && e.preventDefault();
+    e.key === "Enter" && handleClick();
+  };
+  const handleKeyUp = (e: KeyboardEvent<HTMLDivElement>) => e.key === " " && handleClick();
+
+  const itemClasses = sanitizeModuleClasses(styles, "stepItem", variant, status, clickable && "clickable");
   const stepHeaderClass = sanitizeModuleClasses(styles, "stepHeader", `item-${itemOrientation}`);
 
   const renderStep = () =>
@@ -65,7 +74,12 @@ const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
 
   return (
     <div className={itemClasses}>
-      <div ref={itemRef} className={stepHeaderClass} {...(clickable && { tabIndex: 0, onClick: handleClick })}>
+      <div
+        ref={itemRef}
+        className={stepHeaderClass}
+        {...(status === "active" && { "aria-current": "step" as const })}
+        {...(clickable && { role: "button", tabIndex: 0, onClick: handleClick, onKeyDown: handleKeyDown, onKeyUp: handleKeyUp })}
+      >
         {stepType !== "text" && renderStep()}
         <span className={styles.title}>{title}</span>
       </div>

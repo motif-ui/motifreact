@@ -12,6 +12,7 @@ import { DropdownContext } from "@/components/Dropdown/context/DropdownContext";
 import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
 import { createPortal } from "react-dom";
 import { mergeRefs } from "../../../utils/reactUtils";
+import { useSurface } from "../../motif/context/SurfaceContext";
 
 const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
   const {
@@ -20,7 +21,7 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
     label,
     icon,
     pill,
-    variant,
+    variant = "neutral",
     shape = "solid",
     spacing = "callout",
     items,
@@ -30,6 +31,7 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
     style,
     className,
   } = usePropsWithThemeDefaults("Dropdown", props);
+  const surface = useSurface();
 
   const anchorRef = useRef<HTMLButtonElement>(null);
   const {
@@ -53,8 +55,7 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
   const mergedRef = useMemo(() => mergeRefs(anchorRef, ref), [ref]);
 
   const side = placement.startsWith("top") ? "top" : "bottom";
-  const variantClass = variant ?? (shape === "solid" ? "primary" : "neutral");
-  const buttonClassNames = sanitizeModuleRootClasses(styles, className, [size, shape, variantClass, open && "open", pill && "pill"]);
+  const buttonClassNames = sanitizeModuleRootClasses(styles, className, [size, shape, variant, open && "open", pill && "pill"]);
   const overlayClassNames = sanitizeModuleClasses(styles, "Menu", size, spacing, side);
 
   return (
@@ -62,7 +63,14 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
       <DropdownButton className={buttonClassNames} style={style} label={label} icon={icon} removeCaret={removeCaret} ref={mergedRef} />
       {attached &&
         createPortal(
-          <div className={overlayClassNames} ref={menuRef} style={overlayStyle} {...insideProps} data-testid="dropdown-menu">
+          <div
+            className={overlayClassNames}
+            ref={menuRef}
+            style={overlayStyle}
+            {...insideProps}
+            data-mtf-surface={surface}
+            data-testid="dropdown-menu"
+          >
             <ul className={styles.MenuList}>
               {items.map((item, index) => (
                 <DropdownMenuItem key={index} {...item} />

@@ -1,22 +1,3 @@
-## Custom Messages
-
-**messages** prop in this component allows the user to customize some messages. Those special messages may need some extra data related. In order to customize and show these messages properly, there are some string templating rules to follow for each type of message.
-
-There are three types of messages with templates. Those messages and the parameters that need to be in the message template are stated below:
-
-- maxFileMessage: **%maxFile%**
-- maxSizeMessage: **%maxSize%**, **%fileSize%**, **%fileName%**
-- mimeTypeMessage: **%acceptType%**, **%fileType%**
-
-#### Examples
-
-- **maxFileMessage:** _"Maximum %maxFile% files could be uploaded"_
-  - "Maximum 3 files could be uploaded"
-- **maxSizeMessage:** _"Maximum file size should be %maxSize% . Size of %fileName% is: %fileSize% "_
-  - "Maximum file size should be 3.8 MB. Size of test.png is: 7.2 MB"
-- **mimeTypeMessage:** _"Only %acceptType% types are allowed. Your file type is: %fileType%"_
-  - "Only application/pdf types are allowed. Your file type is: image/jpeg"
-
 ## Custom Validation
 
 The `customValidation` prop is a function that runs **synchronously** for each file and determines whether the file should be accepted or rejected.
@@ -184,16 +165,15 @@ export type FileAction = {
 ```tsx
 // Opening an image in a modal
 import { ImageView, Modal, UploadList } from "@motif-ui/react";
-import { useToggle } from "@motif-ui/react/hooks";
 
-const { visible, show, hide } = useToggle();
+const [visible, setVisible] = useState(false);
 const [src, setSrc] = useState<string>();
 
 const fileAction = {
   icon: "visibility",
   onClick: file => {
     setSrc(file.src);
-    show();
+    setVisible(true);
   },
 };
 
@@ -205,7 +185,7 @@ return (
       value={[{ id: "1", name: "photo.jpg", size: 245760, type: "image/jpeg", src: "/files/photo.jpg" }]}
       fileAction={fileAction}
     />
-    <Modal open={visible} onClose={hide} closable>
+    <Modal open={visible} onClose={() => setVisible(false)} closable>
       <ImageView src={src} alt="File preview" width="100%" />
     </Modal>
   </>

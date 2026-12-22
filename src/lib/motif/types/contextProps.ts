@@ -1,6 +1,6 @@
 import { StandardProps } from "../../types";
 import type { ComponentDefaultableProps } from "./componentDefaultableProps";
-import { ColorBorder, ColorSemantic, ColorSurface, ColorText, Elevation, Grid, Sizing, Typography } from "./cssVariablesType";
+import type { TokenName } from "./tokenNames";
 import type { Locale } from "../../../i18n/locales";
 import { LibraryTranslateFn, LocaleConfig } from "../../../i18n/types";
 
@@ -24,7 +24,26 @@ export type MotifProviderProps = {
   locale?: LocaleConfig;
   baseIconClass?: string;
   componentDefaults?: ComponentDefaults;
+  /** Font family for the whole page, e.g. `"Roboto", sans-serif`. */
   font?: string;
+  /**
+   * Light or dark mode for the whole page; system follows the operating system. Sets `data-mtf-color-mode` on `<html>`. Without
+   * it the page keeps the mode set in HTML or CSS (light by default).
+   *
+   * @example
+   * <MotifProvider colorMode="dark" />
+   */
+  colorMode?: ColorMode;
+  /**
+   * Overrides design tokens on the whole page, on top of the theme file.
+   *
+   * @example
+   * <MotifProvider theme={{ tokens: { "color-primary-solid": "#7a2e8e", "sizing-radius-md": "2px" } }} />
+   *
+   * @example
+   * // Different values in light and dark mode
+   * <MotifProvider theme={{ tokens: { "color-surface-canvas": { light: "#f4f1ea", dark: "#1c1b19" } } }} />
+   */
   theme?: Theme;
   /**
    * Optional external translation function. When provided, the library will
@@ -49,26 +68,22 @@ export type MotifContextProps = {
   setComponentDefaults: (defaults: ComponentDefaults) => void;
   setLocale: (locale: Locale) => void;
   setBaseIconClass: (iconClass: string) => void;
+  colorMode?: ColorMode;
   setFont: (font: string) => void;
   setTheme: (theme: Theme) => void;
+  setColorMode: (colorMode: ColorMode) => void;
 };
 
-export type ColorMode = "dark" | "light";
+export type ColorMode = "light" | "dark" | "system";
 
 export type { Locale };
 
+/** A token value; `{ light, dark }` when the two modes differ. */
+export type TokenValue = string | { light: string; dark: string };
+
 export type Theme = {
-  color?: {
-    surface?: ColorSurface;
-    border?: ColorBorder;
-    text?: ColorText;
-    semantic?: ColorSemantic;
-  };
-  typography?: Typography;
-  sizing?: Sizing;
-  elevation?: Elevation;
-  grid?: Grid;
-  opacity?: Record<string, string | number>;
+  /** Token name (the CSS variable without `--mtf-`) → value. */
+  tokens?: Partial<Record<TokenName, TokenValue>>;
 };
 
 export type ComponentDefaults = ComponentDefaultsWithStandardProps<ComponentDefaultableProps, StandardProps>;

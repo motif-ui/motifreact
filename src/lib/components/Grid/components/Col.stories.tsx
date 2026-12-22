@@ -6,7 +6,7 @@ const meta: Meta<typeof Grid.Col> = {
   title: "Components/Grid/Grid.Col",
   component: Grid.Col,
   parameters: {
-    layout: "fullscreen",
+    layout: "padded",
   },
   argTypes: {},
   args: {

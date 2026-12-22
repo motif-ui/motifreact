@@ -1,7 +1,22 @@
 # Figma rules
 
 The Figma library "Motif UI Components" mirrors the code. Code is the source of truth for tokens and behavior; Figma is the
-visual specification of migrated components. These rules keep the two from drifting apart.
+visual specification of the components. These rules keep the two from drifting apart.
+
+## 0. Code and Figma stay in sync (blocking)
+
+A component with a Figma page (`docs/figma/<Name>.md`) changes in code and Figma in the same PR. Its props, those of its
+sub-components (`Stepper.Item`) and the fields of its object props (`action.items[].label`) are listed in
+`docs/figma/props.json`; `src/tests/figmaProps.test.ts` fails as soon as the code and that list differ.
+
+- A PR that adds, removes or renames such a prop, or changes how a value looks, updates the Figma page (`/figma-sync
+<Name>`) and `docs/figma/<Name>.md` (Properties, Decisions, node IDs), then runs `npm run figma:props`.
+- Flag as blocking: a change to `docs/figma/props.json` without a matching change to `docs/figma/<Name>.md`; a new or
+  changed visual prop (types, defaults, SCSS) of such a component with no Figma note in the PR; a description that says
+  "Figma later". A behavior-only prop (a callback, data) still goes into the note, under the props without a Figma
+  counterpart.
+- The developer does not need to know Figma: the PR may ask for the sync ("Figma sync needed: Dropdown removeCaret"), but
+  it is not merged until the page and the note are done.
 
 ## 1. Tokens
 
@@ -18,8 +33,8 @@ visual specification of migrated components. These rules keep the two from drift
 
 ## 2. Components
 
-- When a change alters what a migrated component looks like (a token, size, spacing, state or a new prop value), the Figma
-  component is updated in the same piece of work. Flag a visual change to a migrated component whose PR does not mention it.
+- When a change alters what a component looks like (a token, size, spacing, state or a new prop value), the Figma
+  component is updated in the same piece of work. Flag a visual change to a component whose PR does not mention it.
 - Figma names follow the code exactly, in English: the component set is named like the code export (`ProgressCircle`),
   properties and values are the code props (`size: xs/sm/md/lg`, `variant: neutral/primary/…`), layer names follow the SCSS
   classes (`input`, `dropdown`, `option`).
@@ -44,7 +59,7 @@ visual specification of migrated components. These rules keep the two from drift
   the default row by row (a variant must sit clearly above the others to win), so there is no way to keep the natural
   order in the set. Lay the set out as a table so it scales to components with many properties:
   - one column property (usually `size`); each variant centered in its column; every column is as wide as the widest
-    (its value label or variant plus the cell padding), so the variants sit at an even pitch (user, 2026-11-20);
+    (its value label or variant plus the cell padding), so the variants sit at an even pitch;
   - the column band has exactly the set's x and width; the column property is a chip (same as the block chips) inside
     it at its far left (8px in), at least 8px from the first column's value (widen the set's left padding if not);
     the band shows only the values, the default one as `md (default)`, in the same style as the row values
@@ -97,10 +112,14 @@ visual specification of migrated components. These rules keep the two from drift
     wide and short like a one-row Component table (ProgressCircle, AlertModal). A component without color variants
     uses its states as columns and its content as rows (Select). States that are not variants of the set are
     instance fills bound to the state tokens; focus is a ring frame with the focus-ring token.
+  - Bind each fill to the role the code uses (docs/review/design-tokens.md, Color): the fill of an object (a neutral
+    button, a chip, an avatar, an alert, a track, a row color) is `color/{intent}/soft*`, opaque; a hover, pressed,
+    selected or drag layer over something (a hovered option or row, a selected row, a range strip, a drop zone) is
+    `color/{intent}/overlay*`, translucent. Flag a layer bound to a soft token and a fill bound to an overlay token.
   - Columns are as wide as their widest cell plus the cell padding, so small instances sit close together. A table
     should not run past the set's table unless its columns need the room.
   - A panel's gap under its last row equals its side gap (24px): the last row (Dark in a transposed Color spec) never
-    touches the panel's bottom edge (user, 2026-11-19).
+    touches the panel's bottom edge.
   - Scenarios then hold only real prop interactions (Select's `multiple` × `filterable`, Button's pill and fluid).
   - Skip a spec table whose axis does not exist (no sizes, no color variants). One group `spec tables` holds the spec
     and Scenarios tables.
@@ -109,7 +128,7 @@ visual specification of migrated components. These rules keep the two from drift
 - **Examples** only where a component needs it: unusual scenarios a developer must see that Variants and Scenarios
   do not cover. Simple components have none.
 - Pages: inside each group of the page list (the pages after a `————` divider: Foundations, Components, Internal, and
-  the ones before the first divider) the pages are in alphabetical order (user, 2026-11-11). A new or renamed page
+  the ones before the first divider) the pages are in alphabetical order. A new or renamed page
   goes to its alphabetical place; [sort-pages.js](../../.claude/skills/figma-sync/scripts/sort-pages.js) re-sorts the
   whole list. Flag a page out of order.
 - Component pages, from left to right: the **Documentation** section (the doc frame), the **Playground** section (the
@@ -129,6 +148,8 @@ visual specification of migrated components. These rules keep the two from drift
   (`variant=neutral`, `size=md`), so a developer knows which variant the columns show.
 - Design properties list only props with a Figma counterpart or a visible effect; data props (value, min, max, step,
   data, columns) stay out.
+- The Design properties DEFAULT column shows the code's default value; a prop without one (a falsy default such as
+  `false` is not written in code) shows `-`.
 - Before handoff, run [audit-page.js](../../.claude/skills/figma-sync/scripts/audit-page.js) on the page and fix
   everything it returns: canvas color, section fill, stroke, spacing and fit, set stroke and fill, text that wraps in
   an instance, content that overflows its panel. Size panels after their content is final; re-run after any change.

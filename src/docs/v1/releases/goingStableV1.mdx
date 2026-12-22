@@ -1,0 +1,334 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Releases/Going Stable: v1" />
+
+{/* More room between the sections of this long page than the docs' default */}
+
+<style>{`
+  .sbdocs-content h2:not(.sb-unstyled h2) { padding-top: 48px; }
+  .sbdocs-content h3:not(.sb-unstyled h3) { padding-top: 48px; }
+`}</style>
+
+# Going Stable: v1
+
+Motif UI v1 is the first stable version. Every component is now built on design tokens, so one theme file sets the whole
+look, in light and dark mode.
+
+- 🎨 **Design tokens:** every color, size and space is a `--mtf-*` CSS variable. See Design → Design Tokens.
+- 🌗 **Dark mode:** each theme has both modes. Set it on the page, or with the **colorMode** prop of MotifProvider.
+- 🧩 **Themes:** basic (the new look), motif, enterprise, civic, luxe, neon, papyrus and default-theme (the previous look).
+  Themes can also set the font, the border width and the shadow depth.
+- 🟣 **New variants:** neutral (gray) and accent, on every component that takes a color.
+- ⌨️ **Keyboard:** focus rings and keyboard access on the interactive components.
+- 🆕 **New components:** Drawer and InputFile.
+- 📐 **Figma:** the Motif UI Components library matches the code, prop for prop.
+
+<img src="./docs/releases/v1/dark-mode.png" alt="A dashboard in light and dark mode" style={{ width: "100%", margin: "16px 0" }} />
+
+This guide helps you upgrade from **v0.x to v1**.
+
+## Upgrade in four steps
+
+1. **Update the package:** `npm install @motif-ui/react@1`.
+2. **Choose a theme.** To keep the current look, keep `default-theme.css`. For the new look, import `basic.css`
+   instead. The default theme is deprecated and will be removed in a later major version.
+3. **Run TypeScript.** Most of the changes below are props that were removed or renamed, and the compiler shows each
+   place to update.
+4. **Check the changes TypeScript cannot see.** They are marked "No" in the table below: new default values and
+   visual changes.
+
+## At a glance
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Change</th>
+      <th>What to do</th>
+      <th>TypeScript catches it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>**Text**</td><td>`variant` removed</td><td>Use `type` and `size`</td><td>✅</td></tr>
+    <tr><td>**Grid**</td><td>`fluid`, `leanToEdge`, `gutter` removed</td><td>Drop them; `gutter` → `gap` + `padding`</td><td>✅</td></tr>
+    <tr><td>**Grid**</td><td>Fills its parent, no padding by default</td><td>Wrap pages in `<Container>`; add `padding`</td><td>❌</td></tr>
+    <tr><td>**Popover**</td><td>`variant` removed</td><td>`variant="dark"` → `inverseColors`</td><td>✅</td></tr>
+    <tr><td>**Tooltip**</td><td>`variant` removed, dark by default</td><td>`variant="light"` → `inverseColors`</td><td>⚠️ Partly</td></tr>
+    <tr><td>**Carousel**</td><td>`theme` → `colorScheme`</td><td>`theme="dark"` → `colorScheme="light"`</td><td>✅</td></tr>
+    <tr><td>**MenuList**</td><td>`variant` → `type`, `darkMode` removed</td><td>Rename; `darkMode` → `variant="opposite"`</td><td>✅</td></tr>
+    <tr><td>**NavBar**</td><td>`info`, `success`, `warning`, `danger` removed</td><td>Pick another variant</td><td>✅</td></tr>
+    <tr><td>**Timeline**</td><td>`variant="light"` removed</td><td>Use `neutral`</td><td>✅</td></tr>
+    <tr><td>**Table**</td><td>Row color `light` removed</td><td>Return `neutral`</td><td>✅</td></tr>
+    <tr><td>**Icon, IconButton**</td><td>`size="xxxl"` removed</td><td>Set `--mtf-icon-size` in CSS</td><td>✅</td></tr>
+    <tr><td>**MotifProvider**</td><td>`theme` takes token overrides</td><td>Move overrides to `theme.tokens`</td><td>✅</td></tr>
+    <tr><td>**Hooks**</td><td>`@motif-ui/react/hooks` removed</td><td>Import `usePopover` from `@motif-ui/react`</td><td>✅</td></tr>
+    <tr><td>**All**</td><td>`secondary` is a brand color in `basic.css`</td><td>Use `neutral` for gray</td><td>❌</td></tr>
+    <tr><td>**Card**</td><td>No default `variant`</td><td>Add `variant="neutral"` for the gray card</td><td>❌</td></tr>
+    <tr><td>**Dropdown**</td><td>Default `variant` is `neutral`</td><td>Add `variant="primary"` for the blue one</td><td>❌</td></tr>
+    <tr><td>**Controls**</td><td>Heights on a 4px grid</td><td>Check layouts tuned to the old heights</td><td>❌</td></tr>
+    <tr><td>**Select**</td><td>Disabled leaves the tab order; chips locked when read-only</td><td>Check keyboard flows and tests</td><td>❌</td></tr>
+    <tr><td>**Table**</td><td>Has a background</td><td>Check tables on gray or colored areas</td><td>❌</td></tr>
+    <tr><td>**Toast**</td><td>320px wide (was 256px)</td><td>Check layouts and visual tests</td><td>❌</td></tr>
+  </tbody>
+</table>
+
+<div style={{ textAlign: "center", fontSize: 13, fontStyle: "italic" }}>✅ the compiler shows each place to update · ⚠️ only the prop, not the new default · ❌ check these by hand</div>
+
+## Removed and renamed props
+
+### Text
+
+#### Prop `variant` is removed
+
+The prop had not been applied for a while, so nothing changes on the screen. Use **type** and **size** for the size you
+meant.
+
+```tsx
+// Before
+<Text variant="h4" text="Title" />
+// After
+<Text type="heading" size="lg" text="Title" />
+```
+
+<table>
+  <thead>
+    <tr><th>variant</th><th>type and size</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>`title1`, `title2`, `title3`</td><td>`display` `lg`, `md`, `sm` with `weight="regular"`</td></tr>
+    <tr><td>`h1`</td><td>`display` `sm` with `weight="semibold"`</td></tr>
+    <tr><td>`h2`, `h3`</td><td>`heading` `xl`</td></tr>
+    <tr><td>`h4`, `h5`, `h6`</td><td>`heading` `lg`, `md`, `sm`</td></tr>
+    <tr><td>`body1` to `body5`</td><td>`body` `lg`, `md`, `sm`, `xs`, `xs`</td></tr>
+    <tr><td>`p1`, `p2`, `p3`</td><td>`paragraph` `lg`, `md`, `sm`</td></tr>
+  </tbody>
+</table>
+
+### Grid
+
+#### Props `fluid`, `leanToEdge` and `gutter` are removed
+
+```tsx
+// Before
+<Grid fluid leanToEdge>...</Grid>
+<Grid gutter="lg">...</Grid>
+// After
+<Grid>...</Grid>
+<Grid gap="lg" padding="lg">...</Grid>
+```
+
+Grid now fills its parent and has no padding of its own (see [New default values](#new-default-values) below).
+
+### Popover
+
+#### Prop `variant` is removed
+
+Popover has one look. The dark popover is now **inverseColors**, which uses the other mode's colors. The light popover is
+the default, so drop the prop. The primary popover has no replacement.
+
+```tsx
+// Before
+<Popover variant="dark" ... />
+// After
+<Popover inverseColors ... />
+```
+
+### Tooltip
+
+#### Prop `variant` is removed
+
+A tooltip is dark by default, in both modes, so tooltips that used the old light default turn dark. For a light tooltip,
+use **inverseColors**.
+
+```tsx
+// Before
+<Tooltip variant="light" text="Help">...</Tooltip>
+// After
+<Tooltip inverseColors text="Help">...</Tooltip>
+```
+
+### Carousel
+
+#### Prop `theme` is renamed to `colorScheme`
+
+**colorScheme** is the color of the content: the text, the arrows and the indicators. Dark (the default) suits a bright
+image, light suits a dark one. The new **contentBackdrop** prop puts a translucent surface behind them.
+
+```tsx
+// Before
+<Carousel theme="dark">...</Carousel>
+// After
+<Carousel colorScheme="light">...</Carousel>
+```
+
+### MenuList
+
+#### Prop `variant` is renamed to `type`, `darkMode` is removed
+
+The solid, underline and textOnly looks move to the new **type** prop. **variant** now sets the menu's background:
+none by default, or primary, secondary, accent and opposite. Instead of **darkMode**, use the opposite variant.
+
+```tsx
+// Before
+<MenuList variant="underline" darkMode items={items} />
+// After
+<MenuList type="underline" variant="opposite" items={items} />
+```
+
+### NavBar
+
+#### Four variants are removed
+
+The variants are now **neutral**, **primary**, **secondary**, **accent** and **opposite**. Previous **info**, **success**, **warning** and **danger** variants are removed, and the closest filled look is **primary**.
+
+### Timeline and Table
+
+#### Value `light` is renamed to `neutral`
+
+```tsx
+// Before
+<Timeline variant="light">...</Timeline>
+rowColorCallback={row => (row.archived ? "light" : undefined)}
+// After
+<Timeline variant="neutral">...</Timeline>
+rowColorCallback={row => (row.archived ? "neutral" : undefined)}
+```
+
+### Icon and IconButton
+
+#### Size `xxxl` is removed
+
+Sizes go from xxs to xxl and follow the text beside the icon. For a larger icon, set the icon size in CSS:
+
+```css
+.hero-icon {
+  --mtf-icon-size: 52px;
+}
+```
+
+### MotifProvider
+
+#### Prop `theme` takes token overrides
+
+**theme** now overrides design tokens, by their name without the `--mtf-` prefix. A value with a light and a dark color
+follows the mode.
+
+```tsx
+// Before
+<MotifProvider theme={{ color: { surface: { primary: { default: "#7a2e8e" } } } }}>
+// After
+<MotifProvider theme={{ tokens: { "color-primary-solid": "#7a2e8e" } }}>
+```
+
+CSS that overrides the old `--theme-*` variables works only with the default theme. Move it to the `--mtf-*` names when
+you switch themes.
+
+### Hooks
+
+#### Entry `@motif-ui/react/hooks` is removed
+
+The general hooks (useToggle, useTimeout, useOutsideClick and useDomReady) are no longer exported; use your own hooks or a
+hooks library. **usePopover** belongs to Popover and moves to the main package:
+
+```tsx
+// Before
+import { usePopover } from "@motif-ui/react/hooks";
+// After
+import { usePopover } from "@motif-ui/react";
+```
+
+## New default values
+
+### Themes
+
+#### `secondary` is a brand color in `basic.css`
+
+In every new theme, secondary is the theme's second brand color. In the default theme it stays gray. For a
+gray look in any theme, use the new neutral variant.
+
+<img src="./docs/releases/v1/button-variants.png" alt="Button variants in v0.5, v1 default-theme and v1 basic" style={{ display: "block", width: 632, maxWidth: "100%", margin: "16px auto" }} />
+
+```tsx
+// Before: a gray button
+<Button variant="secondary" label="Cancel" />
+// After
+<Button variant="neutral" label="Cancel" />
+```
+
+Avatar, Chip and Alert are neutral by default instead of secondary; they look almost the same.
+
+### Grid
+
+#### Fills its parent and has no padding
+
+Before, a Grid was limited to the container width of the screen size and had 16px padding. Now it fills its parent and
+has no padding. Put a page layout in a Container, and add **padding** where you need it.
+
+<img src="./docs/releases/v1/grid.png" alt="Grid in v0.5 and v1" style={{ width: "100%", margin: "16px 0" }} />
+
+```tsx
+<Container>
+  <Grid padding="sm">...</Grid>
+</Container>
+
+// Or for every Grid
+<MotifProvider componentDefaults={{ Grid: { padding: "sm" } }}>...</MotifProvider>
+```
+
+### Card
+
+#### No default `variant`
+
+A Card without a variant is plain (white), and the neutral variant gives it a gray header.
+
+- Where you relied on the old gray card, add `variant="neutral"`.
+- Where you passed `variant="neutral"` for a plain card, remove it.
+
+### Dropdown
+
+#### `neutral` by default
+
+A Dropdown without a variant is gray in every shape. For the previous blue solid look, add `variant="primary"`.
+
+## Sizes
+
+Button, the inputs, Select and PinCode share one height scale: 24, 32, 40 and 48px from xs to lg. A Button is 20px at xxs
+and 52px at xl. Icons follow the size of the text beside them.
+
+<img src="./docs/releases/v1/button-sizes.png" alt="Button sizes in v0.5, v1 default-theme and v1 basic" style={{ display: "block", width: 632, maxWidth: "100%", margin: "16px auto" }} />
+
+### Small changes
+
+#### Tones and sizes
+
+Colors and sizes were aligned across components, so many of them change slightly without any change to your code:
+
+- **Tones:** some colors are a step lighter or darker, for example warning is golden instead of olive, and the disabled
+  look is one gray everywhere.
+- **Sizes:** line heights are on a 4px grid, so text blocks may grow or shrink by 1–2px. Paddings follow one spacing
+  scale, so some components are a few pixels wider or flatter.
+- **Table:** the table has a background (white in light mode), so it no longer takes the color of the area it sits on.
+- **Toast:** a toast is 320px wide instead of 256px, so titles and messages wrap less.
+
+These need no action, but check screenshots and visual tests after the upgrade. Chip shows both kinds of change:
+
+<img src="./docs/releases/v1/small-changes.png" alt="Chip sizes and colors in v0.5, v1 default-theme and v1 basic" style={{ display: "block", width: 632, maxWidth: "100%", margin: "16px auto" }} />
+
+## Behavior
+
+- **Select:** a disabled Select is no longer reachable with Tab. The chips of a multiple Select cannot be removed while
+  it is read-only, loading or disabled.
+- **Browsers:** Samsung Internet 27 and up, in line with the other supported browsers. See Getting Started → Browser
+  Support.
+
+## What's next
+
+That's all you need to move to v1. For more:
+
+- **Themes and dark mode:** <a href="../?path=/docs/customization-theming--docs">Customization → Theming</a>
+- **All tokens:** <a href="../?path=/docs/design-design-tokens--docs">Design → Design Tokens</a>
+- **What we plan next:** <a href="../?path=/docs/releases-roadmap--docs">Releases → Roadmap</a>
+- **Stuck on an upgrade?** See <a href="../?path=/docs/support-support--docs">Support</a>, or
+  [open an issue on GitHub](https://github.com/motif-ui/motifreact/issues/new?template=bug_report.yml).
+
+Thanks for using Motif UI. 💜

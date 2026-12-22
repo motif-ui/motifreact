@@ -1,43 +1,4 @@
-@use "sass:math";
-@use "sass:meta";
 @use "sass:string";
-
-@mixin focus-ring() {
-  $focus-shadow-main: var(--theme-elevation-focusring-x) var(--theme-elevation-focusring-y) var(--theme-elevation-focusring-blur) var(--theme-elevation-focusring-spread)
-    var(--theme-color-border-primary-focus);
-  $focus-shadow-white: var(--theme-elevation-focusring-white-x) var(--theme-elevation-focusring-white-y) var(--theme-elevation-focusring-white-blur) var(--theme-elevation-focusring-white-spread)
-    var(--theme-elevation-focusring-white-shadow);
-
-  &:focus-visible {
-    z-index: 1;
-    position: relative;
-    outline: none;
-    box-shadow: $focus-shadow-white, $focus-shadow-main;
-  }
-}
-
-@mixin shadow($level: 1) {
-  box-shadow: var(--theme-elevation-elevation#{$level}-x) var(--theme-elevation-elevation#{$level}-y) var(--theme-elevation-elevation#{$level}-blur) var(--theme-elevation-elevation#{$level}-spread)
-    var(--theme-elevation-elevation#{$level}-shadow);
-}
-
-@mixin drop-shadow($level: 1) {
-  filter: drop-shadow(
-    var(--theme-elevation-elevation#{$level}-x) var(--theme-elevation-elevation#{$level}-y) var(--theme-elevation-elevation#{$level}-blur) var(--theme-elevation-elevation#{$level}-shadow)
-  );
-}
-
-@mixin font($category: "base", $size: "md", $weight: "600") {
-  @if $category == "base" {
-    font-weight: var(--typography-base-#{$size}-#{$weight}-font-weight);
-    font-size: var(--typography-base-#{$size}-#{$weight}-font-size);
-    line-height: var(--typography-base-#{$size}-#{$weight}-line-height);
-  } @else {
-    font-weight: var(--typography-#{$category}-#{$size}-font-weight);
-    font-size: var(--typography-#{$category}-#{$size}-font-size);
-    line-height: var(--typography-#{$category}-#{$size}-line-height);
-  }
-}
 
 // $role is a role (body-md, label-sm…) or a text step (text-sm…). A text step has no weight of its own, so it needs $weight.
 @mixin typography($role, $weight: null) {
@@ -61,10 +22,6 @@
   -ms-overflow-style: none;
 }
 
-@mixin width-or-width-below-screen-size($maxWidthBreakpoint, $baseWidthVar, $belowThresholdWidth) {
-  width: clamp(var($baseWidthVar), calc((var($maxWidthBreakpoint) - 100vw) * 1000 + var($baseWidthVar)), $belowThresholdWidth);
-}
-
 @mixin flex-center($direction: null) {
   display: flex;
   justify-content: center;
@@ -78,36 +35,8 @@
   --mtf-empty-rule-anchor: 1;
 }
 
-@function url-encoded-color($color) {
-  $hex-encoded: str-replace($color, "#", "%23"); // Encode the hex color
-  $final-encoded: str-replace($hex-encoded, ",", "%2C"); // Encode the commas for rgb
-  @return $final-encoded;
-}
+// variant names (Variant)
+$variants: "neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger";
 
-@function str-replace($text, $search, $replace: "") {
-  $string: "#{$text}";
-  $index: string.index($string, $search);
-  @if $index {
-    @return string.slice($string, 1, $index - 1) + $replace + str-replace(string.slice($string, $index + string.length($search)), $search, $replace);
-  }
-  @return $text;
-}
-
-@function strip-unit($number) {
-  @if meta.type-of($number) == "number" and not math.is-unitless($number) {
-    @return $number / ($number * 0 + 1);
-  }
-  @return $number;
-}
-
-@function add-unit($value) {
-  @return calc($value * var(--base-sizing-1x));
-}
-
-// variant names of components on the new tokens (VariantV2)
-$variants-v2: "neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger";
-
-// add-unit for components on the new tokens: a multiple of the fixed 1px (--mtf-sizing-1)
-@function number-to-px($value) {
-  @return calc($value * var(--mtf-sizing-1));
-}
+// the brand variants that fill a surface with their solid color (a filled MenuList or NavBar)
+$brand-variants: "primary", "secondary", "accent";

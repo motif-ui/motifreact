@@ -9,7 +9,7 @@ $sizes: (("sm", 32, 6), ("md", 40, 8), ("lg", 48, 10));
 }
 
 .pageItem {
-  border: solid var(--mtf-sizing-1) transparent;
+  border: solid var(--mtf-sizing-border) transparent;
   border-radius: var(--mtf-sizing-radius-md);
   background: none;
   color: var(--mtf-color-text-strong);
@@ -17,7 +17,7 @@ $sizes: (("sm", 32, 6), ("md", 40, 8), ("lg", 48, 10));
   @include transition(background-color);
 
   &:hover {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 
   &:focus-visible {

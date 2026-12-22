@@ -18,7 +18,7 @@ $sizes: (("sm", "xs", 2, 16, 8, 24), ("md", "sm", 2, 16, 12, 32), ("lg", "md", 4
   padding: 0;
 
   &.divider:not(:last-child) {
-    border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }
 
@@ -43,7 +43,7 @@ $sizes: (("sm", "xs", 2, 16, 8, 24), ("md", "sm", 2, 16, 12, 32), ("lg", "md", 4
 
   .link:hover &,
   .button:hover & {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 }
 

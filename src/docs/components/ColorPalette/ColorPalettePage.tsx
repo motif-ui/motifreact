@@ -1,11 +1,9 @@
 import "./ColorPalette.scss";
 import { capitalizeFirstLetter } from "src/utils/utils";
-import { isBright } from "src/utils/cssUtils";
-import { BASE_COLORS, ColorItemType, COLORS, ColorSectionProps, generateColorData, ColorVariant } from "./helper";
+import { blackAndWhiteData, ColorItemType, ColorSectionProps, DARK_TEXT_STEPS, PALETTE_COLORS, paletteData } from "./helper";
 
-const ColorItem = ({ tone, cssVar, hex }: ColorItemType) => {
-  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
-  const textColor = isBright(r, g, b) ? "#121826 " : "#FFFFFF";
+const ColorItem = ({ tone, cssVar }: ColorItemType) => {
+  const textColor = DARK_TEXT_STEPS.includes(tone) ? "#121826" : "#ffffff";
 
   return (
     <span className="color-swatch" style={{ backgroundColor: `var(${cssVar})`, color: textColor }}>
@@ -34,9 +32,6 @@ const ColorTableRow = ({ item }: { item: ColorItemType }) => {
         <div className="color-table-swatch" style={{ backgroundColor: `var(${item.cssVar})` }} />
       </td>
       <td>
-        <code>{item.hex}</code>
-      </td>
-      <td>
         <code>{item.token}</code>
       </td>
       <td>
@@ -53,8 +48,7 @@ const ColorTable = ({ data }: ColorSectionProps) => {
         <thead>
           <tr>
             <th>Swatch</th>
-            <th>Hex Code</th>
-            <th>Token</th>
+            <th>Figma</th>
             <th>CSS Var</th>
           </tr>
         </thead>
@@ -68,26 +62,20 @@ const ColorTable = ({ data }: ColorSectionProps) => {
   );
 };
 
-export const ColorPalettePage = () => {
-  const variants = Object.keys(COLORS) as ColorVariant[];
-
-  return (
-    <div className="color-page">
-      <div>
-        <ColorSection title="Base" data={BASE_COLORS} />
-        <ColorTable data={BASE_COLORS} />
-      </div>
-
-      {variants.map(v => {
-        const data = generateColorData(v);
-        return (
-          <div key={v}>
-            <ColorSection title={capitalizeFirstLetter(v)} data={data} />
-            <ColorTable data={data} />
-          </div>
-        );
-      })}
-      <hr />
+export const ColorPalettePage = () => (
+  <div className="color-page">
+    {PALETTE_COLORS.map(color => {
+      const data = paletteData(color);
+      return (
+        <div key={color}>
+          <ColorSection title={capitalizeFirstLetter(color)} data={data} />
+          <ColorTable data={data} />
+        </div>
+      );
+    })}
+    <div>
+      <ColorSection title="Black and white" data={blackAndWhiteData()} />
+      <ColorTable data={blackAndWhiteData()} />
     </div>
-  );
-};
+  </div>
+);

@@ -1,8 +1,7 @@
 import { describe, expect, test } from "@jest/globals";
-import { FIGMA_THEME, generate, loadTheme, staleFiles, THEMES } from "./build.ts";
+import { COMPAT_MARKER, FIGMA_THEME, generate, loadTheme, OUTPUT_DIR, staleFiles, THEME_CSS, THEMES, TOKEN_NAMES } from "./build.ts";
 import { buildTokens, iconSize, radiusScale, typeSize } from "./buildTokens.ts";
 import { toCss, toFigma } from "./formats.ts";
-import { LEGACY_MAP } from "./legacyMap.ts";
 import { alphaSuffix } from "./palette.ts";
 import { validateFigma, validateTheme, validateTokens } from "./validate.ts";
 import type { FigmaPayload, FigmaVariable, Theme, Token } from "./types.ts";
@@ -28,17 +27,28 @@ describe("token generator", () => {
     expect(staleFiles(generate().files)).toEqual([]);
   });
 
-  test("every legacy name points at an existing token", () => {
-    const css = toCss(tokens);
-    expect(Object.values(LEGACY_MAP).filter(name => !css.includes(`${name}:`))).toEqual([]);
-  });
-
   test("radius derives from the seed", () => {
     expect(radiusScale(4)).toEqual({ sm: 2, md: 4, lg: 8 });
     expect(radiusScale(8)).toEqual({ sm: 4, md: 8, lg: 16 });
     expect(radiusScale(5)).toEqual({ sm: 3, md: 5, lg: 10 });
     expect(radiusScale(1)).toEqual({ sm: 1, md: 1, lg: 2 });
     expect(radiusScale(0)).toEqual({ sm: 0, md: 0, lg: 0 });
+  });
+
+  test("font family, border width and elevation follow their optional seeds", () => {
+    const css = toCss(tokens);
+    expect(css).toContain('--mtf-typography-font-family: "Inter", system-ui, sans-serif;');
+    expect(css).toContain("--mtf-sizing-border: 0.0625rem;");
+    expect(css).toContain("--mtf-sizing-border-strong: 0.125rem;");
+    expect(css).toContain("--mtf-elevation-1: 0 0.125rem 0.25rem 0.0625rem var(--mtf-elevation-1-color);");
+    expect(cssOf({ fontFamily: '"Lora", serif' })).toContain('--mtf-typography-font-family: "Lora", serif;');
+    expect(cssOf({ borderWidth: 2 })).toContain("--mtf-sizing-border-strong: 0.1875rem;");
+    const deep = cssOf({ elevation: 2 });
+    expect(deep).toContain("--mtf-elevation-1: 0 0.1875rem 0.375rem 0.125rem var(--mtf-elevation-1-color);");
+    expect(deep).toContain("--mtf-elevation-1-color: light-dark(var(--mtf-color-palette-black-a16), var(--mtf-color-palette-black-a64));");
+    expect(cssOf({ elevation: 0 })).toContain(
+      "--mtf-elevation-1-color: light-dark(var(--mtf-color-palette-black-a04), var(--mtf-color-palette-black-a16));",
+    );
   });
 
   test("seeds stay out of the output", () => {
@@ -119,6 +129,16 @@ describe("token generator", () => {
     });
   });
 
+  test("the mode is set on <html> only; an area of another scheme is a surface", () => {
+    const css = toCss(tokens);
+    expect(css).toContain(':root[data-mtf-color-mode="dark"] { color-scheme: dark; }');
+    expect(css).not.toMatch(/^\[data-mtf-color-mode=/m);
+    expect(css).toContain('[data-mtf-surface="opposite"] { color-scheme: dark; }');
+    expect(css).toContain('[data-mtf-surface="light"] { color-scheme: light; }');
+    // In system mode on a dark OS an opposite area turns light, as it does in dark mode
+    expect(css).toContain('@media (prefers-color-scheme: dark) { :root[data-mtf-color-mode="system"] [data-mtf-surface="opposite"]');
+  });
+
   test("default radius seed keeps today's 4px corner", () => {
     expect(toCss(tokens)).toContain("--mtf-sizing-radius-md: 0.25rem;");
   });
@@ -145,7 +165,6 @@ describe("token generator", () => {
       Dark: { alias: "color/palette/neutral/900" },
     });
     expect(variable("typography/font-family")?.values).toEqual({ Value: "Inter" });
-    expect(variable("typography/font-family-mono")).toBeUndefined();
     expect(figma.effectStyles[0].effects[0].color).toEqual({ alias: "elevation/1-color" });
     expect(figma.textStyles.find(({ name }) => name === "typography/heading-h1")).toEqual({
       name: "typography/heading-h1",
@@ -193,25 +212,41 @@ describe("themes", () => {
   });
 
   // Palette names follow each theme's anchor steps (e.g. the alpha ladder of secondary-400 vs -500); the rest is shared
-  test("every theme has the same token count and the same names outside the palette", () => {
-    const tokensOf = THEMES.map(name => buildTokens(loadTheme(name)).tokens);
-    const shared = tokensOf.map(tokens => tokens.filter(({ path }) => path[1] !== "palette").map(({ path }) => path.join("-")));
-    tokensOf.forEach(tokens => expect(tokens.length).toBe(tokensOf[0].length));
+  test("every theme has the same names outside the palette", () => {
+    const shared = THEMES.map(name =>
+      buildTokens(loadTheme(name))
+        .tokens.filter(({ path }) => path[1] !== "palette")
+        .map(({ path }) => path.join("-")),
+    );
     shared.forEach(names => expect(names).toEqual(shared[0]));
   });
 
-  test("legacy keeps the old gray secondary", () => {
-    expect(resolve(files["themes/legacy.css"], "--mtf-color-secondary-solid")).toBe("#aeb4ba");
+  const themeCss = (name: string) => files[`${THEME_CSS}/${name}.css`];
+
+  test("default-theme keeps the old gray secondary", () => {
+    expect(resolve(themeCss("default-theme"), "--mtf-color-secondary-solid")).toBe("#aeb4ba");
   });
 
-  test("only the Figma theme writes the JSON exports", () => {
+  // The old variables of the deprecated default-theme.css follow the new tokens in dark mode
+  test("only default-theme keeps the old variables, and they point at existing tokens", () => {
+    const [tokensPart, compat] = themeCss("default-theme").split(COMPAT_MARKER);
+    const missing = [...compat.matchAll(/var\((--mtf-[\w-]+)\)/g)].map(([, name]) => name).filter(name => !tokensPart.includes(`${name}:`));
+    expect(missing).toEqual([]);
+    expect(THEMES.filter(name => themeCss(name).includes(COMPAT_MARKER))).toEqual(["default-theme"]);
+  });
+
+  test("every theme writes CSS and DTCG JSON, only the Figma theme the Figma payload and the token names", () => {
     expect(Object.keys(files).sort()).toEqual(
-      [...THEMES.map(name => `themes/${name}.css`), `${FIGMA_THEME}.figma.json`, `${FIGMA_THEME}.tokens.json`].sort(),
+      [
+        ...THEMES.flatMap(name => [`${THEME_CSS}/${name}.css`, `${THEME_CSS}/${name}.tokens.json`]),
+        `${OUTPUT_DIR}/${FIGMA_THEME}.figma.json`,
+        TOKEN_NAMES,
+      ].sort(),
     );
   });
 
   test("errors and warnings name their theme", () => {
-    const broken = generate({ broken: { ...theme, radius: 16 } });
+    const broken = generate({ broken: { ...theme, radius: -1 } });
     const overridden = generate({ overridden: { ...theme, text: "#aaaaaa" } });
     expect(broken.errors.length).toBeGreaterThan(0);
     expect(broken.errors.every(error => error.startsWith("broken: "))).toBe(true);
@@ -225,12 +260,22 @@ describe("validateTheme", () => {
     expect(validateTheme(theme)).toEqual([]);
   });
 
+  test("large, zero and fractional sizes are valid", () => {
+    expect(validateTheme({ ...theme, radius: 100, space: 0, fontSize: 15.5, borderWidth: 0 })).toEqual([]);
+  });
+
   test.each([
     ["missing intent", { colors: { ...theme.colors, info: undefined } }, "colors.info"],
     ["unknown intent", { colors: { ...theme.colors, brand: "#ffffff" } }, "unknown seed"],
     ["bad override", { background: "white" }, "seed background"],
-    ["radius out of range", { radius: 16 }, "seed radius"],
-    ["fractional font size", { fontSize: 15.5 }, "seed fontSize"],
+    ["negative radius", { radius: -1 }, "seed radius"],
+    ["negative space", { space: -2 }, "seed space"],
+    ["zero font size", { fontSize: 0 }, "seed fontSize"],
+    ["negative border width", { borderWidth: -1 }, "seed borderWidth"],
+    ["non-number seed", { radius: "4" }, "seed radius"],
+    ["infinite seed", { space: Infinity }, "seed space"],
+    ["elevation off the ladder", { elevation: 3 }, "seed elevation"],
+    ["empty font family", { fontFamily: " " }, "seed fontFamily"],
   ])("%s", (_, overrides, message) => {
     expect(validateTheme({ ...theme, ...overrides }).join("\n")).toContain(message);
   });

@@ -21,11 +21,13 @@ The easiest way to change the overall look and feel of Motif UI components is by
 predefined themes in `@motif-ui/react/themes` that can be easily integrated into your project.
 
 To change the theme, simply import the desired theme's CSS file into your main application file instead of the default
-theme. For example, to use `papyrus` theme, you would do the following in the main layout file of your project:
+`basic` theme. For example, to use `papyrus` theme, you would do the following in the main layout file of your project:
 
 ```jsx
 import "@motif-ui/react/themes/papyrus.css";
 ```
+
+See [Theming](?path=/docs/customization-theming--docs) for the list of themes, dark mode and creating your own theme.
 
 ### 2. Styleless usage
 
@@ -37,41 +39,31 @@ Just remove any theme imports from your project, and the components will render 
 apply your own CSS or styling solutions as needed.
 
 ```jsx
-//import "@motif-ui/react/themes/default-theme.css"; -> should be removed
+//import "@motif-ui/react/themes/basic.css"; -> should be removed
 ```
 
 ### 3. Theme prop in MotifProvider
 
-MotifProvider provides a React-way of customizing Motif UI. The `theme` and `setTheme` props are used to customize the
-desired part of the view. Theme prop exactly matches the css variables in the theme css file. So this approach basically
-overrides the css variable values in the `:root` item but it makes it a lot easier than changing a theme css file
-completely.
+MotifProvider provides a React-way of customizing Motif UI. The `theme` prop overrides the design tokens of the theme file
+on the whole page, so you can adjust a few values without writing a whole theme file. Its keys are the token names without
+`--mtf-`, and they are typed, so your editor lists them. A `{ light, dark }` value gives a different color in dark mode.
+To change the values later, use `setTheme` from `useMotifContext()`.
 
 ```jsx
 <MotifProvider
   theme={{
-    sizing: {
-      radius: {
-        default: ".5rem",
-      },
-    },
-    color: {
-      surface: {
-        primary: {
-          active: "red",
-          default: "green",
-          disabled: "black",
-          hover: "purple",
-          inverse: "aqua",
-          negative: "cyan",
-        },
-      },
+    tokens: {
+      "color-primary-solid": "#7a2e8e",
+      "sizing-radius-md": "8px",
+      "color-surface-canvas": { light: "#f4f1ea", dark: "#1c1b19" },
     },
   }}
 >
   {/* your app's children */}
 </MotifProvider>
 ```
+
+All token names are listed in [Design > Design Tokens](?path=/docs/design-design-tokens--docs).
 
 <br />
 

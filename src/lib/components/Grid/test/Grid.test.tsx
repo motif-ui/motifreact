@@ -11,7 +11,7 @@ import { StandardPropsWithRef } from "../../../types.ts";
 const gapClassesOf = (element: Element) => [...element.classList].filter(cls => /^(row-|column-)?gap-/.test(cls)).sort();
 const paddingClassesOf = (element: Element) => [...element.classList].filter(cls => cls.startsWith("padding-")).sort();
 
-type SpacingProps = GapProps & { padding?: GridSpacing; gutter?: "lg" };
+type SpacingProps = GapProps & { padding?: GridSpacing };
 
 const renderGrid = (gridProps: SpacingProps = {}, rowProps: GapProps = {}) => {
   const { container, unmount } = render(
@@ -47,7 +47,7 @@ describe("Grid", () => {
     },
   );
 
-  it("should render no gap or padding class in a Form without gap, padding or gutter, so it uses the gaps of the Form size", () => {
+  it("should render no gap or padding class in a Form without gap or padding, so it uses the gaps of the Form size", () => {
     render(
       <Form>
         <Grid>
@@ -75,36 +75,9 @@ describe("Grid", () => {
     expect(renderGrid({ padding: { base: "none", lgUp: "xxl" } }).padding).toEqual(["padding-lg-xxl", "padding-none"]);
   });
 
-  it("should use the deprecated gutter as the base gap and padding when they have no base value", () => {
-    expect(renderGrid({ gutter: "lg" })).toMatchObject({ gap: ["gap-lg"], padding: ["padding-lg"] });
-    expect(renderGrid({ gutter: "lg", gap: "sm", padding: "xs" })).toMatchObject({ gap: ["gap-sm"], padding: ["padding-xs"] });
-    expect(renderGrid({ gutter: "lg", gap: { mdUp: "xl" }, padding: { mdUp: "xs" } })).toMatchObject({
-      gap: ["gap-lg", "gap-md-xl"],
-      padding: ["padding-lg", "padding-md-xs"],
-    });
-    expect(renderGrid({ gutter: "lg", rowGap: "xs" }).gap).toEqual(["gap-lg", "row-gap-xs"]);
-  });
-
-  it("should fill the container when fluid prop is true", () => {
-    const { container } = render(
-      <Grid fluid>
-        <Grid.Row>
-          <Grid.Col />
-        </Grid.Row>
-      </Grid>,
-    );
-    expect(container.firstChild).toHaveClass("fluid");
-  });
-
-  it("should remove the padding around when leanToEdge is true", () => {
-    const { container } = render(
-      <Grid leanToEdge>
-        <Grid.Row>
-          <Grid.Col>Padded Col</Grid.Col>
-        </Grid.Row>
-      </Grid>,
-    );
-    expect(container.firstChild).toHaveClass("leanToEdge");
+  it("should skip the breakpoints given without a value", () => {
+    expect(renderGrid({ gap: { base: "sm", lgUp: undefined } }).gap).toEqual(["gap-sm"]);
+    expect(renderGrid({ padding: { mdUp: undefined } }).padding).toEqual([]);
   });
 });
 

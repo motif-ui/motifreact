@@ -24,7 +24,7 @@ $positions: ("top-left", "top-right", "bottom-left", "bottom-right");
 .badge {
   @include typography("body-xs");
   border-radius: var(--mtf-sizing-radius-round);
-  border: solid var(--mtf-sizing-2) var(--mtf-color-surface-default); // a ring that separates the badge from what it sits on
+  border: solid var(--mtf-sizing-2) var(--mtf-color-surface-default); // stylelint-disable-line declaration-property-value-disallowed-list -- a fixed ring that separates the badge from what it sits on
   padding: var(--mtf-sizing-space-4);
   min-width: var(--mtf-sizing-28);
   box-sizing: border-box;
@@ -43,7 +43,7 @@ $positions: ("top-left", "top-right", "bottom-left", "bottom-right");
     min-height: var(--mtf-sizing-12);
   }
 
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     // neutral has its own rule below
     @if $variant != "neutral" {
       .#{$variant} & {
@@ -53,10 +53,9 @@ $positions: ("top-left", "top-right", "bottom-left", "bottom-right");
     }
   }
 
-  // A neutral badge stays close to the page tones, like the neutral button. The soft tone is translucent, so it is
-  // layered over the surface fill to stay opaque on what the badge sits on
+  // A neutral badge stays close to the page tones, like the neutral button
   .neutral & {
-    background: linear-gradient(var(--mtf-color-neutral-soft), var(--mtf-color-neutral-soft)), var(--mtf-color-surface-default);
+    background-color: var(--mtf-color-neutral-soft);
     color: var(--mtf-color-neutral-text);
   }
 

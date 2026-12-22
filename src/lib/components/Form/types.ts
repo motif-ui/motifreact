@@ -6,6 +6,7 @@ import { ButtonProps } from "../Button/types";
 
 export type FormProps<T> = {
   onSubmit?: (data: FormSubmitData<T>, event: FormEvent<HTMLFormElement>) => void;
+  onClear?: () => void;
   alternateButtons?: ReactElement<ButtonProps>[];
   title?: string;
   preview?: boolean;
@@ -28,7 +29,7 @@ export type FormDefaultableProps = {
 //////// HELPER TYPES ////////
 //////////////////////////////
 
-export type InputValue = string | boolean | object | [] | FileType | number | undefined;
+export type InputValue = string | boolean | object | [] | FileType | File[] | number | undefined;
 export type InputSize = Size4SM;
 export type Orientation = "horizontal" | "vertical";
 export type NameInputValue = Record<string, InputValue>;

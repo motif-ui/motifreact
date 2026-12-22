@@ -7,6 +7,7 @@ import CarouselItem from "./components/CarouselItem";
 import usePropsWithThemeDefaults from "src/lib/motif/hooks/usePropsWithThemeDefaults";
 import CarouselControlButtons from "./components/CarouselControlButtons";
 import { useCarousel } from "./useCarousel";
+import { SurfaceProvider } from "../../motif/context/SurfaceContext";
 
 const CarouselComponent = (props: PropsWithRefAndChildren<CarouselProps, HTMLDivElement>) => {
   const {
@@ -36,17 +37,19 @@ const CarouselComponent = (props: PropsWithRefAndChildren<CarouselProps, HTMLDiv
   });
 
   const classNames = sanitizeModuleRootClasses(styles, className, [colorScheme, contentBackdrop && "contentBackdrop"]);
+  // Dark content (for a bright image) takes the light scheme's tokens, light content the dark ones
+  const surface = colorScheme === "dark" ? "light" : "dark";
 
   return (
     <div
       className={classNames}
-      data-mtf-mode={colorScheme === "dark" ? "light" : "dark"}
+      data-mtf-surface={surface}
       ref={ref}
       style={{ height, ...style }}
       {...(autoplay && pauseOnHover && { onMouseEnter, onMouseLeave })}
     >
       <div className={styles.track} style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
-        {children}
+        <SurfaceProvider surface={surface}>{children}</SurfaceProvider>
       </div>
 
       {!removeIndicators && (

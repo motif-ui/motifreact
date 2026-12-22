@@ -25,7 +25,7 @@
 
 - The badge is the marker only; Figma cannot wrap a target. The ring is a 2px inside stroke of `color/surface/default`
   (code: border, box-sizing border-box), so the badge is 28px tall, like the code.
-- neutral is `color/neutral/soft` layered over `color/surface/default` with `color/neutral/text` (user, 2026-11-16: the
+- neutral is `color/neutral/soft` (opaque) with `color/neutral/text` (user, 2026-11-16: the
   solid neutral was too dark; the soft tone over the surface stays opaque on what the badge sits on).
 - Spec tables: Color spec (variants as columns × Light · Dark rows, badge and dot per cell). No Size spec: Badge has no
   sizes. Scenarios: Content (number · over max · icon · dot) and Position (the four `align` corners on a stand-in

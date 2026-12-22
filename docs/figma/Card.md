@@ -8,7 +8,10 @@
 | Component set `Card` (18 variants)             | `620:440`                             |
 | Doc frame / Playground frame                   | `622:970` / `622:1026`                |
 | Sections: Documentation, Playground, Component | `618:23`, `618:24`, `618:25`          |
-| Spec tables (group)                            | in `618:25`: `spec tables` `626:4154` |
+| Spec tables (group)                            | in `618:25`: `spec tables` `647:4854` |
+| Section Internal parts                         | `707:2526`                            |
+| Part `_Card/ActionMenuItem` (3 variants)       | `707:2548`                            |
+| Part `_Card/ActionMenu` (2 variants)           | `707:3046`                            |
 
 ## Properties
 
@@ -28,6 +31,12 @@
 
 ## Decisions
 
+- `action.items` opens `_Card/ActionMenu` under the header action: `placement` (bottom, top when there is no room below)
+  with a caret at the action center, items `_Card/ActionMenuItem` (`state` default, hover, disabled; `label`, `showIcon`
+  - `icon`). The hover is `color/neutral/overlay` (a layer). The caret ends on the list border and its fill covers only
+    that line, so no line shows between them (like the code). Scenarios table `action.items`: three columns, open, open ·
+    hovered (Profile) and open · disabled (both items); each menu has one item with an icon (Profile) and one without
+    (Settings), the action icon is `more_vert`. A Design properties row lists the item fields.
 - One component set built from frames, like Modal: no private parts (the header, content and actions change together
   with the variant, so parts would repeat the same variant axis).
 - The card is a `surface` layer, the `elevated` layer, a clipping `body` frame (radius `sizing/radius/md`) and the

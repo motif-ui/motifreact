@@ -10,10 +10,8 @@ import { MotifIcon } from "@/components/Motif/Icon";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 import Chip from "@/components/Chip";
 
-const menuItemRenderer = (props: MenuItemCommonProps) => <MenuItem key={`${props.level} ${props.id}`} {...props} />;
-
 const MenuItem = (props: MenuItemCommonProps) => {
-  const { label, icon, active, disabled, href, targetBlank, items, action, level, id, subMenuRenderer, chip, divider } = props;
+  const { label, icon, active, disabled, href, targetBlank, items, action, level, id, chip, divider } = props;
   const { collapsed, setOpenSubmenus, openSubmenus } = useContext(MenuListContext);
 
   const toggleSubMenu = (id: string) =>
@@ -96,12 +94,11 @@ const MenuItem = (props: MenuItemCommonProps) => {
       {maybeWithTooltip}
       {subMenuOpen && (
         <div ref={subMenuRef}>
-          {subMenuRenderer?.({
-            items,
-            level: level + 1,
-            parentMenuId: id,
-            menuItemRenderer,
-          })}
+          <ul className={sanitizeModuleClasses(styles, "subMenu", level === 0 && "firstLevel")}>
+            {items.map((item, index) => (
+              <MenuItem key={index} {...item} level={level + 1} id={`${id}-${index}`} />
+            ))}
+          </ul>
         </div>
       )}
     </li>

@@ -43,7 +43,7 @@ import Toast from "@/components/Toast/Toast";
 import iconStyles from "@/components/Icon/Icon.module.scss";
 import iconButtonStyles from "@/components/IconButton/IconButton.module.scss";
 import { IconButtonProps } from "@/components/IconButton/types";
-import { Size7, VariantV2 } from "../../../types";
+import { Size7, Variant } from "../../../types";
 import IconBaseline from "./baseline/Icon/Icon";
 import IconButtonBaseline from "./baseline/IconButton/IconButton";
 import iconBaselineStyles from "./baseline/Icon/IconBaseline.module.scss";
@@ -51,7 +51,7 @@ import iconButtonBaselineStyles from "./baseline/IconButton/IconButtonBaseline.m
 import { CompareSection, CompareRow, TokenCompare } from "./TokenCompare";
 
 const SIZES: Size7[] = ["xxs", "xs", "sm", "md", "lg", "xl", "xxl"];
-const VARIANTS: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+const VARIANTS: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 const BUTTON_VARIANTS: NonNullable<IconButtonProps["variant"]>[] = [...VARIANTS, "strong", "negative"];
 const noop = () => {};
 
@@ -96,7 +96,7 @@ type Row = { view: "icon" | "button" | "component"; size?: Size7; variant?: stri
 const ICON_NAMES = ["home", "info", "check_circle", "warning", "close"];
 
 const render = (
-  IconView: ComponentType<{ name: string; size?: Size7; variant?: VariantV2 }>,
+  IconView: ComponentType<{ name: string; size?: Size7; variant?: Variant }>,
   ButtonView: ComponentType<IconButtonProps>,
   today: boolean,
 ) => {
@@ -106,7 +106,7 @@ const render = (
       return (
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
           {ICON_NAMES.map(name => (
-            <IconView key={name} name={name} size={size} variant={variant as VariantV2} />
+            <IconView key={name} name={name} size={size} variant={variant as Variant} />
           ))}
         </div>
       );
@@ -126,8 +126,8 @@ const render = (
 };
 
 // The baseline Icon with the embedded icon font, like MotifIcon
-const MotifIconBaseline = (props: { name: string; size?: Size7; variant?: VariantV2 }) => (
-  <IconBaseline iconClass={motifIconStyles.motifIconsDefault} {...props} variant={props.variant as never} />
+const MotifIconBaseline = (props: { name: string; size?: Size7; variant?: Variant }) => (
+  <IconBaseline iconClass={motifIconStyles.motifIconsDefault} {...props} />
 );
 
 // The baseline's variant type has no neutral or accent; render() maps neutral to secondary before it gets here

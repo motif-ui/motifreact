@@ -19,6 +19,7 @@ import { mergeRefs } from "../../../utils/reactUtils";
 import MotifIcon from "../Motif/Icon/MotifIcon";
 import InputText from "@/components/Motif/InputText/InputText";
 import { useDateLocale } from "src/i18n/useDateLocale.ts";
+import { OverlaySurface } from "../../motif/context/SurfaceContext";
 
 export type MaybeDateRange = (Date | undefined)[] | undefined;
 
@@ -157,18 +158,20 @@ const InputDateRange = (p: PropsWithRef<InputDateRangeProps, HTMLDivElement>) =>
       />
       {attached &&
         createPortal(
-          <DateRangePicker
-            ref={pickerRef}
-            firstDayOfWeek={firstDayOfWeek}
-            variant="bordered"
-            size={pickerSizeMap[size]}
-            value={itemValue}
-            onDateChange={dateChangeHandler}
-            onOkClick={() => hide()}
-            className={styles.dateRangePicker}
-            style={pickerStyle}
-            locale={locale}
-          />,
+          <OverlaySurface>
+            <DateRangePicker
+              ref={pickerRef}
+              firstDayOfWeek={firstDayOfWeek}
+              variant="bordered"
+              size={pickerSizeMap[size]}
+              value={itemValue}
+              onDateChange={dateChangeHandler}
+              onOkClick={() => hide()}
+              className={styles.dateRangePicker}
+              style={pickerStyle}
+              locale={locale}
+            />
+          </OverlaySurface>,
           document.body,
         )}
     </>

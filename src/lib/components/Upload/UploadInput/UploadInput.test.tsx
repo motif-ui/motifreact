@@ -115,6 +115,11 @@ describe("UploadInput", () => {
     expect(getDeleteButton()).not.toBeInTheDocument();
   });
 
+  it("should keep the browse button the only tab stop", () => {
+    render(<UploadInput {...requiredProps} />);
+    expect(screen.getByText(t("upload.selectFile"))).toHaveAttribute("tabIndex", "-1");
+  });
+
   it("should be rendered as readOnly when readOnly prop is true", async () => {
     const handleChange = jest.fn();
     const { getInput, container, rerender, getFileItem, getDeleteButton } = renderExt(
@@ -275,13 +280,13 @@ describe("UploadInput", () => {
   it("should override file mime type error message when set explicitly", async () => {
     const accept = ["application/pdf"];
     const defaultErrorMessage = t(MESSAGE.MIME_TYPE, { acceptType: accept.toString(), fileType: MOCK.fileJpeg1kb.type });
-    const messages = { mimeTypeMessage: "File Type Should Be %acceptType% But Got %fileType%" };
+    const messages = { mimeTypeMessage: "File Type Should Be {{acceptType}} But Got {{fileType}}" };
     const { getInput, actHoverToErrorIcon } = renderExt(
       <UploadInput {...requiredProps} accept={accept} messages={messages} autoUpload={false} />,
     );
     await simulateChooseFiles(getInput(), [MOCK.fileJpeg1kb]);
     await actHoverToErrorIcon();
-    expect(screen.queryByText(messages.mimeTypeMessage)).toBeInTheDocument();
+    expect(screen.queryByText(`File Type Should Be ${accept.toString()} But Got ${MOCK.fileJpeg1kb.type}`)).toBeInTheDocument();
     expect(screen.queryByText(defaultErrorMessage)).not.toBeInTheDocument();
   });
 

@@ -2,7 +2,7 @@
 
 $backdrop: color-mix(in srgb, var(--mtf-color-surface-default) 80%, transparent);
 
-// colorScheme sets data-mtf-mode on the root: dark content takes the light mode tokens, light content the dark ones
+// colorScheme sets data-mtf-surface on the root: dark content takes the light mode tokens, light content the dark ones
 .Root {
   position: relative;
   width: 100%;

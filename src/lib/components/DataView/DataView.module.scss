@@ -42,7 +42,7 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
   }
 
   // An optional tint for a row; a row without a variant has none
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     &.#{$variant} {
       --mtf-data-view-tint: var(--mtf-color-#{$variant}-soft);
     }
@@ -70,8 +70,9 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
     padding-bottom: var(--mtf-sizing-space-2);
   }
 
+  // A layer over the row, so a row tint still shows under the title cell
   .solid & {
-    background-color: var(--mtf-color-neutral-soft);
+    background-color: var(--mtf-color-neutral-overlay);
   }
 }
 
@@ -96,7 +97,7 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
       grid-template-columns: repeat(#{$i}, 1fr);
 
       &.bordered > :not(:nth-last-child(-n + #{$i})) {
-        border-bottom: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+        border-bottom: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
       }
 
       &.stripe {

@@ -27,7 +27,7 @@ describe("Table", () => {
     const getCheckboxes = () => getAllByTestId("checkbox") as HTMLDivElement[];
     const getSelectAllCheckbox = () => getCheckboxes()[0].firstElementChild as HTMLInputElement;
     const getPaginationBar = () => queryByTestId("pagination") as HTMLDivElement;
-    const getSortButton = () => container.getElementsByClassName("sortButton")[0];
+    const getSortButton = () => container.querySelector(".thContent button")!;
     const getTableBody = () => getByTestId("TableBody") as HTMLDivElement;
     const getFirstRow = () => getTableBody().firstElementChild as HTMLTableRowElement;
     const getCountText = () => getByTestId("FooterForNumbers").firstElementChild as HTMLDivElement;
@@ -80,7 +80,6 @@ describe("Table", () => {
     {
       assertDefaults: ({ rerender, getTableContainer }) => {
         expect(getTableContainer()).toHaveClass("cellBorders");
-        expect(getTableContainer()).toHaveClass("bordered");
         rerender(<Table key="empty" columns={cols} data={[]} />);
         expect(screen.getByText("No data")).toBeInTheDocument();
       },
@@ -426,8 +425,6 @@ describe("Table", () => {
 
   it("should stripe rows when striped prop is true", () => {
     const { getTableBody } = renderExt(<Table columns={cols} data={data} striped />);
-    expect(getTableBody()).toHaveClass("striped");
-
     const rows = Array.from(getTableBody().children) as HTMLTableRowElement[];
     expect(rows[0]).not.toHaveClass("stripedRow");
     expect(rows[1]).toHaveClass("stripedRow");
@@ -435,8 +432,8 @@ describe("Table", () => {
   });
 
   it("should make the rows hoverable when hoverable prop is true", () => {
-    const { getTableContainer } = renderExt(<Table columns={cols} data={data} hoverable />);
-    expect(getTableContainer()).toHaveClass("hoverable");
+    const { getTableBody } = renderExt(<Table columns={cols} data={data} hoverable />);
+    expect(getTableBody()).toHaveClass("hoverable");
   });
 
   it("should show custom footer given in the footer prop", () => {
@@ -540,10 +537,11 @@ describe("Table", () => {
 
   it("should apply correct variants for all footerColsBackground values", () => {
     const backgroundVariants = ["opposite", "transparent", "solid"] as const;
-    const { getByTestId, rerender } = renderExt(<Table columns={cols} data={data} />);
+    const footer = () => <div>Custom Footer</div>;
+    const { getByTestId, rerender } = renderExt(<Table columns={cols} data={data} footer={footer} />);
 
     backgroundVariants.forEach(variant => {
-      rerender(<Table columns={cols} data={data} footerColsBackground={variant} />);
+      rerender(<Table columns={cols} data={data} footer={footer} footerColsBackground={variant} />);
       expect(getByTestId("TableFooter")).toHaveClass(variant);
     });
   });

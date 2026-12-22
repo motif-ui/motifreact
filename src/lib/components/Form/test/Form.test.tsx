@@ -182,6 +182,21 @@ describe("Form", () => {
     await user.click(screen.getByText(t("g.submit")));
   });
 
+  it("should call onClear after the form is cleared when the clear button is clicked", async () => {
+    const onClear = jest.fn();
+    render(
+      <Form enableClearButton onClear={onClear}>
+        <Form.Field name="input">
+          <InputText value="input value" />
+        </Form.Field>
+      </Form>,
+    );
+
+    await userEvent.setup().click(screen.getByText(t("g.clear")));
+    expect(onClear).toHaveBeenCalledTimes(1);
+    expect(screen.queryByDisplayValue("input value")).not.toBeInTheDocument();
+  });
+
   it("should display clear button label as given in the clearButtonLabel prop", () => {
     const clearButtonLabel = "Clear Form";
     render(

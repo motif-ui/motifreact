@@ -1,5 +1,5 @@
 import { aliasPath } from "./formats.ts";
-import { BLACK, STEPS, WHITE, alphaSuffix, buildRamp, contrast, lightnessOf, withAlpha } from "./palette.ts";
+import { ALPHA_LADDER, BLACK, STEPS, WHITE, alphaSuffix, blend, buildRamp, contrast, lightnessOf, mix, withAlpha } from "./palette.ts";
 import type { Dimension, Theme, Token } from "./types.ts";
 
 export const INTENTS = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "danger"];
@@ -54,8 +54,8 @@ const TYPE_ROLES: [string, string, string][] = [
   ["label-xs", "text-xxs", "strong"],
 ];
 const SIZES = [
-  0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 38, 40, 44, 48, 52, 56, 64, 72, 80, 96, 120, 128, 160, 176, 190, 216,
-  256, 266, 320, 342, 360, 400, 418, 480, 512, 600, 720, 760, 960,
+  0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 40, 44, 48, 52, 56, 64, 72, 80, 96, 120, 128, 160, 190, 256, 320, 400,
+  480, 512, 600, 720, 760, 960,
 ];
 // Spacing is named by its px at the default space seed, so Figma values read 1:1 (space-8 = 8px);
 // the value still follows the seed (space-8 = 10px at space 5). Half-unit steps keep today's 2px, 6px and 10px paddings
@@ -86,6 +86,9 @@ const ELEVATION: [number, [number, number, number, number], number, number, stri
   [3, [0, 6, 12, 4], 0.16, 0.64, "toast, drawer"],
   [4, [0, 8, 20, 6], 0.16, 0.64, "modal"],
 ];
+// The elevation seed moves every shadow along the alpha ladder and scales its geometry: 0 flatter, 1 today, 2 deeper
+const ELEVATION_SCALE = [0.5, 1, 1.5];
+const DEFAULT_FONT_FAMILY = '"Inter", system-ui, sans-serif';
 const ROUND_PX = 999;
 // Default border: the step closest to surface-default that still reaches BORDER_CONTRAST. Design chose a softer border
 // than WCAG 1.4.11's 3:1 (today's input border is 2.09:1); raising the constant to 3 restores the strict rule.
@@ -119,11 +122,28 @@ export const typeSize = (fontSize: number, size: number, lineHeight: number) => 
 /** An icon beside text: font × 4/3 on the 2px grid, never taller than the line, so it never makes a row taller. */
 export const iconSize = (fontSize: number, lineHeight: number) => Math.min(lineHeight, Math.round((fontSize * 4) / 3 / 2) * 2);
 
+/** A shadow alpha moved `shift` steps along the ladder, clamped to its ends. */
+export const shiftAlpha = (alpha: number, shift: number) => {
+  const index = ALPHA_LADDER.indexOf(alpha);
+  if (index < 0) throw new Error(`Alpha ${alpha} is not on the ladder (${ALPHA_LADDER.join(", ")})`);
+  return ALPHA_LADDER[Math.max(0, Math.min(ALPHA_LADDER.length - 1, index + shift))];
+};
+
 /**
  * Theme seeds (src/lib/styles/tokens/themes/*.json) → flat token list. A token is `{ path, type, value, dark?, description? }`; `value` is either a literal or a DTCG alias
  * (`{color.palette.neutral.50}`), `dark` is only present when the dark mode value differs.
  */
-export const buildTokens = ({ colors, background, text: textSeed, radius: radiusSeed, space, fontSize }: Theme) => {
+export const buildTokens = ({
+  colors,
+  background,
+  text: textSeed,
+  radius: radiusSeed,
+  space,
+  fontSize,
+  fontFamily = DEFAULT_FONT_FAMILY,
+  borderWidth = 1,
+  elevation: elevationSeed = 1,
+}: Theme) => {
   const ramps = Object.fromEntries(Object.entries(colors).map(([key, seed]) => [key, buildRamp(seed)]));
   const hexOf = (key: string, step: number) => ramps[key].steps[STEPS.indexOf(step)];
   const anchorOf = (key: string) => ramps[key].anchor;
@@ -131,6 +151,15 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
   const neutral = (step: number) => hexOf("neutral", step);
 
   const pal = (key: string, step: number) => ref(["color", "palette", key, String(step)]);
+  // The opaque step of a key that looks like its tint over a surface: the tint mixed over the surface, then the step with the
+  // nearest lightness. A soft fill keeps its color on any surface (a neutral button on a colored bar), unlike the tint
+  const tintStep = (key: string, step: number, alpha: number, surface: string) => {
+    const mixed = mix(hexOf(key, step), surface, alpha);
+    const target = lightnessOf(mixed);
+    return STEPS.reduce((best, s) =>
+      Math.abs(lightnessOf(hexOf(key, s)) - target) < Math.abs(lightnessOf(hexOf(key, best)) - target) ? s : best,
+    );
+  };
   const palAlpha = (key: string, step: number, alpha: number) => ref(["color", "palette", key, `${step}-${alphaSuffix(alpha)}`]);
   const literalAlpha = (name: string, alpha: number) => ref(["color", "palette", `${name}-${alphaSuffix(alpha)}`]);
   const white = ref(["color", "palette", "white"]);
@@ -171,7 +200,6 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     color(["surface", "opposite"], pal("neutral", 800), pal("neutral", 100), "the other mode, one step softer: an opposite area"),
     // Dark in both modes; in dark one step lighter than raised, so it stands out from the page
     color(["surface", "contrast"], pal("neutral", 800), pal("neutral", 700), "tooltip · dark in both modes"),
-    color(["surface", "brand"], pal("primary", STEPS[anchorOf("primary")]), undefined, "brand band"),
   ];
 
   const textLevels: [string, number, number][] = [
@@ -278,6 +306,47 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     };
   });
 
+  const softPrimitives = new Map<string, Token>();
+  const softSteps = (key: string, anchor: number, darkStep: number) => {
+    const lightBase = STEPS[anchor],
+      darkBase = STEPS[darkStep];
+    const ALPHAS: [string, number, number, string][] = [
+      ["soft", 0.08, 0.16, "light fill: neutral button, chip, alert"],
+      ["soft-hover", 0.16, 0.32, ""],
+      ["soft-active", 0.32, 0.64, "pressed fill"],
+    ];
+    const lights: number[] = [],
+      darks: number[] = [];
+    // neutral's steps are the surfaces themselves: its fill stays off canvas (neutral-50) and the dark raised surface (neutral-800)
+    const [lightMin, darkMax] = key === "neutral" ? [STEPS.indexOf(100), STEPS.indexOf(700)] : [0, STEPS.length - 1];
+    ALPHAS.forEach(([, la, da], i) => {
+      const l = Math.max(lightMin, STEPS.indexOf(tintStep(key, lightBase, la, WHITE)));
+      const d = Math.min(darkMax, STEPS.indexOf(tintStep(key, darkBase, da, neutral(900))));
+      lights.push(i === 0 ? l : Math.max(l, lights[i - 1] + 1));
+      darks.push(i === 0 ? d : Math.min(d, darks[i - 1] - 1));
+    });
+    // A palette step is more saturated than the tint it replaces: each fill sits part of the way back towards the tint as it
+    // looked on the surface (user, 2026-12-09: half way in light and for neutral, a little in dark)
+    const darkShare = key === "neutral" ? 0.5 : 0.3;
+    const fill = (step: number, base: number, alpha: number, surface: string, share: number) => {
+      const path = ["color", "palette", key, `${step}-soft`];
+      const value = blend(hexOf(key, step), mix(hexOf(key, base), surface, alpha), share);
+      const known = softPrimitives.get(ref(path));
+      if (known && known.value !== value) throw new Error(`${ref(path)} is both ${JSON.stringify(known.value)} and ${value}`);
+      softPrimitives.set(ref(path), { path, type: "color", value, description: "soft fill primitive" });
+      return ref(path);
+    };
+    return ALPHAS.map(
+      ([name, la, da, note], i) =>
+        [
+          name,
+          fill(stepAt(lights[i]), lightBase, la, WHITE, 0.5),
+          fill(stepAt(darks[i]), darkBase, da, neutral(900), darkShare),
+          note || undefined,
+        ] as const,
+    );
+  };
+
   const intents = scales.flatMap(
     ({ key, anchor, solidLight, darkStep, textLight, textDark, borderLight, onLight, onDark, onRatioLight, onRatioDark }) => {
       const onRef = (hex: string) => (hex === WHITE ? white : pal("neutral", 950));
@@ -294,14 +363,18 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
         ),
         color([key, "solid-hover"], pal(key, stepAt(solidLight + 1)), pal(key, stepAt(darkStep - 1))),
         color([key, "solid-active"], pal(key, stepAt(solidLight + 2)), pal(key, stepAt(darkStep - 2))),
+        // Opaque fills (a neutral button, a chip, an alert background): the overlay steps below as they look on surface-default,
+        // so they read the same on any surface. Each state is at least one step further from the surface
+        ...softSteps(key, anchor, darkStep).map(([name, light, dark, note]) => color([key, name], light, dark, note)),
+        // Translucent layers over whatever is below (hover, pressed, a selected row, a range band)
         color(
-          [key, "soft"],
+          [key, "overlay"],
           palAlpha(key, STEPS[anchor], 0.08),
           palAlpha(key, STEPS[darkStep], 0.16),
-          darkStep === anchor ? "light tint, ghost/outline hover" : `light tint · dark base ${STEPS[darkStep]}`,
+          darkStep === anchor ? "hover layer, selected row" : `hover layer · dark base ${STEPS[darkStep]}`,
         ),
-        color([key, "soft-hover"], palAlpha(key, STEPS[anchor], 0.16), palAlpha(key, STEPS[darkStep], 0.32)),
-        color([key, "soft-active"], palAlpha(key, STEPS[anchor], 0.32), palAlpha(key, STEPS[darkStep], 0.64), "pressed tint"),
+        color([key, "overlay-hover"], palAlpha(key, STEPS[anchor], 0.16), palAlpha(key, STEPS[darkStep], 0.32)),
+        color([key, "overlay-active"], palAlpha(key, STEPS[anchor], 0.32), palAlpha(key, STEPS[darkStep], 0.64), "pressed layer"),
         color(
           [key, "text"],
           pal(key, STEPS[textLight]),
@@ -339,24 +412,31 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
     color(["surface", "on-media-strong"], literalAlpha("black", 0.64), undefined, "navbar on images"),
   ];
 
+  const shift = elevationSeed - 1;
+  const scaled = (value: number) => Math.round(value * ELEVATION_SCALE[elevationSeed]);
   const elevation = ELEVATION.flatMap(([level, [x, y, blur, spread], light, dark, description]): Token[] => [
     {
       path: ["elevation", `${level}-color`],
       type: "color",
-      value: literalAlpha("black", light),
-      dark: literalAlpha("black", dark),
+      value: literalAlpha("black", shiftAlpha(light, shift)),
+      dark: literalAlpha("black", shiftAlpha(dark, shift)),
     },
     {
       path: ["elevation", `${level}`],
       type: "shadow",
-      value: { color: ref(["elevation", `${level}-color`]), offsetX: px(x), offsetY: px(y), blur: px(blur), spread: px(spread) },
+      value: {
+        color: ref(["elevation", `${level}-color`]),
+        offsetX: px(scaled(x)),
+        offsetY: px(scaled(y)),
+        blur: px(scaled(blur)),
+        spread: px(scaled(spread)),
+      },
       description,
     },
   ]);
 
   const typography: Token[] = [
-    { path: ["typography", "font-family"], type: "fontFamily", value: '"Inter", system-ui, sans-serif' },
-    { path: ["typography", "font-family-mono"], type: "fontFamily", value: "ui-monospace, SFMono-Regular, Menlo, monospace" },
+    { path: ["typography", "font-family"], type: "fontFamily", value: fontFamily },
     ...WEIGHTS.map(([name, weight]): Token => ({ path: ["typography", "weight", name], type: "fontWeight", value: weight })),
     ...TEXT_SCALE.flatMap(([step, baseSize, baseLineHeight]): Token[] => {
       const { size, lineHeight } = typeSize(fontSize, baseSize, baseLineHeight);
@@ -380,6 +460,18 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
       value: rem(size),
       description: `${size}px`,
     })),
+    {
+      path: ["sizing", "border"],
+      type: "dimension",
+      value: rem(borderWidth),
+      description: `${borderWidth}px · borders, dividers, outlines`,
+    },
+    {
+      path: ["sizing", "border-strong"],
+      type: "dimension",
+      value: rem(borderWidth + 1),
+      description: `${borderWidth + 1}px · thick dividers, active lines`,
+    },
     {
       path: ["sizing", "radius", "round"],
       type: "dimension",
@@ -435,6 +527,7 @@ export const buildTokens = ({ colors, background, text: textSeed, radius: radius
         ...(i === anchor && { description: "seed" }),
       })),
     ),
+    ...[...softPrimitives.values()].toSorted((a, b) => a.path.join(".").localeCompare(b.path.join("."))),
     { path: ["color", "palette", "white"], type: "color", value: WHITE },
     { path: ["color", "palette", "black"], type: "color", value: BLACK },
     ...overrides,

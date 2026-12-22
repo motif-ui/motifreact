@@ -19,6 +19,7 @@ import ProgressCircle from "@/components/ProgressCircle";
 import { hasOwn, isNotAvailable } from "../../../utils/utils";
 import { useMotifContext } from "src/lib/motif/context/MotifProvider";
 import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
+import { useSurface } from "../../motif/context/SurfaceContext";
 
 const loaderSizeMap = {
   xs: "xs",
@@ -30,6 +31,7 @@ const loaderSizeMap = {
 const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
   const { t, locale } = useMotifContext();
   const props = usePropsWithThemeDefaults("Select", p);
+  const surface = useSurface();
   const {
     data = [],
     icon,
@@ -225,6 +227,7 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
             style={dropdownStyle}
             role="listbox"
             id={name}
+            data-mtf-surface={surface}
             {...insideProps}
           >
             {dataFiltered.length ? (

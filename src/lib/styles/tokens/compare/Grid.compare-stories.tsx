@@ -8,7 +8,7 @@ import GridBaseline from "./baseline/Grid/Grid";
 import FormBaseline from "./baseline/Form/Form";
 import { CompareSection, TokenCompare } from "./TokenCompare";
 
-const GUTTERS = ["xxs", "xs", "sm", "md", "lg", "xl", "xxl"] as const;
+const SIZES = ["xxs", "xs", "sm", "md", "lg", "xl", "xxl"] as const;
 type Props = Omit<GridProps, "children"> & { inForm?: boolean };
 type AnyGrid = ComponentType<Record<string, unknown>> & {
   Row: ComponentType<{ children: ReactNode }>;
@@ -54,9 +54,9 @@ const render = (G: AnyGrid, F: AnyForm) => {
 
 const sections: CompareSection<Props>[] = [
   {
-    title: "Gutter",
-    note: "gutter sets the gap and the padding: xxs 4, xs 8, sm 16, md 24, lg 32, xl 64, xxl 128.",
-    rows: GUTTERS.map(gutter => ({ label: gutter, props: { gutter } })),
+    title: "Gap",
+    note: "xxs 4, xs 8, sm 16, md 24, lg 32, xl 64, xxl 128.",
+    rows: SIZES.map(gap => ({ label: gap, props: { gap } })),
   },
   {
     title: "Gap and padding",

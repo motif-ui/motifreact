@@ -1,7 +1,7 @@
 import type { IconGlobalType } from "../../types";
 import type { MouseEvent } from "react";
 import { Dispatch, SetStateAction, ReactNode } from "react";
-import { Size3, VariantV2 } from "../../types";
+import { Size3, Variant } from "../../types";
 
 export type MenuListType = "solid" | "underline" | "textOnly";
 
@@ -19,18 +19,19 @@ export type MenuListProps = {
    *   href?: string;
    *   action?: (event: MouseEvent) => void;
    *   targetBlank?: boolean;
-   *   chip?: { label: string; variant?: VariantV2 };
+   *   chip?: { label: string; variant?: Variant };
    *   items?: SubMenuItemProps[];
    *   divider?: boolean;
    * }
    *
    * SubMenuItemProps: {
    *   label: string;
+   *   active?: boolean;
    *   disabled?: boolean;
    *   href?: string;
    *   action?: (event: MouseEvent) => void;
    *   targetBlank?: boolean;
-   *   chip?: { label: string; variant?: VariantV2 };
+   *   chip?: { label: string; variant?: Variant };
    *   items?: SubMenuItemProps[];
    *   divider?: boolean;
    * }
@@ -49,13 +50,6 @@ export type MenuListDefaultableProps = {
   enableCollapseButton?: boolean;
   size?: Size3;
   defaultCollapsed?: boolean; // uncontrolled - for the initial state
-};
-
-export type SubMenuProps = {
-  parentMenuId: string;
-  level: number;
-  items: SubMenuItemProps[];
-  menuItemRenderer: (props: MenuItemCommonProps) => ReactNode;
 };
 
 export type MenuListContextProps = {
@@ -85,8 +79,7 @@ export type MenuItemCommonProps = {
   id: string;
   level: number;
   active?: boolean;
-  subMenuRenderer?: (props: SubMenuProps) => ReactNode;
-  chip?: { label: string; variant?: VariantV2 };
+  chip?: { label: string; variant?: Variant };
   divider?: boolean;
 };
 

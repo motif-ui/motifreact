@@ -33,5 +33,5 @@ const AccordionGroup = (props: PropsWithRef<AccordionGroupProps, HTMLDivElement>
   );
 };
 
-AccordionGroup.displayName = "AccordionGroup";
+Object.assign(AccordionGroup, { displayName: "AccordionGroup" });
 export default AccordionGroup;
