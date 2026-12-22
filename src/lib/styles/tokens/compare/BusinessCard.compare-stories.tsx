@@ -37,7 +37,7 @@ const row =
 const sections: CompareSection<Row>[] = [
   {
     title: "Looks",
-    note: "Plain, outline, elevated and solid, in neutral (the default).",
+    note: "Plain, outline and elevated, in neutral (the default).",
     rows: [{ label: "plain · outline · elevated", props: { looks: [{}, { outline: true }, { elevated: true }] } }],
   },
   {

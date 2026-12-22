@@ -40,9 +40,9 @@ const WithBaselineField = ({ children }: { children: ReactNode }) => {
 
 type Row = { node: () => ReactNode };
 
-const fromStory = (label: string, stories: Record<string, unknown>, name: string): CompareRow<Row> => {
+const fromStory = (label: string, stories: Record<string, unknown>, name: string, args: Record<string, unknown> = {}): CompareRow<Row> => {
   const Story = composeStory(stories[name] as StoryObj, stories.default as Meta);
-  return { label, props: { node: () => <Story /> } };
+  return { label, props: { node: () => <Story {...args} /> } };
 };
 
 const render = (today: boolean) => {
@@ -55,10 +55,10 @@ const render = (today: boolean) => {
 const sections: CompareSection<Row>[] = [
   {
     title: "Components on the shared field",
-    note: "Their field (border, surface, text) comes from the shared input field; their pickers and icons migrate later. Today renders them with the current field.",
+    note: "Their field (border, surface, text) comes from the shared input field. Today is the live component with only the field swapped for the pre-migration one.",
     rows: [
       fromStory("InputDate", InputDateStories, "Primary"),
-      fromStory("InputDateRange", InputDateRangeStories, "PrimaryStaticForChromatic"),
+      fromStory("InputDateRange", InputDateRangeStories, "PrimaryStaticForChromatic", { style: { width: 300 } }),
       fromStory("InputDateTime", InputDateTimeStories, "PrimaryStaticForChromatic"),
       fromStory("InputTime", InputTimeStories, "Primary"),
       fromStory("NavBar search", NavBarStories, "Search"),

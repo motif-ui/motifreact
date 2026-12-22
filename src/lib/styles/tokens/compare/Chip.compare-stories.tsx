@@ -26,7 +26,7 @@ const sections: CompareSection<ChipProps>[] = [
     title: "Options",
     note: "A closable chip changes its fill on hover; hover over it in Storybook.",
     rows: [
-      { label: "pill", props: { label: "Chip", pill: true } },
+      { label: "pill=false", props: { label: "Chip", pill: false } },
       { label: "icon", props: { label: "Chip", icon: "check" } },
       { label: "not closable", props: { label: "Chip" } },
     ],

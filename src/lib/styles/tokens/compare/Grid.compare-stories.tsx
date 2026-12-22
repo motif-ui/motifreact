@@ -24,11 +24,12 @@ const cell = {
   textAlign: "center",
 } as const;
 
-const render = (G: AnyGrid, F: AnyForm) => {
+// Only the baseline takes fluid
+const render = (G: AnyGrid, F: AnyForm, today: boolean) => {
   const Rendered = ({ inForm, ...props }: Props) => {
     const grid = (
       <div style={{ background: "var(--mtf-color-surface-sunken)" }}>
-        <G fluid {...props}>
+        <G {...(today && { fluid: true })} {...props}>
           <G.Row>
             {inForm
               ? ["Name", "Surname", "City", "Country"].map(label => (
@@ -60,16 +61,19 @@ const sections: CompareSection<Props>[] = [
   },
   {
     title: "Gap and padding",
+    note: "The default padding is none (Today: sm).",
     rows: [
       { label: "default", props: {} },
       { label: "gap md", props: { gap: "md" } },
       { label: "padding none", props: { padding: "none" } },
+      { label: "padding md", props: { padding: "md" } },
       { label: "column gap xl", props: { columnGap: "xl" } },
+      { label: "row gap xl", props: { rowGap: "xl" } },
     ],
   },
   {
     title: "In a Form",
-    note: "A Grid in a Form, the Form's md size. The Form's gaps for its Grids come with the Form and Grid fix.",
+    note: "A Grid in a Form, the Form's md size. The Form sets its Grids' gaps.",
     rows: [{ label: "md form", props: { inForm: true } }],
   },
 ];
@@ -82,8 +86,8 @@ export const Grid_: StoryObj<typeof TokenCompare> = {
   render: () => (
     <TokenCompare
       sections={sections}
-      current={render(GridBaseline as unknown as AnyGrid, FormBaseline as unknown as AnyForm)}
-      next={render(Grid as unknown as AnyGrid, Form as unknown as AnyForm)}
+      current={render(GridBaseline as unknown as AnyGrid, FormBaseline as unknown as AnyForm, true)}
+      next={render(Grid as unknown as AnyGrid, Form as unknown as AnyForm, false)}
       columnWidth={420}
     />
   ),

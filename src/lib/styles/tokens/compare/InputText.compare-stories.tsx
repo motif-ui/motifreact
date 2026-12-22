@@ -11,7 +11,7 @@ import { CompareSection, TokenCompare } from "./TokenCompare";
 
 const SIZES = ["xs", "sm", "md", "lg"] as const;
 type Kind = "text" | "password" | "number";
-type Props = InputTextProps & { kind?: Kind; toggleMask?: boolean; numberValue?: number };
+type Props = InputTextProps & { kind?: Kind; toggleMask?: boolean; removeSpinner?: boolean; numberValue?: number };
 type AnyInput = ComponentType<Record<string, unknown>>;
 
 // One cell shows an empty field (placeholder) and a filled one
@@ -67,6 +67,7 @@ const sections: CompareSection<Props>[] = [
     note: "The - and + buttons: neutral-soft, hover neutral-soft-hover.",
     rows: [
       ...SIZES.map(size => row(size, { kind: "number", size })),
+      row("removeSpinner", { kind: "number", removeSpinner: true }),
       row("disabled", { kind: "number", disabled: true }),
       row("readOnly", { kind: "number", readOnly: true }),
     ],

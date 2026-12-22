@@ -52,6 +52,13 @@ const sections: CompareSection<Props>[] = [
     title: "elevated",
     rows: [{ label: "elevated", props: { ...full, elevated: true } }],
   },
+  {
+    title: "pill",
+    rows: [
+      { label: "search.pill", props: { ...full, search: { placeholder: "Search", pill: true } } },
+      { label: "button.pill", props: { ...full, button: { label: "Sign in", onClick: noop, pill: true } } },
+    ],
+  },
 ];
 
 const meta: Meta<typeof TokenCompare> = {
