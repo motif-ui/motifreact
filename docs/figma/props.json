@@ -390,6 +390,7 @@
     "externalErrors",
     "formOrientation",
     "labelOrientation",
+    "onClear",
     "onSubmit",
     "preview",
     "ref",

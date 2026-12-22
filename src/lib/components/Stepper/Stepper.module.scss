@@ -43,7 +43,7 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
   display: flex;
   justify-content: center;
   gap: var(--mtf-sizing-space-8);
-  padding: var(--mtf-sizing-space-4);
+  padding: max(var(--mtf-sizing-space-4), var(--mtf-sizing-4));
   align-items: safe center;
 }
 

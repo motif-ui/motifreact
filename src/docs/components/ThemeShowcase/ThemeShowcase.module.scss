@@ -107,6 +107,10 @@
   align-items: stretch;
 }
 
+.appMenu {
+  display: flex;
+}
+
 .appMain {
   display: flex;
   flex: 1;
@@ -132,9 +136,6 @@
 
 .goal {
   @extend %surface;
-
-  flex-direction: row;
-  align-items: center;
 }
 
 .goalText {
@@ -144,7 +145,7 @@
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   align-items: start;
   gap: var(--mtf-sizing-space-24);
 }
@@ -157,7 +158,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   align-items: start;
   gap: var(--mtf-sizing-space-24);
 }
@@ -188,5 +189,30 @@
   .elevation-#{$level} {
     border-radius: var(--mtf-sizing-radius-md);
     box-shadow: var(--mtf-elevation-#{$level});
+  }
+}
+
+.datePicker {
+  align-self: center;
+}
+
+.showcase {
+  container: showcase / inline-size;
+
+  width: 100%;
+}
+
+@container showcase (max-width: 36rem) {
+  .page {
+    gap: var(--mtf-sizing-space-16);
+    padding: 0;
+  }
+
+  .appMenu {
+    display: none;
+  }
+
+  .appMain {
+    padding: var(--mtf-sizing-space-16);
   }
 }

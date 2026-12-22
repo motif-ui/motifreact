@@ -1,7 +1,8 @@
 # Design token rules
 
-They cover what stylelint cannot see: whether the chosen token fits the element's role. They apply to every component and
-to the token generator (`src/scripts/tokens`).
+They cover what stylelint cannot see: whether the chosen token fits the element's role. They apply to the component SCSS
+(`src/lib/components/**`) and to the token generator (`src/scripts/tokens`). The docs SCSS (`src/docs/**`, `.storybook`) is
+out of scope: it may use fixed values.
 
 The generator (`src/scripts/tokens/buildTokens.ts`) and the generated CSS (`src/lib/styles/themes/*.css`) are
 the source of truth for token names. If a rule here and the generator disagree, flag the mismatch.
@@ -40,6 +41,8 @@ There are three numeric scales and they behave differently:
   - spacing hidden inside `calc()`, SCSS variables, maps or mixins;
   - `--mtf-sizing-space-N` used for a width, height or icon size.
 - `sizing-0` and `sizing-1` are allowed in spacing properties: there is no 1px spacing step, a 1px value is a hairline.
+- A fixed floor is allowed when the spacing comes first: `max(var(--mtf-sizing-space-4), var(--mtf-sizing-4))` follows the
+  space seed and never drops below 4px (room for a fixed ring).
 - Borders take `--mtf-sizing-border` (1px in basic): borders, inset box-shadow borders, divider and connector lines, and
   every offset that steps over a border (`calc(-1 * var(--mtf-sizing-border))`, an inner radius minus the border).
   Thick dividers and active lines (Tab track, MenuList active line) take `--mtf-sizing-border-strong`. Divider sizes are
