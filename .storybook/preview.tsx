@@ -17,6 +17,11 @@ const preview: Preview = {
         icon: "paintbrush",
         items: [
           { value: RESET_THEME_BUTTON_VAL, title: "Basic", right: "🔵" },
+          { value: "motif", title: "Motif", right: "💜" },
+          { value: "enterprise", title: "Enterprise", right: "🏢" },
+          { value: "civic", title: "Civic", right: "🏛️" },
+          { value: "luxe", title: "Luxe", right: "✨" },
+          { value: "neon", title: "Neon", right: "⚡" },
           { value: "papyrus", title: "Papyrus", right: "📜" },
         ],
         dynamicTitle: true,
@@ -47,7 +52,7 @@ const preview: Preview = {
           ["Overview", "Installation", "Element Access", "MotifProvider", "Localization", "Accessibility", "Browser Support"],
           "Integrations",
           "Customization",
-          ["Guide"],
+          ["Guide", "Theming", "Theme Builder"],
           "Design",
           ["Themes", "Figma", "Design Tokens", "Color Palette"],
           "Blocks",
@@ -80,7 +85,8 @@ const preview: Preview = {
       toc: {
         title: "On this page",
         headingSelector: "h2, h3",
-        // ignoreSelector: ".sbdocs-content h2[id='Stories']", // CSS selector to ignore specific elements
+        // Headings inside rendered components (the theme showcase) are not part of the page outline
+        ignoreSelector: ".sb-unstyled h2, .sb-unstyled h3",
       },
     },
     layout: "centered",

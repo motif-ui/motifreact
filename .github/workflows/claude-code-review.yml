@@ -42,8 +42,8 @@ jobs:
             - docs/review/css.md: when the PR touches any .scss file; only for the lines it adds or modifies, except
               section 0 (.Root), which applies to the whole file including removed lines. A missing .Root is blocking:
               start the summary comment with it.
-            - docs/review/design-tokens.md: for SCSS, token use and src/scripts/tokens. Check every changed SCSS line
-              against it, including values hidden in SCSS maps, size tables and mixin arguments. When a comment comes
+            - docs/review/design-tokens.md: for SCSS under src/lib/components, token use and src/scripts/tokens. Check
+              every changed component SCSS line against it (not src/docs or .storybook), including values hidden in SCSS maps, size tables and mixin arguments. When a comment comes
               from one of these rules, name the rule section.
 
             Note: The PR branch is already checked out in the current working directory.

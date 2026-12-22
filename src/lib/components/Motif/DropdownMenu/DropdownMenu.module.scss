@@ -117,7 +117,7 @@ $caret-margin: var(--mtf-sizing-space-12);
   margin-inline: var(--mtf-dropdown-menu-inset, var(--mtf-sizing-0));
   padding: 0;
   list-style: none;
-  border: solid var(--mtf-sizing-1) var(--mtf-color-border-default);
+  border: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-2);
 
@@ -136,7 +136,7 @@ $caret-margin: var(--mtf-sizing-space-12);
   }
 
   > li + li {
-    border-top: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+    border-top: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
   }
 
   &::-webkit-scrollbar {

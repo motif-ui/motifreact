@@ -17,7 +17,7 @@
 - `title` (text) + `showTitle`; `content` (text, always shown: the code requires it); `showIcon` + `icon` (instance swap,
   default `Icon/info`); `closable` (default true, like `useToast`); `showProgress` (default true: `useToast` gives a
   3000 ms duration) shows the countdown bar, a ProgressBar `size=sm` of the same variant, absolute along the bottom.
-- The toast is 256px wide (`sizing/256`); the code makes it 100vw - 72px below the sm breakpoint.
+- The toast is 320px wide (`sizing/320`); the code makes it 100vw - 72px below the sm breakpoint.
 - Table: no column property; rows `variant`, neutral first.
 
 ## Decisions

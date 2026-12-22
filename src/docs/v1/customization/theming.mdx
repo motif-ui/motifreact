@@ -1,4 +1,5 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import { THEME_BUILDER_URL } from "../../../../.storybook/constants";
 import ThemeCards from "../../components/ThemeCards/ThemeCards.tsx";
 import * as SurfaceDemo from "../../components/SurfaceDemo/SurfaceDemo.stories.tsx";
 
@@ -32,6 +33,43 @@ import "@motif-ui/react/themes/basic.css";
 
 To switch themes, replace the import. Use one theme at a time; two theme files would override each other. See
 [Next.js](?path=/docs/integrations-next-js--docs) and [Vite](?path=/docs/integrations-vite--docs) for a full setup.
+
+### Fonts
+
+A theme names its font but does not load it. Load the font of your theme in your app, for example from Google Fonts:
+
+<table>
+  <thead>
+    <tr>
+      <th>Theme</th>
+      <th>Font</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`basic`, `motif`, `papyrus`</td>
+      <td>Inter</td>
+    </tr>
+    <tr>
+      <td>`civic`</td>
+      <td>Atkinson Hyperlegible Next</td>
+    </tr>
+    <tr>
+      <td>`luxe`</td>
+      <td>Lora</td>
+    </tr>
+    <tr>
+      <td>`neon`</td>
+      <td>Sora</td>
+    </tr>
+    <tr>
+      <td>`enterprise`</td>
+      <td>The system font, nothing to load</td>
+    </tr>
+  </tbody>
+</table>
+
+Without the font, the browser falls back to the next font in the list.
 
 ## Light and dark mode
 
@@ -119,8 +157,8 @@ Pick the way that fits the size of the change, from a few values to a whole new 
       <td>[Theme prop in MotifProvider](#theme-prop-in-motifprovider)</td>
     </tr>
     <tr>
-      <td>Create a whole new look: colors, corners, density, font size</td>
-      <td>[Your own theme](#your-own-theme)</td>
+      <td>Create a whole new look: colors, corners, density, font, borders and shadows</td>
+      <td>[Your own theme](#your-own-theme), most easily with the [Theme Builder](#theme-builder)</td>
     </tr>
   </tbody>
 </table>
@@ -176,8 +214,15 @@ the same way. See [MotifProvider](?path=/docs/getting-started-motifprovider--doc
 A theme comes from a few seed values. The generator derives every token from them: the full palette of each color, every
 role, the spacing and type scales, in light and dark. Change a seed and everything that depends on it follows.
 
-> **Coming soon:** a visual theme generator, where you pick the seeds in the browser, preview the components and download
-> the theme files.
+#### Theme Builder
+
+The <a href={THEME_BUILDER_URL} target="_blank" rel="noreferrer">**Theme Builder ↗**</a> is the quickest way: pick
+the seeds in the browser, preview the components in light and dark, and download the theme's CSS file. It runs the same
+generator as the repository and also gives you the seed file below.
+
+#### Seed file
+
+The seeds of a theme in a JSON file:
 
 ```json
 {
@@ -211,15 +256,27 @@ role, the spacing and type scales, in light and dark. Change a seed and everythi
     </tr>
     <tr>
       <td>`radius`</td>
-      <td>Corner radius in px (0 to 12)</td>
+      <td>Corner radius in px</td>
     </tr>
     <tr>
       <td>`space`</td>
-      <td>Spacing unit in px (3 to 6); 4 is the default density</td>
+      <td>Spacing unit in px; 4 is the default density</td>
     </tr>
     <tr>
       <td>`fontSize`</td>
-      <td>Base font size in px (12 to 20)</td>
+      <td>Base font size in px</td>
+    </tr>
+    <tr>
+      <td>`fontFamily`</td>
+      <td>Optional font family list; Inter when left out</td>
+    </tr>
+    <tr>
+      <td>`borderWidth`</td>
+      <td>Optional border width in px; 1 when left out</td>
+    </tr>
+    <tr>
+      <td>`elevation`</td>
+      <td>Optional shadow depth: 0 flat, 1 default, 2 deep</td>
     </tr>
     <tr>
       <td>`background`</td>
@@ -232,7 +289,7 @@ role, the spacing and type scales, in light and dark. Change a seed and everythi
   </tbody>
 </table>
 
-To build it:
+To build it without the Theme Builder:
 
 1. Clone the Motif UI repository.
 2. Add your seed file as `src/lib/styles/tokens/themes/<name>.json`.

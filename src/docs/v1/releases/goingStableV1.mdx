@@ -16,7 +16,8 @@ look, in light and dark mode.
 
 - 🎨 **Design tokens:** every color, size and space is a `--mtf-*` CSS variable. See Design → Design Tokens.
 - 🌗 **Dark mode:** each theme has both modes. Set it on the page, or with the **colorMode** prop of MotifProvider.
-- 🧩 **Themes:** basic (the new look), papyrus (warm and compact) and default-theme (the previous look).
+- 🧩 **Themes:** basic (the new look), motif, enterprise, civic, luxe, neon, papyrus and default-theme (the previous look).
+  Themes can also set the font, the border width and the shadow depth.
 - 🟣 **New variants:** neutral (gray) and accent, on every component that takes a color.
 - ⌨️ **Keyboard:** focus rings and keyboard access on the interactive components.
 - 🆕 **New components:** Drawer and InputFile.
@@ -66,6 +67,8 @@ This guide helps you upgrade from **v0.x to v1**.
     <tr><td>**Dropdown**</td><td>Default `variant` is `neutral`</td><td>Add `variant="primary"` for the blue one</td><td>❌</td></tr>
     <tr><td>**Controls**</td><td>Heights on a 4px grid</td><td>Check layouts tuned to the old heights</td><td>❌</td></tr>
     <tr><td>**Select**</td><td>Disabled leaves the tab order; chips locked when read-only</td><td>Check keyboard flows and tests</td><td>❌</td></tr>
+    <tr><td>**Table**</td><td>Has a background</td><td>Check tables on gray or colored areas</td><td>❌</td></tr>
+    <tr><td>**Toast**</td><td>320px wide (was 256px)</td><td>Check layouts and visual tests</td><td>❌</td></tr>
   </tbody>
 </table>
 
@@ -240,7 +243,7 @@ import { usePopover } from "@motif-ui/react";
 
 #### `secondary` is a brand color in `basic.css`
 
-In the basic and papyrus themes, secondary is the theme's second brand color. In the default theme it stays gray. For a
+In every new theme, secondary is the theme's second brand color. In the default theme it stays gray. For a
 gray look in any theme, use the new neutral variant.
 
 <img src="./docs/releases/v1/button-variants.png" alt="Button variants in v0.5, v1 default-theme and v1 basic" style={{ display: "block", width: 632, maxWidth: "100%", margin: "16px auto" }} />
@@ -304,6 +307,8 @@ Colors and sizes were aligned across components, so many of them change slightly
   look is one gray everywhere.
 - **Sizes:** line heights are on a 4px grid, so text blocks may grow or shrink by 1–2px. Paddings follow one spacing
   scale, so some components are a few pixels wider or flatter.
+- **Table:** the table has a background (white in light mode), so it no longer takes the color of the area it sits on.
+- **Toast:** a toast is 320px wide instead of 256px, so titles and messages wrap less.
 
 These need no action, but check screenshots and visual tests after the upgrade. Chip shows both kinds of change:
 

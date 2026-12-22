@@ -19,7 +19,7 @@ $filled-classes: ();
 }
 
 .outlined {
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
 }
 
 .elevated {
@@ -87,7 +87,7 @@ $filled-classes: ();
 
 // A plain header (no variant) is parted from the content by a line, like the actions
 :where(:not(#{$variant-classes})) > .header:not(:last-child) {
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
 // A plain or neutral header keeps the page text colors; a filled one takes its on-color (variant rules below)
@@ -149,7 +149,7 @@ $filled-classes: ();
   padding: var(--mtf-sizing-space-16);
 
   &:not(:first-child) {
-    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }
 

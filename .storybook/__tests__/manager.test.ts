@@ -11,6 +11,8 @@ jest.mock("../motifTheme", () => ({ default: {} }));
 jest.mock("../toolbar/Breadcrumbs", () => ({ default: () => null }));
 jest.mock("../toolbar/VersionBadge", () => ({ default: () => null }));
 jest.mock("../toolbar/CustomButtons", () => ({ default: () => null }));
+// The Theme Builder sidebar label uses @storybook/icons directly in manager.tsx.
+jest.mock("@storybook/icons", () => ({ ArrowTopRightIcon: () => null }));
 
 /**
  * manager.tsx has no exports — it's a Storybook manager entry file, run for
