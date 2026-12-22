@@ -38,18 +38,6 @@ export type DropdownMenuItemProps = {
   icon?: IconGlobalType;
   iconColor?: string;
   header?: string;
-  action?: (event: MouseEvent<HTMLAnchorElement>) => void;
+  action?: (event: MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
-};
-
-export type DropdownContextProps = {
-  size: Size4SM;
-  disabled?: boolean;
-  hideMenu: () => void;
-};
-
-export const dropdownContextDefaultValues: DropdownContextProps = {
-  size: "md",
-  disabled: false,
-  hideMenu: () => {},
 };

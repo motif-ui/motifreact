@@ -1,0 +1,225 @@
+@use "@styles" as *;
+
+// size (also the text and icon step), paddingV (also the gap), paddingH, the attached list's max height
+$sizes: (("xs", 4, 8, 160), ("sm", 6, 12, 190), ("md", 8, 16, 190), ("lg", 10, 20, 256));
+
+$caret-margin: var(--mtf-sizing-space-12);
+
+// The caret's center on the panel. It is kept in the panel, e.g. when the panel is shifted into the screen.
+@function caret-center($at) {
+  @return clamp($caret-margin, $at, calc(100% - $caret-margin));
+}
+
+// The caret: a bordered triangle (::before) with the list's fill (::after) on it
+@mixin caret-tip($pos) {
+  &::after,
+  &::before {
+    border: solid transparent;
+    content: " ";
+    position: absolute;
+    pointer-events: none;
+    @if $pos == bottom {
+      top: 0;
+      translate: -50% var(--mtf-sizing-2);
+    } @else {
+      bottom: 0;
+      translate: -50% calc(-1 * var(--mtf-sizing-2));
+    }
+  }
+  &::before {
+    border-#{$pos}-color: var(--mtf-color-border-default);
+    @if $pos == bottom {
+      border-width: 0 var(--mtf-sizing-6) var(--mtf-sizing-10) var(--mtf-sizing-6);
+    } @else {
+      border-width: var(--mtf-sizing-10) var(--mtf-sizing-6) 0 var(--mtf-sizing-6);
+    }
+  }
+  &::after {
+    border-#{$pos}-color: var(--mtf-color-surface-raised);
+    @if $pos == bottom {
+      border-width: var(--mtf-sizing-2) var(--mtf-sizing-4) var(--mtf-sizing-10) var(--mtf-sizing-4);
+    } @else {
+      border-width: var(--mtf-sizing-10) var(--mtf-sizing-4) var(--mtf-sizing-2) var(--mtf-sizing-4);
+    }
+  }
+}
+
+// Rendered in document.body and positioned by useAnchoredOverlay
+.Root {
+  z-index: z-layer("anchored");
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.withSmallGap,
+.attached {
+  @include anchor-width;
+}
+
+.Root:where(:not(.withSmallGap, .attached)) {
+  width: max-content;
+  margin-inline: var(--mtf-sizing-space-8);
+}
+
+.withGap,
+.callout {
+  &.bottom {
+    padding-top: var(--mtf-sizing-space-10);
+  }
+
+  &.top {
+    padding-bottom: var(--mtf-sizing-space-10);
+  }
+}
+
+.withSmallGap {
+  &.bottom {
+    padding-top: var(--mtf-sizing-space-4);
+  }
+
+  &.top {
+    padding-bottom: var(--mtf-sizing-space-4);
+  }
+}
+
+.callout {
+  &.bottom {
+    @include caret-tip(bottom);
+  }
+
+  &.top {
+    @include caret-tip(top);
+  }
+}
+
+.caret-end {
+  &::before,
+  &::after {
+    left: caret-center(calc(var(--overlay-anchor-right) - $caret-margin));
+  }
+}
+
+.caret-center {
+  &::before,
+  &::after {
+    left: caret-center(calc((var(--overlay-anchor-left) + var(--overlay-anchor-right)) / 2));
+  }
+}
+
+// The raised fill is on the list, so the rows' translucent hover sits on it
+.list {
+  position: relative;
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin-block: 0;
+
+  // A public override point: moves the list in from both sides of the panel, e.g. inside a pill field's round ends
+  margin-inline: var(--mtf-dropdown-menu-inset, var(--mtf-sizing-0));
+  padding: 0;
+  list-style: none;
+  border: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
+  background-color: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-2);
+
+  :where(.withGap, .withSmallGap, .callout, .noSpace) > & {
+    border-radius: var(--mtf-sizing-radius-md);
+  }
+
+  .attached.bottom & {
+    border-top: none;
+    border-radius: 0 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md);
+  }
+
+  .attached.top & {
+    border-bottom: none;
+    border-radius: var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0 0;
+  }
+
+  > li + li {
+    border-top: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
+  }
+
+  &::-webkit-scrollbar {
+    width: var(--mtf-sizing-8);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--mtf-color-surface-sunken);
+    margin: var(--mtf-sizing-1) 0;
+    border-radius: var(--mtf-sizing-radius-md);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--mtf-color-border-default);
+    border-radius: var(--mtf-sizing-radius-md);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--mtf-color-text-stronger);
+  font-family: inherit;
+  text-align: start;
+  user-select: none;
+  @include transition(background-color);
+
+  &.action {
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--mtf-color-neutral-overlay);
+    }
+  }
+
+  // Takes no pointer, so the hover never reaches it
+  &:disabled {
+    pointer-events: none;
+    color: var(--mtf-color-text-disabled);
+  }
+
+  &.header {
+    color: var(--mtf-color-text-softer);
+  }
+
+  &.selected {
+    color: var(--mtf-color-primary-text);
+  }
+
+  &.noData {
+    color: var(--mtf-color-text-disabled);
+  }
+}
+
+.label {
+  flex-grow: 1;
+}
+
+// An icon without a label is centered in the row
+.icon:only-child {
+  flex: 1;
+  text-align: center;
+}
+
+@each $size, $paddingV, $paddingH, $maxHeight in $sizes {
+  .#{$size} {
+    .item {
+      gap: var(--mtf-sizing-space-#{$paddingV});
+      padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingH});
+      @include typography("text-#{$size}", "regular");
+
+      &.header {
+        @include typography("text-#{$size}", "strong");
+      }
+    }
+
+    &.attached .list {
+      max-height: var(--mtf-sizing-#{$maxHeight});
+    }
+  }
+}

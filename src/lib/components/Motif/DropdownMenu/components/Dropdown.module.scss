@@ -1,0 +1,117 @@
+@use "@styles" as *;
+
+// size (also the text and icon step), paddingV, paddingH
+$sizes: (("xs", 4, 8), ("sm", 6, 12), ("md", 8, 16), ("lg", 10, 20));
+
+// =============================================================================
+// Dropdown Button
+// =============================================================================
+.Root {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: max-content;
+  border: none;
+  border-radius: var(--mtf-sizing-radius-md);
+  overflow-wrap: break-word;
+
+  // Invisible, but forced colors (Windows high contrast) paint it as the button's edge
+  outline: var(--mtf-sizing-border) solid transparent;
+  outline-offset: calc(-1 * var(--mtf-sizing-border));
+  @include transition(background-color color);
+
+  cursor: pointer;
+
+  // Takes no pointer, so the variants' hover and active colors never reach a disabled button
+  &:disabled {
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: var(--mtf-sizing-2) solid var(--mtf-color-focus-ring);
+    outline-offset: var(--mtf-sizing-2);
+  }
+
+  .arrowIcon {
+    @include transition(rotate);
+  }
+
+  &.open .arrowIcon {
+    rotate: 180deg;
+  }
+
+  &.pill {
+    border-radius: var(--mtf-sizing-radius-round);
+  }
+
+  &.textOnly {
+    background-color: transparent;
+  }
+}
+
+@each $variant in $variants {
+  .#{$variant} {
+    @if $variant != "neutral" {
+      &.solid {
+        background-color: var(--mtf-color-#{$variant}-solid);
+        color: var(--mtf-color-on-#{$variant});
+
+        &:hover {
+          background-color: var(--mtf-color-#{$variant}-solid-hover);
+        }
+
+        &:active {
+          background-color: var(--mtf-color-#{$variant}-solid-active);
+        }
+      }
+    }
+
+    &.textOnly {
+      color: var(--mtf-color-#{$variant}-text);
+
+      &:hover {
+        background-color: var(--mtf-color-#{$variant}-overlay);
+      }
+
+      &:active {
+        background-color: var(--mtf-color-#{$variant}-overlay-hover);
+      }
+    }
+  }
+}
+
+.neutral.solid {
+  background-color: var(--mtf-color-neutral-soft);
+  color: var(--mtf-color-neutral-text);
+
+  &:hover {
+    background-color: var(--mtf-color-neutral-soft-hover);
+  }
+
+  &:active {
+    background-color: var(--mtf-color-neutral-soft-active);
+  }
+}
+
+// After the variant rules: same specificity as their rest colors, so disabled wins by order
+.solid,
+.textOnly {
+  &:disabled {
+    color: var(--mtf-color-text-disabled);
+  }
+}
+
+.solid:disabled {
+  background-color: var(--mtf-color-surface-disabled);
+}
+
+// =============================================================================
+// COMMON
+// =============================================================================
+@each $size, $paddingV, $paddingH in $sizes {
+  .#{$size}.Root {
+    padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingH});
+    gap: var(--mtf-sizing-space-#{$paddingV});
+    @include typography("text-#{$size}", "stronger");
+  }
+}

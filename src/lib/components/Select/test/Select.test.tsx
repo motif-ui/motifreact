@@ -82,23 +82,23 @@ describe("Select", () => {
     render(<Select data={data} value={["i1"]} />);
     expect(screen.queryByDisplayValue("Item 1")).toBeInTheDocument();
     fireEvent.click(screen.queryByRole("combobox")!);
-    expect(screen.queryAllByRole("checkbox")[0]).toBeChecked();
-    expect(screen.queryAllByRole("checkbox")[1]).not.toBeChecked();
+    expect(screen.queryAllByRole("option")[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryAllByRole("option")[1]).toHaveAttribute("aria-selected", "false");
 
     cleanup();
 
     render(<Select data={data} multiple value={["i1", "i2"]} />);
     expect(screen.queryByDisplayValue("Item 1, Item 2")).toBeInTheDocument();
     fireEvent.click(screen.queryByRole("combobox")!);
-    expect(screen.queryAllByRole("checkbox")[0]).toBeChecked();
-    expect(screen.queryAllByRole("checkbox")[1]).toBeChecked();
+    expect(screen.queryAllByRole("option")[0]).toHaveAttribute("aria-selected", "true");
+    expect(screen.queryAllByRole("option")[1]).toHaveAttribute("aria-selected", "true");
 
     cleanup();
 
     render(<Select data={data} value={["i3"]} />);
     fireEvent.click(screen.queryByRole("combobox")!);
-    expect(screen.queryAllByRole("checkbox")[0]).not.toBeChecked();
-    expect(screen.queryAllByRole("checkbox")[1]).not.toBeChecked();
+    expect(screen.queryAllByRole("option")[0]).toHaveAttribute("aria-selected", "false");
+    expect(screen.queryAllByRole("option")[1]).toHaveAttribute("aria-selected", "false");
   });
 
   it("should display success when success prop is true", () => {
@@ -276,6 +276,17 @@ describe("Select", () => {
     expect(screen.queryByText("Ankara")).not.toBeInTheDocument();
     expect(screen.queryByText("Mexico City")).toBeInTheDocument();
     expect(screen.queryByText("Cities")).toBeInTheDocument();
+  });
+
+  it("should show only the no data text in the list when the filter leaves no items", async () => {
+    render(<Select data={data} filterable />);
+
+    const user = userEvent.setup();
+    await user.click(screen.queryByRole("combobox")!);
+    fireEvent.change(screen.queryByRole("textbox")!, { target: { value: "xyz" } });
+
+    expect(screen.queryByText(t("g.noData"))).toBeInTheDocument();
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
   });
 
   it("should restore the selected label when an item is selected and items are filtered but user clicks outside without selecting a new item", async () => {
@@ -490,10 +501,10 @@ describe("Select", () => {
     const { container } = render(<Select data={data} size="sm" />);
 
     await userEvent.click(screen.queryByRole("combobox")!);
-    const listbox = screen.getByRole("listbox");
-    expect(container).not.toContainElement(listbox);
-    expect(listbox.parentElement).toBe(document.body);
-    expect(listbox).toHaveClass("dropdown", "sm");
+    const dropdown = screen.getByRole("listbox").parentElement;
+    expect(container).not.toContainElement(dropdown);
+    expect(dropdown?.parentElement).toBe(document.body);
+    expect(dropdown).toHaveClass("attached", "sm");
   });
 
   it("should keep the dropdown open when clicked inside of it and close it on Escape", async () => {
@@ -517,13 +528,13 @@ describe("Select", () => {
     expect(screen.queryByRole("combobox")).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("should pass the listbox rendered in the body to the ref given in the overlayRef prop", async () => {
-    const overlayRef = createRef<HTMLUListElement>();
+  it("should pass the dropdown rendered in the body to the ref given in the overlayRef prop", async () => {
+    const overlayRef = createRef<HTMLDivElement>();
     render(<Select data={data} overlayRef={overlayRef} />);
     expect(overlayRef.current).toBeNull();
 
     await userEvent.click(screen.getByRole("combobox"));
-    expect(overlayRef.current).toBe(screen.getByRole("listbox"));
+    expect(overlayRef.current).toBe(screen.getByRole("listbox").parentElement);
     expect(overlayRef.current?.parentElement).toBe(document.body);
   });
 });

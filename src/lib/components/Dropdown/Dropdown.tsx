@@ -2,17 +2,11 @@
 
 import { PropsWithRef } from "../../types";
 import { DropdownProps } from "@/components/Dropdown/types";
-import DropdownButton from "@/components/Dropdown/components/DropdownButton";
-import DropdownMenuItem from "@/components/Dropdown/components/DropdownMenuItem";
-import { sanitizeModuleClasses, sanitizeModuleRootClasses } from "../../../utils/cssUtils";
-import styles from "@/components/Dropdown/Dropdown.module.scss";
+import InternalDropdownMenu from "@/components/Motif/DropdownMenu/DropdownMenu";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { useMemo, useRef } from "react";
-import { DropdownContext } from "@/components/Dropdown/context/DropdownContext";
 import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
-import { createPortal } from "react-dom";
 import { mergeRefs } from "../../../utils/reactUtils";
-import { useSurface } from "../../motif/context/SurfaceContext";
 
 const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
   const {
@@ -31,18 +25,9 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
     style,
     className,
   } = usePropsWithThemeDefaults("Dropdown", props);
-  const surface = useSurface();
 
   const anchorRef = useRef<HTMLButtonElement>(null);
-  const {
-    open,
-    hide,
-    attached,
-    overlayRef: menuRef,
-    insideProps,
-    style: overlayStyle,
-    placement,
-  } = useAnchoredOverlay({
+  const overlay = useAnchoredOverlay({
     anchorRef,
     overlayRef,
     placement: "bottomRight",
@@ -54,32 +39,42 @@ const Dropdown = (props: PropsWithRef<DropdownProps, HTMLButtonElement>) => {
   });
   const mergedRef = useMemo(() => mergeRefs(anchorRef, ref), [ref]);
 
-  const side = placement.startsWith("top") ? "top" : "bottom";
-  const buttonClassNames = sanitizeModuleRootClasses(styles, className, [size, shape, variant, open && "open", pill && "pill"]);
-  const overlayClassNames = sanitizeModuleClasses(styles, "Menu", size, spacing, side);
-
   return (
-    <DropdownContext value={{ size, disabled, hideMenu: hide }}>
-      <DropdownButton className={buttonClassNames} style={style} label={label} icon={icon} removeCaret={removeCaret} ref={mergedRef} />
-      {attached &&
-        createPortal(
-          <div
-            className={overlayClassNames}
-            ref={menuRef}
-            style={overlayStyle}
-            {...insideProps}
-            data-mtf-surface={surface}
-            data-testid="dropdown-menu"
-          >
-            <ul className={styles.MenuList}>
-              {items.map((item, index) => (
-                <DropdownMenuItem key={index} {...item} />
-              ))}
-            </ul>
-          </div>,
-          document.body,
+    <>
+      <InternalDropdownMenu.Button
+        size={size}
+        shape={shape}
+        variant={variant}
+        pill={pill}
+        open={overlay.open}
+        disabled={disabled}
+        label={label}
+        icon={icon}
+        removeCaret={removeCaret}
+        ref={mergedRef}
+        className={className}
+        style={style}
+      />
+      <InternalDropdownMenu overlay={overlay} size={size} spacing={spacing} data-testid="dropdown-menu">
+        {items.map((item, index) =>
+          item.header ? (
+            <InternalDropdownMenu.Header key={index} label={item.header} />
+          ) : (
+            <InternalDropdownMenu.Item
+              key={index}
+              label={item.label}
+              icon={item.icon}
+              iconColor={item.iconColor}
+              disabled={item.disabled}
+              onClick={e => {
+                item.action?.(e);
+                overlay.hide();
+              }}
+            />
+          ),
         )}
-    </DropdownContext>
+      </InternalDropdownMenu>
+    </>
   );
 };
 
