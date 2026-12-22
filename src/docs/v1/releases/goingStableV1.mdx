@@ -63,7 +63,7 @@ This guide helps you upgrade from **v0.x to v1**.
     <tr><td>**MotifProvider**</td><td>`theme` takes token overrides</td><td>Move overrides to `theme.tokens`</td><td>✅</td></tr>
     <tr><td>**Hooks**</td><td>`@motif-ui/react/hooks` removed</td><td>Import `usePopover` from `@motif-ui/react`</td><td>✅</td></tr>
     <tr><td>**All**</td><td>`secondary` is a brand color in `basic.css`</td><td>Use `neutral` for gray</td><td>❌</td></tr>
-    <tr><td>**Card**</td><td>No default `variant`</td><td>Add `variant="neutral"` for the gray card</td><td>❌</td></tr>
+    <tr><td>**Card**</td><td>No default `variant`</td><td>Add `filled` for the gray card</td><td>❌</td></tr>
     <tr><td>**Dropdown**</td><td>Default `variant` is `neutral`</td><td>Add `variant="primary"` for the blue one</td><td>❌</td></tr>
     <tr><td>**Controls**</td><td>Heights on a 4px grid</td><td>Check layouts tuned to the old heights</td><td>❌</td></tr>
     <tr><td>**Select**</td><td>Disabled leaves the tab order; chips locked when read-only</td><td>Check keyboard flows and tests</td><td>❌</td></tr>
@@ -279,9 +279,10 @@ has no padding. Put a page layout in a Container, and add **padding** where you 
 
 #### No default `variant`
 
-A Card without a variant is plain (white), and the neutral variant gives it a gray header.
+A Card without a variant is plain (white), and the neutral variant gives it a gray header. The new **filled** prop
+paints the whole card in the variant's light color, gray without a variant: that is the previous gray card.
 
-- Where you relied on the old gray card, add `variant="neutral"`.
+- Where you relied on the old gray card, add `filled`.
 - Where you passed `variant="neutral"` for a plain card, remove it.
 
 ### Dropdown

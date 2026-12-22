@@ -181,6 +181,7 @@
     "contentText",
     "contentTitle",
     "elevated",
+    "filled",
     "icon",
     "iconVariant",
     "image",
