@@ -1,0 +1,18 @@
+{
+  "colors": {
+    "primary": "#0d5a6a",
+    "secondary": "#d4a017",
+    "accent": "#2d5d9b",
+    "neutral": "#3d4a52",
+    "info": "#1d5fa8",
+    "success": "#1e7a3c",
+    "warning": "#e0a000",
+    "danger": "#c0392b"
+  },
+  "radius": 4,
+  "space": 5,
+  "fontSize": 18,
+  "fontFamily": "\"Atkinson Hyperlegible Next\", system-ui, sans-serif",
+  "borderWidth": 2,
+  "elevation": 0
+}

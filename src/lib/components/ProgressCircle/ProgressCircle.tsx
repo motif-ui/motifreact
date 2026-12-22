@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./ProgressCircle.module.scss";
-import { useEffect, useRef } from "react";
+import { CSSProperties } from "react";
 import { PropsWithRef } from "../../types";
 import { ProgressCircleProps } from "./types";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
@@ -22,14 +22,7 @@ const ProgressCircle = (props: PropsWithRef<ProgressCircleProps, SVGSVGElement>)
   } = usePropsWithThemeDefaults("ProgressCircle", props);
 
   const percentage = indeterminate ? 30 : progress < 0 ? 0 : progress > maxProgress ? 100 : Math.floor((progress / maxProgress) * 100);
-  const circleRef = useRef<SVGCircleElement>(null);
-  useEffect(() => {
-    circleRef.current?.style.setProperty("--percentage", percentage.toString());
-  }, [maxProgress, percentage, progress, indeterminate]);
-
-  useEffect(() => {
-    countdown && circleRef.current?.style.setProperty("--countdown-duration", countdown.duration + "ms");
-  }, [countdown]);
+  const fillStyle = { "--percentage": percentage, "--countdown-duration": countdown && `${countdown.duration}ms` } as CSSProperties;
 
   const percentageVisible = (size === "lg" || size === "xl") && !indeterminate && showPercentage;
 
@@ -52,7 +45,7 @@ const ProgressCircle = (props: PropsWithRef<ProgressCircleProps, SVGSVGElement>)
       data-testid="progressCircle"
     >
       <circle className={styles.track} fill="transparent" />
-      <circle ref={circleRef} className={styles.circle} fill="transparent" />
+      <circle style={fillStyle} className={styles.circle} fill="transparent" />
       {!countdown && percentageVisible && (
         <text className={styles.text} x="50%" y="50%" dy="0.4em" textAnchor="middle">
           {percentage + "%"}

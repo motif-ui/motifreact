@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor, cleanup } from "@testing-library/react";
 import { createRef } from "react";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../../utils/testUtils";
-import { StandardPropsWithRef, VariantV2 } from "../../../../lib/types";
+import { StandardPropsWithRef, Variant } from "../../../../lib/types";
 import Dropdown from "../Dropdown";
 import { userEvent } from "@testing-library/user-event";
 import { Size4SM } from "../../../types";
@@ -11,9 +11,9 @@ describe("Dropdown", () => {
   runSnapshotDefaultsAndStandardPropsTest(
     (props: StandardPropsWithRef<HTMLButtonElement>) => render(<Dropdown label="Dropdown" items={[{ label: "Home" }]} {...props} />),
     {
-      assertDefaults: ({ container, getByText, rerender }) => {
-        // variant: primary (shape solid)
-        expect(container.firstElementChild).toHaveClass("primary");
+      assertDefaults: ({ container, getByText }) => {
+        // variant: neutral
+        expect(container.firstElementChild).toHaveClass("neutral");
         // shape: solid
         expect(container.firstElementChild).toHaveClass("solid");
         // size: md
@@ -22,16 +22,12 @@ describe("Dropdown", () => {
         // spacing: callout
         fireEvent.click(getByText("Dropdown"));
         expect(screen.getByTestId("dropdown-menu")).toHaveClass("callout");
-
-        // variant: neutral (shape textOnly)
-        rerender(<Dropdown label="Dropdown" items={[{ label: "Home" }]} shape="textOnly" />);
-        expect(container.firstElementChild).toHaveClass("neutral");
       },
     },
   );
 
   it("should be rendered in different color schemas given in the variant prop", () => {
-    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "success", "danger", "warning", "info"];
+    const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "success", "danger", "warning", "info"];
     variants.forEach(variant => {
       expect(render(<Dropdown items={[{ label: "Home" }]} variant={variant} />).container.firstElementChild).toHaveClass(variant);
     });

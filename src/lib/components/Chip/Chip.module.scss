@@ -56,7 +56,7 @@ $sizes: (("xs", "xxs", 2, 8, 6, 4), ("sm", "xs", 4, 12, 8, 6), ("md", "sm", 4, 1
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     // neutral solid has its own rule below
     @if $variant != "neutral" {
@@ -75,7 +75,7 @@ $sizes: (("xs", "xxs", 2, 8, 6, 4), ("sm", "xs", 4, 12, 8, 6), ("md", "sm", 4, 1
     // one step lighter than the text
     &.outline {
       --mtf-chip-icon-color: var(--mtf-color-#{$variant}-border);
-      border: solid var(--mtf-sizing-1) var(--mtf-color-#{$variant}-solid);
+      border: solid var(--mtf-sizing-border) var(--mtf-color-#{$variant}-solid);
       color: var(--mtf-color-#{$variant}-text);
     }
 

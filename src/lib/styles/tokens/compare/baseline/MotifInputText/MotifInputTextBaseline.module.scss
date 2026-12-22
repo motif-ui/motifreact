@@ -1,4 +1,5 @@
 @use "@styles" as *;
+@use "../legacy" as *;
 
 // size, horizontalPadding, verticalPadding, loaderRadius, inputNumberSize
 $sizes: (("xs", "8x", "4x", "18x", "28x"), ("sm", "12x", "6x", "20x", "32x"), ("md", "16x", "8x", "22x", "38x"), ("lg", "20x", "10x", "24x", "44x"));

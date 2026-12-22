@@ -57,7 +57,7 @@ const sections: CompareSection<Props>[] = [
   },
   {
     title: "Row colors",
-    note: "RowColor is VariantV2: light became neutral, accent is new, secondary is the brand color (it was gray). Today has no neutral or accent, so those rows are white there.",
+    note: "RowColor is Variant: light became neutral, accent is new, secondary is the brand color (it was gray). Today has no neutral or accent, so those rows are white there.",
     rows: [
       {
         label: "rowColorCallback",

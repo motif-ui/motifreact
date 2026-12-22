@@ -2026,24 +2026,6 @@
           }
         },
         {
-          "name": "color/surface/brand",
-          "type": "COLOR",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "brand band",
-          "values": {
-            "Light": {
-              "alias": "color/palette/primary/500"
-            },
-            "Dark": {
-              "alias": "color/palette/primary/500"
-            }
-          }
-        },
-        {
           "name": "color/text/stronger",
           "type": "COLOR",
           "scopes": [
@@ -6201,18 +6183,6 @@
           }
         },
         {
-          "name": "sizing/38",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "38px",
-          "values": {
-            "Value": 38
-          }
-        },
-        {
           "name": "sizing/40",
           "type": "FLOAT",
           "scopes": [
@@ -6357,18 +6327,6 @@
           }
         },
         {
-          "name": "sizing/176",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "176px",
-          "values": {
-            "Value": 176
-          }
-        },
-        {
           "name": "sizing/190",
           "type": "FLOAT",
           "scopes": [
@@ -6378,18 +6336,6 @@
           "description": "190px",
           "values": {
             "Value": 190
-          }
-        },
-        {
-          "name": "sizing/216",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "216px",
-          "values": {
-            "Value": 216
           }
         },
         {
@@ -6405,18 +6351,6 @@
           }
         },
         {
-          "name": "sizing/266",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "266px",
-          "values": {
-            "Value": 266
-          }
-        },
-        {
           "name": "sizing/320",
           "type": "FLOAT",
           "scopes": [
@@ -6429,30 +6363,6 @@
           }
         },
         {
-          "name": "sizing/342",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "342px",
-          "values": {
-            "Value": 342
-          }
-        },
-        {
-          "name": "sizing/360",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "360px",
-          "values": {
-            "Value": 360
-          }
-        },
-        {
           "name": "sizing/400",
           "type": "FLOAT",
           "scopes": [
@@ -6462,18 +6372,6 @@
           "description": "400px",
           "values": {
             "Value": 400
-          }
-        },
-        {
-          "name": "sizing/418",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "418px",
-          "values": {
-            "Value": 418
           }
         },
         {
@@ -6582,6 +6480,30 @@
           "description": "8px",
           "values": {
             "Value": 8
+          }
+        },
+        {
+          "name": "sizing/border",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "1px · borders, dividers, outlines",
+          "values": {
+            "Value": 1
+          }
+        },
+        {
+          "name": "sizing/border-strong",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "2px · thick dividers, active lines",
+          "values": {
+            "Value": 2
           }
         },
         {

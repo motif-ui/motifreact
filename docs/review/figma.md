@@ -1,7 +1,7 @@
 # Figma rules
 
 The Figma library "Motif UI Components" mirrors the code. Code is the source of truth for tokens and behavior; Figma is the
-visual specification of migrated components. These rules keep the two from drifting apart.
+visual specification of the components. These rules keep the two from drifting apart.
 
 ## 0. Code and Figma stay in sync (blocking)
 
@@ -33,8 +33,8 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
 
 ## 2. Components
 
-- When a change alters what a migrated component looks like (a token, size, spacing, state or a new prop value), the Figma
-  component is updated in the same piece of work. Flag a visual change to a migrated component whose PR does not mention it.
+- When a change alters what a component looks like (a token, size, spacing, state or a new prop value), the Figma
+  component is updated in the same piece of work. Flag a visual change to a component whose PR does not mention it.
 - Figma names follow the code exactly, in English: the component set is named like the code export (`ProgressCircle`),
   properties and values are the code props (`size: xs/sm/md/lg`, `variant: neutral/primary/…`), layer names follow the SCSS
   classes (`input`, `dropdown`, `option`).
@@ -59,7 +59,7 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
   the default row by row (a variant must sit clearly above the others to win), so there is no way to keep the natural
   order in the set. Lay the set out as a table so it scales to components with many properties:
   - one column property (usually `size`); each variant centered in its column; every column is as wide as the widest
-    (its value label or variant plus the cell padding), so the variants sit at an even pitch (user, 2026-11-20);
+    (its value label or variant plus the cell padding), so the variants sit at an even pitch;
   - the column band has exactly the set's x and width; the column property is a chip (same as the block chips) inside
     it at its far left (8px in), at least 8px from the first column's value (widen the set's left padding if not);
     the band shows only the values, the default one as `md (default)`, in the same style as the row values
@@ -119,7 +119,7 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
   - Columns are as wide as their widest cell plus the cell padding, so small instances sit close together. A table
     should not run past the set's table unless its columns need the room.
   - A panel's gap under its last row equals its side gap (24px): the last row (Dark in a transposed Color spec) never
-    touches the panel's bottom edge (user, 2026-11-19).
+    touches the panel's bottom edge.
   - Scenarios then hold only real prop interactions (Select's `multiple` × `filterable`, Button's pill and fluid).
   - Skip a spec table whose axis does not exist (no sizes, no color variants). One group `spec tables` holds the spec
     and Scenarios tables.
@@ -128,7 +128,7 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
 - **Examples** only where a component needs it: unusual scenarios a developer must see that Variants and Scenarios
   do not cover. Simple components have none.
 - Pages: inside each group of the page list (the pages after a `————` divider: Foundations, Components, Internal, and
-  the ones before the first divider) the pages are in alphabetical order (user, 2026-11-11). A new or renamed page
+  the ones before the first divider) the pages are in alphabetical order. A new or renamed page
   goes to its alphabetical place; [sort-pages.js](../../.claude/skills/figma-sync/scripts/sort-pages.js) re-sorts the
   whole list. Flag a page out of order.
 - Component pages, from left to right: the **Documentation** section (the doc frame), the **Playground** section (the

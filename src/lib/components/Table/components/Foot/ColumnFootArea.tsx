@@ -3,6 +3,7 @@ import { TableContext } from "@/components/Table/TableContext";
 import { Column, RowBackground } from "@/components/Table/types";
 import { getRenderableHeaderColumns, getSpanProps, getFooterValue } from "@/components/Table/helper";
 import styles from "../../Table.module.scss";
+import { sanitizeModuleClasses } from "../../../../../utils/cssUtils";
 
 type Props = {
   background: RowBackground;
@@ -72,16 +73,18 @@ const ColumnFootArea = ({ background, customFooter }: Props) => {
     : undefined;
 
   return (
-    <tfoot className={styles[background]} data-testid="TableFooter">
-      {footerCells && <tr>{footerCells}</tr>}
-      {customFooter && (
-        <tr>
-          <th className={styles.customFooter} colSpan={numberOfVisibleColumns}>
-            {customFooter()}
-          </th>
-        </tr>
-      )}
-    </tfoot>
+    (footerCells || customFooter) && (
+      <tfoot className={sanitizeModuleClasses(styles, "foot", background)} data-testid="TableFooter">
+        {footerCells && <tr>{footerCells}</tr>}
+        {customFooter && (
+          <tr>
+            <th className={styles.customFooter} colSpan={numberOfVisibleColumns}>
+              {customFooter()}
+            </th>
+          </tr>
+        )}
+      </tfoot>
+    )
   );
 };
 

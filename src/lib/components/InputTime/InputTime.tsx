@@ -18,6 +18,7 @@ import { mergeRefs } from "../../../utils/reactUtils";
 import InputText from "@/components/Motif/InputText/InputText";
 import MotifIcon from "@/components/Motif/Icon/MotifIcon";
 import { useDateLocale } from "src/i18n/useDateLocale.ts";
+import { OverlaySurface } from "../../motif/context/SurfaceContext";
 
 const pickerSizeMap = {
   xs: "xs",
@@ -177,20 +178,22 @@ const InputTime = (p: PropsWithRef<InputTimeProps, HTMLDivElement>) => {
 
       {attached &&
         createPortal(
-          <TimePicker
-            ref={pickerRef}
-            variant="bordered"
-            secondsEnabled={secondsEnabled}
-            format={format}
-            locale={locale}
-            size={pickerSizeMap[size]}
-            value={itemValue}
-            onTimeChange={timeChangeHandler}
-            className={styles.timePicker}
-            style={pickerStyle}
-            onOkClick={okClickHandler}
-            onClearClick={() => clearClickHandler()}
-          />,
+          <OverlaySurface>
+            <TimePicker
+              ref={pickerRef}
+              variant="bordered"
+              secondsEnabled={secondsEnabled}
+              format={format}
+              locale={locale}
+              size={pickerSizeMap[size]}
+              value={itemValue}
+              onTimeChange={timeChangeHandler}
+              className={styles.timePicker}
+              style={pickerStyle}
+              onOkClick={okClickHandler}
+              onClearClick={() => clearClickHandler()}
+            />
+          </OverlaySurface>,
           document.body,
         )}
     </>

@@ -11,26 +11,10 @@ import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaul
 import GridContext from "@/components/Grid/GridContext";
 
 const GridComponent = (props: PropsWithRef<GridProps, HTMLDivElement>) => {
-  const {
-    fluid,
-    leanToEdge,
-    gutter,
-    padding,
-    gap,
-    rowGap,
-    columnGap,
-    children,
-    className,
-    style,
-    colProps = {},
-    ref,
-  } = usePropsWithThemeDefaults("Grid", props);
+  const { padding, gap, rowGap, columnGap, children, className, style, colProps = {}, ref } = usePropsWithThemeDefaults("Grid", props);
   const classNames = sanitizeModuleRootClasses(styles, className, [
-    fluid && "fluid",
-    leanToEdge && "leanToEdge",
-    // TODO: To be removed after gutter is removed - Deprecated gutter is the lowest priority value of both gap and padding, used for the breakpoints they have no value
-    getGapClasses({ gap, rowGap, columnGap }, gutter),
-    getSpacingClasses("padding", padding, gutter),
+    getGapClasses({ gap, rowGap, columnGap }),
+    getSpacingClasses("padding", padding),
   ]);
 
   return (

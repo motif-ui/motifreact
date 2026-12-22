@@ -1,49 +1,310 @@
-import { Meta } from "@storybook/addon-docs/blocks";
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import { THEME_BUILDER_URL } from "../../../../.storybook/constants";
+import ThemeCards from "../../components/ThemeCards/ThemeCards.tsx";
+import * as SurfaceDemo from "../../components/SurfaceDemo/SurfaceDemo.stories.tsx";
 
 <Meta title="Customization/Theming" />
 
 # Theming
 
-One of the all around UI customization method for Motif UI is theming. By default, Motif UI is used without any styling.
-As mentioned in the **Getting Started** section, at least, the default theme should be imported to style the components.
+A theme is a single CSS file that gives every design token (`--mtf-*` variable) its value: colors, typography, spacing,
+radii and shadows, in light and dark. Components only read these tokens, so switching the theme restyles every component
+at once, without touching your code.
 
-If you want to customize the component with your own theme, you should create one.
+## Available themes
 
-- Theming provides a customization on top of design token that are converted into certain css variables. These variables
-  are responsible for changing colors, dimensions, etc.
-- Required design tokens for theming are listed in `Design > Design Tokens` section.
-- There are 2 ways to change these design tokens for your own theme:
-  - By using our design system in Figma
-  - By directly changing the css variables in the css file
+Motif UI ships these themes in `@motif-ui/react/themes`:
 
-### Using Figma
+<ThemeCards />
 
-Motif UI design system in Figma provides the set of design tokens that are used for theming. You can simply change those
-tokens and export them. After design tokens json file is created, Motif UI source code should be cloned, the script
-below should be executed and then your theme css file will be ready to use.
+`default-theme.css` keeps apps built on the previous version working, including the old `--theme-*` variables. It will be
+removed in a future version: move to `basic.css` and the `--mtf-*` tokens.
 
-```npm
-npm run build:theme <path-to-tokens-json> <theme-name> <output-folder-path>
-```
+To see every component in a theme, open **[Design > Themes](?path=/docs/design-themes--docs)** and switch the theme from
+the toolbar.
 
-### Change CSS Variables in CSS File
+## Using a theme
 
-There are several predefined themes available in the themes/ folder. If you’d like to create your own by making small
-adjustments to an existing theme, the easiest approach is to modify the CSS variables in the corresponding theme’s CSS
-file.
-
-### Theme Prop in MotifProvider
-
-Another way of customizing Motif UI is by using the `theme` and `setTheme` props in MotifProvider. Comparing with creating a
-whole new theme css file, this approach is **not a preferred way** of theming, but it is useful for small adjustments.
+Import one theme once, in your app's entry file (the root layout in Next.js, `main.tsx` in Vite):
 
 ```jsx
-<MotifProvider theme={
-  sizing: {
-    radius: {
-      default: ".5rem"
-    }
-  }}>
+import "@motif-ui/react/themes/basic.css";
+```
+
+To switch themes, replace the import. Use one theme at a time; two theme files would override each other. See
+[Next.js](?path=/docs/integrations-next-js--docs) and [Vite](?path=/docs/integrations-vite--docs) for a full setup.
+
+### Fonts
+
+A theme names its font but does not load it. Load the font of your theme in your app, for example from Google Fonts:
+
+<table>
+  <thead>
+    <tr>
+      <th>Theme</th>
+      <th>Font</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`basic`, `motif`, `papyrus`</td>
+      <td>Inter</td>
+    </tr>
+    <tr>
+      <td>`civic`</td>
+      <td>Atkinson Hyperlegible Next</td>
+    </tr>
+    <tr>
+      <td>`luxe`</td>
+      <td>Lora</td>
+    </tr>
+    <tr>
+      <td>`neon`</td>
+      <td>Sora</td>
+    </tr>
+    <tr>
+      <td>`enterprise`</td>
+      <td>The system font, nothing to load</td>
+    </tr>
+  </tbody>
+</table>
+
+Without the font, the browser falls back to the next font in the list.
+
+## Light and dark mode
+
+Every theme has both modes in the same file; you do not need a second theme for dark mode. The mode belongs to the page
+and you set it in one of two ways.
+
+<table>
+  <thead>
+    <tr>
+      <th>Value</th>
+      <th>Mode</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>none, `light`</td>
+      <td>Light (default)</td>
+    </tr>
+    <tr>
+      <td>`dark`</td>
+      <td>Dark</td>
+    </tr>
+    <tr>
+      <td>`system`</td>
+      <td>Follows the user's operating system setting</td>
+    </tr>
+  </tbody>
+</table>
+
+### In HTML
+
+Set `data-mtf-color-mode` on the `<html>` element. It works on `<html>` only, and has no effect on another element.
+
+```html
+<html data-mtf-color-mode="dark"></html>
+```
+
+To let users switch, change the attribute at runtime:
+
+```js
+document.documentElement.dataset.mtfColorMode = "dark";
+```
+
+### With MotifProvider
+
+The `colorMode` prop of `MotifProvider` sets the same attribute for you. It follows the prop, so you can pass your own state;
+`setColorMode` from `useMotifContext()` changes it from any component.
+
+```jsx
+const [colorMode, setColorMode] = useState("system");
+
+<MotifProvider colorMode={colorMode}>{/* your app's children */}</MotifProvider>;
+```
+
+Without `colorMode`, the provider leaves the mode set in HTML. Every token, and with it every component, switches immediately.
+Your own CSS follows too when it uses the tokens.
+
+### Surfaces
+
+Some components show an area in another scheme than the page: an `opposite` NavBar or MenuList, a Popover with
+`inverseColors`, and a Carousel's `colorScheme`. A dropdown, select, tooltip, popover or date picker opened from such an
+area opens in the same scheme, even though it is rendered at the end of the page. Modals, drawers and toasts belong to
+the page and follow its mode, and so does what opens inside them.
+
+<Canvas of={SurfaceDemo.Primary} layout="fullscreen" className="no-border story-no-margin" sourceState="none" />
+
+## Customizing a theme
+
+Pick the way that fits the size of the change, from a few values to a whole new look.
+
+<table>
+  <thead>
+    <tr>
+      <th>You want to…</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Change a few values (the brand color, a radius)</td>
+      <td>[Override tokens in CSS](#override-tokens-in-css) or the [theme prop](#theme-prop-in-motifprovider)</td>
+    </tr>
+    <tr>
+      <td>Change values from React, at runtime</td>
+      <td>[Theme prop in MotifProvider](#theme-prop-in-motifprovider)</td>
+    </tr>
+    <tr>
+      <td>Create a whole new look: colors, corners, density, font, borders and shadows</td>
+      <td>[Your own theme](#your-own-theme), most easily with the [Theme Builder](#theme-builder)</td>
+    </tr>
+  </tbody>
+</table>
+
+### Override tokens in CSS
+
+Keep a theme and change some of its tokens in your own CSS, loaded after the theme import:
+
+```css
+:root {
+  --mtf-color-primary-solid: #7a2e8e;
+  --mtf-sizing-radius-md: 2px;
+}
+```
+
+For a value that differs in dark mode, use `light-dark()`:
+
+```css
+:root {
+  --mtf-color-surface-canvas: light-dark(#f4f1ea, #1c1b19);
+}
+```
+
+Overriding a role token changes only that role. To change a color everywhere (its hover, text and border tones too),
+create your own theme from a new seed color instead. All token names are listed in
+[Design > Design Tokens](?path=/docs/design-design-tokens--docs).
+
+### Theme prop in MotifProvider
+
+The `theme` prop of `MotifProvider` overrides tokens from React, on the whole page. Put the overrides under `tokens`; the keys are token names
+without `--mtf-`. Use `{ light, dark }` when a value differs in dark mode.
+
+```jsx
+<MotifProvider
+  theme={{
+    tokens: {
+      "color-primary-solid": "#7a2e8e",
+      "sizing-radius-md": "2px",
+      "color-surface-canvas": { light: "#f4f1ea", dark: "#1c1b19" },
+    },
+  }}
+>
   {/* your app's children */}
 </MotifProvider>
 ```
+
+The token names are typed, so your editor lists them inside `tokens` and flags a wrong name. To change the overrides
+later, call `setTheme` from `useMotifContext()`. The values apply to the whole page. The `font` prop sets the font family
+the same way. See [MotifProvider](?path=/docs/getting-started-motifprovider--docs).
+
+### Your own theme
+
+A theme comes from a few seed values. The generator derives every token from them: the full palette of each color, every
+role, the spacing and type scales, in light and dark. Change a seed and everything that depends on it follows.
+
+#### Theme Builder
+
+The <a href={THEME_BUILDER_URL} target="_blank" rel="noreferrer">**Theme Builder ↗**</a> is the quickest way: pick
+the seeds in the browser, preview the components in light and dark, and download the theme's CSS file. It runs the same
+generator as the repository and also gives you the seed file below.
+
+#### Seed file
+
+The seeds of a theme in a JSON file:
+
+```json
+{
+  "colors": {
+    "primary": "#0083cb",
+    "secondary": "#00a19a",
+    "accent": "#6b479e",
+    "neutral": "#4e5d69",
+    "info": "#3684d1",
+    "success": "#04ae56",
+    "warning": "#ffc800",
+    "danger": "#dd0000"
+  },
+  "radius": 4,
+  "space": 4,
+  "fontSize": 16
+}
+```
+
+<table>
+  <thead>
+    <tr>
+      <th>Seed</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`colors`</td>
+      <td>The main color of each variant</td>
+    </tr>
+    <tr>
+      <td>`radius`</td>
+      <td>Corner radius in px</td>
+    </tr>
+    <tr>
+      <td>`space`</td>
+      <td>Spacing unit in px; 4 is the default density</td>
+    </tr>
+    <tr>
+      <td>`fontSize`</td>
+      <td>Base font size in px</td>
+    </tr>
+    <tr>
+      <td>`fontFamily`</td>
+      <td>Optional font family list; Inter when left out</td>
+    </tr>
+    <tr>
+      <td>`borderWidth`</td>
+      <td>Optional border width in px; 1 when left out</td>
+    </tr>
+    <tr>
+      <td>`elevation`</td>
+      <td>Optional shadow depth: 0 flat, 1 default, 2 deep</td>
+    </tr>
+    <tr>
+      <td>`background`</td>
+      <td>Optional page background color</td>
+    </tr>
+    <tr>
+      <td>`text`</td>
+      <td>Optional body text color</td>
+    </tr>
+  </tbody>
+</table>
+
+To build it without the Theme Builder:
+
+1. Clone the Motif UI repository.
+2. Add your seed file as `src/lib/styles/tokens/themes/<name>.json`.
+3. Run `npm run build:mtf-tokens`.
+4. Use `src/lib/styles/themes/<name>.css` in your app, and `<name>.tokens.json` for other platforms.
+
+The generator warns when a color pair is below the WCAG AA contrast.
+
+## Other platforms
+
+Every theme also ships in the W3C Design Tokens (DTCG) format:
+
+```
+@motif-ui/react/themes/basic.tokens.json
+```
+
+Tools that read this format, such as [Style Dictionary](https://styledictionary.com), turn it into styles for Android, iOS or
+any other platform. The value is the light mode value; a different dark value is in `$extensions["com.motif.modes"].dark`.

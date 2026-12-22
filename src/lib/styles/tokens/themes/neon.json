@@ -1,0 +1,18 @@
+{
+  "colors": {
+    "primary": "#00b4d8",
+    "secondary": "#7cc400",
+    "accent": "#d6249f",
+    "neutral": "#4a5578",
+    "info": "#2f6fe0",
+    "success": "#34d399",
+    "warning": "#f59e0b",
+    "danger": "#dc2626"
+  },
+  "background": "#e8ecf8",
+  "radius": 6,
+  "space": 4,
+  "fontSize": 15,
+  "fontFamily": "\"Sora\", system-ui, sans-serif",
+  "elevation": 2
+}

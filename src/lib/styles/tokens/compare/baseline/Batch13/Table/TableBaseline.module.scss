@@ -1,4 +1,5 @@
 @use "@styles" as *;
+@use "../../legacy" as *;
 
 $row-color-variants: "primary", "secondary", "light", "success", "danger", "warning", "info";
 

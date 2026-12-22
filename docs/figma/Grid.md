@@ -1,7 +1,5 @@
 # Grid: Figma notes (maintained by AI, do not edit by hand)
 
-Built 2026-11-24 with /figma-sync from the migrated code (Form and Grid token migration, batch 8).
-
 ## Nodes
 
 | What                   | ID        |
@@ -12,7 +10,7 @@ Built 2026-11-24 with /figma-sync from the migrated code (Form and Grid token mi
 
 ## Properties
 
-- No component (user, 2026-11-24): Grid is a layout tool; the doc shows the gutter scale as auto layout frames bound to
-  `sizing/space/4 · 8 · 16 · 24 · 32 · 64 · 128` (`space-128` added for xxl), the props, the container widths and
-  the breakpoints.
-- The deprecated gutter and fluid props are not documented (user, 2026-11-24); the doc shows gap and padding only.
+- No component (user, 2026-11-24): Grid is a layout tool; the doc shows the gap scale as auto layout frames bound to
+  `sizing/space/4 · 8 · 16 · 24 · 32 · 64 · 128` (`space-128` added for xxl), the props and
+  the breakpoints. Grid fills its parent; the container widths belong to `<Container>`. Design properties: `padding` has
+  no default (`-`).

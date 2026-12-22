@@ -1,41 +1,218 @@
-.container {
+// The layout uses the theme's own space, radius, border and elevation, so it changes with the theme too
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-24);
   max-width: 1200px;
   margin: 0 auto;
-  background: var(--theme-color-surface-base-bg-light);
-}
-
-.progressCircleContainer {
-  display: flex;
-  gap: 0.5rem;
-  align-items: flex-end;
-  flex-wrap: wrap;
-}
-
-.cardsContainer > * {
-  max-width: 290px;
+  padding: var(--mtf-sizing-space-24);
   box-sizing: border-box;
+  background: var(--mtf-color-surface-canvas);
+  font-family: var(--mtf-typography-font-family);
 }
 
-.flexHorizontal1Rem {
+%surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-12);
+  padding: var(--mtf-sizing-space-20);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
+  border-radius: var(--mtf-sizing-radius-lg);
+  background: var(--mtf-color-surface-default);
+}
+
+.surface {
+  @extend %surface;
+}
+
+.hero {
+  @extend %surface;
+
+  flex-flow: row wrap;
+  align-items: center;
+  gap: var(--mtf-sizing-space-32);
+  padding: var(--mtf-sizing-space-32);
+}
+
+.heroText {
+  display: flex;
+  flex: 1 1 360px;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-12);
+}
+
+.themeName {
+  text-transform: capitalize;
+}
+
+.row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: flex-start;
-  overflow-x: auto;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
 }
 
-.flexVertical {
+.palette {
+  display: grid;
+  flex: 1 1 280px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--mtf-sizing-space-12);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-6);
+
+  span {
+    height: 56px;
+    border-radius: var(--mtf-sizing-radius-md);
+  }
+}
+
+@each $color in primary, secondary, accent, neutral, info, success, warning, danger {
+  .#{$color} {
+    background: var(--mtf-color-#{$color}-solid);
+  }
+}
+
+.app {
+  overflow: hidden;
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
+  border-radius: var(--mtf-sizing-radius-lg);
+  background: var(--mtf-color-surface-default);
+  box-shadow: var(--mtf-elevation-2);
+}
+
+// The logo text is a mask painted with on-primary, so it stays readable on every theme's primary NavBar
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
+
+  > img {
+    height: 32px;
+  }
+
+  > span {
+    width: 94px;
+    height: 20px;
+    background: var(--mtf-color-on-primary);
+    mask: url("https://cdn.jsdelivr.net/gh/motif-ui/assets/images/motifui-logo-text_b.svg") center / contain no-repeat;
+  }
+}
+
+.appBody {
+  display: flex;
+  align-items: stretch;
+}
+
+.appMenu {
+  display: flex;
+}
+
+.appMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-20);
+  min-width: 0;
+  padding: var(--mtf-sizing-space-24);
+  background: var(--mtf-color-surface-sunken);
+}
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mtf-sizing-space-12);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--mtf-sizing-space-16);
+}
+
+.goal {
+  @extend %surface;
+}
+
+.goalText {
   display: flex;
   flex-direction: column;
 }
 
-.flexVerticalHalfRem {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  align-items: start;
+  gap: var(--mtf-sizing-space-24);
 }
 
-.verticalPaddingNone {
-  padding-top: 0;
-  padding-bottom: 0;
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-12);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  align-items: start;
+  gap: var(--mtf-sizing-space-24);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--mtf-sizing-space-16);
+
+  > div {
+    display: flex;
+    align-items: flex-end;
+    height: 72px;
+    padding: var(--mtf-sizing-space-8);
+    box-sizing: border-box;
+    background: var(--mtf-color-surface-raised);
+  }
+}
+
+@each $size in sm, md, lg {
+  .radius-#{$size} {
+    border: var(--mtf-sizing-border-strong) solid var(--mtf-color-primary-border);
+    border-radius: var(--mtf-sizing-radius-#{$size});
+  }
+}
+
+@for $level from 1 through 3 {
+  .elevation-#{$level} {
+    border-radius: var(--mtf-sizing-radius-md);
+    box-shadow: var(--mtf-elevation-#{$level});
+  }
+}
+
+.datePicker {
+  align-self: center;
+}
+
+.showcase {
+  container: showcase / inline-size;
+
+  width: 100%;
+}
+
+@container showcase (max-width: 36rem) {
+  .page {
+    gap: var(--mtf-sizing-space-16);
+    padding: 0;
+  }
+
+  .appMenu {
+    display: none;
+  }
+
+  .appMain {
+    padding: var(--mtf-sizing-space-16);
+  }
 }

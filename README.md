@@ -89,7 +89,7 @@ function App() {
 Import a theme where your main layout (html) file lives.
 
 ```jsx
-import "@motif-ui/react/themes/default-theme.css";
+import "@motif-ui/react/themes/basic.css";
 ```
 
 And that's it! 🥳

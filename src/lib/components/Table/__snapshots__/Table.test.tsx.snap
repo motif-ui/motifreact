@@ -3,11 +3,11 @@
 exports[`Table should render with only required props, have default prop values stated here, and have standard props; className, style and ref props working as expected 1`] = `
 <div>
   <div
-    class="Root bordered cellBorders"
+    class="Root cellBorders"
   >
     <table>
       <thead
-        class="solid"
+        class="head solid"
         data-testid="TableHead"
       >
         <tr>
@@ -19,7 +19,7 @@ exports[`Table should render with only required props, have default prop values 
                 Test Title
               </span>
               <button
-                class="Root sm neutral sortButton"
+                class="Root sm strong"
                 data-testid="iconButtonTestId"
                 type="button"
               >
@@ -36,6 +36,7 @@ exports[`Table should render with only required props, have default prop values 
         </tr>
       </thead>
       <tbody
+        class="body"
         data-testid="TableBody"
       >
         <tr>
@@ -54,10 +55,6 @@ exports[`Table should render with only required props, have default prop values 
           </td>
         </tr>
       </tbody>
-      <tfoot
-        class="solid"
-        data-testid="TableFooter"
-      />
     </table>
     <div
       class="footerForNumbers hasNumbers"

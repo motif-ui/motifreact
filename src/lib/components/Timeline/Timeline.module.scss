@@ -6,7 +6,7 @@
 
 // The variant is set on the root and can be overridden per item, so its colors travel as custom properties. Every
 // variant sets all of them, so an item's own variant replaces the root's completely.
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     --mtf-timeline-solid: var(--mtf-color-#{$variant}-solid);
     --mtf-timeline-text: var(--mtf-color-#{$variant}-text);
@@ -97,7 +97,7 @@
   }
 
   .outlined & > * {
-    border: var(--mtf-sizing-2) solid var(--mtf-timeline-solid);
+    border: var(--mtf-sizing-border-strong) solid var(--mtf-timeline-solid);
     color: var(--mtf-timeline-text);
   }
 
@@ -143,10 +143,10 @@
 
   @if $orientation == "vertical" {
     min-height: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    width: var(--mtf-sizing-1);
+    width: var(--mtf-sizing-border);
   } @else {
     min-width: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    height: var(--mtf-sizing-1);
+    height: var(--mtf-sizing-border);
   }
 }
 
@@ -222,7 +222,6 @@
   .item {
     display: grid;
     grid-row: 1 / -1;
-    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     grid-template-rows: subgrid;
   }
 

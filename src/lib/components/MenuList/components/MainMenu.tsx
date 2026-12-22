@@ -6,6 +6,7 @@ import MenuItem from "@/components/MenuList/components/MenuItem";
 import { PropsWithRef } from "../../../types";
 import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 import { MotifIcon } from "@/components/Motif/Icon";
+import { SurfaceProvider } from "../../../motif/context/SurfaceContext";
 
 const MainMenu = (props: PropsWithRef<MainMenuProps, HTMLDivElement>) => {
   const { items, logo, footer, enableCollapseButton, ref, className, style, size } = props;
@@ -28,32 +29,35 @@ const MainMenu = (props: PropsWithRef<MainMenuProps, HTMLDivElement>) => {
   const maybeLogoContainer = (!collapsed && logo) || enableCollapseButton;
 
   const classNames = sanitizeModuleRootClasses(styles, className, [variant, collapsed && "collapsed", size, type]);
+  const surface = variant === "opposite" ? "opposite" : undefined;
 
   return (
-    <div className={classNames} ref={ref} style={style} data-mtf-surface={variant === "opposite" ? "opposite" : undefined}>
-      {maybeLogoContainer && (
-        <div className={styles.logoContainer}>
-          {logo && !collapsed && <img src={logo} alt="logo" className={styles.logo} />}
-          {enableCollapseButton && (
-            <button
-              type="button"
-              className={styles.collapseButton}
-              onClick={() => toggle()}
-              aria-label={collapsed ? "Expand menu" : "Collapse menu"}
-              aria-expanded={!collapsed}
-              data-testid="menuListCollapseButton"
-            >
-              <MotifIcon name="density_medium" size="xl" />
-            </button>
-          )}
-        </div>
-      )}
-      <ul className={styles.mainMenu}>
-        {items.map((item, index) => (
-          <MenuItem {...item} key={index} level={0} id={`0-${index}`} />
-        ))}
-      </ul>
-      {!collapsed && (typeof footer === "string" ? <div className={styles.footerText}>{footer}</div> : footer)}
+    <div className={classNames} ref={ref} style={style} data-mtf-surface={surface}>
+      <SurfaceProvider surface={surface}>
+        {maybeLogoContainer && (
+          <div className={styles.logoContainer}>
+            {logo && !collapsed && <img src={logo} alt="logo" className={styles.logo} />}
+            {enableCollapseButton && (
+              <button
+                type="button"
+                className={styles.collapseButton}
+                onClick={() => toggle()}
+                aria-label={collapsed ? "Expand menu" : "Collapse menu"}
+                aria-expanded={!collapsed}
+                data-testid="menuListCollapseButton"
+              >
+                <MotifIcon name="density_medium" size="xl" />
+              </button>
+            )}
+          </div>
+        )}
+        <ul className={styles.mainMenu}>
+          {items.map((item, index) => (
+            <MenuItem {...item} key={index} level={0} id={`0-${index}`} />
+          ))}
+        </ul>
+        {!collapsed && (typeof footer === "string" ? <div className={styles.footerText}>{footer}</div> : footer)}
+      </SurfaceProvider>
     </div>
   );
 };

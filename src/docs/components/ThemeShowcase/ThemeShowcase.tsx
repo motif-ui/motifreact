@@ -1,320 +1,348 @@
-import { useState } from "react";
 import styles from "./ThemeShowcase.module.scss";
+import { THEMES, SHADOWS, fontName, Seeds } from "../ThemeCards/ThemeCards";
+import { LOGO_MARK_URL } from "../../../utils/constants";
+import Alert from "@/components/Alert";
+import Avatar from "@/components/Avatar";
+import Badge from "@/components/Badge";
+import BusinessCard from "@/components/BusinessCard";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
-import Alert from "@/components/Alert";
-import Chip from "@/components/Chip";
-import InputText from "@/components/InputText";
-import Textarea from "@/components/Textarea";
-import Select from "@/components/Select";
 import Checkbox from "@/components/Checkbox";
-import Radio from "@/components/Radio";
-import Switch from "@/components/Switch";
-import ProgressBar from "@/components/ProgressBar";
-import Slider from "@/components/Slider";
-import Panel from "@/components/Panel";
-import Text from "@/components/Text";
-import Avatar from "@/components/Avatar";
-import Tooltip from "@/components/Tooltip";
-import Tab from "@/components/Tab";
-import Form, { Validations } from "@/components/Form";
-import RadioGroup from "@/components/RadioGroup";
-import Grid from "@/components/Grid";
-import ProgressCircle from "@/components/ProgressCircle";
-import SliderRange from "@/components/SliderRange";
-import BusinessCard from "@/components/BusinessCard";
+import Chip from "@/components/Chip";
 import DatePicker from "@/components/DatePicker";
-import { TimePicker } from "../../../lib";
+import Form from "@/components/Form";
+import InputText from "@/components/InputText";
+import MenuList from "@/components/MenuList";
+import NavBar from "@/components/NavBar";
+import ProgressBar from "@/components/ProgressBar";
+import ProgressCircle from "@/components/ProgressCircle";
+import Radio from "@/components/Radio";
+import RadioGroup from "@/components/RadioGroup";
+import Select from "@/components/Select";
+import Slider from "@/components/Slider";
+import Stepper from "@/components/Stepper";
+import Switch from "@/components/Switch";
+import Tab from "@/components/Tab";
+import Table from "@/components/Table";
+import Text from "@/components/Text";
+import Timeline from "@/components/Timeline";
+import { Variant } from "../../../lib/types";
 
-const ThemeShowcase = () => {
-  const [activeTab1, setActiveTab1] = useState("details");
-  const [activeTab2, setActiveTab2] = useState("solid");
+const COLORS = ["primary", "secondary", "accent", "neutral", "info", "success", "warning", "danger"] as const;
+
+const STATUS: Record<string, Variant> = { Paid: "success", Pending: "warning", Refunded: "neutral", Failed: "danger" };
+
+const ORDERS = [
+  { id: "#1042", customer: "Ayşe Demir", status: "Paid", total: 1250 },
+  { id: "#1041", customer: "John Carter", status: "Pending", total: 480 },
+  { id: "#1040", customer: "Mei Lin", status: "Paid", total: 2310 },
+  { id: "#1039", customer: "Lucas Silva", status: "Failed", total: 95 },
+  { id: "#1038", customer: "Emma Novak", status: "Refunded", total: 640 },
+  { id: "#1037", customer: "Omar Haddad", status: "Paid", total: 1780 },
+  { id: "#1036", customer: "Sara Rossi", status: "Pending", total: 320 },
+];
+
+const MENU = [
+  { label: "Dashboard", icon: "dashboard" },
+  { label: "Orders", icon: "receipt_long", active: true, chip: { label: "12" } },
+  { label: "Customers", icon: "group" },
+  { label: "Reports", icon: "bar_chart", items: [{ label: "Sales" }, { label: "Traffic" }] },
+  { label: "Settings", icon: "settings", divider: true },
+];
+
+type ThemeShowcaseProps = {
+  theme?: string;
+  // A theme that is not a file yet (the Theme Builder): its seeds, name and description
+  seeds?: Seeds;
+  name?: string;
+  look?: string;
+  // The Theme Builder app shows the theme's name, palette and seeds in its own header
+  hideHero?: boolean;
+};
+
+const ThemeShowcase = (props: ThemeShowcaseProps) => {
+  const preset = THEMES.find(t => t.file === `${props.theme ?? "basic"}.css`) ?? THEMES[0];
+  const { seeds = preset.seeds, name = preset.file.replace(".css", ""), look = preset.look } = props;
+  const shadow = SHADOWS[seeds.elevation ?? 1];
 
   return (
-    <div className={styles.container}>
-      <Grid padding="none">
-        {/* Color Palette Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Color Palette" />
-            <div className={styles.flexHorizontal1Rem}>
-              <Avatar variant="primary" size="lg" />
-              <Avatar variant="secondary" size="lg" />
-              <Avatar variant="accent" size="lg" />
-              <Avatar variant="neutral" size="lg" />
-              <Avatar variant="success" size="lg" />
-              <Avatar variant="warning" size="lg" />
-              <Avatar variant="danger" size="lg" />
-              <Avatar variant="info" size="lg" />
+    <div className={styles.showcase}>
+      <div className={styles.page}>
+        {!props.hideHero && (
+          <section className={styles.hero}>
+            <div className={styles.heroText}>
+              <Text type="caption" uppercase tone="soft" marginless text="Theme" />
+              <Text type="display" size="sm" marginless className={styles.themeName} text={name} />
+              <Text size="lg" tone="soft" marginless text={look} />
+              <div className={styles.row}>
+                <Button label="Get started" />
+                <Button label="Learn more" variant="neutral" shape="outline" />
+                <Button label="Contact" variant="neutral" shape="textonly" />
+              </div>
+              <div className={styles.row}>
+                <Chip size="sm" shape="outline" variant="neutral" label={fontName(seeds.fontFamily ?? "Inter")} />
+                <Chip size="sm" shape="outline" variant="neutral" label={`text ${seeds.fontSize}`} />
+                <Chip size="sm" shape="outline" variant="neutral" label={`radius ${seeds.radius}`} />
+                <Chip size="sm" shape="outline" variant="neutral" label={`space ${seeds.space}`} />
+                <Chip size="sm" shape="outline" variant="neutral" label={`border ${seeds.borderWidth ?? 1}`} />
+                <Chip size="sm" shape="outline" variant="neutral" label={`shadow ${shadow || "normal"}`} />
+              </div>
             </div>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Buttons Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Buttons" />
-            <div className={styles.flexHorizontal1Rem} style={{ marginBottom: "1rem" }}>
-              <Button variant="primary" label="Primary" />
-              <Button variant="secondary" label="Secondary" />
-              <Button variant="success" label="Success" />
-              <Button variant="danger" label="Danger" />
-              <Button variant="warning" label="Warning" />
-              <Button variant="info" label="Info" />
+            <div className={styles.palette}>
+              {COLORS.map(color => (
+                <div key={color} className={styles.swatch}>
+                  <span className={styles[color]} />
+                  <Text size="sm" weight="medium" marginless text={color} />
+                </div>
+              ))}
             </div>
-            <div className={styles.flexHorizontal1Rem} style={{ alignItems: "flex-start" }}>
-              <Button label="Large" size="lg" />
-              <Button label="Small" size="sm" />
-              <Button label="Pill" pill />
-              <Button label="Disabled" disabled />
-              <Button label="Outline" shape="outline" />
-              <Button label="Text Only" shape="textonly" />
+          </section>
+        )}
+
+        <section className={styles.app}>
+          <NavBar
+            variant="primary"
+            logoSlot={
+              <span className={styles.brand}>
+                <img src={LOGO_MARK_URL} alt="" />
+                <span role="img" aria-label="Motif UI" />
+              </span>
+            }
+            mainMenu={{ items: [{ label: "Store", active: true }, { label: "Help" }] }}
+            search={{ placeholder: "Search orders" }}
+            actionMenu={{ items: [{ icon: "notifications" }, { icon: "person" }], subMenuDirection: "left" }}
+          />
+          <div className={styles.appBody}>
+            <div className={styles.appMenu}>
+              <MenuList items={MENU} />
             </div>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Alerts Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Alerts" />
-            <div className={styles.flexVerticalHalfRem}>
-              <Alert variant="success" message="Operation completed successfully!" />
-              <Alert variant="warning" message="Warning: Please review your changes" />
-              <Alert variant="danger" message="Error: Something went wrong" />
-              <Alert variant="info" message="Information: This is an informational message" />
-              <Alert variant="secondary" message="Neutral: This is a neutral alert" />
-            </div>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Form Elements Section */}
-        <Grid.Row>
-          <Grid.Col className={styles.verticalPaddingNone}>
-            <Text variant="h4">Form Elements</Text>
-          </Grid.Col>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Col>
-            <Form onSubmit={() => {}} enableClearButton title="Text Inputs">
-              <Form.Field name="f1" label="Required Name" validations={[Validations.Required]}>
-                <InputText placeholder="Enter your name" />
+            <main className={styles.appMain}>
+              <div className={styles.appHeader}>
+                <div>
+                  <Text type="heading" size="lg" marginless text="Orders" />
+                  <Text size="sm" tone="soft" marginless text="Last 30 days" />
+                </div>
+                <Button label="New order" icon="add" />
+              </div>
+              <div className={styles.stats}>
+                <Card
+                  outlined
+                  icon="payments"
+                  iconVariant="primary"
+                  title="Sales"
+                  contentTitle="$48,250"
+                  contentText="12% more than last month"
+                />
+                <Card
+                  outlined
+                  icon="inventory"
+                  iconVariant="secondary"
+                  title="Orders"
+                  contentTitle="1,284"
+                  contentText="86 waiting to ship"
+                />
+                <div className={styles.goal}>
+                  <ProgressCircle progress={72} size="lg" showPercentage variant="accent" />
+                  <div className={styles.goalText}>
+                    <Text weight="semibold" marginless text="Monthly goal" />
+                    <Text size="sm" tone="soft" marginless text="$48k of $67k" />
+                  </div>
+                </div>
+              </div>
+              <Tab
+                tabs={[
+                  { id: "all", title: "All" },
+                  { id: "pending", title: "Pending" },
+                  { id: "paid", title: "Paid" },
+                ]}
+                defaultTabId="all"
+              >
+                <Tab.Panel id="all">
+                  <Table
+                    data={ORDERS}
+                    selectable
+                    selectionKey="id"
+                    defaultSelectedIds={["#1041"]}
+                    hoverable
+                    fluid
+                    pagination={{ rowsPerPage: 5, position: "right" }}
+                    columns={[
+                      { title: "Order", dataKey: "id" },
+                      { title: "Customer", dataKey: "customer" },
+                      {
+                        title: "Status",
+                        dataKey: "status",
+                        render: (status: string) => <Chip size="sm" pill label={status} variant={STATUS[status]} />,
+                      },
+                      { title: "Total", dataKey: "total", render: (total: number) => `$${total.toLocaleString("en-US")}` },
+                    ]}
+                  />
+                </Tab.Panel>
+                <Tab.Panel id="pending">
+                  <Alert variant="warning" message="2 orders are waiting for payment." />
+                </Tab.Panel>
+                <Tab.Panel id="paid">
+                  <Alert variant="success" message="3 orders are paid." />
+                </Tab.Panel>
+              </Tab>
+            </main>
+          </div>
+        </section>
+
+        <section className={styles.columns}>
+          <div className={styles.surface}>
+            <Form title="Shipping details" submitButtonLabel="Save" enableClearButton clearButtonLabel="Cancel" onSubmit={() => {}}>
+              <Form.Field name="name" label="Full name">
+                <InputText placeholder="Ayşe Demir" />
               </Form.Field>
-              <Form.Field name="f2" label="E-Mail">
-                <InputText placeholder="email@example.com" />
-              </Form.Field>
-              <Form.Field name="f3" label="Dont Edit" disabled>
-                <InputText placeholder="Disabled input" />
-              </Form.Field>
-              <Form.Field name="f4" label="Message" helperText="This helper text provides additional info">
-                <Textarea placeholder="Enter your message" rows={3} />
-              </Form.Field>
-            </Form>
-          </Grid.Col>
-          <Grid.Col>
-            <Form onSubmit={() => {}} title="Select & Toggles">
-              <Form.Field name="f5" label="Country">
+              <Form.Field name="country" label="Country">
                 <Select
-                  multiple
-                  placeholder="Select country"
+                  placeholder="Select a country"
                   data={[
-                    { label: "Turkey", value: "tr" },
-                    { label: "United States", value: "us" },
+                    { label: "Türkiye", value: "tr" },
                     { label: "Germany", value: "de" },
+                    { label: "Japan", value: "jp" },
                   ]}
                 />
               </Form.Field>
-              <Form.Field name="f6" label="Option Selection">
-                <RadioGroup name="f6" orientation="vertical">
-                  <Radio label="Option 1" value="option1" />
-                  <Radio label="Option 2" value="option2" />
+              <Form.Field name="delivery" label="Delivery">
+                <RadioGroup name="delivery" orientation="horizontal" value="standard">
+                  <Radio label="Standard" value="standard" />
+                  <Radio label="Express" value="express" />
                 </RadioGroup>
               </Form.Field>
-              <Form.FieldGroup name="f7" label="Sample Field Group" orientation="vertical">
-                <Checkbox name="c1" label="Check 1" />
-                <Checkbox name="c2" label="Check 2" />
-              </Form.FieldGroup>
-              <Form.Field name="f8">
-                <Switch label="Enable" />
+              <Form.Field name="packaging" label="Packaging">
+                <Slider value={40} />
+              </Form.Field>
+              <Form.Field name="gift">
+                <Checkbox label="This is a gift" checked />
+              </Form.Field>
+              <Form.Field name="updates">
+                <Switch label="Send me updates" checked />
               </Form.Field>
             </Form>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Progress&Sliders Section */}
-        <Grid.Row>
-          <Grid.Col className={styles.verticalPaddingNone}>
-            <Text variant="h4">Progress & Sliders</Text>
-          </Grid.Col>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h5" style={{ marginTop: 0 }} text="Bars" />
-            <ProgressBar progress={75} variant="primary" style={{ marginBottom: "1rem" }} />
-            <ProgressBar progress={50} variant="success" style={{ marginBottom: "1rem" }} />
-            <ProgressBar progress={25} variant="warning" style={{ marginBottom: "1rem" }} />
-            <ProgressBar progress={38} variant="danger" style={{ marginBottom: "1rem" }} />
-            <ProgressBar progress={70} variant="info" style={{ marginBottom: "1rem" }} />
-            <ProgressBar progress={90} variant="secondary" style={{ marginBottom: "1rem" }} />
-            <Text variant="h5">Circles</Text>
-            <div className={styles.progressCircleContainer}>
-              <ProgressCircle progress={80} size="xl" showPercentage variant="success" />
-              <ProgressCircle progress={25} size="lg" showPercentage variant="secondary" />
-              <ProgressCircle progress={15} size="md" variant="info" />
-              <ProgressCircle progress={50} size="sm" variant="danger" />
-              <ProgressCircle progress={80} size="xs" variant="warning" />
+          </div>
+          <div className={styles.stack}>
+            <div className={styles.surface}>
+              <Text type="heading" size="sm" marginless text="Delivery date" />
+              <DatePicker className={styles.datePicker} value={new Date(2027, 0, 14)} />
             </div>
-          </Grid.Col>
-          <Grid.Col>
-            <Text variant="h5" style={{ marginTop: 0 }}>
-              Sliders
-            </Text>
-            <Slider min={20} max={80} value={60} />
-            <SliderRange value={[12, 85]} variant="success" />
-          </Grid.Col>
-        </Grid.Row>
-        {/* Pickers Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Pickers" />
-            <div className={styles.flexHorizontal1Rem}>
-              <DatePicker variant="bordered" value={new Date(2001, 1, 18)} />
-              <TimePicker variant="bordered" secondsEnabled value={{ hours: 6, minutes: 3, seconds: 1 }} />
+            <div className={styles.surface}>
+              <Stepper defaultActiveStep={1} hideNavigation>
+                <Stepper.Item title="Cart" />
+                <Stepper.Item title="Shipping" />
+                <Stepper.Item title="Payment" />
+              </Stepper>
             </div>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Tabs Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Tabs" />
-            <Tab
-              tabs={[
-                { id: "overview", title: "Overview" },
-                { id: "details", title: "Details" },
-                { id: "settings", title: "Settings" },
+          </div>
+        </section>
+
+        <section className={styles.columns}>
+          <div className={styles.stack}>
+            <Alert variant="info" title="New version" message="Motif UI v1 is out." closable />
+            <Alert variant="success" message="Your changes are saved." />
+            <Alert variant="warning" message="Your plan ends in 3 days." />
+            <Alert variant="danger" message="The payment did not go through." />
+            <div className={styles.surface}>
+              <Text weight="semibold" marginless text="Storage" />
+              <ProgressBar progress={68} showPercentage />
+              <ProgressBar progress={92} variant="danger" showPercentage />
+            </div>
+          </div>
+          <div className={styles.surface}>
+            <Text type="heading" size="sm" marginless text="Activity" />
+            <Timeline
+              markerType="icon"
+              items={[
+                { title: "Order placed", content: "Today, 09:12", icon: "receipt_long" },
+                { title: "Payment received", content: "Today, 09:14", icon: "payments" },
+                { title: "Shipped", content: "Tomorrow", icon: "inventory", disabled: true },
               ]}
-              defaultTabId="details"
-              onTabChange={id => setActiveTab1(id)}
-            >
-              {activeTab1 === "overview" && <Text text="Overview content goes here. This demonstrates tab content styling." />}
-              {activeTab1 === "details" && <Text text="Details content with theme-aware colors and typography." />}
-              {activeTab1 === "settings" && <Text text="Settings panel showing how tabs adapt to different themes." />}
-            </Tab>
-            <br />
-            <Tab
-              type="solid"
-              position="left"
-              tabs={[
-                { id: "solid", title: "Solid" },
-                { id: "positioned", title: "Positioned" },
-                { id: "toLeft", title: "To Left" },
-              ]}
-              defaultTabId="solid"
-              onTabChange={id => setActiveTab2(id)}
-            >
-              {activeTab2 === "solid" && <Text text="This section shows the tabs when they are solid." />}
-              {activeTab2 === "positioned" && <Text text="There are also options to lean the tabs." />}
-              {activeTab2 === "toLeft" && <Text text="As seen here, they may be leaned to the left." />}
-            </Tab>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Cards & Panels Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Cards & Panels" />
-            <div className={`${styles.flexHorizontal1Rem} ${styles.cardsContainer}`}>
-              <Card
-                title="Card Component"
-                subtitle="Themed card example"
-                avatarText="TC"
-                contentTitle="Card Content"
-                contentText="This card demonstrates how theme colors are applied to various card elements including headers, content, and actions."
-                contentActionButton={{ text: "Action", onClick: () => console.log("Action clicked") }}
-                contentAlternateButton={{ text: "Cancel", onClick: () => console.log("Cancel clicked") }}
-              />
-              <Panel title="Panel Component" type="solid" bordered>
-                <Text variant="body1" style={{ marginBottom: "1rem" }}>
-                  Panels provide a contained surface for displaying content. They adapt their appearance based on the active theme.
-                </Text>
-                <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                  <Chip label="Tag 1" variant="primary" size="sm" />
-                  <Chip label="Tag 2" variant="info" size="sm" />
-                  <Chip label="Tag 3" variant="success" size="sm" />
+            />
+          </div>
+        </section>
+
+        <section className={styles.cards}>
+          <Card
+            variant="primary"
+            title="Team plan"
+            subtitle="Billed yearly"
+            avatarIcon="groups"
+            contentTitle="$24 / month"
+            contentText="Shared projects, roles and priority support for up to 20 people."
+            contentActionButton={{ text: "Upgrade", onClick: () => {} }}
+            contentAlternateButton={{ text: "Compare", onClick: () => {} }}
+          />
+          <Card
+            elevated
+            title="Mei Lin"
+            subtitle="Product designer"
+            avatarText="ML"
+            contentText="Shipped the new checkout flow and the dark mode for the mobile app."
+            contentActionLink={{ text: "View profile", href: "#", icon: "arrow_forward" }}
+          />
+          <div className={styles.stack}>
+            <BusinessCard
+              solid
+              variant="primary"
+              icon="fact_check"
+              title="Launch faster"
+              description="Ready-made components on design tokens."
+            />
+            <BusinessCard
+              outline
+              variant="accent"
+              icon="palette"
+              title="Make it yours"
+              description="Seven themes, or your own from a few seeds."
+            />
+          </div>
+        </section>
+
+        <section className={styles.columns}>
+          <div className={styles.surface}>
+            <Text type="heading" size="sm" marginless text="Shape" />
+            <div className={styles.tiles}>
+              {(["sm", "md", "lg"] as const).map(size => (
+                <div key={size} className={styles[`radius-${size}`]}>
+                  <Text size="sm" tone="soft" marginless text={`radius-${size}`} />
                 </div>
-              </Panel>
-              <BusinessCard
-                title="Business Card"
-                solid
-                variant="info"
-                description="Business card is a specialized form of the Card that has variants and less detail"
-                icon="person"
-                elevated
-              />
+              ))}
             </div>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Chips & Interactive Elements Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Chips & Interactive Elements" />
-          </Grid.Col>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Col lg={4} size={12}>
-            <Text variant="h5" text="Chips" style={{ marginTop: 0 }} />
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-              <Chip label="Technology" variant="primary" />
-              <Chip label="Design" variant="secondary" />
-              <Chip label="Active" variant="success" />
-              <Chip label="Important" variant="danger" />
-              <Chip label="Pending" variant="warning" />
-              <Chip label="Info" variant="info" />
+            <div className={styles.tiles}>
+              {([1, 2, 3] as const).map(level => (
+                <div key={level} className={styles[`elevation-${level}`]}>
+                  <Text size="sm" tone="soft" marginless text={`elevation-${level}`} />
+                </div>
+              ))}
             </div>
-          </Grid.Col>
-          <Grid.Col lg={4} size={12}>
-            <Text variant="h5" text="Avatars" style={{ marginTop: 0 }} />
-            <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
-              <Avatar image="https://picsum.photos/seed/motifui/50/50" size="xl" />
-              <Avatar icon="folder" size="lg" variant="success" />
-              <Avatar letters="AB" size="md" />
-              <Avatar letters="C" size="sm" variant="warning" />
-              <Avatar letters="D" size="xs" variant="info" />
+          </div>
+          <div className={styles.surface}>
+            <Text type="heading" size="sm" marginless text="Team" />
+            <div className={styles.row}>
+              <Badge content="3" variant="danger">
+                <Avatar letters="AD" variant="primary" size="lg" />
+              </Badge>
+              <Avatar letters="JC" variant="secondary" size="lg" />
+              <Avatar icon="person" variant="accent" size="lg" />
+              <Badge dot variant="success" align="bottom-right">
+                <Avatar letters="ML" variant="neutral" size="lg" />
+              </Badge>
             </div>
-          </Grid.Col>
-          <Grid.Col lg={4} size={12}>
-            <Text variant="h5" text="Tooltip" style={{ marginTop: 0 }} />
-            <div style={{ display: "flex", gap: "1rem", alignItems: "center", flexWrap: "wrap" }}>
-              <Tooltip text="I am here" position="top">
-                <Button label="Tooltip here ↑" size="sm" />
-              </Tooltip>
-              <Tooltip text="Now, I am here" position="bottom">
-                <Button label="↓ Tooltip there" size="sm" />
-              </Tooltip>
+            <div className={styles.row}>
+              {COLORS.map(color => (
+                <Chip key={color} size="sm" label={color} variant={color} />
+              ))}
             </div>
-          </Grid.Col>
-        </Grid.Row>
-        {/* Typography Section */}
-        <Grid.Row>
-          <Grid.Col>
-            <Text variant="h4" text="Typography" />
-            <div className={styles.flexVertical}>
-              <Text
-                variant="body1"
-                text="Body 1 - Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-              />
-              <Text
-                variant="body2"
-                text="Body 2 - Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-              />
-              <Text
-                variant="body3"
-                text="Body 3 - Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-              />
-              <Text variant="h1" text="Heading 1 - Main Title" />
-              <Text variant="h2" text="Heading 2 - Section Title" />
-              <Text variant="h3" text="Heading 3 - Subsection" />
-              <Text variant="h4" text="Heading 4 - Component Title" />
-              <Text variant="h5" text="Heading 5 - Small Heading" />
-              <Text variant="h6" text="Heading 6 - Smallest Heading" />
+            <div className={styles.row}>
+              <Button label="Save" size="sm" variant="secondary" />
+              <Button label="Share" size="sm" variant="accent" icon="share" />
+              <Button label="Archive" size="sm" variant="neutral" shape="outline" />
+              <Button label="Delete" size="sm" variant="danger" shape="textonly" />
             </div>
-          </Grid.Col>
-        </Grid.Row>
-      </Grid>
+          </div>
+        </section>
+      </div>
     </div>
   );
 };
