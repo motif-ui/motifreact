@@ -11,7 +11,7 @@
   @include transition(background-color box-shadow);
 
   &.outline {
-    border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+    border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
   }
 
   &.elevated {

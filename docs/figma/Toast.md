@@ -17,16 +17,16 @@
 - `title` (text) + `showTitle`; `content` (text, always shown: the code requires it); `showIcon` + `icon` (instance swap,
   default `Icon/info`); `closable` (default true, like `useToast`); `showProgress` (default true: `useToast` gives a
   3000 ms duration) shows the countdown bar, a ProgressBar `size=sm` of the same variant, absolute along the bottom.
-- The toast is 256px wide (`sizing/256`); the code makes it 100vw - 72px below the sm breakpoint.
+- The toast is 320px wide (`sizing/320`); the code makes it 100vw - 72px below the sm breakpoint.
 - Table: no column property; rows `variant`, neutral first.
 
 ## Decisions
 
 - Fill `{variant}/soft` layered over `color/surface/raised` (the soft tones are translucent and a toast floats over the
   page), radius `sizing/radius/md` on every corner, no edge; the icon `{variant}/solid`, the title `{variant}/text`
-  (`label-xl` Semi Bold), the content `color/text/strong` (`body-md`); `elevation/3`; padding `sizing/space/10`
+  (`label-xl` Semi Bold), the content `color/text/strong` (`body-md`); `elevation/1`; padding `sizing/space/10`
   `sizing/space/16`, gap `sizing/space/10`.
-- Toasts in the set, the doc and the spec tables sit 40px apart (cells 32px around the toast), so the `elevation/3`
+- Toasts in the set, the doc and the spec tables sit 40px apart (cells 32px around the toast), so the `elevation/1`
   shadows never overlap.
 - The icon and the close button are 24px and sit on the title's line through Alert's `iconSlot` / `closeSlot` with the
   2px `titleOffset`.

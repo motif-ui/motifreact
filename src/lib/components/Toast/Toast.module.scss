@@ -38,14 +38,14 @@ $animation-keyframes: (
   position: relative;
   display: flex;
   flex-wrap: nowrap;
-  width: var(--mtf-sizing-256);
+  width: var(--mtf-sizing-320);
   padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-16);
   gap: var(--mtf-sizing-space-10);
   align-items: flex-start;
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-raised);
   color: var(--mtf-color-text-strong);
-  box-shadow: var(--mtf-elevation-3);
+  box-shadow: var(--mtf-elevation-1);
 
   @include screen-width("below", "sm") {
     width: calc(100vw - var(--mtf-sizing-72));

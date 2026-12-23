@@ -43,7 +43,7 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
   display: flex;
   justify-content: center;
   gap: var(--mtf-sizing-space-8);
-  padding: var(--mtf-sizing-space-4);
+  padding: max(var(--mtf-sizing-space-4), var(--mtf-sizing-4));
   align-items: safe center;
 }
 
@@ -100,12 +100,12 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
 .stepItem {
   display: contents;
 
-  // The line to the next step: its length is the flex basis along the list, the min size its 1px thickness across it
+  // The line to the next step: its length is the flex basis along the list, the min size its thickness across it
   &:not(:last-child)::after {
     content: "";
     flex: 0 1 var(--mtf-sizing-80);
-    min-width: var(--mtf-sizing-1);
-    min-height: var(--mtf-sizing-1);
+    min-width: var(--mtf-sizing-border);
+    min-height: var(--mtf-sizing-border);
     background-color: var(--mtf-color-border-soft);
   }
 }

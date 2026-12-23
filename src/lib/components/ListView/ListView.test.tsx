@@ -78,6 +78,16 @@ describe("ListView", () => {
     expect(queryByText("abbr")).toBeNull();
   });
 
+  it("should not draw the avatar circle behind the checkbox when selectable is true", () => {
+    const { container } = render(
+      <ListView selectable>
+        <ListView.Item title="Item 1" id="1" />
+      </ListView>,
+    );
+
+    expect(container.getElementsByClassName("avatar")).toHaveLength(0);
+  });
+
   it("should throw an error when selectable is true but id prop is not given for any list item", () => {
     expectToThrow(
       () =>

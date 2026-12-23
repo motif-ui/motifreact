@@ -92,7 +92,7 @@
   z-index: 1;
   list-style: none;
   overflow-y: auto;
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-2);
@@ -121,7 +121,7 @@
   }
 
   li:not(:first-child) button {
-    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }
 
@@ -187,13 +187,13 @@
   position: absolute;
   z-index: 1;
   min-width: 100%;
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-2);
 
   .subMenu {
-    top: calc(-1 * var(--mtf-sizing-1));
+    top: calc(-1 * var(--mtf-sizing-border));
   }
 }
 
@@ -209,7 +209,7 @@
   }
 
   &:not(:last-child) > a {
-    border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 
   a {
@@ -305,7 +305,7 @@
 
     .menuBarItem > a {
       padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-8);
-      border-bottom: var(--mtf-sizing-1) solid var(--mtf-nav-bar-line);
+      border-bottom: var(--mtf-sizing-border) solid var(--mtf-nav-bar-line);
       border-radius: 0;
     }
 

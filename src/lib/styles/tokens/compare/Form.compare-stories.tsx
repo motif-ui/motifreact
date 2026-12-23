@@ -19,7 +19,7 @@ type Props = {
   title?: boolean;
   state?: State;
   groupOrientation?: Orientation;
-  wrap?: boolean;
+  buttonPosition?: "left" | "center" | "right" | "fluid";
 };
 type FieldProps = { name: string; label?: string; helperText?: string; children: ReactElement } & Record<string, unknown>;
 type AnyForm = ComponentType<Record<string, unknown>> & {
@@ -44,7 +44,7 @@ const render = (F: AnyForm) => {
     title,
     state,
     groupOrientation,
-    wrap,
+    buttonPosition,
   }: Props) => {
     const field = (name: string, label?: string, extra: Record<string, unknown> = {}) => (
       <F.Field key={name} name={name} label={label} helperText="Helper text" {...extra}>
@@ -62,6 +62,7 @@ const render = (F: AnyForm) => {
         size={size}
         formOrientation={formOrientation}
         labelOrientation={labelOrientation}
+        buttonPosition={buttonPosition}
         title={title ? "Form title" : undefined}
         onSubmit={kind === "fields" || kind === "noLabel" ? noop : undefined}
         externalErrors={state === "error" ? { name: "Error message" } : undefined}
@@ -75,7 +76,7 @@ const render = (F: AnyForm) => {
         {kind === "noLabel" && [field("name", "Name"), field("surname")]}
         {kind === "state" && field("name", "Name", stateProps)}
         {kind === "group" && (
-          <F.FieldGroup name="options" label="Options" helperText="Helper text" orientation={groupOrientation} wrap={wrap}>
+          <F.FieldGroup name="options" label="Options" helperText="Helper text" orientation={groupOrientation}>
             {["First option", "Second option", "Third option"].map(label => (
               <Checkbox key={label} name={label} label={label} />
             ))}
@@ -132,8 +133,11 @@ const sections: CompareSection<Props>[] = [
     rows: [
       { label: "horizontal", props: { kind: "group", groupOrientation: "horizontal" } },
       { label: "vertical", props: { kind: "group", groupOrientation: "vertical" } },
-      { label: "wrap", props: { kind: "group", groupOrientation: "horizontal", wrap: true } },
     ],
+  },
+  {
+    title: "buttonPosition",
+    rows: (["left", "center", "right", "fluid"] as const).map(buttonPosition => ({ label: buttonPosition, props: { buttonPosition } })),
   },
 ];
 
@@ -147,7 +151,7 @@ export const Form_: StoryObj<typeof TokenCompare> = {
       sections={sections}
       current={render(FormBaseline as unknown as AnyForm)}
       next={render(Form as unknown as AnyForm)}
-      columnWidth={460}
+      columnWidth={560}
     />
   ),
 };

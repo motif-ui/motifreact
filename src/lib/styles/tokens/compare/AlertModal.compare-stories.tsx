@@ -61,7 +61,7 @@ const base: AlertModalProps = {
 const sections: CompareSection<AlertModalProps>[] = [
   {
     title: "Variants",
-    note: "The Today column has no neutral or accent. The icon takes the action button's {variant}-solid color; the alternate button is neutral.",
+    note: "The icon takes the action button's {variant}-solid color; the alternate button is neutral. Today has no neutral or accent: its icon still shows them (it uses the live icon), only its action button falls back.",
     rows: VARIANTS.map(variant => ({ label: variant, props: { ...base, variant } })),
   },
   {
@@ -71,6 +71,7 @@ const sections: CompareSection<AlertModalProps>[] = [
   },
   {
     title: "Content position",
+    note: "left and right: the icon is now centred beside the text (it was top-aligned).",
     rows: (["center", "left", "right"] as const).flatMap(contentPosition => [
       { label: contentPosition, props: { ...base, contentPosition } },
       { label: `${contentPosition} · title only`, props: { ...base, contentPosition, text: undefined } },
@@ -105,5 +106,5 @@ export default meta;
 
 export const AlertModal_: StoryObj<typeof TokenCompare> = {
   name: "AlertModal",
-  render: () => <TokenCompare sections={sections} current={Current} next={Next} />,
+  render: () => <TokenCompare sections={sections} current={Current} next={Next} columnWidth={520} />,
 };

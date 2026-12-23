@@ -18,10 +18,12 @@ type Props = {
   buttons?: ReactElement<ButtonProps | LinkProps | IconButtonProps>[];
   buttonsPosition?: CardActionButtonPosition;
   variant?: Variant;
+  filled?: boolean;
 };
 
 const CardActions = (props: Props) => {
-  const { alternateButton, buttons, actionButton, actionLink, buttonsPosition, variant } = props;
+  const { alternateButton, buttons, actionButton, actionLink, buttonsPosition, variant, filled } = props;
+  const actionVariant = !variant || (filled && variant === "neutral") ? "primary" : variant;
 
   const isVisible = actionButton || alternateButton || buttons?.length || actionLink;
   const classNames = sanitizeModuleClasses(styles, "actionsContainer", `actions-${buttonsPosition}`);
@@ -29,7 +31,7 @@ const CardActions = (props: Props) => {
   return (
     isVisible && (
       <div className={classNames} data-testid="cardActions">
-        {actionButton && <Button pill onClick={actionButton.onClick} variant={variant ?? "primary"} label={actionButton.text} />}
+        {actionButton && <Button pill onClick={actionButton.onClick} variant={actionVariant} label={actionButton.text} />}
         {alternateButton && (
           <Button pill onClick={alternateButton.onClick} shape="outline" variant={variant ?? "neutral"} label={alternateButton.text} />
         )}
