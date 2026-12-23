@@ -1,7 +1,7 @@
 @use "@styles" as *;
 
-// stepType, indicator size; the text type has no indicator
-$types: (("dot", 12), ("number", 24), ("icon", 40));
+// stepType, indicator size, room inside (a dot has none); the text type has no indicator
+$types: (("dot", 12, null), ("number", 24, 4), ("icon", 40, 8));
 
 .Root {
   display: flex;
@@ -168,10 +168,10 @@ $types: (("dot", 12), ("number", 24), ("icon", 40));
   }
 }
 
-@each $type, $size in $types {
+@each $type, $size, $room in $types {
   .#{$type} .stepIndicator {
-    width: var(--mtf-sizing-#{$size});
-    height: var(--mtf-sizing-#{$size});
+    width: if(sass($room): figure-size($size, $room); else: var(--mtf-sizing-#{$size}));
+    height: if(sass($room): figure-size($size, $room); else: var(--mtf-sizing-#{$size}));
   }
 }
 

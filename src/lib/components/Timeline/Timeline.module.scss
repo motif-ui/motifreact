@@ -119,15 +119,15 @@
 }
 
 .markerNumber {
-  width: var(--mtf-sizing-24);
-  height: var(--mtf-sizing-24);
+  width: figure-size(24, 4);
+  height: figure-size(24, 4);
   @include typography("label-xs", "strongest");
   @include flex-center;
 }
 
 .markerIconWrapper {
-  width: var(--mtf-sizing-40);
-  height: var(--mtf-sizing-40);
+  width: figure-size(40, 8);
+  height: figure-size(40, 8);
   @include flex-center;
 }
 
@@ -244,6 +244,9 @@
 // Text alignment: where the section sits along the line and its spacing
 // =============================================================================
 
+// The margins line the text up with the marker, which has a fixed size, so they are fixed too
+/* stylelint-disable declaration-property-value-disallowed-list */
+
 .verticalStart {
   .spaceAfter {
     justify-content: flex-start;
@@ -252,7 +255,7 @@
 
   // The section starts at the marker's center
   &.dot .section {
-    margin-top: calc(-1 * var(--mtf-sizing-space-6));
+    margin-top: calc(-1 * var(--mtf-sizing-6));
   }
 
   &.icon .section {
@@ -272,13 +275,15 @@
   }
 
   &.dot .section {
-    margin-bottom: calc(-1 * var(--mtf-sizing-space-4));
+    margin-bottom: calc(-1 * var(--mtf-sizing-4));
   }
 
   &.icon .section {
     margin-bottom: var(--mtf-sizing-space-8);
   }
 }
+
+/* stylelint-enable declaration-property-value-disallowed-list */
 
 .horizontalStart {
   .section {

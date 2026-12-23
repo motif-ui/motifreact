@@ -25,8 +25,9 @@ $positions: ("top-left", "top-right", "bottom-left", "bottom-right");
   @include typography("body-xs");
   border-radius: var(--mtf-sizing-radius-pill);
   border: solid var(--mtf-sizing-2) var(--mtf-color-surface-default); // stylelint-disable-line declaration-property-value-disallowed-list -- a fixed ring that separates the badge from what it sits on
-  padding: var(--mtf-sizing-space-4);
-  min-width: var(--mtf-sizing-28);
+  padding: 0 var(--mtf-sizing-space-4);
+  min-width: figure-size(28, 4);
+  height: figure-size(28, 4);
   box-sizing: border-box;
   display: flex;
   justify-content: center;

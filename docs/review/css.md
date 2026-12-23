@@ -245,6 +245,17 @@ $sizes: (("sm", 4), ("md", 6), ("lg", 8));
 $sizes: (("xs", 2, "xs"), ("sm", 4, "sm"), ("md", 6, "md"), ("lg", 8, "lg"), ("xl", 12, "lg"));
 ```
 
+A figure with room inside it keeps two columns: its basic size and that room. Its size comes from `figure-size()` in
+`@styles` where the columns are used, never from a hand-written `calc()` (design-tokens.md section 3):
+
+```scss
+// size, width, room inside, …
+$sizes: (("sm", 24, 4), ("md", 32, 6));
+@each $size, $width, $room in $sizes {
+  .#{$size} { width: figure-size($width, $room); height: figure-size($width, $room); }
+}
+```
+
 ## 6. Borders of single-line controls
 
 A single-line control whose height must match the others of its size (Button, the input field, Select, PinCode boxes)

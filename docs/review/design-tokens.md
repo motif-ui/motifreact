@@ -47,9 +47,17 @@ The numeric scales behave differently:
   - **everything else:** `space`: gaps, the padding of controls (Button, input, chip, page item, menu item), and boxes that
     hold what the component makes itself (picker panels, the Slider value label).
 - Flag `layout` or `gutter` used anywhere else. A layout that breaks at an extreme seed is not a reason for another token.
+- A figure with room inside it (an avatar, a page item, a progress circle, a step or timeline marker, a badge) takes its
+  size from `figure-size($size, $room)`: its basic size plus what the room inside grows by with the space seed. `$room` is
+  the space on each side of its content in the basic theme. A figure with no room inside (a checkbox box, a radio, a
+  dot) keeps its fixed `--mtf-sizing-N`. Flag a figure with room inside on a fixed size, or a hand-written version of the
+  function.
 - Stylelint already rejects `--mtf-sizing-N` in spacing properties. Review still catches what lint cannot see:
   - spacing hidden inside `calc()`, SCSS variables, maps or mixins;
-  - `--mtf-sizing-space-N` used for a width, height or icon size.
+  - `--mtf-sizing-space-N` used for a width, height or icon size, except inside `figure-size()` and a control size made of
+    its content plus its own padding (InputNumber's square buttons match the field's height).
+- An offset that lines text up with a fixed-size part (Timeline's text against its dot) uses that part's fixed
+  `--mtf-sizing-N`, with a `stylelint-disable` comment that says so.
 - `sizing-0` and `sizing-1` are allowed in spacing properties: there is no 1px spacing step, a 1px value is a hairline.
 - A fixed floor is allowed when the spacing comes first: `max(var(--mtf-sizing-space-4), var(--mtf-sizing-4))` follows the
   space seed and never drops below 4px (room for a fixed ring).
