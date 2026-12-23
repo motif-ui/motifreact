@@ -48,11 +48,14 @@ const ThemeWrapper: FC<{ story: FC; theme: string; colorMode: ColorMode; storyVi
 
 export const themeChangeDecorator = (
   Story: FC,
-  context: { globals: { theme?: string; colorMode?: ColorMode }; viewMode?: string },
+  context: { globals: { theme?: string; colorMode?: ColorMode }; viewMode?: string; parameters: Record<string, unknown> },
 ): JSX.Element => {
   const themeProp = context.globals.theme as string;
   const theme = !themeProp || themeProp === RESET_THEME_BUTTON_VAL ? DEFAULT_THEME : themeProp;
-  return (
+  // A story that brings its own theme and mode (the Theme Builder app) skips the toolbar's
+  return context.parameters.ownTheme ? (
+    <Story />
+  ) : (
     <ThemeWrapper story={Story} theme={theme} colorMode={context.globals.colorMode ?? "light"} storyView={context.viewMode === "story"} />
   );
 };

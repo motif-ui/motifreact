@@ -90,7 +90,7 @@ $content-positions: (
   }
 
   .bordered & {
-    border: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }
 
@@ -139,6 +139,6 @@ $content-positions: (
   }
 
   .withDivider & {
-    border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }

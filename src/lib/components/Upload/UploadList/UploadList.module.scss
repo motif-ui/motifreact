@@ -17,11 +17,11 @@ $sizes: (("xs", 4, 8, 12, "xs"), ("sm", 6, 12, 16, "sm"), ("md", 8, 16, 20, "sm"
   align-items: center;
   width: 100%;
   box-sizing: border-box;
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   border-radius: var(--mtf-sizing-radius-md);
 
   // The drop target: a dashed line inside the solid frame
-  outline: var(--mtf-sizing-1) dashed var(--mtf-color-border-default);
+  outline: var(--mtf-sizing-border) dashed var(--mtf-color-border-default);
   outline-offset: calc(-1 * var(--mtf-sizing-space-4));
   background-color: var(--mtf-color-surface-subtle);
   @include transition(border-color outline-color background-color);

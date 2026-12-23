@@ -21,3 +21,4 @@
 - The title had no size in code: `h2 &` compiled to `h2 .title` and never matched, so browsers' default heading sizes
   showed. Fixed 2026-11-24 with a size class on the title.
 - Doc Variants: every formOrientation × labelOrientation at md, each on a plain card.
+- `onClear` has no property: a callback fired after the Clear button resets the values, nothing to draw.

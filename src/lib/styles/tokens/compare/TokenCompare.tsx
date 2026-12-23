@@ -26,8 +26,13 @@ const BASIC_TOKENS = basicTokens.replace(":root {", '[data-mtf-theme="basic"] {'
 // On a docs page that holds a compare screen, Storybook's centered 1200px column gives way to the full width
 const WIDE_DOCS = `.sbdocs-wrapper:has(.${styles.root}) { justify-content: flex-start; } .sbdocs-wrapper:has(.${styles.root}) .sbdocs-content { max-width: none; }`;
 
+// The themes switch the mode only on :root, so the dark column and its portals switch it themselves
+const DARK = '[data-mtf-color-mode="dark"]:not(:root)';
+const DARK_COLUMN = `${DARK} { color-scheme: dark; } ${DARK} [data-mtf-surface="opposite"] { color-scheme: light; }`;
+
 const PREVIEW_CSS = [
   WIDE_DOCS,
+  DARK_COLUMN,
   `${listIn("[data-compare-hover]")} ${HOVERED_OPTION} { background-color: var(--theme-color-surface-light-default); }`,
   `${listIn("[data-compare-next][data-compare-hover]")} ${HOVERED_OPTION} { background-color: var(--mtf-color-neutral-overlay); }`,
 ].join("\n");
@@ -84,7 +89,8 @@ const Cell = <P extends object>({ column, row: { props, open, hover }, current: 
         observer.disconnect();
         openInCell(cell);
       },
-      { threshold: 1 },
+      // Only the vertical position counts: a wide screen scrolls sideways, so a cell may never be fully in view horizontally
+      { threshold: 1, rootMargin: "0px 100000px" },
     );
     observer.observe(cell);
     return () => observer.disconnect();

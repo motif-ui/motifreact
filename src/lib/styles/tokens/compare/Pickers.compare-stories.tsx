@@ -45,13 +45,32 @@ const story = (name: string, current: AnyPicker, next: AnyPicker, sections: Comp
   render: () => <TokenCompare sections={sections} current={current} next={next} columnWidth={columnWidth} />,
 });
 
-export const DatePicker_ = story("DatePicker", DatePickerBaseline as AnyPicker, DatePicker as AnyPicker, [sizes(DAY), variants(DAY)], 440);
+const pickerTypes: CompareSection<Props> = {
+  title: "pickerType",
+  note: "Today has no pickerType and shows the day grid.",
+  rows: (["month", "year", "month-year"] as const).map(pickerType => ({ label: pickerType, props: { pickerType } })),
+};
+
+export const DatePicker_ = story(
+  "DatePicker",
+  DatePickerBaseline as AnyPicker,
+  DatePicker as AnyPicker,
+  [sizes(DAY), variants(DAY), pickerTypes],
+  440,
+);
 
 export const DateRangePicker_ = story(
   "DateRangePicker",
   DateRangePickerBaseline as AnyPicker,
   DateRangePicker as AnyPicker,
-  [{ title: "Sizes", rows: (["xs", "sm"] as const).map(size => ({ label: size, props: { size, value: RANGE } })) }, variants(RANGE)],
+  [
+    {
+      title: "Sizes",
+      note: "lg is wider than this column and is left out.",
+      rows: (["xs", "sm", "md"] as const).map(size => ({ label: size, props: { size, value: RANGE } })),
+    },
+    variants(RANGE),
+  ],
   720,
 );
 
@@ -59,8 +78,22 @@ export const TimePicker_ = story(
   "TimePicker",
   TimePickerBaseline as AnyPicker,
   TimePicker as AnyPicker,
-  [sizes(TIME), { title: "format", rows: [{ label: "12h · seconds", props: { format: "12h", secondsEnabled: true, value: TIME } }] }],
+  [
+    sizes(TIME),
+    variants(TIME),
+    { title: "format", rows: [{ label: "12h · seconds", props: { format: "12h", secondsEnabled: true, value: TIME } }] },
+  ],
   440,
 );
 
-export const DateTimePicker_ = story("DateTimePicker", DateTimePickerBaseline as AnyPicker, DateTimePicker as AnyPicker, [sizes(DAY)], 440);
+export const DateTimePicker_ = story(
+  "DateTimePicker",
+  DateTimePickerBaseline as AnyPicker,
+  DateTimePicker as AnyPicker,
+  [
+    sizes(DAY),
+    variants(DAY),
+    { title: "format", rows: [{ label: "12h · seconds", props: { timeFormat: "12h", secondsEnabled: true, value: DAY } }] },
+  ],
+  440,
+);

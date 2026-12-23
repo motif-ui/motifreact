@@ -59,7 +59,7 @@ $sizes: (
   border: none;
 
   // Tab's underline look: a border-soft rail, the active tab on primary-solid
-  border-bottom: var(--mtf-sizing-2) solid var(--mtf-color-border-soft);
+  border-bottom: var(--mtf-sizing-border-strong) solid var(--mtf-color-border-soft);
   @include transition(border-bottom-color);
 
   .icon {

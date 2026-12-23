@@ -11,6 +11,7 @@ const Card = (props: PropsWithRefAndChildren<CardProps, HTMLDivElement>) => {
   const {
     outlined,
     elevated,
+    filled,
     avatarText,
     contentText,
     contentAlternateButton,
@@ -37,7 +38,12 @@ const Card = (props: PropsWithRefAndChildren<CardProps, HTMLDivElement>) => {
     ref,
   } = usePropsWithThemeDefaults("Card", props);
 
-  const classNames = sanitizeModuleRootClasses(styles, className, [variant, outlined && "outlined", elevated && "elevated"]);
+  const classNames = sanitizeModuleRootClasses(styles, className, [
+    variant,
+    outlined && "outlined",
+    elevated && "elevated",
+    filled && "filled",
+  ]);
 
   return (
     <div className={classNames} ref={ref} style={style}>
@@ -52,6 +58,7 @@ const Card = (props: PropsWithRefAndChildren<CardProps, HTMLDivElement>) => {
         image={image}
         action={action}
         variant={variant}
+        filled={filled}
       />
       <CardContent text={contentText} title={contentTitle} subtitle={contentSubtitle} image={contentImage} link={contentLink}>
         {children}
@@ -63,6 +70,7 @@ const Card = (props: PropsWithRefAndChildren<CardProps, HTMLDivElement>) => {
         actionLink={contentActionLink}
         buttonsPosition={buttonsPosition}
         variant={variant}
+        filled={filled}
       />
     </div>
   );

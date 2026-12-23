@@ -1,0 +1,259 @@
+@use "@styles" as *;
+
+.app {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr) 280px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// The builder frames the preview window in a gray one step darker than the light theme backgrounds
+.side,
+.canvas {
+  background: var(--mtf-color-palette-neutral-200);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-20);
+  overflow-y: auto;
+  padding: var(--mtf-sizing-space-16) var(--mtf-sizing-space-20);
+  color: var(--mtf-color-text-default);
+
+  // A slider's empty track would disappear on the gray frame. On the children: the panel's own theme rule sits on .side
+  > * {
+    --mtf-color-neutral-soft: var(--mtf-color-palette-neutral-300);
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-12);
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mtf-sizing-space-8);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
+  border-radius: var(--mtf-sizing-radius-lg);
+  background: var(--mtf-color-surface-sunken);
+}
+
+// The preview column does not scroll itself, so the toolbar stays at the bottom of the window
+.canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-12);
+  padding: var(--mtf-sizing-space-16) var(--mtf-sizing-space-24);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mtf-sizing-space-16);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-12);
+}
+
+// The window belongs to the builder; only the stage inside it takes the theme being built, so its padding is fixed
+.window {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 var(--mtf-sizing-space-16) var(--mtf-sizing-space-16);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
+  border-radius: var(--mtf-sizing-radius-lg);
+  box-shadow: var(--mtf-elevation-3);
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 24px 104px;
+  background: var(--mtf-color-surface-canvas);
+}
+
+.toolbar {
+  position: absolute;
+  bottom: var(--mtf-sizing-space-24);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: var(--mtf-sizing-space-8);
+  padding: var(--mtf-sizing-space-8);
+  border-radius: var(--mtf-sizing-radius-lg);
+  background: var(--mtf-color-surface-raised);
+  box-shadow: var(--mtf-elevation-3);
+  transform: translateX(-50%);
+}
+
+@include screen-width("below", "xl") {
+  .app {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 320px minmax(0, 1fr);
+    overflow-y: auto;
+    background: var(--mtf-color-palette-neutral-200);
+  }
+
+  .side {
+    overflow: visible;
+  }
+
+  .seeds {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .themePanel {
+    grid-row: 2;
+    grid-column: 1;
+    padding-top: var(--mtf-sizing-space-16);
+  }
+
+  .canvas {
+    position: sticky;
+    top: 0;
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    height: 100vh;
+  }
+}
+
+.expand {
+  display: none;
+}
+
+@include screen-width("below", "md") {
+  .app {
+    display: flex;
+    flex-direction: column;
+    gap: var(--mtf-sizing-space-20);
+    height: 100dvh;
+    overflow-y: auto;
+    padding-bottom: 88px;
+    box-sizing: border-box;
+    background: var(--mtf-color-palette-neutral-200);
+  }
+
+  // Its children join the column; the panel's theme still reaches them through the DOM
+  .seeds {
+    display: contents;
+
+    > * {
+      order: 1;
+      margin-inline: var(--mtf-sizing-space-16);
+    }
+
+    > .brandRow {
+      order: 0;
+      margin-top: var(--mtf-sizing-space-12);
+    }
+  }
+
+  .themePanel {
+    flex-shrink: 0;
+    order: 2;
+    overflow: visible;
+    padding-block: var(--mtf-sizing-space-12) 0;
+    padding-inline: var(--mtf-sizing-space-16);
+  }
+
+  .canvas {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    flex: 0 0 55dvh;
+    height: auto;
+    border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
+    box-shadow: var(--mtf-elevation-2);
+  }
+
+  .header {
+    gap: var(--mtf-sizing-space-4);
+    padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16) 0;
+
+    // The three example tabs fit on one row: narrower tab padding (it is the space-20 step)
+    > :last-child {
+      --mtf-sizing-space-20: var(--mtf-sizing-space-12);
+    }
+  }
+
+  .window {
+    margin: 0 var(--mtf-sizing-space-8) var(--mtf-sizing-space-8);
+  }
+
+  .stage {
+    padding: 12px;
+  }
+
+  .toolbar {
+    position: fixed;
+    bottom: var(--mtf-sizing-space-16);
+  }
+
+  .expand {
+    display: flex;
+    padding: var(--mtf-sizing-space-6);
+    border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
+    border-radius: var(--mtf-sizing-radius-md);
+    background: var(--mtf-color-surface-default);
+    color: var(--mtf-color-text-default);
+    cursor: pointer;
+  }
+
+  .previewOnly {
+    padding-bottom: 0;
+
+    .seeds > :not(.brandRow),
+    .themePanel {
+      display: none;
+    }
+
+    .canvas {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .stage {
+      padding-bottom: 88px;
+    }
+  }
+}

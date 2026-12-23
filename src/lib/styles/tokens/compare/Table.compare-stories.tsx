@@ -9,7 +9,7 @@ type AnyTable = ComponentType<Props>;
 type RowData = { name: string; city: string; age: number; color?: string };
 
 const columns = [
-  { title: "Name", dataKey: "name", sorting: true },
+  { title: "Name", dataKey: "name", sorting: {} },
   { title: "City", dataKey: "city" },
   { title: "Age", dataKey: "age", footer: { render: () => "Total 3" } },
 ];
@@ -42,6 +42,13 @@ const sections: CompareSection<Props>[] = [
     ],
   },
   {
+    title: "States",
+    rows: [
+      { label: "loading", props: { ...base, loading: true } },
+      { label: "empty · emptyMessage", props: { ...base, data: [], emptyMessage: "No people found" } },
+    ],
+  },
+  {
     title: "Header background",
     rows: (["transparent", "solid", "opposite"] as const).map(bg => ({
       label: bg,
@@ -57,7 +64,7 @@ const sections: CompareSection<Props>[] = [
   },
   {
     title: "Row colors",
-    note: "RowColor is Variant: light became neutral, accent is new, secondary is the brand color (it was gray). Today has no neutral or accent, so those rows are white there.",
+    note: "RowColor is Variant: light became neutral, accent is new. secondary stays gray on legacy and is the brand color on basic. Today has no neutral or accent, so those rows are white there.",
     rows: [
       {
         label: "rowColorCallback",

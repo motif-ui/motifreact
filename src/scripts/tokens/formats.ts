@@ -137,6 +137,7 @@ const SCOPE_RULES: [RegExp, string[]][] = [
   [/^color\/[a-z]+\/border(-soft)?$/, ["STROKE_COLOR"]],
   [/^color\//, ["FRAME_FILL", "SHAPE_FILL"]],
   [/^sizing\/radius\//, ["CORNER_RADIUS"]],
+  [/^sizing\/border/, ["STROKE_FLOAT"]],
   [/^sizing\/container\//, ["WIDTH_HEIGHT"]],
   [/^sizing\/space\//, ["GAP"]],
   [/^sizing\//, ["WIDTH_HEIGHT"]],
