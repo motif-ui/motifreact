@@ -17,7 +17,6 @@ same in every theme, so a rule that holds for one theme holds for all. `basic` i
   `src/lib/motif/types/tokenNames.ts`. Changes go through the generator, then `npm run build:mtf-tokens`. Flag a generated
   file that changed without a matching generator change.
 - `default-theme.css` is deprecated. The part after its marker line is frozen: flag any addition to it.
-- Do not review `src/lib/styles/tokens/compare/**`.
 
 ## 2. No raw values
 
