@@ -6519,6 +6519,20 @@
           }
         },
         {
+          "name": "sizing/radius/pill",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "round · pill shapes",
+          "values": {
+            "Value": {
+              "alias": "sizing/radius/round"
+            }
+          }
+        },
+        {
           "name": "sizing/space/2",
           "type": "FLOAT",
           "scopes": [

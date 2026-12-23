@@ -117,7 +117,11 @@ Where the text comes from depends on whether the component has a size prop:
 ## 6. Elevation and radius
 
 - Shadows: `box-shadow: var(--mtf-elevation-N)` directly.
-- Radius: `--mtf-sizing-radius-sm | md | lg | round`. Flag fixed sizing tokens used as a radius.
+- Radius: `--mtf-sizing-radius-sm | md | lg` for corners. Flag fixed sizing tokens used as a radius.
+- `radius-round` is for shapes that are circles by definition (Avatar, Radio, Stepper and Timeline markers, round icon
+  buttons, PinCode `circle`); it stays round in every theme. `radius-pill` is for pill shapes (`pill` props, Badge,
+  ProgressBar, Slider, Switch); it turns square in a theme whose radius seed is 0. Flag a pill shape on `radius-round`
+  and a circle on `radius-pill`.
 
 ## 7. Color variants (`Variant`)
 

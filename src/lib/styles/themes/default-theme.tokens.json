@@ -3213,6 +3213,11 @@
           "unit": "rem"
         },
         "$description": "999px · independent of the seed"
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": "{sizing.radius.round}",
+        "$description": "round · pill shapes"
       }
     },
     "border": {

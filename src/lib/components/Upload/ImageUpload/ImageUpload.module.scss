@@ -166,7 +166,7 @@ $sizes: (("xs", 160, 10, 36, 4), ("sm", 190, 12, 40, 4), ("md", 256, 14, 44, 6),
   display: flex;
   gap: var(--mtf-sizing-space-64);
   padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-32);
-  border-radius: var(--mtf-sizing-radius-round);
+  border-radius: var(--mtf-sizing-radius-pill);
   background-color: var(--mtf-color-surface-on-media-strong);
 }
 

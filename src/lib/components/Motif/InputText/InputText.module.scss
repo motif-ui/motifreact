@@ -62,7 +62,7 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
 }
 
 .pill {
-  --mtf-input-text-radius: var(--mtf-sizing-radius-round);
+  --mtf-input-text-radius: var(--mtf-sizing-radius-pill);
 }
 
 .icon {

@@ -478,6 +478,13 @@ export const buildTokens = ({
       value: rem(ROUND_PX),
       description: `${ROUND_PX}px · independent of the seed`,
     },
+    // A pill follows the theme's corners: round when the theme has corners, square when its radius seed is 0
+    {
+      path: ["sizing", "radius", "pill"],
+      type: "dimension",
+      value: radiusSeed ? ref(["sizing", "radius", "round"]) : rem(0),
+      description: radiusSeed ? "round · pill shapes" : "0px · the theme has square corners",
+    },
     ...SPACING.map((size): Token => ({
       path: ["sizing", "space", `${size}`],
       type: "dimension",

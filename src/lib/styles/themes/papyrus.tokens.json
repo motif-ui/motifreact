@@ -3353,6 +3353,14 @@
           "unit": "rem"
         },
         "$description": "999px · independent of the seed"
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "$description": "0px · the theme has square corners"
       }
     },
     "border": {

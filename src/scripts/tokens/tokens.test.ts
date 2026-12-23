@@ -35,6 +35,13 @@ describe("token generator", () => {
     expect(radiusScale(0)).toEqual({ sm: 0, md: 0, lg: 0 });
   });
 
+  test("a pill is round unless the radius seed is 0", () => {
+    const pill = (radius: number) =>
+      buildTokens({ ...theme, radius }).tokens.find(({ path }) => path.join("/") === "sizing/radius/pill")?.value;
+    expect(pill(4)).toBe("{sizing.radius.round}");
+    expect(pill(0)).toEqual({ value: 0, unit: "rem" });
+  });
+
   test("font family, border width and elevation follow their optional seeds", () => {
     const css = toCss(tokens);
     expect(css).toContain('--mtf-typography-font-family: "Inter", system-ui, sans-serif;');

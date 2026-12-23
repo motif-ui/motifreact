@@ -52,7 +52,7 @@
   which is primary (a neutral one would blend into the card). The filled variants were cloned
   from the plain ones, then their property references and the Avatar were copied back from the plain variants.
 - actionButton Button md solid in the variant (primary for undefined), alternateButton outline in the variant (neutral
-  for undefined), both pill (`sizing/radius/round`); actionLink Link md with a right icon.
+  for undefined), both pill (`sizing/radius/pill`); actionLink Link md with a right icon.
 - The header images are `sizing/80` wide and fill the header height (min `sizing/80`), cropped: the text sets the
   header's height, as in the code.
 - ImageView images show as a cover fill on the instance's full-size `solid` layer (its `image` layer is hidden): an

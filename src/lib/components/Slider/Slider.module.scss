@@ -5,7 +5,7 @@
 @mixin thumb {
   box-sizing: border-box;
   border-style: solid;
-  border-radius: var(--mtf-sizing-radius-round);
+  border-radius: var(--mtf-sizing-radius-pill);
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-1);
   cursor: pointer;
@@ -104,7 +104,7 @@
 .track,
 .fill {
   position: absolute;
-  border-radius: var(--mtf-sizing-radius-round);
+  border-radius: var(--mtf-sizing-radius-pill);
 }
 
 .track {

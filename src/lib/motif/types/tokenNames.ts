@@ -493,6 +493,7 @@ export type TokenName =
   | "sizing-border"
   | "sizing-border-strong"
   | "sizing-radius-round"
+  | "sizing-radius-pill"
   | "sizing-space-2"
   | "sizing-space-4"
   | "sizing-space-6"
