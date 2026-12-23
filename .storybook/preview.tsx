@@ -3,7 +3,8 @@ import type { ArgTypesEnhancer } from "storybook/internal/types";
 import { mswLoader } from "msw-storybook-addon/csf3";
 import { MotifDocContainer } from "./MotifDoc/MotifDocContainer";
 import { iconOptions, iconDecorator, themeChangeDecorator } from "./utils.tsx";
-import { RESET_THEME_BUTTON_VAL } from "./constants";
+import { LOCALE_TOOLBAR_ITEMS, RESET_THEME_BUTTON_VAL } from "./constants";
+import { DEFAULT_LOCALE } from "../src/lib/constants";
 import motifTheme from "./motifTheme";
 
 const preview: Preview = {
@@ -38,6 +39,16 @@ const preview: Preview = {
           { value: "dark", title: "Dark", right: "🌙" },
           { value: "system", title: "System", right: "💻" },
         ],
+        dynamicTitle: true,
+      },
+    },
+    locale: {
+      name: "Locale",
+      description: "Global locale for components",
+      defaultValue: DEFAULT_LOCALE,
+      toolbar: {
+        icon: "globe",
+        items: LOCALE_TOOLBAR_ITEMS,
         dynamicTitle: true,
       },
     },
