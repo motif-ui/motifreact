@@ -101,10 +101,6 @@
   }
 }
 
-.clickableCell {
-  cursor: pointer;
-}
-
 .cellBorders {
   // Spans in the header or the body need collapsed borders
   &:has(:is(.head, .body) :is([colspan], [rowspan])) {

@@ -449,14 +449,19 @@ describe("Table", () => {
     const { getBodyCells, getTableBody } = renderExt(<Table columns={cols} data={data} onRowClick={onRowClick} />);
     await userEvent.click(getBodyCells()[0]);
     expect(onRowClick).not.toHaveBeenCalled();
-    expect(getBodyCells()[0]).not.toHaveClass("clickableCell");
     expect(getTableBody()).not.toHaveClass("hoverable");
   });
 
-  it("should make the rows hoverable and their own cells clickable when clickableRows is true without hoverable", () => {
-    const { getTableBody, getBodyCells } = renderExt(<Table columns={cols} data={data} clickableRows showFixedRowNumbers />);
+  it("should make the rows hoverable when clickableRows is true without hoverable", () => {
+    const { getTableBody } = renderExt(<Table columns={cols} data={data} clickableRows />);
     expect(getTableBody()).toHaveClass("hoverable");
-    getBodyCells().forEach(cell => expect(cell).toHaveClass("clickableCell"));
+  });
+
+  it("should fire onRowClick when the showFixedRowNumbers cell of a clickable row is clicked", async () => {
+    const onRowClick = jest.fn();
+    const { getBodyCells } = renderExt(<Table columns={cols} data={data} clickableRows showFixedRowNumbers onRowClick={onRowClick} />);
+    await userEvent.click(getBodyCells()[0]);
+    expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining(data[0]), expect.anything());
   });
 
   it("should select without firing onRowClick when the selection checkbox or its cell of a clickable row is clicked", async () => {
@@ -477,7 +482,6 @@ describe("Table", () => {
     await userEvent.click(getBodyCells()[0]);
     expect(onSelectionChange).toHaveBeenCalledTimes(1);
     expect(onRowClick).not.toHaveBeenCalled();
-    expect(getBodyCells()[0]).not.toHaveClass("clickableCell");
 
     await userEvent.click(getBodyCells()[1]);
     expect(onRowClick).toHaveBeenCalledTimes(1);
@@ -538,7 +542,6 @@ describe("Table", () => {
     const [firstRow, secondRow] = Array.from(getTableBody().children) as HTMLTableRowElement[];
     await userEvent.click(within(firstRow).getByText("John"));
     expect(onRowClick).not.toHaveBeenCalled();
-    expect(within(firstRow).getByText("John")).not.toHaveClass("clickableCell");
 
     await userEvent.click(within(firstRow).getByText("30"));
     await userEvent.click(within(secondRow).getByText("25"));

@@ -242,9 +242,9 @@ will be called for each row. This function should return one of the **RowColor**
 ## Clickable Rows
 
 Set **clickableRows** to make the body rows clickable; **onRowClick** then fires with the row data and the click event.
-A clickable row shows the pointer cursor and the hover feedback of **hoverable**, whether **hoverable** is set or not.
+A clickable row shows the hover feedback of **hoverable**, whether **hoverable** is set or not; the cursor stays the default.
 
-Only a row's own cells take the click, and only they show the pointer. These cells are not the row's own:
+Only a row's own cells take the click. These cells are not the row's own:
 
 - the selection checkbox cell: selecting a row and clicking it stay two separate actions, a row click never changes the selection;
 - a shared **rowSpan** cell: it belongs to several rows, so it is no single row's (it is not highlighted on hover either).

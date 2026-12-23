@@ -29,11 +29,7 @@ const DataRow = (props: Props) => {
           <Checkbox size="sm" onChange={() => selectHandler?.({ row })} checked={row.isSelected} />
         </td>
       )}
-      {showFixedRowNumbers ? (
-        <td className={handleOwnCellClick && styles.clickableCell} onClick={handleOwnCellClick}>
-          {rowNumberStatic}
-        </td>
-      ) : null}
+      {showFixedRowNumbers ? <td onClick={handleOwnCellClick}>{rowNumberStatic}</td> : null}
       {columns.map((column, cIndex) => {
         const span = spannedCellsMap.get(`${rowIndex}-${cIndex}`);
         return (

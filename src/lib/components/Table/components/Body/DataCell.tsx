@@ -1,4 +1,3 @@
-import styles from "../../Table.module.scss";
 import { MouseEventHandler } from "react";
 import { getSpanProps } from "@/components/Table/helper";
 import { Column, ResolvedCellSpan } from "@/components/Table/types";
@@ -17,7 +16,7 @@ const DataCell = (props: Props) => {
   const content = column.render?.(data) ?? (data as string);
 
   return (
-    <td {...getSpanProps(span.colSpan, span.rowSpan)} className={onClick && styles.clickableCell} onClick={onClick}>
+    <td {...getSpanProps(span.colSpan, span.rowSpan)} onClick={onClick}>
       {typeof content === "boolean" ? String(content) : content}
     </td>
   );
