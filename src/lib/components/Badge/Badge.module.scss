@@ -36,6 +36,12 @@ $positions: ("top-left", "top-right", "bottom-left", "bottom-right");
   z-index: 1;
   text-wrap: nowrap;
 
+  // An icon badge is a circle at any spacing
+  .icon & {
+    padding: 0;
+    width: figure-size(28, 4);
+  }
+
   .dot & {
     padding: 0;
     width: var(--mtf-sizing-12);

@@ -92,6 +92,15 @@ describe("Badge", () => {
     expect(getByTestId(container, "badgeItem").textContent).not.toBe(testContent);
   });
 
+  it("should draw an icon badge as a circle", () => {
+    const { container } = render(
+      <Badge icon="check">
+        <button />
+      </Badge>,
+    );
+    expect(container.firstChild).toHaveClass("icon");
+  });
+
   it("should render the main icon given in the icon prop", () => {
     runIconPropTest(icon =>
       render(

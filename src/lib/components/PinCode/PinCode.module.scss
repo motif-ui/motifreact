@@ -5,6 +5,7 @@ $sizes: (("xs", 4, 4), ("sm", 6, 8), ("md", 8, 12), ("lg", 10, 16));
 
 .Root {
   display: inline-flex;
+  flex-wrap: wrap;
 
   .input input {
     box-sizing: border-box;
