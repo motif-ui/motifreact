@@ -9,9 +9,9 @@ import { sanitizeModuleRootClasses } from "../../../../../../utils/cssUtils";
 
 const Textarea = (p: PropsWithRef<TextareaProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("Textarea", p);
-  const { placeholder, maxLength, rows = 4, style, value = "", onChange, ref, className } = props;
+  const { placeholder, maxLength, rows = 4, style, value = "", ref, className } = props;
   const [itemValue, setItemValue] = useState(value as string);
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
+  const { size, error, readOnly, success, disabled, onChange, name } = useRegisterFormField({
     props,
     defaultValue: "",
     valueStateSetter: setItemValue,
@@ -22,17 +22,15 @@ const Textarea = (p: PropsWithRef<TextareaProps, HTMLDivElement>) => {
   useEffect(() => {
     const limitedValue = hasMaxLength && valueStr && valueStr.length > maxLength ? valueStr.substring(0, maxLength) : valueStr;
     setItemValue(limitedValue);
-    onFormFieldValueUpdate?.(limitedValue);
-  }, [hasMaxLength, maxLength, onFormFieldValueUpdate, valueStr]);
+  }, [hasMaxLength, maxLength, valueStr]);
 
   const changeHandler = useCallback(
     (e: ChangeEvent<HTMLTextAreaElement>) => {
       const val = e.target.value;
       setItemValue(val);
       onChange?.(val);
-      onFormFieldValueUpdate?.(val);
     },
-    [onChange, onFormFieldValueUpdate],
+    [onChange],
   );
 
   const classNames = sanitizeModuleRootClasses(styles, className, [

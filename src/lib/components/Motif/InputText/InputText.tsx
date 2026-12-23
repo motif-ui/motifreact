@@ -38,7 +38,6 @@ const InputText = (props: PropsWithRef<InternalInputProps, HTMLDivElement>) => {
     onClick,
     onBlur,
     onClearClick,
-    onValueUpdated,
     valueTransformer,
     ref,
     imperativeRef,
@@ -57,9 +56,8 @@ const InputText = (props: PropsWithRef<InternalInputProps, HTMLDivElement>) => {
       const nextValue = valueTransformer?.(value) ?? value;
       prevValueRef.current = nextValue;
       setItemValue(nextValue);
-      onValueUpdated?.(nextValue);
     }
-  }, [onValueUpdated, uncontrolled, value, valueTransformer]);
+  }, [uncontrolled, value, valueTransformer]);
 
   const changeProcess = useCallback(
     (typedValue: string, updateInputRefValue?: boolean) => {

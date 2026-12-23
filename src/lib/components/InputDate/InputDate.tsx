@@ -35,7 +35,6 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
     editable,
     pill,
     value,
-    onChange,
     ref,
     overlayRef,
     style,
@@ -69,8 +68,10 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
     [format, locale],
   );
 
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
-    props,
+  const formValue = useMemo(() => dateToPickerValue(valueByType, pickerType), [pickerType, valueByType]);
+
+  const { size, error, readOnly, success, disabled, onChange, name } = useRegisterFormField({
+    props: { ...props, value: formValue },
     defaultValue: undefined,
     valueStateSetter,
   });
@@ -101,17 +102,14 @@ const InputDate = (p: PropsWithRef<InputDateProps, HTMLDivElement>) => {
     setItemValue(valueByType);
     setTypedValue(formatDate(valueByType, format, locale));
     setIsValueValid(!!valueByType);
-    onFormFieldValueUpdate?.(dateToPickerValue(valueByType, pickerType));
-  }, [format, locale, onFormFieldValueUpdate, pickerType, valueByType]);
+  }, [format, locale, valueByType]);
 
   const applyChanges = useCallback(
     (date?: Date) => {
       setItemValue(date);
-      const pickerValue = dateToPickerValue(date, pickerType);
-      onFormFieldValueUpdate?.(pickerValue);
-      onChange?.(pickerValue);
+      onChange?.(dateToPickerValue(date, pickerType));
     },
-    [onChange, onFormFieldValueUpdate, pickerType],
+    [onChange, pickerType],
   );
 
   const onInputChange = useCallback(

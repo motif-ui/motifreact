@@ -30,7 +30,7 @@ const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
   const onChangeAdapter = (strVal?: InputValue) => onChangeFromProps?.(strVal === "" || strVal === undefined ? undefined : Number(strVal));
 
   const internalInputRef = useRef<InternalInputHandle>(null);
-  const { onFormFieldValueUpdate, ...propsFromForm } = useRegisterFormField({
+  const propsFromForm = useRegisterFormField({
     props: { ...props, onChange: onChangeAdapter },
     defaultValue: "",
     valueStateSetter: () => internalInputRef.current?.valueStateSetter(""),
@@ -84,7 +84,6 @@ const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
       {...props}
       {...propsFromForm}
       value={props.value !== undefined ? String(props.value) : undefined}
-      onValueUpdated={onFormFieldValueUpdate}
       valueTransformer={filterValue}
       onBlur={handleBlur}
       type="text"

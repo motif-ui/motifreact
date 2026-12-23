@@ -10,9 +10,9 @@ import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 
 const Switch = (p: PropsWithRef<SwitchProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("Switch", p);
-  const { label, checked = false, onChange, ref, className, style } = props;
+  const { label, checked = false, ref, className, style } = props;
   const [isChecked, setIsChecked] = useState(checked);
-  const { size, readOnly, disabled, onFormFieldValueUpdate, inFormField, name } = useRegisterFormField({
+  const { size, readOnly, disabled, onChange, inFormField, name } = useRegisterFormField({
     props: { ...props, value: !!props.checked },
     defaultValue: false,
     valueStateSetter: setIsChecked,
@@ -21,15 +21,13 @@ const Switch = (p: PropsWithRef<SwitchProps, HTMLDivElement>) => {
   const id = useId();
   useEffect(() => {
     setIsChecked(checked);
-    onFormFieldValueUpdate?.(checked);
-  }, [checked, onFormFieldValueUpdate]);
+  }, [checked]);
 
   const handleSlider = useCallback(() => {
     if (disabled || readOnly) return;
     onChange?.(!isChecked);
     setIsChecked(!isChecked);
-    onFormFieldValueUpdate?.(!isChecked);
-  }, [disabled, isChecked, onChange, onFormFieldValueUpdate, readOnly]);
+  }, [disabled, isChecked, onChange, readOnly]);
 
   const classNames = sanitizeModuleRootClasses(styles, className, [
     size,

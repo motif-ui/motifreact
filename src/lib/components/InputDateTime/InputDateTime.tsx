@@ -34,7 +34,6 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     editable,
     pill,
     value,
-    onChange,
     secondsEnabled,
     timeFormat = "24h",
     locale: propsLocale,
@@ -66,7 +65,7 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     [format, secondsEnabled, timeFormat, locale],
   );
 
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
+  const { size, error, readOnly, success, disabled, onChange, name } = useRegisterFormField({
     props,
     defaultValue: undefined,
     valueStateSetter,
@@ -76,11 +75,10 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     (dateTime?: Date) => {
       if (dateTime?.getTime() != itemValue?.getTime()) {
         setItemValue(dateTime);
-        onFormFieldValueUpdate?.(dateTime);
         onChange?.(dateTime);
       }
     },
-    [itemValue, onChange, onFormFieldValueUpdate],
+    [itemValue, onChange],
   );
 
   useEffect(() => {

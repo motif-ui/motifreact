@@ -10,9 +10,9 @@ import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 
 const Checkbox = (p: PropsWithRefAndChildren<CheckboxProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("Checkbox", p);
-  const { label, children, partialCheck, checked = false, onChange, ref, style, className } = props;
+  const { label, children, partialCheck, checked = false, ref, style, className } = props;
   const [isChecked, setIsChecked] = useState(checked);
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, inFormField, name } = useRegisterFormField({
+  const { size, error, readOnly, success, disabled, onChange, inFormField, name } = useRegisterFormField({
     props: { ...props, value: !!props.checked },
     defaultValue: false,
     valueStateSetter: setIsChecked,
@@ -21,15 +21,13 @@ const Checkbox = (p: PropsWithRefAndChildren<CheckboxProps, HTMLDivElement>) => 
 
   useEffect(() => {
     setIsChecked(checked);
-    onFormFieldValueUpdate?.(checked);
-  }, [checked, onFormFieldValueUpdate]);
+  }, [checked]);
 
   const handleChange = useCallback(() => {
     if (readOnly) return;
     onChange?.(!isChecked);
     setIsChecked(!isChecked);
-    onFormFieldValueUpdate?.(!isChecked);
-  }, [isChecked, onChange, onFormFieldValueUpdate, readOnly]);
+  }, [isChecked, onChange, readOnly]);
 
   const classNames = sanitizeModuleRootClasses(styles, className, [
     size,

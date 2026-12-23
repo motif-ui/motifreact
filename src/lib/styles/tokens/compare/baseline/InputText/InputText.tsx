@@ -16,7 +16,7 @@ const InputText = (p: PropsWithRef<InputTextProps, HTMLDivElement>) => {
   const { textTransform, ...props } = usePropsWithThemeDefaults("InputText", p);
   const { locale } = useMotifContext();
   const internalInputRef = useRef<InternalInputHandle>(null);
-  const { onFormFieldValueUpdate, ...propsFromForm } = useRegisterFormField({
+  const propsFromForm = useRegisterFormField({
     props,
     defaultValue: "",
     valueStateSetter: () => internalInputRef.current?.valueStateSetter(""),
@@ -34,7 +34,6 @@ const InputText = (p: PropsWithRef<InputTextProps, HTMLDivElement>) => {
       {...props}
       {...propsFromForm}
       value={props.value as string}
-      onValueUpdated={onFormFieldValueUpdate}
       valueTransformer={valueTransformer}
       imperativeRef={internalInputRef}
       className={classNames}

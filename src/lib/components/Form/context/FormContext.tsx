@@ -212,9 +212,9 @@ export const FormProvider = (props: PropsWithChildren<FormProviderProps>) => {
    * This callback is used in the inputs the lift the value state up to the form by updating the form state. It also
    * removes the error state of the input if it has any.
    *
-   * Some inputs (e.g. Checkbox) echo their initial value on mount via their own effect. That echo always carries the
-   * same value already captured at registration, so it's identified by comparing against the field's previous value
-   * rather than by a time window - that way an actual value change landing early (e.g. browser autofill firing right
+   * useRegisterFormField echoes the initial value of every input on mount via its value sync effect. That echo always
+   * carries the same value already captured at registration, so it's identified by comparing against the field's previous
+   * value rather than by a time window - that way an actual value change landing early (e.g. browser autofill firing right
    * after mount) still correctly clears a seeded error, instead of being mistaken for the echo.
    *
    * @param {string} name - name of the input
