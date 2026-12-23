@@ -29,6 +29,7 @@ export type FormDefaultableProps = {
 //////// HELPER TYPES ////////
 //////////////////////////////
 
+// eslint-disable-next-line @typescript-eslint/no-redundant-type-constituents
 export type InputValue = string | boolean | object | [] | FileType | File[] | number | undefined;
 export type InputSize = Size4SM;
 export type Orientation = "horizontal" | "vertical";
