@@ -4,6 +4,7 @@ import TokenTransformation from "../../components/TokenTransformation/TokenTrans
 import TokenLayers from "../../components/TokenLayers/TokenLayers.tsx";
 import TokenFlow from "../../components/TokenFlow/TokenFlow.tsx";
 import styles from "./DesignTokens.module.scss";
+import { TOKEN_INSPECTOR_URL } from "../../../../.storybook/constants";
 
 <Meta title="Design/Design Tokens" />
 
@@ -14,6 +15,9 @@ style in every component comes from a token, and the same tokens are in the Figm
 
 > **Note:** The values on this page are from the **basic** theme, the default. Other themes give the same token names
 > different values. See **[Design > Themes](?path=/docs/design-themes--docs)**.
+
+To see which tokens style a part of a component, open the <a href={TOKEN_INSPECTOR_URL} target="_blank" rel="noreferrer">**Token Inspector ↗**</a>
+and click the part. It also shows where a token is used and what it resolves to in each theme and mode.
 
 ## What are design tokens?
 

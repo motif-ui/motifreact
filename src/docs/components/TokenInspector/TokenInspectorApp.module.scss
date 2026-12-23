@@ -1,0 +1,351 @@
+@use "@styles" as *;
+
+.app {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 380px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// The inspector frames the preview window in a gray one step darker than the light theme backgrounds
+.side,
+.canvas {
+  background: var(--mtf-color-palette-neutral-200);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-16);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--mtf-sizing-space-16) var(--mtf-sizing-space-20);
+  color: var(--mtf-color-text-default);
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mtf-sizing-space-8);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-12);
+
+  img {
+    width: 32px;
+    height: 32px;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// The Light / Dark switch fills the panel, its two halves centered
+.mode > div {
+  display: flex;
+
+  button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+// The token panel is dark in both modes, so it stands apart from the light preview around it
+// A card on the frame, like the Theme Builder's theme panel: a plain gray one step lighter than the frame
+.tokenCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-space-16);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
+  border-radius: var(--mtf-sizing-radius-lg);
+  background: var(--mtf-color-palette-neutral-100);
+}
+
+.picking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-6);
+}
+
+.tokens .group {
+  box-shadow: var(--mtf-elevation-1);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-2);
+}
+
+.result,
+.use {
+  display: flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
+  padding: var(--mtf-sizing-space-4) var(--mtf-sizing-space-8);
+  border: 0;
+  border-radius: var(--mtf-sizing-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--mtf-typography-text-sm-font-size);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &.active {
+    background: var(--mtf-color-neutral-soft);
+  }
+}
+
+.use {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.canvas {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.header {
+  padding: var(--mtf-sizing-space-16) var(--mtf-sizing-space-24) var(--mtf-sizing-space-12);
+}
+
+// The window belongs to the inspector; only the stage inside it takes the theme, so its padding is fixed
+.window {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0 var(--mtf-sizing-space-16) var(--mtf-sizing-space-16);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
+  border-radius: var(--mtf-sizing-radius-lg);
+  box-shadow: var(--mtf-elevation-3);
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px;
+  background: var(--mtf-color-surface-canvas);
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-16);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mtf-sizing-space-8);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-8);
+  padding: var(--mtf-sizing-space-12);
+  border-radius: var(--mtf-sizing-radius-md);
+  background: var(--mtf-color-surface-default);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--mtf-sizing-space-4) var(--mtf-sizing-space-8);
+  align-items: start;
+
+  code {
+    font-size: var(--mtf-typography-text-xs-font-size);
+    overflow-wrap: anywhere;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--mtf-sizing-space-4);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-4);
+  max-width: 100%;
+  padding: var(--mtf-sizing-space-2) var(--mtf-sizing-space-6);
+  border: 0;
+  border-radius: var(--mtf-sizing-radius-sm);
+  background: color-mix(in oklch, var(--mtf-color-primary-soft) 12%, var(--mtf-color-surface-subtle));
+  color: var(--mtf-color-primary-text);
+  font-family: Menlo, Consolas, monospace;
+  font-size: var(--mtf-typography-text-xs-font-size);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--mtf-color-primary-soft-hover);
+  }
+}
+
+.from {
+  grid-column: 2;
+  color: var(--mtf-color-text-soft);
+  font-size: var(--mtf-typography-text-xs-font-size);
+}
+
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mtf-sizing-space-6);
+  margin: 0;
+  padding-left: var(--mtf-sizing-space-20);
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mtf-sizing-space-8);
+  }
+}
+
+.resolved {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mtf-sizing-space-8);
+  font-family: Menlo, Consolas, monospace;
+  font-size: var(--mtf-typography-text-xs-font-size);
+}
+
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--mtf-color-border-default);
+  border-radius: var(--mtf-sizing-radius-sm);
+}
+
+// Outlines drawn over the page, so they never change the layout they point at
+.box {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+// Loud on purpose: it must show on any theme, so it is not a theme token
+.hover {
+  outline: 2px dashed #ff00d4;
+}
+
+.picked {
+  outline: 2px solid var(--mtf-color-primary-solid);
+  background: color-mix(in srgb, var(--mtf-color-primary-solid) 8%, transparent);
+}
+
+.usage {
+  outline: 2px solid var(--mtf-color-warning-solid);
+}
+
+// The drawer's close button and the button that opens it again exist only on narrow screens
+.close,
+.reopen {
+  display: none;
+}
+
+// Below xl the token panel becomes a drawer over the preview, so the preview keeps its width
+@include screen-width("below", "xl") {
+  .app {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .side.tokens {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10001;
+    width: min(380px, 100%);
+    box-shadow: var(--mtf-elevation-4);
+    transform: translateX(100%);
+    transition: transform 0.2s ease;
+
+    &.open {
+      transform: none;
+    }
+  }
+
+  .close {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .reopen {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10001;
+    display: block;
+  }
+}
+
+// Below md the controls become a bar above the preview and the drawer comes up from the bottom
+@include screen-width("below", "md") {
+  .app {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Brand on its own row, then the controls two by two
+  .side.controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--mtf-sizing-space-8) var(--mtf-sizing-space-12);
+    padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-16);
+  }
+
+  .brandRow,
+  .results {
+    grid-column: 1 / -1;
+  }
+
+  .brand div {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--mtf-sizing-space-8);
+    white-space: nowrap;
+  }
+
+  .results {
+    max-height: 160px;
+    overflow-y: auto;
+  }
+
+  .results:empty {
+    display: none;
+  }
+
+  .side.tokens {
+    top: auto;
+    width: 100%;
+    height: 60vh;
+    transform: translateY(100%);
+  }
+}
