@@ -33,10 +33,13 @@ const Link = (props: PropsWithRef<LinkProps, HTMLAnchorElement>) => {
   return (
     (label || url) && (
       <a
-        href={url}
+        // Without href a disabled link takes no focus and cannot be followed; role keeps it a link for screen readers
+        href={disabled ? undefined : url}
+        role={disabled ? "link" : undefined}
+        aria-disabled={disabled || undefined}
         data-testid="linkComponent"
         className={classNames}
-        onClick={onClick}
+        onClick={disabled ? undefined : onClick}
         target={targetBlank ? "_blank" : "_self"}
         rel={targetBlank ? "noopener noreferrer" : ""}
         ref={ref}

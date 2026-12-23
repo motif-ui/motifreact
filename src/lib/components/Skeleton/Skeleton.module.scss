@@ -1,4 +1,17 @@
+@use "sass:map";
+
 // The class names stay as they are: users may target them, and Skeleton has no .Root (it does not use sanitizeModuleRootClasses)
+$tones: (
+  "light": (
+    base: var(--mtf-color-neutral-soft),
+    shine: var(--mtf-color-neutral-soft-hover),
+  ),
+  "dark": (
+    base: var(--mtf-color-neutral-soft-hover),
+    shine: var(--mtf-color-neutral-soft-active),
+  ),
+);
+
 .skeleton {
   &.table {
     display: flex;
@@ -14,16 +27,32 @@
   }
 }
 
-.pulse div {
-  animation: pulse 1s linear infinite alternate;
-}
+@each $tone, $colors in $tones {
+  $base: map.get($colors, base);
+  $shine: map.get($colors, shine);
 
-@keyframes pulse {
-  0% {
-    background-color: var(--mtf-color-neutral-soft-hover);
+  .#{$tone}.pulse div {
+    animation: pulse-#{$tone} 1s linear infinite alternate;
   }
 
+  .#{$tone}.wave div {
+    background: linear-gradient(90deg, $base 30%, $shine 50%, $base 70%) 100% 0 / 300% 100%;
+    animation: wave 1.5s linear infinite;
+  }
+
+  @keyframes pulse-#{$tone} {
+    0% {
+      background-color: $shine;
+    }
+
+    100% {
+      background-color: $base;
+    }
+  }
+}
+
+@keyframes wave {
   100% {
-    background-color: var(--mtf-color-neutral-soft);
+    background-position-x: 0;
   }
 }
