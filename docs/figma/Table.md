@@ -42,5 +42,4 @@
 - `clickableRows` has no variant of its own: a clickable row takes the hover override above (with or without `hoverable`)
   and keeps the default cursor. Only its own cells fire (not the selection cell, not a shared rowSpan cell).
   `onRowClick` is behavior only, no Figma counterpart.
-- The code's SCSS keeps its structure (deep th/td selectors, out of the strict stylelint list for now).
 - Dark: every color follows its token.

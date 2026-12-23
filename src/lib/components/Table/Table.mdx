@@ -243,6 +243,7 @@ will be called for each row. This function should return one of the **RowColor**
 
 Set **clickableRows** to make the body rows clickable; **onRowClick** then fires with the row data and the click event.
 A clickable row shows the hover feedback of **hoverable**, whether **hoverable** is set or not; the cursor stays the default.
+**clickableRows** without **onRowClick** gives that hover feedback only, nothing happens on click: pass both together.
 
 Only a row's own cells take the click. These cells are not the row's own:
 

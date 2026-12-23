@@ -444,6 +444,16 @@ describe("Table", () => {
     expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining(data[1]), expect.anything());
   });
 
+  it("should call the latest onRowClick after the prop changes", async () => {
+    const firstHandler = jest.fn();
+    const latestHandler = jest.fn();
+    const { getBodyCells, rerender } = renderExt(<Table columns={cols} data={data} clickableRows onRowClick={firstHandler} />);
+    rerender(<Table columns={cols} data={data} clickableRows onRowClick={latestHandler} />);
+    await userEvent.click(getBodyCells()[0]);
+    expect(firstHandler).not.toHaveBeenCalled();
+    expect(latestHandler).toHaveBeenCalledWith(expect.objectContaining(data[0]), expect.anything());
+  });
+
   it("should not fire onRowClick when clickableRows is not true", async () => {
     const onRowClick = jest.fn();
     const { getBodyCells, getTableBody } = renderExt(<Table columns={cols} data={data} onRowClick={onRowClick} />);
