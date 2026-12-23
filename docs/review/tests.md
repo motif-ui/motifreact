@@ -10,6 +10,8 @@ the component with only its required props, matches the snapshot and checks the 
 
 - `assertDefaults` checks every prop that has a default value in the component (`variant = "primary"`, `size = "sm"`…),
   through what the default produces, usually a class.
+- A prop without a default (a boolean that is simply off, an optional value) gets no assertion: `not.toHaveClass(...)` for
+  an unset prop is not a default.
 - It checks prop defaults only. Do not assert things that are not a prop default (ARIA attributes, inner markup) there. An
   ARIA attribute is fine when it is the only visible result of a prop default (ProgressCircle's `maxProgress: 100` →
   `aria-valuemax="100"`).

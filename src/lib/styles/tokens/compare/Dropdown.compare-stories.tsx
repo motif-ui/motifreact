@@ -18,7 +18,7 @@ type Row = Omit<DropdownProps, "items"> & { items?: DropdownMenuItemProps[]; men
 
 type Parts = {
   styles: Readonly<Record<string, string>>;
-  Trigger: ComponentType<{ label?: string; icon?: DropdownProps["icon"]; className?: string }>;
+  Trigger: ComponentType<{ label?: string; icon?: DropdownProps["icon"]; className?: string; removeCaret?: boolean }>;
   Item: ComponentType<DropdownMenuItemProps>;
   Ctx: Context<DropdownContextProps>;
   ButtonView: ComponentType<{ label: string; size: DropdownProps["size"]; variant?: string }>;
@@ -40,6 +40,7 @@ const preview =
       disabled,
       label,
       icon,
+      removeCaret,
       items = [],
       menu,
       besideButton,
@@ -56,7 +57,7 @@ const preview =
       <Ctx value={{ size, disabled, hideMenu: () => undefined }}>
         <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-end", gap: 0 }}>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <Trigger className={classNames} label={label} icon={icon} />
+            <Trigger className={classNames} label={label} icon={icon} removeCaret={removeCaret} />
             {besideButton && <ButtonView label="Button" size={size} variant={variant} />}
           </div>
           {menu && (
@@ -90,7 +91,7 @@ const Next = preview({
   Item: NextItem,
   Ctx: NextContext,
   ButtonView: Button as ComponentType<{ label: string; size: DropdownProps["size"]; variant?: string }>,
-  variantOf: (variant, shape) => variant ?? (shape === "solid" ? "primary" : "neutral"),
+  variantOf: variant => variant ?? "neutral",
 });
 
 const VARIANTS = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"] as const;
@@ -106,8 +107,8 @@ const base: Row = { label: "Dropdown", size: "md" };
 const sections: CompareSection<Row>[] = [
   {
     title: "Variants (solid)",
-    note: "Today's neutral is its light gray secondary; Today has no accent. The default is primary.",
-    rows: VARIANTS.map(variant => ({ label: variant, props: { ...base, variant } })),
+    note: "Today's neutral is its light gray secondary; Today has no accent. The default is neutral (Today: primary).",
+    rows: [{ label: "no variant", props: base }, ...VARIANTS.map(variant => ({ label: variant, props: { ...base, variant } }))],
   },
   {
     title: "Variants (textOnly)",
@@ -127,15 +128,17 @@ const sections: CompareSection<Row>[] = [
   },
   {
     title: "States",
+    note: "Today has no removeCaret, so it still shows the caret.",
     rows: [
       { label: "pill", props: { ...base, pill: true } },
+      { label: "removeCaret", props: { ...base, removeCaret: true } },
       { label: "disabled", props: { ...base, disabled: true } },
       { label: "textOnly · disabled", props: { ...base, shape: "textOnly", disabled: true } },
     ],
   },
   {
     title: "Menu",
-    note: "Items are Select's options: text-{size}, hover neutral-soft, border-soft between items; the header is text-softer.",
+    note: "Items are Select's options: text-{size}, hover neutral-overlay, border-soft between items; the header is text-softer.",
     rows: SIZES.map(size => ({ label: size, props: { ...base, size, menu: true, items: ITEMS } })),
   },
   {

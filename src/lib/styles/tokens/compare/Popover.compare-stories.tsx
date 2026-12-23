@@ -20,7 +20,7 @@ const render = (Pop: AnyPopover, today: boolean) => {
         <span
           ref={anchorRef}
           aria-expanded="false"
-          style={{ display: "inline-block", padding: "4px 12px", border: "1px dashed #aeb4ba", borderRadius: 4 }}
+          style={{ display: "inline-block", marginLeft: 120, padding: "4px 12px", border: "1px dashed #aeb4ba", borderRadius: 4 }}
         >
           Anchor
         </span>
@@ -55,6 +55,10 @@ const sections: CompareSection<Props>[] = [
       { label: "withGap", props: { spacing: "withGap" }, open: true },
       { label: "noSpace", props: { spacing: "noSpace" }, open: true },
     ],
+  },
+  {
+    title: "placeOn",
+    rows: (["bottomLeft", "bottomRight", "top"] as const).map(placeOn => ({ label: placeOn, props: { placeOn }, open: true })),
   },
 ];
 

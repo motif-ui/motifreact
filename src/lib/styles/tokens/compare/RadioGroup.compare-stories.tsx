@@ -39,7 +39,9 @@ const sections: CompareSection<Props>[] = [
     title: "States",
     rows: [
       { label: "error", props: { error: true } },
+      { label: "success", props: { success: true } },
       { label: "disabled", props: { disabled: true } },
+      { label: "readOnly", props: { readOnly: true } },
     ],
   },
 ];

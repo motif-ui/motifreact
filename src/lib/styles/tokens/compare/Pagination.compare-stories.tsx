@@ -28,5 +28,5 @@ export default meta;
 
 export const Pagination_: StoryObj<typeof TokenCompare> = {
   name: "Pagination",
-  render: () => <TokenCompare sections={sections} current={PaginationBaseline} next={Pagination} />,
+  render: () => <TokenCompare sections={sections} current={PaginationBaseline} next={Pagination} columnWidth={600} />,
 };
