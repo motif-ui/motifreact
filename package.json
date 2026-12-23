@@ -62,7 +62,7 @@
     "@typescript-eslint/eslint-plugin": "^8.77.0",
     "@typescript-eslint/parser": "^8.77.0",
     "browserslist": "^4.30.0",
-    "chromatic": "^18.18.0",
+    "chromatic": "^19.0.3",
     "colorjs.io": "^0.7.1",
     "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
