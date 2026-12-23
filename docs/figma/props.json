@@ -1171,6 +1171,7 @@
   "Table": [
     "border",
     "className",
+    "clickableRows",
     "columns",
     "columns[].colSpan",
     "columns[].dataKey",
@@ -1204,6 +1205,7 @@
     "onColumnFilterChange",
     "onFilterChange",
     "onPageChange",
+    "onRowClick",
     "onSelectionChange",
     "onSortChange",
     "pagination",

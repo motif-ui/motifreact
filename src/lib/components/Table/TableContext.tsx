@@ -35,6 +35,8 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
     disableFilterOnKeyPress,
     reflectDataChanges,
     rowColorCallback,
+    clickableRows,
+    onRowClick,
   } = props;
   if (selectable && !selectionKey) throw new Error("selectionKey is required when selectable is true");
 
@@ -232,6 +234,8 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
       applyFilter,
       numberOfVisibleColumns: columns.length + (selectable ? 1 : 0) + (showFixedRowNumbers ? 1 : 0),
       rowColorCallback,
+      clickableRows,
+      onRowClick,
     }),
     [
       originalRows,
@@ -256,6 +260,8 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
       setMainFilterInputValue,
       applyFilter,
       rowColorCallback,
+      clickableRows,
+      onRowClick,
       totalRecords,
     ],
   );
