@@ -49,7 +49,7 @@ const sections: CompareSection<SelectProps>[] = [
   },
   {
     title: "Filterable + chip",
-    note: "Chips appear only with multiple and filterable together; the chip text comes from chipLabelSize (label-*).",
+    note: "Chips appear only with multiple and filterable together; the chip text is one text step below the field's, strong.",
     rows: [
       ...SIZES.map(size => ({ label: size, props: { data: items, size, multiple: true, filterable: true, value: ["34"] } })),
       { label: "Filterable, single", props: { data: items, filterable: true, value: "06" } },
@@ -57,7 +57,7 @@ const sections: CompareSection<SelectProps>[] = [
   },
   {
     title: "Group label",
-    note: "The group label text comes from groupLabelSize (label-*).",
+    note: "The group label is text-{size}, strong.",
     rows: SIZES.map(size => ({ label: size, props: { data: grouped, size, value: "06" }, open: true })),
   },
 ];

@@ -25,7 +25,10 @@ const sections: CompareSection<Row>[] = [
   },
   {
     title: "Positions",
-    rows: (["left", "center", "right", "fill"] as const).map(position => ({ label: position, props: { tabs: TABS, position } })),
+    rows: (["left", "center", "right", "fill"] as const).map(position => ({
+      label: position,
+      props: { tabs: TABS.slice(0, 2), position },
+    })),
   },
   {
     title: "Content",

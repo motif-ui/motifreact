@@ -34,6 +34,8 @@ const sections: CompareSection<Props>[] = [
       { label: "stripe", props: { rowVariant: "stripe" } },
       { label: "no border", props: { removeBorder: true } },
       { label: "vertical", props: { orientation: "vertical" } },
+      { label: "valueAlignment · center", props: { valueAlignment: "center" } },
+      { label: "valueAlignment · right", props: { valueAlignment: "right" } },
     ],
   },
   {

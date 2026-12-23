@@ -45,7 +45,7 @@ $animation-keyframes: (
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-raised);
   color: var(--mtf-color-text-strong);
-  box-shadow: var(--mtf-elevation-3);
+  box-shadow: var(--mtf-elevation-1);
 
   @include screen-width("below", "sm") {
     width: calc(100vw - var(--mtf-sizing-72));

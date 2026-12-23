@@ -5,7 +5,7 @@ import UploadInput from "@/components/Upload/UploadInput";
 import UploadDragger from "@/components/Upload/UploadDragger";
 import UploadList from "@/components/Upload/UploadList";
 import ImageUpload from "@/components/Upload/ImageUpload";
-import { FileObject, RequestSettings } from "@/components/Upload/types";
+import { FileAction, FileObject, RequestSettings } from "@/components/Upload/types";
 import { MOCK } from "@/components/Upload/mock";
 import UploadInputBaseline from "./baseline/Upload/UploadInput";
 import UploadDraggerBaseline from "./baseline/Upload/UploadDragger";
@@ -27,6 +27,7 @@ const FILES: FileObject[] = [
   { id: "1", name: "report.pdf", size: 120000, type: "application/pdf", onDownloadClick: () => undefined },
   { id: "2", name: "photo.png", size: 2400000, type: "image/png" },
 ];
+const FILE_ACTION: FileAction = { icon: "visibility", onClick: () => undefined };
 const IMAGE: FileObject = { id: "3", name: "lake.jpg", size: 80000, type: "image/jpeg", src: "https://picsum.photos/id/1036/400/400" };
 
 const fileSection = (value: FileObject[], list: boolean): CompareSection<Props> => ({
@@ -34,6 +35,7 @@ const fileSection = (value: FileObject[], list: boolean): CompareSection<Props> 
   note: "Uploading stops at 40%; failures come from a mocked server.",
   rows: [
     { label: "uploaded (value)", props: { value, maxFile: 3 } },
+    { label: "fileAction", props: { value, maxFile: 3, fileAction: FILE_ACTION } },
     ...(list ? [{ label: "max files reached", props: { value, maxFile: value.length } }] : []),
     { label: "validation error", props: { accept: ["image/png"], addFiles: [MOCK.filePdf1kb] } },
     { label: "waiting to upload", props: { autoUpload: false, addFiles: [MOCK.filePng2mb] } },
@@ -67,10 +69,11 @@ const fieldSections = (value: FileObject[], list: boolean): CompareSection<Props
   fileSection(value, list),
   {
     title: "States",
+    note: "disabled hides every file action, download too. readOnly keeps download and fileAction, not greyed.",
     rows: [
       { label: "disabled", props: { disabled: true } },
-      { label: "disabled · with files", props: { disabled: true, value, maxFile: 3 } },
-      { label: "readOnly · with files", props: { readOnly: true, value, maxFile: 3 } },
+      { label: "disabled · with files", props: { disabled: true, value, maxFile: 3, fileAction: FILE_ACTION } },
+      { label: "readOnly · with files", props: { readOnly: true, value, maxFile: 3, fileAction: FILE_ACTION } },
       { label: "error", props: { error: true } },
       { label: "success", props: { success: true } },
     ],

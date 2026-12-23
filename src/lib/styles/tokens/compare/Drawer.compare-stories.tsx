@@ -12,9 +12,15 @@ type Row = Omit<DrawerProps, "children" | "open"> & { text?: string };
 // version's own classes
 const preview =
   (styles: Readonly<Record<string, string>>) =>
-  ({ position = "left", size = "sm", title, closable, includePadding, text }: Row) => (
+  ({ position = "left", size = "sm", title, closable, includePadding, removeBackdrop, text }: Row) => (
     <div
-      className={sanitizeModuleRootClasses(styles, undefined, ["show", position, size, includePadding && "includePadding"])}
+      className={sanitizeModuleRootClasses(styles, undefined, [
+        "show",
+        position,
+        size,
+        includePadding && "includePadding",
+        removeBackdrop && "removeBackdrop",
+      ])}
       style={{ position: "relative", inset: "auto", zIndex: 0, padding: 24, height: 320 }}
     >
       <aside className={styles.drawer} style={{ position: "relative", inset: "auto", transform: "none", height: "100%" }}>
@@ -40,12 +46,13 @@ const sections: CompareSection<Row>[] = [
       { label: "title only", props: { ...base, closable: false } },
       { label: "no header", props: { ...base, title: undefined, closable: false } },
       { label: "no padding", props: { ...base, includePadding: false } },
+      { label: "removeBackdrop", props: { ...base, removeBackdrop: true } },
     ],
   },
   {
     title: "position",
     note: "Only the inner edges are rounded; the box keeps its own height here.",
-    rows: (["left", "right"] as const).map(position => ({ label: position, props: { ...base, position } })),
+    rows: [{ label: "right", props: { ...base, position: "right" } }],
   },
   {
     title: "Scrolling content",

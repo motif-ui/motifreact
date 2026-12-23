@@ -15,7 +15,7 @@ const sections: CompareSection<LinkProps>[] = [
       { label: "Default", props: { label: "Link", url: "#" } },
       { label: "underline", props: { label: "Link", url: "#", underline: true } },
       { label: "external", props: { label: "Link", url: "#", external: true } },
-      { label: "icon right", props: { label: "Link", url: "#", icon: "arrow_forward", iconPosition: "right" } },
+      { label: "icon left", props: { label: "Link", url: "#", icon: "arrow_forward", iconPosition: "left" } },
       { label: "disabled", props: { label: "Link", url: "#", disabled: true } },
     ],
   },

@@ -25,7 +25,7 @@ const base: Row = {
 const sections: CompareSection<Row>[] = [
   {
     title: "Variants",
-    note: "Today's secondary (light gray) is now neutral; secondary is the brand color. Today has no primary or accent. Soft fill over the raised surface, elevation-3.",
+    note: "Today's secondary (light gray) is now neutral; secondary is the brand color. Today has no primary or accent. Soft fill over the raised surface, elevation-3. The toast is 320px wide (Today 256px).",
     rows: VARIANTS.map(variant => ({ label: variant, props: { ...base, variant } })),
   },
   {
@@ -51,5 +51,5 @@ export default meta;
 
 export const Toast_: StoryObj<typeof TokenCompare> = {
   name: "Toast",
-  render: () => <TokenCompare sections={sections} current={Current} next={Next} columnWidth={300} />,
+  render: () => <TokenCompare sections={sections} current={Current} next={Next} columnWidth={340} />,
 };
