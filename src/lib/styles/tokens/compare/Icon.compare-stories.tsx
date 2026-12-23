@@ -173,7 +173,7 @@ const sections: CompareSection<Row>[] = [
   },
   {
     title: "In components · icon buttons and colored icons",
-    note: "Today renders the live components with the current Icon and IconButton styles. Modal and AlertModal open over the page, so they are not shown; their close button is the default IconButton, like the Card action.",
+    note: "Today renders the live components with the current Icon and IconButton styles. Modal opens over the page, so it is not shown; its close button is a MotifIconButton (xxl).",
     rows: [
       {
         label: "Alert close",

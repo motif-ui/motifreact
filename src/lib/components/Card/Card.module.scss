@@ -1,13 +1,13 @@
 @use "sass:list";
 @use "@styles" as *;
 
-// The variant classes, and those of the variants that fill the header (all but neutral)
+// The variant classes, and those of the variants that fill the header with their solid color (all but neutral)
 $variant-classes: ();
-$filled-classes: ();
+$solid-header-classes: ();
 
 @each $variant in $variants {
   $variant-classes: list.append($variant-classes, ".#{$variant}", $separator: comma);
-  $filled-classes: if(sass($variant == "neutral"): $filled-classes; else: list.append($filled-classes, ".#{$variant}", $separator: comma));
+  $solid-header-classes: if(sass($variant == "neutral"): $solid-header-classes; else: list.append($solid-header-classes, ".#{$variant}", $separator: comma));
 }
 
 $caret-margin: var(--mtf-sizing-space-12);
@@ -66,6 +66,10 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
 .elevated {
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-3);
+}
+
+.filled {
+  background-color: var(--mtf-color-neutral-soft);
 }
 
 .header {
@@ -127,12 +131,12 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
 }
 
 // A plain header (no variant) is parted from the content by a line, like the actions
-:where(:not(#{$variant-classes})) > .header:not(:last-child) {
+:where(:not(#{$variant-classes}, .filled)) > .header:not(:last-child) {
   border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
-// A plain or neutral header keeps the page text colors; a filled one takes its on-color (variant rules below)
-:where(:not(#{$filled-classes})) > .header {
+// A plain, neutral or filled card's header keeps the page text colors; a solid one takes its on-color (variant rules below)
+:where(.filled, :not(#{$solid-header-classes})) > .header {
   color: var(--mtf-color-text-strong);
 
   .headerSubtitle {
@@ -216,13 +220,17 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   }
 }
 
-.neutral .header {
+.neutral:where(:not(.filled)) .header {
   background-color: var(--mtf-color-neutral-soft);
 }
 
 @each $variant in $variants {
   @if $variant != "neutral" {
-    .#{$variant} {
+    .filled.#{$variant} {
+      background-color: var(--mtf-color-#{$variant}-soft);
+    }
+
+    .#{$variant}:where(:not(.filled)) {
       .header {
         background-color: var(--mtf-color-#{$variant}-solid);
         color: var(--mtf-color-on-#{$variant});

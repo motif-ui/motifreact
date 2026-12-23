@@ -2,9 +2,10 @@ import type { Meta, StoryObj } from "@storybook/nextjs";
 import MenuList from "@/components/MenuList";
 import { MainMenuItemProps, MenuListType, MenuListVariant } from "@/components/MenuList/types";
 import MenuListBaseline from "./baseline/Batch15/MenuList";
+import { Size3 } from "../../../types";
 import { CompareSection, TokenCompare } from "./TokenCompare";
 
-type Row = { type?: MenuListType; variant?: MenuListVariant; collapsed?: boolean };
+type Row = { type?: MenuListType; variant?: MenuListVariant; collapsed?: boolean; size?: Size3 };
 
 const items: MainMenuItemProps[] = [
   { label: "Home", icon: "home", href: "#", active: true },
@@ -24,22 +25,23 @@ const items: MainMenuItemProps[] = [
 const frame = { height: 460 };
 
 // Today: the old variant is the new type; the old darkMode is the closest to opposite; there is no colored menu
-const current = ({ type = "solid", variant, collapsed }: Row) => (
+const current = ({ type = "solid", variant, collapsed, size }: Row) => (
   <div style={frame}>
     <MenuListBaseline
       items={items}
       variant={type}
       darkMode={variant === "opposite"}
       collapsed={collapsed}
+      size={size}
       enableCollapseButton
       footer="© 2026 Motif"
     />
   </div>
 );
 
-const next = ({ type, variant, collapsed }: Row) => (
+const next = ({ type, variant, collapsed, size }: Row) => (
   <div style={frame}>
-    <MenuList items={items} type={type} variant={variant} collapsed={collapsed} enableCollapseButton footer="© 2026 Motif" />
+    <MenuList items={items} type={type} variant={variant} collapsed={collapsed} size={size} enableCollapseButton footer="© 2026 Motif" />
   </div>
 );
 
@@ -64,11 +66,16 @@ const sections: CompareSection<Row>[] = [
   })),
   {
     title: "collapsed",
-    note: "Collapsed, the open submenu shows beside the menu.",
+    note: "Collapsing closes the open submenus; only the icons show.",
     rows: [undefined, "primary", "opposite"].map(variant => ({
       label: variant ?? "no variant",
       props: { collapsed: true, variant: variant as MenuListVariant | undefined },
     })),
+  },
+  {
+    title: "size",
+    note: "size sets the width (sizing-256 · 320 · 512); lg does not fit the column and is not shown.",
+    rows: (["sm", "md"] as const).map(size => ({ label: size, props: { size } })),
   },
 ];
 

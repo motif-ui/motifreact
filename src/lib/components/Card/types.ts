@@ -57,6 +57,7 @@ export type CardProps = {
 export type CardDefaultableProps = {
   outlined?: boolean;
   elevated?: boolean;
+  filled?: boolean;
   variant?: Variant;
   imagePosition?: "left" | "right";
 };

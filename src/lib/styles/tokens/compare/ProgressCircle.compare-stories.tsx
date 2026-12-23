@@ -18,8 +18,9 @@ const sections: CompareSection<ProgressCircleProps>[] = [
   },
   {
     title: "Variants",
+    note: "The Today column has no neutral or accent. secondary is gray on legacy and the brand color on basic.",
     rows: [
-      { label: "(none)", props: { size: "lg", progress: 65, showPercentage: true } },
+      { label: "(none) = primary", props: { size: "lg", progress: 65, showPercentage: true } },
       ...VARIANTS.map(variant => ({ label: variant, props: { variant, size: "lg" as const, progress: 65, showPercentage: true } })),
     ],
   },
@@ -30,7 +31,7 @@ const sections: CompareSection<ProgressCircleProps>[] = [
       { label: "100%", props: { size: "lg", progress: 100, showPercentage: true } },
       { label: "No percentage", props: { size: "lg", progress: 40 } },
       { label: "Indeterminate", props: { size: "lg", indeterminate: true } },
-      { label: "Countdown, paused", props: { size: "lg", countdown: { duration: 10, paused: true } } },
+      { label: "Countdown, paused", props: { size: "lg", countdown: { duration: 10000, paused: true } } },
     ],
   },
 ];

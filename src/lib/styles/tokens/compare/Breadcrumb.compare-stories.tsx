@@ -16,9 +16,10 @@ const sections: CompareSection<BreadcrumbProps>[] = [
     title: "States",
     note: "The link hover color cannot be shown statically; hover over it in Storybook.",
     rows: [
-      { label: "Default", props: { items } },
-      { label: "Collapsed", props: { items, maxVisibleItems: 2 } },
-      { label: "Collapsed, right", props: { items, maxVisibleItems: 2, collapsedPosition: "right" } },
+      { label: "Not collapsed (maxVisibleItems 4)", props: { items, maxVisibleItems: 4 } },
+      { label: "Default (collapsed, 3)", props: { items } },
+      { label: "Collapsed, right (3)", props: { items, maxVisibleItems: 3, collapsedPosition: "right" } },
+      { label: "homeIcon=dashboard", props: { items, maxVisibleItems: 4, homeIcon: "dashboard" } },
     ],
   },
 ];

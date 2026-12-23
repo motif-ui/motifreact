@@ -19,13 +19,18 @@ const steps: Props[] = [
   { title: "Confirm" },
 ];
 
-const render = (Component: AnyStepper) => (props: Props) => (
-  <Component defaultActiveStep={2} hideNavigation {...props}>
-    {steps.map((step, i) => (
-      <Component.Item key={i} icon="home" {...step} />
-    ))}
-  </Component>
-);
+// Ten steps, so the step list scrolls
+const manySteps: Props[] = Array.from({ length: 10 }, (_, i) => ({ title: `Step ${i + 1}` }));
+
+const render =
+  (Component: AnyStepper) =>
+  ({ items = steps, ...props }: Props & { items?: Props[] }) => (
+    <Component defaultActiveStep={2} hideNavigation {...props}>
+      {items.map((step, i) => (
+        <Component.Item key={i} icon="home" {...step} />
+      ))}
+    </Component>
+  );
 
 const sections: CompareSection<Props>[] = [
   {
@@ -47,6 +52,8 @@ const sections: CompareSection<Props>[] = [
       { label: "itemOrientation=horizontal", props: { itemOrientation: "horizontal" } },
       { label: "orientation=vertical", props: { orientation: "vertical" } },
       { label: "showCount", props: { showCount: true } },
+      { label: "item variant=success", props: { items: steps.map((step, i) => (i === 0 ? { ...step, variant: "success" } : step)) } },
+      { label: "10 steps", props: { items: manySteps } },
     ],
   },
 ];

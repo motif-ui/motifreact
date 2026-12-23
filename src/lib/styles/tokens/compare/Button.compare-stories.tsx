@@ -3,8 +3,8 @@ import { ComponentType } from "react";
 import Button from "@/components/Button/Button";
 import { ButtonProps } from "@/components/Button/types";
 import ButtonBaseline from "./baseline/Button/Button";
+import { Variant } from "../../../types";
 import { CompareSection, TokenCompare } from "./TokenCompare";
-import { Variant } from "src/lib/types.ts";
 
 const SIZES = ["xxs", "xs", "sm", "md", "lg", "xl"] as const;
 const VARIANTS: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
@@ -16,6 +16,7 @@ const Baseline = ButtonBaseline as ComponentType<ButtonProps>;
 const sections: CompareSection<ButtonProps>[] = [
   {
     title: "Sizes",
+    note: "xs · sm · md · lg match the control heights 24 · 32 · 40 · 48.",
     rows: SIZES.map(size => ({ label: size, props: { size, label: "Button", icon: "add" } })),
   },
   ...SHAPES.map(shape => ({
@@ -28,6 +29,7 @@ const sections: CompareSection<ButtonProps>[] = [
   })),
   {
     title: "States",
+    note: "disabled is one gray look for every variant (it was the faded variant color).",
     rows: [
       ...SHAPES.map(shape => ({ label: `disabled · ${shape}`, props: { shape, disabled: true, label: "Button" } })),
       { label: "icon right", props: { label: "Button", icon: "arrow_forward", iconPosition: "right" } },
