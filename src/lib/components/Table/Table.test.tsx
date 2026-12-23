@@ -3,12 +3,13 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import Table from "@/components/Table/Table";
 import { ReactNode } from "react";
 import { userEvent } from "@testing-library/user-event";
-import { RowColor, TableProps } from "@/components/Table/types";
+import { ColumnCustomFilter, RowColor, TableProps } from "@/components/Table/types";
 import useServerTable from "@/components/Table/hooks/useServerTable";
 import { Fetcher, UseServerTableOptions } from "@/components/Table/hooks/types";
 import { t, expectToThrow, runSnapshotDefaultsAndStandardPropsTest } from "./../../../utils/testUtils";
 import { StandardPropsWithRef } from "./../../../lib/types";
 import MotifProvider from "../../motif/context/MotifProvider";
+import InputText from "@/components/InputText";
 
 describe("Table", () => {
   afterEach(() => {
@@ -37,6 +38,7 @@ describe("Table", () => {
       Array.from((getByTestId("TableHead").lastElementChild as HTMLTableRowElement).querySelectorAll("input"));
     const getBodyCells = () => within(getFirstRow()).getAllByRole("cell");
     const getFooterCells = () => within(getByTestId("TableFooter").firstElementChild as HTMLTableRowElement).getAllByRole("columnheader");
+    const getCustomFilterButton = () => within(getHeaderCells()[0]).getByRole("button");
 
     return {
       ...result,
@@ -54,6 +56,7 @@ describe("Table", () => {
       getColumnFilterInputs,
       getBodyCells,
       getFooterCells,
+      getCustomFilterButton,
     };
   };
 
@@ -73,6 +76,28 @@ describe("Table", () => {
   }: { options?: UseServerTableOptions; fetcher?: Fetcher<object> } & Omit<TableProps, "data">) => {
     const serverTable = useServerTable(options, fetcher);
     return <Table {...tableProps} {...serverTable} />;
+  };
+
+  const createCustomFilter = (overrides?: Partial<ColumnCustomFilter>) => ({
+    fields: [{ name: "query", input: <InputText /> }],
+    match: (cellData: string, { query }: { query: string }) => cellData.startsWith(query),
+    ...overrides,
+  });
+  const getCustomFilterCols = (customFilter: ColumnCustomFilter) => [{ title: "Test Title", dataKey: "testData", customFilter }];
+  const getCustomFilterInput = () => within(screen.getByTestId("popover")).getByRole("textbox");
+  const clickInCustomFilterPopup = async (label: string) => {
+    await userEvent.click(within(screen.getByTestId("popover")).getByText(label));
+    await waitFor(() => expect(screen.queryByTestId("popover")).not.toBeInTheDocument());
+  };
+  const applyCustomFilter = async (filterButton: Element, query: string) => {
+    await userEvent.click(filterButton);
+    await userEvent.clear(getCustomFilterInput());
+    query && (await userEvent.type(getCustomFilterInput(), query));
+    await clickInCustomFilterPopup(t("g.submit"));
+  };
+  const clearCustomFilter = async (filterButton: Element) => {
+    await userEvent.click(filterButton);
+    await clickInCustomFilterPopup(t("g.clear"));
   };
 
   runSnapshotDefaultsAndStandardPropsTest(
@@ -661,6 +686,120 @@ describe("Table", () => {
     await userEvent.type(getFilterableTableInput(), "Hidden Value");
     expect(queryByText("Hidden Value")).toBeInTheDocument();
     expect(queryByText("Another Hidden")).not.toBeInTheDocument();
+  });
+
+  it("should open the custom filter popup on the filter button click, filter the rows by match on apply and restore them on clear", async () => {
+    const onChange = jest.fn();
+    const { getCustomFilterButton, getTableBody, getFirstRow } = renderExt(
+      <Table columns={getCustomFilterCols(createCustomFilter({ onChange }))} data={data} />,
+    );
+
+    await applyCustomFilter(getCustomFilterButton(), "Z");
+    expect(getTableBody().children).toHaveLength(1);
+    expect(within(getFirstRow()).getByText(data[2].testData)).toBeInTheDocument();
+    expect(onChange).toHaveBeenLastCalledWith({ query: "Z" });
+
+    await clearCustomFilter(getCustomFilterButton());
+    expect(getTableBody().children).toHaveLength(data.length);
+    expect(onChange).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it("should apply only the filled custom filter fields", async () => {
+    const onChange = jest.fn();
+    const fields = [
+      { name: "query", input: <InputText /> },
+      { name: "other", input: <InputText /> },
+    ];
+    const { getCustomFilterButton } = renderExt(
+      <Table columns={getCustomFilterCols(createCustomFilter({ fields, onChange }))} data={data} />,
+    );
+
+    await userEvent.click(getCustomFilterButton());
+    await userEvent.type(within(screen.getByTestId("popover")).getAllByRole("textbox")[0], "Z");
+    await clickInCustomFilterPopup(t("g.submit"));
+    expect(onChange).toHaveBeenLastCalledWith({ query: "Z" });
+  });
+
+  it("should keep only the rows matching every applied custom filter", async () => {
+    const multiData = [
+      { first: "Z Test", second: "A Test" },
+      { first: "Z Test", second: "Z Test" },
+      { first: "M Test", second: "Z Test" },
+    ];
+    const multiCols = [
+      { title: "First", dataKey: "first", customFilter: createCustomFilter() },
+      { title: "Second", dataKey: "second", customFilter: createCustomFilter() },
+    ];
+    const { getHeaderCells, getTableBody, getFirstRow } = renderExt(<Table columns={multiCols} data={multiData} />);
+
+    await applyCustomFilter(within(getHeaderCells()[0]).getByRole("button"), "Z");
+    await applyCustomFilter(within(getHeaderCells()[1]).getByRole("button"), "Z");
+    expect(getTableBody().children).toHaveLength(1);
+    expect(within(getFirstRow()).getAllByText(multiData[1].first)).toHaveLength(2);
+  });
+
+  it("should remove the custom filter when it is submitted with empty fields", async () => {
+    const onChange = jest.fn();
+    const { getCustomFilterButton, getTableBody } = renderExt(
+      <Table columns={getCustomFilterCols(createCustomFilter({ onChange }))} data={data} />,
+    );
+
+    await applyCustomFilter(getCustomFilterButton(), "Z");
+    await applyCustomFilter(getCustomFilterButton(), "");
+    expect(getTableBody().children).toHaveLength(data.length);
+    expect(onChange).toHaveBeenLastCalledWith(undefined);
+  });
+
+  it("should not filter the rows but still call onChange on apply when the custom filter has no match", async () => {
+    const onChange = jest.fn();
+    const { getCustomFilterButton, getTableBody } = renderExt(
+      <Table columns={getCustomFilterCols(createCustomFilter({ match: undefined, onChange }))} data={data} />,
+    );
+
+    await applyCustomFilter(getCustomFilterButton(), "Z");
+    expect(getTableBody().children).toHaveLength(data.length);
+    expect(onChange).toHaveBeenCalledWith({ query: "Z" });
+  });
+
+  it("should fill the custom filter fields with the applied values on reopening", async () => {
+    const { getCustomFilterButton } = renderExt(<Table columns={getCustomFilterCols(createCustomFilter())} data={data} />);
+
+    await applyCustomFilter(getCustomFilterButton(), "Z");
+    await userEvent.click(getCustomFilterButton());
+    expect(getCustomFilterInput()).toHaveValue("Z");
+  });
+
+  it("should show the submitButtonLabel on the custom filter submit button", async () => {
+    const submitButtonLabel = "Apply";
+    const { getCustomFilterButton } = renderExt(
+      <Table columns={getCustomFilterCols(createCustomFilter({ submitButtonLabel }))} data={data} />,
+    );
+
+    await userEvent.click(getCustomFilterButton());
+    expect(within(screen.getByTestId("popover")).getByRole("button", { name: submitButtonLabel })).toHaveAttribute("type", "submit");
+  });
+
+  it("should show the custom filter button as active while a value is applied", async () => {
+    const { getCustomFilterButton } = renderExt(<Table columns={getCustomFilterCols(createCustomFilter())} data={data} />);
+    expect(getCustomFilterButton()).not.toHaveClass("primary");
+
+    await applyCustomFilter(getCustomFilterButton(), "Z");
+    expect(getCustomFilterButton()).toHaveClass("primary");
+
+    await clearCustomFilter(getCustomFilterButton());
+    expect(getCustomFilterButton()).not.toHaveClass("primary");
+  });
+
+  it("should return to page 1 when a custom filter is applied in any page", async () => {
+    const data = Array.from({ length: 5 }, (_, i) => ({ testData: `Z Test ${i}` }));
+    const { getCustomFilterButton, getPaginationBar } = renderExt(
+      <Table columns={getCustomFilterCols(createCustomFilter())} data={data} pagination={{ rowsPerPage: 2 }} />,
+    );
+
+    await userEvent.click(within(getPaginationBar()).getByText("2"));
+    expect(within(getPaginationBar()).getByText("2")).toHaveClass("active");
+    await applyCustomFilter(getCustomFilterButton(), "Z");
+    expect(within(getPaginationBar()).getByText("1")).toHaveClass("active");
   });
 
   it("should render pagination bar in the position given in 'pagination.position' prop", () => {
