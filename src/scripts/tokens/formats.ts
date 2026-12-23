@@ -139,7 +139,7 @@ const SCOPE_RULES: [RegExp, string[]][] = [
   [/^sizing\/radius\//, ["CORNER_RADIUS"]],
   [/^sizing\/border/, ["STROKE_FLOAT"]],
   [/^sizing\/container\//, ["WIDTH_HEIGHT"]],
-  [/^sizing\/space\//, ["GAP"]],
+  [/^sizing\/(space|layout|gutter)\//, ["GAP"]],
   [/^sizing\//, ["WIDTH_HEIGHT"]],
   [/^typography\/weight\//, ["FONT_WEIGHT"]],
   [/\/font-weight$/, ["FONT_WEIGHT"]],

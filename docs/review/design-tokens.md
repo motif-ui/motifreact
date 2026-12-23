@@ -26,16 +26,27 @@ Allowed: `0`, percentages, `auto`, `inherit`, unitless multipliers, transforms a
 
 ## 3. Spacing vs. fixed sizing
 
-There are three numeric scales and they behave differently:
+The numeric scales behave differently:
 
-| Token                  | Use for                                                                     | Follows the theme's space seed |
-| ---------------------- | --------------------------------------------------------------------------- | ------------------------------ |
-| `--mtf-sizing-space-N` | padding, margin, gap, inset, top/right/bottom/left offsets between elements | yes                            |
-| `--mtf-sizing-N`       | an element's own size: width, height, max-height                            | no                             |
-| `--mtf-sizing-border*` | border, divider and outline widths (see below)                              | no (follows the border seed)   |
-| `--mtf-sizing-icon-*`  | an icon beside text: `icon-{size}` of the component's size or text step     | no (follows the font seed)     |
+| Token                   | Use for                                                                 | Follows the theme's space seed |
+| ----------------------- | ----------------------------------------------------------------------- | ------------------------------ |
+| `--mtf-sizing-space-N`  | spacing inside a component: padding of controls, gaps, insets, offsets  | yes                            |
+| `--mtf-sizing-layout-N` | the inner padding of a content box (see below)                          | at half the rate               |
+| `--mtf-sizing-gutter-N` | the space between boxes and around the page: Grid gaps, page margins    | no                             |
+| `--mtf-sizing-N`        | an element's own size: width, height, max-height                        | no                             |
+| `--mtf-sizing-border*`  | border, divider and outline widths (see below)                          | no (follows the border seed)   |
+| `--mtf-sizing-icon-*`   | an icon beside text: `icon-{size}` of the component's size or text step | no (follows the font seed)     |
 
-- N is the px value in the basic theme for both scales (`space-8` = 8px, `sizing-8` = 8px). The value is what Figma shows.
+- N is the px value in the basic theme for every scale (`space-8`, `layout-8`, `gutter-8` and `sizing-8` are all 8px).
+  The value is what Figma shows.
+- Spacing takes one of three tokens, by where it is:
+  - **a content box's inner padding:** `layout`. A content box has its own background or border and holds content the
+    user gives (text, children): Alert, Card parts, Modal and Drawer parts, Panel, Toast, Tooltip, Popover with text,
+    a ListView row, a Table cell, the NavBar bar, the drop zone;
+  - **between boxes and around the page:** `gutter` (Grid gaps);
+  - **everything else:** `space`: gaps, the padding of controls (Button, input, chip, page item, menu item), and boxes that
+    hold what the component makes itself (picker panels, the Slider value label).
+- Flag `layout` or `gutter` used anywhere else. A layout that breaks at an extreme seed is not a reason for another token.
 - Stylelint already rejects `--mtf-sizing-N` in spacing properties. Review still catches what lint cannot see:
   - spacing hidden inside `calc()`, SCSS variables, maps or mixins;
   - `--mtf-sizing-space-N` used for a width, height or icon size.

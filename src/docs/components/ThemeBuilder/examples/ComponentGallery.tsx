@@ -215,11 +215,11 @@ const ComponentGallery = () => {
             <Badge dot variant="success" align="bottom-right">
               <Avatar letters="ML" variant="neutral" size="lg" />
             </Badge>
-            <Avatar letters="JC" variant="secondary" size="lg" />
-            <Avatar icon="person" variant="accent" size="lg" />
             <Badge icon="check" variant="success">
               <Avatar letters="AD" variant="primary" size="lg" />
             </Badge>
+            <Avatar icon="person" variant="accent" size="lg" />
+            <Avatar letters="JC" variant="secondary" size="lg" />
           </div>
         </Card>
 

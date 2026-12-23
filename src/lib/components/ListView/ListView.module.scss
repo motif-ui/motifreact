@@ -133,7 +133,7 @@ $sizes: (("sm", "xs", 2, 16, 8, 24), ("md", "sm", 2, 16, 12, 32), ("lg", "md", 4
   .#{$size} {
     .baseContent {
       gap: var(--mtf-sizing-space-#{$spaceH});
-      padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$spaceH});
+      padding: var(--mtf-sizing-layout-#{$paddingV}) var(--mtf-sizing-layout-#{$spaceH});
     }
 
     .leftContent,
