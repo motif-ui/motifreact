@@ -26,7 +26,7 @@
   - `_Table/Cell`: `state` (default, striped `color/surface/subtle`, selected `color/primary/overlay`, a Variant row color
     `{variant}/soft`) × `border`; body-sm `color/text/default`; text `value`.
   - `_Table/FooterCell`: as the header cell, text to the right.
-- cellBorders: the table is clipped by a 1px `color/border/soft` outline with radius md; rowBorders: a top line.
+- The table fills `color/surface/raised`. cellBorders: the table is clipped by a 1px `color/border/soft` outline with radius md; rowBorders: a top line.
 - Hover (hoverable) is a Scenarios override: the row's own tone one step darker (`color/neutral/overlay-hover` for plain
   and striped rows, `color/primary/overlay-hover` selected, `{variant}/overlay-hover` row colors), never on a rowSpan cell
   (drawn with a rowSpan table).

@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import ProgressCircle from "@/components/ProgressCircle/ProgressCircle";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
 import { Size5, Variant, StandardPropsWithRef } from "../../../lib/types";
@@ -43,6 +44,10 @@ describe("ProgressCircle", () => {
 
   it("should fill the area same with the given progress info", () => {
     expect(render(<ProgressCircle progress={45} />).container.getElementsByClassName("circle")[0]).toHaveStyle("--percentage: 45");
+  });
+
+  it("should render the fill in the first markup", () => {
+    expect(renderToStaticMarkup(<ProgressCircle progress={45} />)).toContain("--percentage:45");
   });
 
   it("should show percentage info and filled area in sync when percentage has changed", () => {

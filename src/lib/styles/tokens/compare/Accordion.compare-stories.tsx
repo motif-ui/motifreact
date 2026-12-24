@@ -25,7 +25,7 @@ const render = (View: typeof Accordion) => {
 const sections: CompareSection<Props>[] = [
   {
     title: "Accordion",
-    note: "Hover and focus are not shown: the header takes neutral-soft on hover and the focus ring inside on keyboard focus.",
+    note: "Hover and focus are not shown: the header takes neutral-overlay on hover and the focus ring inside on keyboard focus.",
     rows: [
       { label: "collapsed", props: {} },
       { label: "expanded", props: { expanded: true } },

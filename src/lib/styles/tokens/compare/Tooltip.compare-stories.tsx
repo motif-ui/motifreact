@@ -15,7 +15,7 @@ const render = (Tip: AnyTooltip, today: boolean) => {
   const Rendered = ({ look = "dark", ...props }: Props) => {
     const lookProps = today ? { variant: look } : { inverseColors: look === "light" };
     return (
-      <div style={{ paddingTop: 64 }}>
+      <div style={{ padding: "64px 0 0 120px" }}>
         <Tip text="Tooltip text" title="Title" {...props} {...lookProps}>
           <span data-compare-open style={{ display: "inline-block", padding: "4px 12px", border: "1px dashed #aeb4ba", borderRadius: 4 }}>
             Anchor
@@ -39,6 +39,18 @@ const sections: CompareSection<Props>[] = [
   {
     title: "Sizes",
     rows: (["xs", "sm", "md", "lg"] as const).map(size => ({ label: size, props: { size }, open: true })),
+  },
+  {
+    title: "position",
+    rows: (["top", "bottom", "left", "right", "topLeft", "topRight", "bottomLeft", "bottomRight"] as const).map(position => ({
+      label: position,
+      props: { position },
+      open: true,
+    })),
+  },
+  {
+    title: "Content",
+    rows: [{ label: "text only", props: { title: undefined }, open: true }],
   },
 ];
 

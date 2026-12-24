@@ -50,7 +50,7 @@ const sections: CompareSection<TimelineProps>[] = [
   },
   {
     title: "Variants",
-    note: "light is now neutral. The Today column has no info or accent and shows neutral as light.",
+    note: "light is now neutral. The Today column has no info or accent and shows neutral as light. secondary is gray on legacy and the brand color on basic.",
     rows: VARIANTS.flatMap(variant =>
       (["filled", "outlined"] as const).map(appearance => ({
         label: `${variant} · ${appearance}`,
@@ -78,6 +78,7 @@ const sections: CompareSection<TimelineProps>[] = [
   },
   {
     title: "Disabled",
+    note: "One gray look for every variant (it was the faded variant color).",
     rows: (["filled", "outlined"] as const).map(appearance => ({
       label: appearance,
       props: { variant: "primary" as const, markerType: "number" as const, items: items({ appearance, disabled: true }) },

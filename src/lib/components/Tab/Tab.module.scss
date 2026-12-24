@@ -44,7 +44,7 @@
   user-select: none;
   white-space: nowrap;
   padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-20);
-  border-bottom: solid var(--mtf-sizing-2) var(--mtf-color-border-soft);
+  border-bottom: solid var(--mtf-sizing-border-strong) var(--mtf-color-border-soft);
   color: var(--mtf-color-text-soft);
   cursor: pointer;
   @include transition(border-color background-color color);

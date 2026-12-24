@@ -6,6 +6,7 @@ import { ButtonProps } from "../Button/types";
 
 export type FormProps<T> = {
   onSubmit?: (data: FormSubmitData<T>, event: FormEvent<HTMLFormElement>) => void;
+  onClear?: () => void;
   alternateButtons?: ReactElement<ButtonProps>[];
   title?: string;
   preview?: boolean;

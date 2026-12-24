@@ -15,7 +15,7 @@ const sections: CompareSection<AvatarProps>[] = [
   { title: "Sizes", rows: SIZES.map(size => ({ label: size, props: { size, letters: "Motif UI" } })) },
   {
     title: "Variants",
-    note: "The default is neutral (it was secondary, gray). The Today column has no neutral or accent.",
+    note: "The default is neutral (it was secondary, gray). Today has no neutral or accent and draws nothing for them. secondary on legacy is a mid gray with dark letters (Today: light gray, white letters).",
     rows: VARIANTS.map(variant => ({ label: variant, props: { variant, letters: "Motif UI" } })),
   },
   {

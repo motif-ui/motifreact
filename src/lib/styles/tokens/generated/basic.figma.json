@@ -6351,18 +6351,6 @@
           }
         },
         {
-          "name": "sizing/266",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "266px",
-          "values": {
-            "Value": 266
-          }
-        },
-        {
           "name": "sizing/320",
           "type": "FLOAT",
           "scopes": [
@@ -6375,18 +6363,6 @@
           }
         },
         {
-          "name": "sizing/342",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "342px",
-          "values": {
-            "Value": 342
-          }
-        },
-        {
           "name": "sizing/400",
           "type": "FLOAT",
           "scopes": [
@@ -6396,18 +6372,6 @@
           "description": "400px",
           "values": {
             "Value": 400
-          }
-        },
-        {
-          "name": "sizing/418",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "418px",
-          "values": {
-            "Value": 418
           }
         },
         {
@@ -6516,6 +6480,30 @@
           "description": "8px",
           "values": {
             "Value": 8
+          }
+        },
+        {
+          "name": "sizing/border",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "1px · borders, dividers, outlines",
+          "values": {
+            "Value": 1
+          }
+        },
+        {
+          "name": "sizing/border-strong",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "2px · thick dividers, active lines",
+          "values": {
+            "Value": 2
           }
         },
         {
