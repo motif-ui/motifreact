@@ -444,7 +444,7 @@
   --mtf-typography-label-xs-font-size: var(--mtf-typography-text-xxs-font-size);
   --mtf-typography-label-xs-line-height: var(--mtf-typography-text-xxs-line-height);
   --mtf-typography-label-xs-font-weight: var(--mtf-typography-weight-strong);
-  --mtf-sizing-0: 0;
+  --mtf-sizing-0: 0rem;
   --mtf-sizing-1: 0.0625rem;
   --mtf-sizing-2: 0.125rem;
   --mtf-sizing-3: 0.1875rem;
@@ -543,13 +543,13 @@
   --mtf-sizing-container-xl: 71.25rem;
   --mtf-sizing-container-xxl: 82.5rem;
   --mtf-elevation-1-color: light-dark(var(--mtf-color-palette-black-a16), var(--mtf-color-palette-black-a64));
-  --mtf-elevation-1: 0 0.1875rem 0.375rem 0.125rem var(--mtf-elevation-1-color);
+  --mtf-elevation-1: 0rem 0.1875rem 0.375rem 0.125rem var(--mtf-elevation-1-color);
   --mtf-elevation-2-color: light-dark(var(--mtf-color-palette-black-a16), var(--mtf-color-palette-black-a64));
-  --mtf-elevation-2: 0 0.375rem 0.5625rem 0.1875rem var(--mtf-elevation-2-color);
+  --mtf-elevation-2: 0rem 0.375rem 0.5625rem 0.1875rem var(--mtf-elevation-2-color);
   --mtf-elevation-3-color: light-dark(var(--mtf-color-palette-black-a32), var(--mtf-color-palette-black-a80));
-  --mtf-elevation-3: 0 0.5625rem 1.125rem 0.375rem var(--mtf-elevation-3-color);
+  --mtf-elevation-3: 0rem 0.5625rem 1.125rem 0.375rem var(--mtf-elevation-3-color);
   --mtf-elevation-4-color: light-dark(var(--mtf-color-palette-black-a32), var(--mtf-color-palette-black-a80));
-  --mtf-elevation-4: 0 0.75rem 1.875rem 0.5625rem var(--mtf-elevation-4-color);
+  --mtf-elevation-4: 0rem 0.75rem 1.875rem 0.5625rem var(--mtf-elevation-4-color);
 }
 
 :root[data-mtf-color-mode="light"] { color-scheme: light; }

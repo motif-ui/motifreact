@@ -92,7 +92,7 @@ describe("Badge", () => {
     expect(getByTestId(container, "badgeItem").textContent).not.toBe(testContent);
   });
 
-  it("should draw an icon badge as a circle", () => {
+  it("should render as a circle when an icon is given", () => {
     const { container } = render(
       <Badge icon="check">
         <button />

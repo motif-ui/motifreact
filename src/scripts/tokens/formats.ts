@@ -40,8 +40,8 @@ export const toDtcg = (tokens: Token[]) =>
 
 // --- CSS ---
 
-const cssDimension = ({ value, unit }: Dimension) =>
-  value === 0 ? "0" : unit === "px" ? `${+(value / 16).toFixed(4)}rem` : `${value}${unit}`;
+// A zero keeps its unit too: calc() and clamp() do not take a bare 0 next to lengths
+const cssDimension = ({ value, unit }: Dimension) => (unit === "px" ? `${+(value / 16).toFixed(4)}rem` : `${value}${unit}`);
 
 const cssValue = (value: Token["value"]) =>
   isAlias(value) ? `var(${cssName(aliasPath(value))})` : typeof value === "object" ? cssDimension(value as Dimension) : String(value);

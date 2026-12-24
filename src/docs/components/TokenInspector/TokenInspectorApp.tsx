@@ -45,6 +45,8 @@ const openDocs = (event: ReactMouseEvent) => {
 // The inspector's own parts keep the basic light theme and are never inspected
 const chrome = { [PANEL]: "", [CHROME]: "" };
 
+const PRESS_EVENTS = ["pointerdown", "mousedown", "pointerup", "mouseup"];
+
 const inspectable = (target: EventTarget | null) => (target instanceof Element && isInspectable(target) ? target : null);
 // The theme list opens in the page body: it belongs to the inspector too
 const markChrome = (element: HTMLElement | null) => {
@@ -53,6 +55,7 @@ const markChrome = (element: HTMLElement | null) => {
 
 const Box = ({ element, tone }: { element: Element; tone: "hover" | "picked" | "usage" }) => {
   const { top, left, width, height } = element.getBoundingClientRect();
+  if (!width && !height) return null;
   return <div className={`${styles.box} ${styles[tone]}`} style={{ top, left, width, height }} {...chrome} />;
 };
 
@@ -218,7 +221,7 @@ const TokenPanel = ({
 /** The Token Inspector on a page of its own: pick any part of a real component and see the tokens that style it. */
 const TokenInspectorApp = () => {
   const builder = useThemeBuilder();
-  const { theme, dark, setDraft } = builder;
+  const { theme, dark, css, setDraft } = builder;
   const [themeName, setThemeName] = useState("basic");
   const [example, setExample] = useState("dashboard");
   const [inspecting, setInspecting] = useState(true);
@@ -229,11 +232,18 @@ const TokenInspectorApp = () => {
   const [panelOpen, setPanelOpen] = useState(false);
 
   const tokens = useMemo(() => new Map(buildTokens(theme).tokens.map(item => [cssName(item.path), item])), [theme]);
+  // The page shows a new mode, theme or example only after the render that asks for it, so read it again then
+  const [page, setPage] = useState(0);
+  useEffect(() => {
+    setPage(count => count + 1);
+    setPicked(current => (current?.isConnected ? current : null));
+  }, [dark, css, example]);
+
   const found = useMemo(() => [...tokens.keys()].filter(name => query && name.includes(query.trim())).slice(0, 80), [tokens, query]);
   const uses = useMemo(
     () => (token ? [...new Set(usesOf(dependentsOf(token, tokens), collectRules(), document).map(({ element }) => element))] : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the example tab changes what is on the page
-    [token, tokens, example],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new page shows other elements
+    [token, tokens, page],
   );
 
   useEffect(() => {
@@ -246,8 +256,18 @@ const TokenInspectorApp = () => {
       setPicked(styledElementOf(element, collectRules()));
       setToken(null);
     };
+    // A press must not reach the component either: it would take focus or look pressed
+    const press = (event: Event) => {
+      if (!inspectable(event.target)) return;
+      event.preventDefault();
+      event.stopPropagation();
+    };
     document.addEventListener("click", click, true);
-    return () => document.removeEventListener("click", click, true);
+    PRESS_EVENTS.forEach(name => document.addEventListener(name, press, true));
+    return () => {
+      document.removeEventListener("click", click, true);
+      PRESS_EVENTS.forEach(name => document.removeEventListener(name, press, true));
+    };
   }, [inspecting]);
 
   useEffect(() => void ((picked || token) && setPanelOpen(true)), [picked, token]);
@@ -349,7 +369,7 @@ const TokenInspectorApp = () => {
                     onClick={() => setToken(null)}
                   />
                 )}
-                <TokenPanel name={token} on={picked ?? stage} tokens={tokens} dark={dark} onPick={pick} onToken={setToken} />
+                <TokenPanel key={page} name={token} on={picked ?? stage} tokens={tokens} dark={dark} onPick={pick} onToken={setToken} />
               </>
             ) : picked ? (
               <ElementPanel element={picked} tokens={tokens} onPick={pick} onToken={setToken} />
@@ -370,7 +390,7 @@ const TokenInspectorApp = () => {
           </div>
         )}
 
-        <Outlines inspecting={inspecting} picked={token ? null : picked} uses={uses} />
+        <Outlines inspecting={inspecting} picked={inspecting && !token ? picked : null} uses={uses} />
       </div>
     </MotifProvider>
   );

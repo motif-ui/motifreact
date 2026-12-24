@@ -255,8 +255,8 @@
 }
 
 .picked {
-  outline: 2px solid var(--mtf-color-primary-solid);
-  background: color-mix(in srgb, var(--mtf-color-primary-solid) 8%, transparent);
+  outline: 2px solid #ff00d4;
+  background: rgb(255 0 212 / 10%);
 }
 
 .usage {

@@ -1,16 +1,6 @@
-@use "sass:map";
-
 // The class names stay as they are: users may target them, and Skeleton has no .Root (it does not use sanitizeModuleRootClasses)
-$tones: (
-  "light": (
-    base: var(--mtf-color-neutral-soft),
-    shine: var(--mtf-color-neutral-soft-hover),
-  ),
-  "dark": (
-    base: var(--mtf-color-neutral-soft-hover),
-    shine: var(--mtf-color-neutral-soft-active),
-  ),
-);
+// tone, base step, shine step
+$tones: (("light", "soft", "soft-hover"), ("dark", "soft-hover", "soft-active"));
 
 .skeleton {
   &.table {
@@ -27,9 +17,9 @@ $tones: (
   }
 }
 
-@each $tone, $colors in $tones {
-  $base: map.get($colors, base);
-  $shine: map.get($colors, shine);
+@each $tone, $base-step, $shine-step in $tones {
+  $base: var(--mtf-color-neutral-#{$base-step});
+  $shine: var(--mtf-color-neutral-#{$shine-step});
 
   .#{$tone}.pulse div {
     animation: pulse-#{$tone} 1s linear infinite alternate;

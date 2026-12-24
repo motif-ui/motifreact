@@ -72,7 +72,8 @@ const ComponentGallery = () => {
   const toast = useToast();
 
   return (
-    <div className={styles.gallery}>
+    // The sample links lead nowhere: in the Storybook frame "#" would replace the whole page
+    <div className={styles.gallery} onClick={event => (event.target as Element).closest('a[href="#"]') && event.preventDefault()}>
       <div className={styles.column}>
         <Card title="Buttons">
           {(["solid", "outline", "textonly"] as const).map(shape => (

@@ -40,6 +40,7 @@ describe("token generator", () => {
       buildTokens({ ...theme, radius }).tokens.find(({ path }) => path.join("/") === "sizing/radius/pill")?.value;
     expect(pill(4)).toBe("{sizing.radius.round}");
     expect(pill(0)).toEqual({ value: 0, unit: "rem" });
+    expect(toCss(buildTokens({ ...theme, radius: 0 }).tokens)).toContain("--mtf-sizing-radius-pill: 0rem;");
   });
 
   test("font family, border width and elevation follow their optional seeds", () => {
@@ -47,11 +48,11 @@ describe("token generator", () => {
     expect(css).toContain('--mtf-typography-font-family: "Inter", system-ui, sans-serif;');
     expect(css).toContain("--mtf-sizing-border: 0.0625rem;");
     expect(css).toContain("--mtf-sizing-border-strong: 0.125rem;");
-    expect(css).toContain("--mtf-elevation-1: 0 0.125rem 0.25rem 0.0625rem var(--mtf-elevation-1-color);");
+    expect(css).toContain("--mtf-elevation-1: 0rem 0.125rem 0.25rem 0.0625rem var(--mtf-elevation-1-color);");
     expect(cssOf({ fontFamily: '"Lora", serif' })).toContain('--mtf-typography-font-family: "Lora", serif;');
     expect(cssOf({ borderWidth: 2 })).toContain("--mtf-sizing-border-strong: 0.1875rem;");
     const deep = cssOf({ elevation: 2 });
-    expect(deep).toContain("--mtf-elevation-1: 0 0.1875rem 0.375rem 0.125rem var(--mtf-elevation-1-color);");
+    expect(deep).toContain("--mtf-elevation-1: 0rem 0.1875rem 0.375rem 0.125rem var(--mtf-elevation-1-color);");
     expect(deep).toContain("--mtf-elevation-1-color: light-dark(var(--mtf-color-palette-black-a16), var(--mtf-color-palette-black-a64));");
     expect(cssOf({ elevation: 0 })).toContain(
       "--mtf-elevation-1-color: light-dark(var(--mtf-color-palette-black-a04), var(--mtf-color-palette-black-a16));",
@@ -65,6 +66,22 @@ describe("token generator", () => {
   test("spacing is named by its default px and follows the space seed", () => {
     expect(toCss(tokens)).toContain("--mtf-sizing-space-10: 0.625rem;");
     expect(cssOf({ space: 6 })).toContain("--mtf-sizing-space-10: 0.9375rem;");
+  });
+
+  test("layout spacing grows half as fast as the space seed", () => {
+    expect(toCss(tokens)).toContain("--mtf-sizing-layout-16: 1rem;");
+    expect(cssOf({ space: 6 })).toContain("--mtf-sizing-layout-16: 1.25rem;");
+    expect(cssOf({ space: 12 })).toContain("--mtf-sizing-layout-16: 2rem;");
+  });
+
+  test("gutters stay fixed whatever the space seed", () => {
+    expect(toCss(tokens)).toContain("--mtf-sizing-gutter-16: 1rem;");
+    expect(cssOf({ space: 12 })).toContain("--mtf-sizing-gutter-16: 1rem;");
+  });
+
+  test("layout and gutter tokens are gap variables in Figma", () => {
+    expect(variable("sizing/layout/16")?.scopes).toEqual(["GAP"]);
+    expect(variable("sizing/gutter/16")?.scopes).toEqual(["GAP"]);
   });
 
   test("type scale follows the font size seed on a 4px line grid", () => {
