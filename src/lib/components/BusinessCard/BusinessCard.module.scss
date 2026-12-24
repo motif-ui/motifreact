@@ -5,7 +5,7 @@
   display: flex;
   flex-flow: column nowrap;
   gap: var(--mtf-sizing-space-16);
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-default);
   @include transition(background-color box-shadow);

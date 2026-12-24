@@ -35,8 +35,9 @@
 }
 
 // Room for the badges that sit on the avatars' top edge
+// Room for the badge, which stands three quarters of its height above the avatar
 .badges {
-  padding-top: var(--mtf-sizing-space-8);
+  padding-top: calc(#{figure-size(28, 4)} * 0.75);
 }
 
 .popover {

@@ -1,5 +1,5 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks";
-import { THEME_BUILDER_URL } from "../../../../.storybook/constants";
+import { THEME_BUILDER_URL, TOKEN_INSPECTOR_URL } from "../../../../.storybook/constants";
 import ThemeCards from "../../components/ThemeCards/ThemeCards.tsx";
 import * as SurfaceDemo from "../../components/SurfaceDemo/SurfaceDemo.stories.tsx";
 
@@ -165,7 +165,8 @@ Pick the way that fits the size of the change, from a few values to a whole new 
 
 ### Override tokens in CSS
 
-Keep a theme and change some of its tokens in your own CSS, loaded after the theme import:
+Keep a theme and change some of its tokens in your own CSS, loaded after the theme import. The <a href={TOKEN_INSPECTOR_URL} target="_blank" rel="noreferrer">**Token Inspector ↗**</a>
+shows which token a part uses:
 
 ```css
 :root {
@@ -260,7 +261,7 @@ The seeds of a theme in a JSON file:
     </tr>
     <tr>
       <td>`space`</td>
-      <td>Spacing unit in px; 4 is the default density</td>
+      <td>Spacing unit in px; 4 is the default density. Component spacing follows it, box padding grows half as fast, grid gaps stay the same</td>
     </tr>
     <tr>
       <td>`fontSize`</td>

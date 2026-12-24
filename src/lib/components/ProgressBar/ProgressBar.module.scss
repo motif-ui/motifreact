@@ -10,12 +10,12 @@ $sizes: (("xs", 2), ("sm", 4), ("md", 6), ("lg", 8), ("xl", 12));
 .bar {
   position: relative;
   background-color: var(--mtf-color-neutral-soft);
-  border-radius: var(--mtf-sizing-radius-round);
+  border-radius: var(--mtf-sizing-radius-pill);
 
   &::before {
     content: "";
     position: absolute;
-    border-radius: var(--mtf-sizing-radius-round);
+    border-radius: var(--mtf-sizing-radius-pill);
     top: 0;
     left: 0;
     height: 100%;

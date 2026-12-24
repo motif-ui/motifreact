@@ -77,7 +77,7 @@ $sizes: (("sm", 320, 256), ("md", 480, 400), ("lg", 760, 600));
   display: flex;
   align-items: flex-start;
   gap: var(--mtf-sizing-space-16);
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 }
 
 .headerTitle {
@@ -98,6 +98,6 @@ $sizes: (("sm", 320, 256), ("md", 480, 400), ("lg", 760, 600));
   scrollbar-color: var(--mtf-color-border-strong) transparent;
 
   .includePadding & {
-    padding: var(--mtf-sizing-space-16);
+    padding: var(--mtf-sizing-layout-16);
   }
 }

@@ -8,9 +8,9 @@ type Props = {
 };
 
 const Skeleton = (props: PropsWithRef<Props, HTMLDivElement>) => {
-  const { type = "table", animation = "pulse", ref } = props;
+  const { type = "table", animation = "pulse", tone = "light", ref } = props;
   return (
-    <div ref={ref} className={`${styles.skeleton} ${styles[type]} ${styles[animation]}`} data-testid="Skeleton">
+    <div ref={ref} className={`${styles.skeleton} ${styles[type]} ${styles[animation]} ${styles[tone]}`} data-testid="Skeleton">
       <div />
       <div />
       <div />

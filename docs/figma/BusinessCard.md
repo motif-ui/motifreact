@@ -21,7 +21,7 @@
 
 ## Decisions
 
-- The card frame is `color/surface/default` with padding and gap `sizing/space/16`, radius `sizing/radius/md`; a
+- The card frame is `color/surface/default` with padding `sizing/layout/16` and gap `sizing/space/16`, radius `sizing/radius/md`; a
   `solid` layer carries the fill of a solid card, so the elevated layer (under it) keeps its shadow.
 - Plain: icon `color/{variant}/solid` (the Icon's own variant), title `heading-h4` `color/text/strong`, description
   `body-md` `color/text/soft`, Link md, IconButton xxl neutral. Solid: `color/{variant}/solid` with `color/on-{variant}`

@@ -62,7 +62,7 @@ $sizes: (("sm", 320), ("md", 480), ("lg", 720), ("xl", 960));
 }
 
 .content {
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
   min-height: var(--mtf-sizing-64);
   height: 100%;
   overflow-y: auto;
@@ -85,7 +85,7 @@ $sizes: (("sm", 320), ("md", 480), ("lg", 720), ("xl", 960));
 
 .header {
   display: flex;
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
   gap: var(--mtf-sizing-space-16);
   border-bottom: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
   align-items: flex-start;
@@ -115,7 +115,7 @@ $sizes: (("sm", 320), ("md", 480), ("lg", 720), ("xl", 960));
 .actions {
   display: flex;
   flex-wrap: wrap;
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
   gap: var(--mtf-sizing-space-16);
   justify-content: flex-end;
   flex-shrink: 0;

@@ -1,7 +1,7 @@
 @use "@styles" as *;
 
-// size, alternateTextStep, gap, spaceH, paddingV, avatarSize
-$sizes: (("sm", "xs", 2, 16, 8, 24), ("md", "sm", 2, 16, 12, 32), ("lg", "md", 4, 20, 16, 40));
+// size, alternateTextStep, gap, spaceH, paddingV, avatarSize, avatar room inside
+$sizes: (("sm", "xs", 2, 16, 8, 24, 2), ("md", "sm", 2, 16, 12, 32, 4), ("lg", "md", 4, 20, 16, 40, 8));
 
 .Root {
   padding: 0;
@@ -129,17 +129,17 @@ $sizes: (("sm", "xs", 2, 16, 8, 24), ("md", "sm", 2, 16, 12, 32), ("lg", "md", 4
 }
 
 // A size changes every part of the row: grouped by size
-@each $size, $alternateTextStep, $gap, $spaceH, $paddingV, $avatarSize in $sizes {
+@each $size, $alternateTextStep, $gap, $spaceH, $paddingV, $avatarSize, $avatarRoom in $sizes {
   .#{$size} {
     .baseContent {
       gap: var(--mtf-sizing-space-#{$spaceH});
-      padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$spaceH});
+      padding: var(--mtf-sizing-layout-#{$paddingV}) var(--mtf-sizing-layout-#{$spaceH});
     }
 
     .leftContent,
     .image img {
-      width: var(--mtf-sizing-#{$avatarSize});
-      height: var(--mtf-sizing-#{$avatarSize});
+      width: figure-size($avatarSize, $avatarRoom);
+      height: figure-size($avatarSize, $avatarRoom);
     }
 
     .abbr {
