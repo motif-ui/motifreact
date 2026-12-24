@@ -51,7 +51,7 @@ $title-sizes: (("sm", "md", "xs", 8), ("md", "lg", "sm", 12), ("lg", "xl", "md",
 
   &.divider {
     padding-bottom: var(--mtf-sizing-space-12);
-    border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+    border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   }
 }
 
