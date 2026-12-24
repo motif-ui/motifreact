@@ -152,7 +152,13 @@ export default [
       },
     ],
     plugins: [
-      dts(),
+      // The declarations keep the source's path aliases; resolve them, so none reaches the published types
+      dts({
+        compilerOptions: {
+          baseUrl: path.resolve(__dirname, "dist/types"),
+          paths: { "src/*": ["*"], "@/components/*": ["lib/components/*"], "@/hooks/*": ["lib/hooks/*"], "@/types/*": ["lib/types/*"] },
+        },
+      }),
       del({
         hook: "buildEnd",
         targets: "./dist/types",

@@ -28,7 +28,7 @@ const Badge = (props: PropsWithRefAndChildren<BadgeProps, HTMLDivElement>) => {
       content
     )
   ) : null;
-  const classNames = sanitizeModuleRootClasses(styles, className, [variant, align, dot && "dot"]);
+  const classNames = sanitizeModuleRootClasses(styles, className, [variant, align, dot && "dot", !dot && icon && "icon"]);
 
   return (
     children && (

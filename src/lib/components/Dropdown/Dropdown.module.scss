@@ -80,7 +80,7 @@ $caret-center: clamp($caret-margin, calc(var(--overlay-anchor-right) - $caret-ma
   }
 
   &.pill {
-    border-radius: var(--mtf-sizing-radius-round);
+    border-radius: var(--mtf-sizing-radius-pill);
   }
 
   &.textOnly {

@@ -6,7 +6,7 @@ $title-sizes: (("sm", "md"), ("md", "lg"), ("lg", "xl"));
 .Root {
   display: flex;
   flex-direction: column;
-  padding: var(--mtf-sizing-space-24);
+  padding: var(--mtf-sizing-layout-24);
   border-radius: var(--mtf-sizing-radius-md);
   color: var(--mtf-color-text-default);
 
@@ -63,6 +63,6 @@ $title-sizes: (("sm", "md"), ("md", "lg"), ("lg", "xl"));
 
 @include screen-width("below", "sm") {
   .Root {
-    padding: var(--mtf-sizing-space-8);
+    padding: var(--mtf-sizing-layout-8);
   }
 }

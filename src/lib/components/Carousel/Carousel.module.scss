@@ -54,7 +54,7 @@ $backdrop: color-mix(in srgb, var(--mtf-color-surface-default) 80%, transparent)
       left: 0;
       right: 0;
       bottom: var(--mtf-sizing-space-48);
-      padding: var(--mtf-sizing-space-20) var(--mtf-sizing-space-12);
+      padding: var(--mtf-sizing-layout-20) var(--mtf-sizing-layout-12);
       @include flex-center(column);
       text-align: center;
     }

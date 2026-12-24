@@ -81,7 +81,7 @@ $radius: var(--mtf-sizing-radius-md);
       --pointer-size: var(--mtf-sizing-#{$pointer});
 
       .textWrapper {
-        padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingH});
+        padding: var(--mtf-sizing-layout-#{$paddingV}) var(--mtf-sizing-layout-#{$paddingH});
 
         .title {
           @include typography("text-#{$step}", "stronger");

@@ -3318,6 +3318,11 @@
           "unit": "rem"
         },
         "$description": "999px · independent of the seed"
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": "{sizing.radius.round}",
+        "$description": "round · pill shapes"
       }
     },
     "border": {
@@ -3480,6 +3485,170 @@
           "unit": "rem"
         },
         "$description": "96px · padding, margin, gap"
+      }
+    },
+    "layout": {
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.1094,
+          "unit": "rem"
+        },
+        "$description": "1.75px · inner padding of content boxes"
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.2188,
+          "unit": "rem"
+        },
+        "$description": "3.5px · inner padding of content boxes"
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.3281,
+          "unit": "rem"
+        },
+        "$description": "5.25px · inner padding of content boxes"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.4375,
+          "unit": "rem"
+        },
+        "$description": "7px · inner padding of content boxes"
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5469,
+          "unit": "rem"
+        },
+        "$description": "8.75px · inner padding of content boxes"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.6563,
+          "unit": "rem"
+        },
+        "$description": "10.5px · inner padding of content boxes"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$description": "14px · inner padding of content boxes"
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.0938,
+          "unit": "rem"
+        },
+        "$description": "17.5px · inner padding of content boxes"
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.3125,
+          "unit": "rem"
+        },
+        "$description": "21px · inner padding of content boxes"
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5313,
+          "unit": "rem"
+        },
+        "$description": "24.5px · inner padding of content boxes"
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        },
+        "$description": "28px · inner padding of content boxes"
+      }
+    },
+    "gutter": {
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.25,
+          "unit": "rem"
+        },
+        "$description": "4px · space between boxes and around the page, independent of the seed"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        },
+        "$description": "8px · space between boxes and around the page, independent of the seed"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "12px · space between boxes and around the page, independent of the seed"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "16px · space between boxes and around the page, independent of the seed"
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$description": "20px · space between boxes and around the page, independent of the seed"
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$description": "24px · space between boxes and around the page, independent of the seed"
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "$description": "32px · space between boxes and around the page, independent of the seed"
+      },
+      "64": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        },
+        "$description": "64px · space between boxes and around the page, independent of the seed"
+      },
+      "128": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "rem"
+        },
+        "$description": "128px · space between boxes and around the page, independent of the seed"
       }
     },
     "icon": {

@@ -95,7 +95,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   align-items: center;
   gap: var(--mtf-sizing-space-16);
   min-width: 0;
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 }
 
 .headerIcon {
@@ -157,7 +157,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   display: flex;
   flex-direction: column;
   gap: var(--mtf-sizing-space-16);
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 }
 
 .contentTitleContainer {
@@ -191,7 +191,7 @@ $caret-center: clamp($caret-margin, calc((var(--overlay-anchor-left) + var(--ove
   flex-wrap: wrap;
   align-items: center;
   gap: var(--mtf-sizing-space-16);
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 
   &:not(:first-child) {
     border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);

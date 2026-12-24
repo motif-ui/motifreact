@@ -31,6 +31,12 @@
   }
 }
 
+// The size of a figure with room inside it (an avatar, a page item, a marker): its size in the basic theme, plus what the
+// room inside grows by with the space seed, on each side
+@function figure-size($size, $padding, $sides: 2) {
+  @return calc(var(--mtf-sizing-#{$size}) + #{$sides} * (var(--mtf-sizing-space-#{$padding}) - var(--mtf-sizing-#{$padding})));
+}
+
 @mixin retain-scoped-class {
   --mtf-empty-rule-anchor: 1;
 }

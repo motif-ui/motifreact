@@ -28,7 +28,7 @@ $spacing-steps: (
   @if $size == "none" {
     @return 0%;
   }
-  @return var(--mtf-sizing-space-#{map.get($spacing-steps, $size)});
+  @return var(--mtf-sizing-gutter-#{map.get($spacing-steps, $size)});
 }
 
 // The smallest screen size (xxs) is "base" in the public CSS variables, e.g. --mtf-grid-base-gap

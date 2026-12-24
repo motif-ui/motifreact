@@ -23,7 +23,7 @@
   flex: 1;
   gap: var(--mtf-sizing-space-6);
   align-items: center;
-  padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-8) var(--mtf-sizing-layout-16);
   border-width: 0;
   border-bottom: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
   background-color: var(--mtf-color-surface-subtle);
@@ -67,7 +67,7 @@
 
 .textContent {
   display: block;
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
   color: var(--mtf-color-text-soft);
   @include typography("body-sm");
 }
