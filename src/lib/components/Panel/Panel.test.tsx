@@ -100,18 +100,6 @@ describe("Panel", () => {
     expect(getByText("Panel Content")).toBeInTheDocument();
   });
 
-  it("should render all the titles when title prop is given along with multiple Panel.Title components", () => {
-    const { getByText } = render(
-      <Panel title="title1">
-        <Panel.Title title="title2" />
-        <Panel.Title title="title3" />
-      </Panel>,
-    );
-    expect(getByText("title1")).toBeInTheDocument();
-    expect(getByText("title2")).toBeInTheDocument();
-    expect(getByText("title3")).toBeInTheDocument();
-  });
-
   it("should render the children, right after the title when title prop is given", () => {
     const { getByText } = render(
       <Panel title="title">

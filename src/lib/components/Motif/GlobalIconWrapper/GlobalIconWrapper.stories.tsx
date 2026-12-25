@@ -277,9 +277,7 @@ export const PanelIcons: Story = {
   render: () => (
     <>
       {iconTypes.map((iconItem, idx) => (
-        <Panel key={"pl" + idx} titleIcon={iconItem} title="Panel" titleSize="lg">
-          <Panel.Title title="Another Title" icon={iconItem} size="lg" />
-        </Panel>
+        <Panel key={"pl" + idx} titleIcon={iconItem} title="Panel" titleSize="lg" />
       ))}
     </>
   ),

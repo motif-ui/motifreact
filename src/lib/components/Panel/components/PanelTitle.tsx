@@ -20,10 +20,12 @@ const PanelTitle = memo((props: Props) => {
 
   return (
     <div className={classNames}>
-      {icon && <GlobalIconWrapper icon={icon} className={styles.headerIcon} size={size} />}
-      <div className={styles.headerContent}>
-        {title && <h3 className={styles.headerTitle}>{title}</h3>}
-        {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
+      <div className={styles.headerMain}>
+        {icon && <GlobalIconWrapper icon={icon} className={styles.headerIcon} size={size} />}
+        <div className={styles.headerContent}>
+          {title && <h3 className={styles.headerTitle}>{title}</h3>}
+          {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
+        </div>
       </div>
       {addon}
     </div>

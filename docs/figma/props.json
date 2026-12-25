@@ -939,14 +939,6 @@
     "titleSize",
     "type"
   ],
-  "Panel.Title": [
-    "addon",
-    "enableDivider",
-    "icon",
-    "size",
-    "subtitle",
-    "title"
-  ],
   "PinCode": [
     "children",
     "circle",

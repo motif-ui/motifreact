@@ -5,7 +5,7 @@ import { PanelProps } from "./types";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 
-const PanelComponent = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElement>) => {
+const Panel = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElement>) => {
   const {
     type = "default",
     bordered,
@@ -34,6 +34,5 @@ const PanelComponent = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElemen
   );
 };
 
-PanelComponent.displayName = "Panel";
-const Panel = Object.assign(PanelComponent, { Title: PanelTitle });
+Panel.displayName = "Panel";
 export default Panel;

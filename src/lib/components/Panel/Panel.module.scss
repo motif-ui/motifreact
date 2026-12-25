@@ -55,13 +55,17 @@ $title-sizes: (("sm", "md", "xs", 8), ("md", "lg", "sm", 12), ("lg", "xl", "md",
   }
 }
 
+.headerMain {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+}
+
 .headerIcon {
-  align-self: baseline;
   color: var(--mtf-color-text-softer);
 }
 
 .headerContent {
-  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: var(--mtf-sizing-space-4);
@@ -80,6 +84,10 @@ $title-sizes: (("sm", "md", "xs", 8), ("md", "lg", "sm", 12), ("lg", "xl", "md",
 @each $size, $title-step, $subtitle-step, $gap in $title-sizes {
   .#{$size} {
     gap: var(--mtf-sizing-space-#{$gap});
+
+    .headerMain {
+      gap: var(--mtf-sizing-space-#{$gap});
+    }
 
     .headerTitle {
       @include typography("text-#{$title-step}", "strongest");
