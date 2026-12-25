@@ -436,6 +436,148 @@ describe("Table", () => {
     expect(getTableBody()).toHaveClass("hoverable");
   });
 
+  it("should fire onRowClick with the clicked row's data when clickableRows is true", async () => {
+    const onRowClick = jest.fn();
+    const { getTableBody } = renderExt(<Table columns={cols} data={data} clickableRows onRowClick={onRowClick} />);
+    await userEvent.click(within(getTableBody().children[1] as HTMLTableRowElement).getByRole("cell"));
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining(data[1]), expect.anything());
+  });
+
+  it("should call the latest onRowClick after the prop changes", async () => {
+    const firstHandler = jest.fn();
+    const latestHandler = jest.fn();
+    const { getBodyCells, rerender } = renderExt(<Table columns={cols} data={data} clickableRows onRowClick={firstHandler} />);
+    rerender(<Table columns={cols} data={data} clickableRows onRowClick={latestHandler} />);
+    await userEvent.click(getBodyCells()[0]);
+    expect(firstHandler).not.toHaveBeenCalled();
+    expect(latestHandler).toHaveBeenCalledWith(expect.objectContaining(data[0]), expect.anything());
+  });
+
+  it("should not fire onRowClick when clickableRows is not true", async () => {
+    const onRowClick = jest.fn();
+    const { getBodyCells, getTableBody } = renderExt(<Table columns={cols} data={data} onRowClick={onRowClick} />);
+    await userEvent.click(getBodyCells()[0]);
+    expect(onRowClick).not.toHaveBeenCalled();
+    expect(getTableBody()).not.toHaveClass("hoverable");
+  });
+
+  it("should make the rows hoverable when clickableRows is true without hoverable", () => {
+    const { getTableBody } = renderExt(<Table columns={cols} data={data} clickableRows />);
+    expect(getTableBody()).toHaveClass("hoverable");
+  });
+
+  it("should fire onRowClick when the showFixedRowNumbers cell of a clickable row is clicked", async () => {
+    const onRowClick = jest.fn();
+    const { getBodyCells } = renderExt(<Table columns={cols} data={data} clickableRows showFixedRowNumbers onRowClick={onRowClick} />);
+    await userEvent.click(getBodyCells()[0]);
+    expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining(data[0]), expect.anything());
+  });
+
+  it("should select without firing onRowClick when the selection checkbox or its cell of a clickable row is clicked", async () => {
+    const onRowClick = jest.fn();
+    const onSelectionChange = jest.fn();
+    const { getCheckboxes, getBodyCells } = renderExt(
+      <Table
+        columns={cols}
+        data={data}
+        selectable
+        selectionKey="testData"
+        onSelectionChange={onSelectionChange}
+        clickableRows
+        onRowClick={onRowClick}
+      />,
+    );
+    await userEvent.click(getCheckboxes()[1].firstElementChild as HTMLInputElement);
+    await userEvent.click(getBodyCells()[0]);
+    expect(onSelectionChange).toHaveBeenCalledTimes(1);
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    await userEvent.click(getBodyCells()[1]);
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(onSelectionChange).toHaveBeenCalledTimes(1);
+  });
+
+  it("should not fire onRowClick when the content of a clickable row's cell stops the propagation of its click", async () => {
+    const onRowClick = jest.fn();
+    const onButtonClick = jest.fn();
+    const { getByRole, getBodyCells } = renderExt(
+      <Table
+        columns={[
+          ...cols,
+          {
+            title: "Action",
+            render: () => (
+              <button
+                onClick={event => {
+                  event.stopPropagation();
+                  onButtonClick();
+                }}
+              >
+                Edit
+              </button>
+            ),
+          },
+        ]}
+        data={data.slice(0, 1)}
+        clickableRows
+        onRowClick={onRowClick}
+      />,
+    );
+    await userEvent.click(getByRole("button", { name: "Edit" }));
+    expect(onButtonClick).toHaveBeenCalledTimes(1);
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    await userEvent.click(getBodyCells()[1]);
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("should fire onRowClick for the own cells of each row of a rowSpan block, but not for the shared rowSpan cell", async () => {
+    const onRowClick = jest.fn();
+    const rowSpanData = [
+      { name: "John", age: 30 },
+      { name: "John", age: 25 },
+    ];
+    const { getTableBody } = renderExt(
+      <Table
+        columns={[
+          { title: "Name", dataKey: "name", rowSpan: 2 },
+          { title: "Age", dataKey: "age" },
+        ]}
+        data={rowSpanData}
+        clickableRows
+        onRowClick={onRowClick}
+      />,
+    );
+    const [firstRow, secondRow] = Array.from(getTableBody().children) as HTMLTableRowElement[];
+    await userEvent.click(within(firstRow).getByText("John"));
+    expect(onRowClick).not.toHaveBeenCalled();
+
+    await userEvent.click(within(firstRow).getByText("30"));
+    await userEvent.click(within(secondRow).getByText("25"));
+    expect(onRowClick).toHaveBeenNthCalledWith(1, expect.objectContaining(rowSpanData[0]), expect.anything());
+    expect(onRowClick).toHaveBeenNthCalledWith(2, expect.objectContaining(rowSpanData[1]), expect.anything());
+  });
+
+  it("should fire onRowClick once for a colSpan cell of a clickable row", async () => {
+    const onRowClick = jest.fn();
+    const colSpanData = [{ name: "John", age: 30 }];
+    const { getBodyCells } = renderExt(
+      <Table
+        columns={[
+          { title: "Name", dataKey: "name", colSpan: 2 },
+          { title: "Age", dataKey: "age" },
+        ]}
+        data={colSpanData}
+        clickableRows
+        onRowClick={onRowClick}
+      />,
+    );
+    await userEvent.click(getBodyCells()[0]);
+    expect(onRowClick).toHaveBeenCalledTimes(1);
+    expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining(colSpanData[0]), expect.anything());
+  });
+
   it("should show custom footer given in the footer prop", () => {
     const customFooter = <div>Custom Footer</div>;
     const { getByTestId } = renderExt(<Table columns={cols} data={data} footer={() => customFooter} />);

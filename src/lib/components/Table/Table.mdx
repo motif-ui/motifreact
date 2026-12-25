@@ -239,6 +239,24 @@ will be called for each row. This function should return one of the **RowColor**
 
 <Canvas of={Table.RowColoring} />
 
+## Clickable Rows
+
+Set **clickableRows** to make the body rows clickable; **onRowClick** then fires with the row data and the click event.
+A clickable row shows the hover feedback of **hoverable**, whether **hoverable** is set or not; the cursor stays the default.
+**clickableRows** without **onRowClick** gives that hover feedback only, nothing happens on click: pass both together.
+
+Only a row's own cells take the click. These cells are not the row's own:
+
+- the selection checkbox cell: selecting a row and clicking it stay two separate actions, a row click never changes the selection;
+- a shared **rowSpan** cell: it belongs to several rows, so it is no single row's (it is not highlighted on hover either).
+
+A **colSpan** cell belongs to its row and fires once; so does the **showFixedRowNumbers** cell.
+
+Content rendered in a cell that handles its own click (a button, a link) calls `event.stopPropagation()` in its handler,
+so the click does not reach **onRowClick** as well.
+
+<Canvas of={Table.ClickableRows} />
+
 ## ColSpan
 
 **colSpan** merges adjacent cells horizontally within a row. It can be provided as either a static number or a function.

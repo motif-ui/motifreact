@@ -15,14 +15,14 @@ type Props = {
 
 const TableBody = memo((props: Props) => {
   const { loading, emptyMessage, striped, hoverable } = props;
-  const { visibleRows, numberOfVisibleColumns, spannedCellsMap } = useContext(TableContext);
+  const { visibleRows, numberOfVisibleColumns, spannedCellsMap, clickableRows } = useContext(TableContext);
 
   const stripeGroups = useMemo(
     () => striped && getRowStripeGroups(spannedCellsMap, visibleRows?.length ?? 0),
     [striped, spannedCellsMap, visibleRows?.length],
   );
 
-  const className = sanitizeModuleClasses(styles, "body", hoverable && "hoverable");
+  const className = sanitizeModuleClasses(styles, "body", (hoverable || clickableRows) && "hoverable");
   return (
     <tbody className={className} data-testid="TableBody">
       {loading ? (

@@ -8,6 +8,7 @@ import {
   RowDetail,
   TableContextDefaultValues,
   TableContextProps,
+  RowClickHandler,
   TableContextType,
   TableRowId,
 } from "@/components/Table/types";
@@ -35,6 +36,8 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
     disableFilterOnKeyPress,
     reflectDataChanges,
     rowColorCallback,
+    clickableRows,
+    onRowClick,
   } = props;
   if (selectable && !selectionKey) throw new Error("selectionKey is required when selectable is true");
 
@@ -44,6 +47,11 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
   const [mainFilterInputValue, setMainFilterInputValueState] = useState<string>("");
   const mainFilterInputValueRef = useRef(mainFilterInputValue);
   const pendingDefaultIdsRef = useRef(new Set(defaultSelectedIds));
+  const onRowClickRef = useRef(onRowClick);
+  useEffect(() => {
+    onRowClickRef.current = onRowClick;
+  }, [onRowClick]);
+  const handleRowClick = useCallback<RowClickHandler>((rowData, event) => onRowClickRef.current?.(rowData, event), []);
   const [selectedIds, setSelectedIds] = useState<Set<TableRowId>>(() => {
     const initial = new Set<TableRowId>();
     if (selectionKey) {
@@ -232,6 +240,8 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
       applyFilter,
       numberOfVisibleColumns: columns.length + (selectable ? 1 : 0) + (showFixedRowNumbers ? 1 : 0),
       rowColorCallback,
+      clickableRows,
+      onRowClick: handleRowClick,
     }),
     [
       originalRows,
@@ -256,6 +266,8 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
       setMainFilterInputValue,
       applyFilter,
       rowColorCallback,
+      clickableRows,
+      handleRowClick,
       totalRecords,
     ],
   );

@@ -729,6 +729,47 @@ export const RowColoring: Story = {
   },
 };
 
+export const ClickableRows: Story = {
+  render: () => {
+    type RowData = { id: number; name: string; age: number };
+    const data: RowData[] = [
+      { id: 1, name: "John", age: 28 },
+      { id: 2, name: "Jane", age: 34 },
+      { id: 3, name: "Alice", age: 29 },
+    ];
+    const columns = [
+      { title: "Name", dataKey: "name" },
+      { title: "Age", dataKey: "age" },
+      {
+        title: "Action",
+        dataKey: "name",
+        // The button handles its own click, so it stops the event before it reaches onRowClick
+        render: (name: string) => (
+          <Button
+            label="Edit"
+            size="xs"
+            shape="outline"
+            onClick={event => {
+              event.stopPropagation();
+              alert(`Edit: ${name}`);
+            }}
+          />
+        ),
+      },
+    ];
+    return (
+      <Table
+        data={data}
+        columns={columns}
+        selectable
+        selectionKey="id"
+        clickableRows
+        onRowClick={rowData => alert(`Clicked: ${rowData.name}`)}
+      />
+    );
+  },
+};
+
 export const Colspan: Story = {
   render: () => {
     type RowData = { fullName: string; age: number; city: string; merged: boolean };
