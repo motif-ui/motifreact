@@ -8,7 +8,7 @@ describe("Panel", () => {
       // type: default
       expect(container.firstElementChild).toHaveClass("default");
       // titleSize: md
-      expect(getByText("title")).toHaveClass("title-md");
+      expect(getByText("title").closest(".header")).toHaveClass("md");
     },
   });
 
@@ -23,7 +23,54 @@ describe("Panel", () => {
   });
 
   it("should render an icon which is given in titleIcon prop", () => {
-    runIconPropTest(icon => render(<Panel title="title" titleIcon={icon} />), "title-icon");
+    runIconPropTest(icon => render(<Panel title="title" titleIcon={icon} />), "headerIcon");
+  });
+
+  it("should render the given subtitle prop", () => {
+    const subtitle = "subtitle";
+    const { getByText } = render(<Panel subtitle={subtitle} />);
+    expect(getByText(subtitle)).toHaveClass("headerSubtitle");
+  });
+
+  it("should render the title section when title, subtitle, titleIcon or titleAddon is given", () => {
+    const { container, rerender } = render(<Panel title="title" />);
+    expect(container.querySelector(".header")).toBeInTheDocument();
+    rerender(<Panel subtitle="subtitle" />);
+    expect(container.querySelector(".header")).toBeInTheDocument();
+    rerender(<Panel titleIcon="home" />);
+    expect(container.querySelector(".header")).toBeInTheDocument();
+    rerender(<Panel titleAddon={<button>addon</button>} />);
+    expect(container.querySelector(".header")).toBeInTheDocument();
+  });
+
+  it("should render only the given part when title, subtitle, titleIcon or titleAddon is given alone", () => {
+    const { container, rerender, queryByText } = render(<Panel title="title" />);
+    expect(container.querySelector(".headerTitle")).toBeInTheDocument();
+
+    rerender(<Panel subtitle="subtitle" />);
+    expect(container.querySelector(".headerTitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerSubtitle")).toBeInTheDocument();
+
+    rerender(<Panel titleIcon="home" />);
+    expect(container.querySelector(".headerTitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerSubtitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerIcon")).toBeInTheDocument();
+
+    rerender(<Panel titleAddon={<button>addon</button>} />);
+    expect(container.querySelector(".headerTitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerSubtitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerIcon")).not.toBeInTheDocument();
+    expect(queryByText("addon")).toBeInTheDocument();
+  });
+
+  it("should render a divider under the header section when enableDivider prop is true", () => {
+    const { container } = render(<Panel title="title" enableDivider />);
+    expect(container.querySelector(".header")).toHaveClass("divider");
+  });
+
+  it("should render any element/component given in titleAddon prop", () => {
+    const { getByText } = render(<Panel titleAddon={<button>addon</button>} />);
+    expect(getByText("addon").parentElement).toHaveClass("header");
   });
 
   it("should be rendered in the given type prop", () => {
@@ -39,7 +86,7 @@ describe("Panel", () => {
     const sizes = ["sm", "md", "lg"] as const;
     for (const size of sizes) {
       const { getByText } = render(<Panel title={size} titleSize={size} />);
-      expect(getByText(size)).toHaveClass("title-" + size);
+      expect(getByText(size).closest(".header")).toHaveClass(size);
     }
   });
 
@@ -51,18 +98,6 @@ describe("Panel", () => {
   it("should render the children", () => {
     const { getByText } = render(<Panel title="title">Panel Content</Panel>);
     expect(getByText("Panel Content")).toBeInTheDocument();
-  });
-
-  it("should render all the titles when title prop is given along with multiple Panel.Title components", () => {
-    const { getByText } = render(
-      <Panel title="title1">
-        <Panel.Title title="title2" />
-        <Panel.Title title="title3" />
-      </Panel>,
-    );
-    expect(getByText("title1")).toBeInTheDocument();
-    expect(getByText("title2")).toBeInTheDocument();
-    expect(getByText("title3")).toBeInTheDocument();
   });
 
   it("should render the children, right after the title when title prop is given", () => {
@@ -78,24 +113,5 @@ describe("Panel", () => {
     expect(child).toBeInTheDocument();
 
     expect(title.compareDocumentPosition(child)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  });
-});
-
-describe("Panel.Title", () => {
-  it("should be rendered with given title prop", () => {
-    const { getByText } = render(<Panel.Title title="Panel Title" />);
-    expect(getByText("Panel Title")).toBeInTheDocument();
-  });
-
-  it("should be rendered with the given size prop", () => {
-    const sizes = ["sm", "md", "lg"] as const;
-    for (const size of sizes) {
-      const { getByText } = render(<Panel.Title title={size} size={size} />);
-      expect(getByText(size)).toHaveClass("title-" + size);
-    }
-  });
-
-  it("should render the icon given in the icon prop", () => {
-    runIconPropTest(icon => render(<Panel.Title title="Panel Title" icon={icon} />), "title-icon");
   });
 });

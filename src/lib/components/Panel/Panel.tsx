@@ -5,13 +5,16 @@ import { PanelProps } from "./types";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 
-const PanelComponent = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElement>) => {
+const Panel = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElement>) => {
   const {
     type = "default",
     bordered,
+    enableDivider,
     children,
     title,
+    subtitle,
     titleIcon,
+    titleAddon,
     titleSize = "md",
     lean,
     className,
@@ -20,15 +23,16 @@ const PanelComponent = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElemen
   } = usePropsWithThemeDefaults("Panel", props);
 
   const classNames = sanitizeModuleRootClasses(styles, className, [type, lean && "lean", bordered && "bordered"]);
-
+  const maybeRenderPanelTitle = title || subtitle || titleAddon || titleIcon;
   return (
     <div className={classNames} ref={ref} style={style}>
-      {title && <PanelTitle title={title} icon={titleIcon} size={titleSize} />}
+      {maybeRenderPanelTitle && (
+        <PanelTitle title={title} subtitle={subtitle} icon={titleIcon} addon={titleAddon} size={titleSize} enableDivider={enableDivider} />
+      )}
       {children}
     </div>
   );
 };
 
-PanelComponent.displayName = "Panel";
-const Panel = Object.assign(PanelComponent, { Title: PanelTitle });
+Panel.displayName = "Panel";
 export default Panel;
