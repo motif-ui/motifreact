@@ -143,6 +143,13 @@ export default [
     files: ["**/*.{ts,tsx}"],
     rules: {
       "@typescript-eslint/no-unnecessary-condition": "error",
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXAttribute[name.name='className'] > JSXExpressionContainer > CallExpression[callee.name=/^sanitizeModule/]",
+          message: "Set the class names to a const above the JSX and pass that const to className.",
+        },
+      ],
     },
     languageOptions: {
       parserOptions: {

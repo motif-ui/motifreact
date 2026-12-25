@@ -30,6 +30,7 @@ const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
     onUpload,
     value: externalValue,
     fileAction,
+    pill,
     ref,
     style,
     className,
@@ -70,13 +71,13 @@ const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
 
   return (
     <UploadProvider props={uploadProps} isUploadInput name={name} disabled={disabled} readOnly={readOnly} value={mappedValue}>
-      <UploadInputWrapper {...uploadProps} {...inputCommonPropsAfterRegister} ref={ref} style={style} className={className} />
+      <UploadInputWrapper {...uploadProps} {...inputCommonPropsAfterRegister} pill={pill} ref={ref} style={style} className={className} />
     </UploadProvider>
   );
 };
 
 const UploadInputWrapper = (props: PropsWithRef<UploadInputWrapperProps, HTMLDivElement>) => {
-  const { ref, onChange, disabled, size, success, error, onError, onFormFieldValueUpdate, readOnly, style, className } = props;
+  const { ref, onChange, disabled, size, success, error, onError, onFormFieldValueUpdate, readOnly, pill, style, className } = props;
   const {
     selectedFiles,
     browse,
@@ -132,7 +133,7 @@ const UploadInputWrapper = (props: PropsWithRef<UploadInputWrapperProps, HTMLDiv
 
   const uploadHandler = useCallback(() => uploadV2(selectedFiles, true), [selectedFiles, uploadV2]);
 
-  const classNames = sanitizeModuleRootClasses(styles, className, [styleVariant, size]);
+  const classNames = sanitizeModuleRootClasses(styles, className, [styleVariant, size, pill && "pill"]);
 
   return (
     <div ref={ref} className={classNames} style={style} data-testid="uploadInputItem" data-mtf-component="upload-input">

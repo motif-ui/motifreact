@@ -19,7 +19,8 @@ const FormTitle = memo((props: Props) => {
   const { size, title } = props;
 
   const HTag = headingMap[size];
-  return <HTag className={sanitizeModuleClasses(styles, "title", size)}>{title}</HTag>;
+  const classNames = sanitizeModuleClasses(styles, "title", size);
+  return <HTag className={classNames}>{title}</HTag>;
 });
 
 export default FormTitle;

@@ -20,8 +20,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
           persist-credentials: false
 
       - name: Setup Dependencies
@@ -44,8 +42,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
           persist-credentials: false
 
       - name: Setup Dependencies
@@ -61,7 +57,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Behavioral Tests
-        run: npx playwright test src/lib
+        run: npx playwright test src/lib src/tests
 
       - name: Upload Playwright report
         if: failure()
@@ -71,6 +67,25 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  figma:
+    name: Figma Sync Check
+    runs-on: ubuntu-latest
+    steps:
+      # The merge commit and its first parent, the base the props are compared with
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Setup Dependencies
+        uses: ./.github/actions/setup-node-deps
+
+      - name: Compare the prop changes with Figma
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+        run: npm run check:figma -- HEAD^1
+
   size-report:
     name: Package Size Report
     runs-on: ubuntu-latest
@@ -78,8 +93,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
           persist-credentials: false
 
       - name: Setup Node

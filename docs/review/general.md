@@ -18,9 +18,8 @@ Do not review or comment on accessibility (a11y) concerns; this is out of scope 
 
 ## Figma
 
-- A PR that changes a component with a Figma page (`docs/figma/<Name>.md`) follows docs/review/figma.md section 0: a prop
-  added, removed or renamed, or a visible change, comes with the Figma page and the note in the same PR. Flag
-  `docs/figma/props.json` changing alone.
+- A PR that changes a component follows docs/review/figma.md section 0: a prop added, removed or renamed, or a visible
+  change, comes with its Figma page in the same PR.
 
 ## Code
 
@@ -35,6 +34,8 @@ Do not review or comment on accessibility (a11y) concerns; this is out of scope 
   of the behavior and always stay.
 - When a prop can use an existing type such as `IconGlobalType` or `Variant`, do not allow `string` or a redefinition of the
   same type.
+- Set the result of `sanitizeModule*` to a const above the JSX and pass the const to `className`, never the call
+  itself. ESLint (`no-restricted-syntax`) enforces it.
 
 ## Storybook
 
