@@ -1,19 +1,16 @@
-# Figma library notes (maintained by AI, do not edit by hand)
+# Figma library reference
 
-The Figma library "Motif UI Components" mirrors the code. The `/figma-sync` and `/figma-new-component` skills keep it
-in sync; developers only write code. The rules are in [docs/review/figma.md](../review/figma.md). This folder holds
-what the rules do not: node IDs, per-component decisions and Plugin API pitfalls. One file per component.
+What the rules in [docs/review/figma.md](../../../docs/review/figma.md) do not say: the file, its shared blocks and
+the Plugin API pitfalls. Decisions about one component live on its page (the set description, the doc notes).
 
 ## File
 
 - File key `tc4bv51WElCIfZD6WjHqWL` ("Motif UI Components"). This is the only Figma file the skills may write to. The
   old active library is strictly read-only and is never opened. The clone "MotifUI2" (`SEMxbktRVMRSO6OtTqmYC6`) is
   read-only reference.
-- Pages, alphabetical inside each group (docs/review/figma.md, Pages): Cover `0:1`, Getting Started `7:2`; Foundations:
-  Colors `7:4`, Elevation `7:8`, Radius `7:7`, Spacing & Sizing `7:6`, Typography `7:5`; Components: Accordion `349:22`, Alert `242:22`, AlertModal `137:22`,
-  Avatar `236:798`, Badge `230:439`, Breadcrumb `174:22`, BusinessCard `634:22`, Button `129:22`, ButtonGroup `353:22`, Card `618:22`, Carousel `485:22`, Checkbox `339:22`, Chip `239:22`, DataView `269:22`, Divider `169:22`, Dropdown `466:793`, Form `434:22`, FormField `432:22`, FormFieldGroup `432:531`, Grid `438:522`, Icon `361:288`, IconButton `361:289`, ImageUpload `521:22`, ImageView `352:22`, InputFile `735:1068`, InputNumber `391:22`, InputPassword `390:22`, InputText `389:22`, Link `171:958`, ListView `265:22`, MenuList `675:586`, Modal `465:2182`, NavBar `721:22`, Pagination `261:22`, Panel `372:22`,
-  PinCode `405:22`, Popover `381:22`, ProgressBar `176:810`, ProgressCircle `7:10`, Radio `375:22`, RadioGroup `378:22`, Select `7:11`, Skeleton `171:22`, Stepper `690:22`, Switch `344:22`, Tab `484:22`, Textarea `403:22`, Timeline `272:22`, Toast `465:468`, Tooltip `384:22`, UploadDragger `513:22`, UploadInput `516:22`, UploadList `501:22`;
-  Common Components (divider `386:22`): `_MotifInputText` `386:23`; Internal: `_Doc` `7:13`, `_UploadFileRow` `496:22`. The 40 embedded `Icon/<name>` glyph components live on the Icon page (Icons section).
+- Every component has a page with its name, alphabetical inside each group: the pages before the first divider (Cover,
+  Getting Started), Foundations, Components, Common Components (`_MotifInputText`), Internal (`_Doc`,
+  `_UploadFileRow`). The 40 embedded `Icon/<name>` glyph components live on the Icon page (Icons section).
 - Doc blocks on `_Doc`: Header `11:2`, SectionTitle `11:14`, PropRow `11:29`, Note `11:30`, Label `11:33`,
   Footer `11:35`, Logo `24:24`, Swatch `25:42`.
 - Hidden "Docs" variable collection `VariableCollectionId:23:2`: template colors only (`docs/*`), never product tokens.
@@ -26,8 +23,12 @@ what the rules do not: node IDs, per-component decisions and Plugin API pitfalls
 
 ## Page conventions
 
-- The doc page's props table is **Design properties**: only the props that change the look (2026-11-18, applied to
-  every page). Spec and scenario labels use the code's `prop=value` names.
+- The doc page's props table is **Design properties**: only the props that change the look. Spec and scenario labels
+  use the code's `prop=value` names.
+- `_MotifInputText` is the field InputText, InputPassword and InputNumber share. Figma cannot bind properties onto the
+  layers of a nested instance, so each of them has its own set: a field change goes to all four sets.
+- MenuList's `_MenuList/Item` has a Figma-only `surface` axis: Figma cannot inherit the custom properties the code
+  sets on the menu, so an item takes the menu's variant there.
 
 ## Plugin API pitfalls
 
@@ -69,3 +70,7 @@ what the rules do not: node IDs, per-component decisions and Plugin API pitfalls
 - `component.resize()` resets both sizing modes to fixed: set `counterAxisSizingMode = "AUTO"` after it, or every size
   keeps the placeholder height (the batch 7 fields were all 40px until fixed).
 - `_Doc/PropRow` is a component set (`kind`: header/body): instance it from its default variant.
+- Glyph vectors take their color from the vector fill; a vector network region with a fill of its own overrides it,
+  and instances can then not recolor the glyph. Keep region fills empty.
+- Translucent tokens (`border/soft`, `border/disabled`…) need the paint opacity set to the variable's alpha before
+  binding, or the stroke renders opaque.

@@ -104,6 +104,11 @@ describe("UploadInput", () => {
     expect(container.firstElementChild).toHaveClass("success");
   });
 
+  it("should round the field with the pill prop", () => {
+    const { container } = render(<UploadInput {...requiredProps} pill />);
+    expect(container.firstElementChild).toHaveClass("pill");
+  });
+
   it("should be rendered as disabled when disabled prop is true", () => {
     const { container, getBrowseButton, rerender, getFileItem, getDeleteButton } = renderExt(<UploadInput {...requiredProps} disabled />);
     expect(container.firstElementChild).toHaveClass("disabled");

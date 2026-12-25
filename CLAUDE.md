@@ -13,9 +13,9 @@ When reviewing changes (`/code-review`, "review this branch", a PR review), appl
 
 ## Code and Figma stay in sync
 
-A component with a Figma page (`docs/figma/<Name>.md`) changes in code and Figma in the same PR: a prop added, removed or
-renamed fails `src/tests/figmaProps.test.ts` until the page and the note are updated and `npm run figma:props` is run.
-See section 0 of [docs/review/figma.md](docs/review/figma.md).
+A component changes in code and Figma in the same PR: a prop added or removed fails the Figma Sync Check (`npm run
+check:figma`) until `/figma-sync <Name>` (or `/figma-new-component <Name>`) has updated its Figma page. See section 0 of
+[docs/review/figma.md](docs/review/figma.md).
 
 ## Never drop `.Root`
 

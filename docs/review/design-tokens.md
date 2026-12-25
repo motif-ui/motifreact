@@ -140,7 +140,8 @@ Where the text comes from depends on whether the component has a size prop:
 - `radius-round` is for shapes that are circles by definition (Avatar, Radio, Stepper and Timeline markers, round icon
   buttons, PinCode `circle`, the Badge dot and icon badge); it stays round in every theme. `radius-pill` is for pill
   shapes (`pill` props, the Badge, ProgressBar, Slider, Switch); it turns square in a theme whose radius seed is 0. Flag
-  a pill shape on `radius-round` and a circle on `radius-pill`.
+  a pill shape on `radius-round` and a circle on `radius-pill`. `src/tests/pillRadius.e2e.spec.ts` checks the pills on every
+  component story.
 
 ## 7. Color variants (`Variant`)
 
