@@ -4,6 +4,8 @@ import Table from "./Table";
 import useServerTable from "./hooks/useServerTable";
 import { generateMockTableData } from "../../../docs/data/table";
 import Button from "@/components/Button";
+import InputNumber from "@/components/InputNumber";
+import { ColumnCustomFilter } from "./types";
 
 const meta: Meta<typeof Table> = {
   title: "Components/Table",
@@ -580,6 +582,58 @@ export const Filtering: Story = {
     ];
     return <Table data={data} columns={columns} filterableTable />;
   },
+};
+
+type Range = { min?: string; max?: string };
+
+const ageFilter: ColumnCustomFilter = {
+  fields: [
+    { name: "min", input: <InputNumber placeholder="Min" /> },
+    { name: "max", input: <InputNumber placeholder="Max" /> },
+  ],
+  match: (age: number, { min, max }: Range) => (!min || age >= Number(min)) && (!max || age <= Number(max)),
+};
+
+export const CustomFilter: Story = {
+  parameters: {
+    docs: {
+      source: {
+        type: "code",
+        code: `
+type Range = { min?: string; max?: string };
+
+const ageFilter: ColumnCustomFilter = {
+  fields: [
+    { name: "min", input: <InputNumber placeholder="Min" /> },
+    { name: "max", input: <InputNumber placeholder="Max" /> },
+  ],
+  match: (age: number, { min, max }: Range) => (!min || age >= Number(min)) && (!max || age <= Number(max)),
+};
+
+<Table
+  data={data}
+  columns={[
+    { title: "Name", dataKey: "name" },
+    { title: "Surname", dataKey: "surname" },
+    { title: "Age", dataKey: "age", customFilter: ageFilter },
+    { title: "City", dataKey: "address.city" },
+  ]}
+/>
+        `,
+      },
+    },
+  },
+  render: args => (
+    <Table
+      {...args}
+      columns={[
+        { title: "Name", dataKey: "name" },
+        { title: "Surname", dataKey: "surname" },
+        { title: "Age", dataKey: "age", customFilter: ageFilter },
+        { title: "City", dataKey: "address.city" },
+      ]}
+    />
+  ),
 };
 
 export const Selection: Story = {

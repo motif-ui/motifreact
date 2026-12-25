@@ -188,6 +188,39 @@ applies immediately.
 
 <Canvas of={Table.Filtering} />
 
+#### Custom Filter
+
+For filters a text query cannot express, such as a range or a set of options, provide a **customFilter** object in the
+column item. A filter button appears in the header cell and opens a popover with a form: the inputs given in **fields**,
+then the clear and submit buttons. Each field is a **name** and an **input** element; the input's value is kept under its
+name. **submitButtonLabel** changes the submit button's text.
+
+Submitting applies the filled values and closes the popover; submitting with every field empty, or clearing, removes the
+filter. Reopening the popover fills the inputs with the applied values. While a filter is applied, the button is
+highlighted.
+
+**match** gets the data of the cell (by **dataKey**) and the applied values, and keeps the row when it returns true. For
+server side data leave **match** out and use **onChange**: it gets the applied values, or undefined when the filter is
+removed.
+
+```tsx
+{
+  title: "Age",
+  dataKey: "age",
+  customFilter: {
+    fields: [
+      { name: "min", input: <InputNumber placeholder="Min" /> },
+      { name: "max", input: <InputNumber placeholder="Max" /> },
+    ],
+    submitButtonLabel: "Apply",
+    match: (age: number, { min, max }: { min?: string; max?: string }) => boolean,
+    onChange: values => void,
+  },
+}
+```
+
+<Canvas of={Table.CustomFilter} />
+
 ## Selection
 
 In order to select the rows in the table, **selectable** prop should be true. This prop enables the selection feature
