@@ -63,7 +63,7 @@ describe("Panel", () => {
     expect(queryByText("addon")).toBeInTheDocument();
   });
 
-  it("should render a divider under the header action when enableDivider prop is true", () => {
+  it("should render a divider under the header section when enableDivider prop is true", () => {
     const { container } = render(<Panel title="title" enableDivider />);
     expect(container.querySelector(".header")).toHaveClass("divider");
   });
