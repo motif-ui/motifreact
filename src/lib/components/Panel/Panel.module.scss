@@ -40,6 +40,7 @@ $title-sizes: (("sm", "md", "xs", 8), ("md", "lg", "sm", 12), ("lg", "xl", "md",
   display: flex;
   align-items: flex-start;
   margin-block: var(--mtf-sizing-space-12);
+  flex-wrap: wrap;
 
   &:first-child {
     margin-top: 0;
@@ -55,23 +56,20 @@ $title-sizes: (("sm", "md", "xs", 8), ("md", "lg", "sm", 12), ("lg", "xl", "md",
   }
 }
 
+.headerMain {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+}
+
 .headerIcon {
   color: var(--mtf-color-text-softer);
 }
 
 .headerContent {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: var(--mtf-sizing-space-4);
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.headerTitle,
-.headerSubtitle {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .headerTitle {
@@ -87,8 +85,8 @@ $title-sizes: (("sm", "md", "xs", 8), ("md", "lg", "sm", 12), ("lg", "xl", "md",
   .#{$size} {
     gap: var(--mtf-sizing-space-#{$gap});
 
-    .headerIcon {
-      margin-top: calc((var(--mtf-typography-text-#{$title-step}-line-height) - var(--mtf-sizing-icon-md)) / 2);
+    .headerMain {
+      gap: var(--mtf-sizing-space-#{$gap});
     }
 
     .headerTitle {

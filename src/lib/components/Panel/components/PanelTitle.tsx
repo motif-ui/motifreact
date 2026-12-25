@@ -5,7 +5,7 @@ import type { Size3, IconGlobalType } from "../../../types";
 import { sanitizeModuleClasses } from "../../../../utils/cssUtils";
 
 type Props = {
-  title: string;
+  title?: string;
   subtitle?: string;
   size?: Size3;
   icon?: IconGlobalType;
@@ -16,19 +16,16 @@ type Props = {
 const PanelTitle = memo((props: Props) => {
   const { title, subtitle, size = "md", icon, addon, enableDivider } = props;
 
-  const render = {
-    sm: <h5 className={styles.headerTitle}>{title}</h5>,
-    md: <h4 className={styles.headerTitle}>{title}</h4>,
-    lg: <h3 className={styles.headerTitle}>{title}</h3>,
-  };
   const classNames = sanitizeModuleClasses(styles, "header", size, enableDivider && "divider");
 
   return (
     <div className={classNames}>
-      {icon && <GlobalIconWrapper icon={icon} className={styles.headerIcon} size="md" />}
-      <div className={styles.headerContent}>
-        {render[size]}
-        {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
+      <div className={styles.headerMain}>
+        {icon && <GlobalIconWrapper icon={icon} className={styles.headerIcon} size={size} />}
+        <div className={styles.headerContent}>
+          {title && <h3 className={styles.headerTitle}>{title}</h3>}
+          {subtitle && <span className={styles.headerSubtitle}>{subtitle}</span>}
+        </div>
       </div>
       {addon}
     </div>

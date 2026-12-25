@@ -23,10 +23,10 @@ const PanelComponent = (props: PropsWithRefAndChildren<PanelProps, HTMLDivElemen
   } = usePropsWithThemeDefaults("Panel", props);
 
   const classNames = sanitizeModuleRootClasses(styles, className, [type, lean && "lean", bordered && "bordered"]);
-
+  const maybeRenderPanelTitle = title || subtitle || titleAddon || titleIcon;
   return (
     <div className={classNames} ref={ref} style={style}>
-      {title && (
+      {maybeRenderPanelTitle && (
         <PanelTitle title={title} subtitle={subtitle} icon={titleIcon} addon={titleAddon} size={titleSize} enableDivider={enableDivider} />
       )}
       {children}
