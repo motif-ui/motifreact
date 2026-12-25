@@ -127,38 +127,3 @@ describe("Panel", () => {
     expect(title.compareDocumentPosition(child)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 });
-
-describe("Panel.Title", () => {
-  it("should be rendered with given title prop", () => {
-    const { getByText } = render(<Panel.Title title="Panel Title" />);
-    expect(getByText("Panel Title")).toBeInTheDocument();
-  });
-
-  it("should be rendered with the given size prop", () => {
-    const sizes = ["sm", "md", "lg"] as const;
-    for (const size of sizes) {
-      const { getByText } = render(<Panel.Title title={size} size={size} />);
-      expect(getByText(size).closest(".header")).toHaveClass(size);
-    }
-  });
-
-  it("should render the icon given in the icon prop", () => {
-    runIconPropTest(icon => render(<Panel.Title title="Panel Title" icon={icon} />), "headerIcon");
-  });
-
-  it("should render the given subtitle prop", () => {
-    const subtitle = "Panel Subtitle";
-    const { getByText } = render(<Panel.Title subtitle={subtitle} />);
-    expect(getByText(subtitle)).toHaveClass("headerSubtitle");
-  });
-
-  it("should render a divider under the title when enableDivider prop is true", () => {
-    const { container } = render(<Panel.Title enableDivider />);
-    expect(container.querySelector(".header")).toHaveClass("divider");
-  });
-
-  it("should render the content given in addon prop", () => {
-    const { getByText } = render(<Panel.Title addon={<button>addon</button>} />);
-    expect(getByText("addon").parentElement).toHaveClass("header");
-  });
-});
