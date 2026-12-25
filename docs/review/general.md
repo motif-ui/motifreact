@@ -34,6 +34,8 @@ Do not review or comment on accessibility (a11y) concerns; this is out of scope 
   of the behavior and always stay.
 - When a prop can use an existing type such as `IconGlobalType` or `Variant`, do not allow `string` or a redefinition of the
   same type.
+- Set the result of `sanitizeModule*` to a const above the JSX and pass the const to `className`, never the call
+  itself. ESLint (`no-restricted-syntax`) enforces it.
 
 ## Storybook
 

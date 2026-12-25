@@ -71,10 +71,11 @@ const ColumnFootArea = ({ background, customFooter }: Props) => {
   const footerCells = columnsConsideringExtraCols
     ? buildFooterCells(getRenderableHeaderColumns(columnsConsideringExtraCols), columnsConsideringExtraCols)
     : undefined;
+  const classNames = sanitizeModuleClasses(styles, "foot", background);
 
   return (
     (footerCells || customFooter) && (
-      <tfoot className={sanitizeModuleClasses(styles, "foot", background)} data-testid="TableFooter">
+      <tfoot className={classNames} data-testid="TableFooter">
         {footerCells && <tr>{footerCells}</tr>}
         {customFooter && (
           <tr>

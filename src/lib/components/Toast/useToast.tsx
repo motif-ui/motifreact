@@ -76,18 +76,22 @@ export const useToast: () => UseToastProps = () => {
 };
 
 const ToastsInPosition = memo(
-  ({ toasts, position }: { position: ToastPosition; toasts?: ToastProps[] }) =>
-    toasts &&
-    toasts.length > 0 &&
-    createPortal(
-      <PageSurface>
-        <div className={sanitizeModuleClasses(styles, "Container", position)}>
-          {toasts.map(props => (
-            <Toast key={props.id} {...props} />
-          ))}
-        </div>
-      </PageSurface>,
-      document.body,
-    ),
+  ({ toasts, position }: { position: ToastPosition; toasts?: ToastProps[] }) => {
+    const classNames = sanitizeModuleClasses(styles, "Container", position);
+    return (
+      toasts &&
+      toasts.length > 0 &&
+      createPortal(
+        <PageSurface>
+          <div className={classNames}>
+            {toasts.map(props => (
+              <Toast key={props.id} {...props} />
+            ))}
+          </div>
+        </PageSurface>,
+        document.body,
+      )
+    );
+  },
   (prevProps, nextProps) => prevProps.toasts?.map(t => t.id).join("") === nextProps.toasts?.map(t => t.id).join(""),
 );

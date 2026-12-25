@@ -36,11 +36,13 @@ const FormField = (props: PropsWithRef<FormFieldProps, HTMLDivElement>) => {
     [className, disabled, error, formOrientation, isRequired, labelOrientation, readOnly, size, success],
   );
 
+  const inputContainerClassNames = sanitizeModuleClasses(styles, "inputContainer", showMark && "withMark");
+
   return (
     <FieldContext value={{ fieldName: name, validations, disabled, readOnly, success, setFieldError: setError, error: !!error }}>
       <div className={classNames} ref={ref} data-testid="formField" {...(label && { "data-has-label": "" })} style={style}>
         {label && <span className={styles.label}>{label}</span>}
-        <div className={sanitizeModuleClasses(styles, "inputContainer", showMark && "withMark")}>
+        <div className={inputContainerClassNames}>
           {children}
           {showMark && (
             <span className={styles.mark} aria-hidden="true">
