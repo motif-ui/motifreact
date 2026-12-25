@@ -9,17 +9,13 @@ exports[`Panel should render with only required props, have default prop values 
       class="header md"
     >
       <div
-        class="headerMain"
+        class="headerContent"
       >
-        <div
-          class="headerContent"
+        <h3
+          class="headerTitle"
         >
-          <h3
-            class="headerTitle"
-          >
-            title
-          </h3>
-        </div>
+          title
+        </h3>
       </div>
     </div>
   </div>

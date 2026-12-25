@@ -32,8 +32,10 @@ describe("Panel", () => {
     expect(getByText(subtitle)).toHaveClass("headerSubtitle");
   });
 
-  it("should render the title section when only subtitle, titleIcon or titleAddon is given", () => {
-    const { container, rerender } = render(<Panel subtitle="subtitle" />);
+  it("should render the title section when title, subtitle, titleIcon or titleAddon is given", () => {
+    const { container, rerender } = render(<Panel title="title" />);
+    expect(container.querySelector(".header")).toBeInTheDocument();
+    rerender(<Panel subtitle="subtitle" />);
     expect(container.querySelector(".header")).toBeInTheDocument();
     rerender(<Panel titleIcon="home" />);
     expect(container.querySelector(".header")).toBeInTheDocument();
@@ -41,15 +43,34 @@ describe("Panel", () => {
     expect(container.querySelector(".header")).toBeInTheDocument();
   });
 
-  it("should render a divider under the title when enableDivider prop is true", () => {
+  it("should render only the given part when title, subtitle, titleIcon or titleAddon is given alone", () => {
+    const { container, rerender, queryByText } = render(<Panel title="title" />);
+    expect(container.querySelector(".headerTitle")).toBeInTheDocument();
+
+    rerender(<Panel subtitle="subtitle" />);
+    expect(container.querySelector(".headerTitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerSubtitle")).toBeInTheDocument();
+
+    rerender(<Panel titleIcon="home" />);
+    expect(container.querySelector(".headerTitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerSubtitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerIcon")).toBeInTheDocument();
+
+    rerender(<Panel titleAddon={<button>addon</button>} />);
+    expect(container.querySelector(".headerTitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerSubtitle")).not.toBeInTheDocument();
+    expect(container.querySelector(".headerIcon")).not.toBeInTheDocument();
+    expect(queryByText("addon")).toBeInTheDocument();
+  });
+
+  it("should render a divider under the header action when enableDivider prop is true", () => {
     const { container } = render(<Panel title="title" enableDivider />);
     expect(container.querySelector(".header")).toHaveClass("divider");
   });
 
-  it("should render the content given in titleAddon prop", () => {
-    const addon = "addon";
-    const { getByText } = render(<Panel titleAddon={<button>{addon}</button>} />);
-    expect(getByText(addon).parentElement).toHaveClass("header");
+  it("should render any element/component given in titleAddon prop", () => {
+    const { getByText } = render(<Panel titleAddon={<button>addon</button>} />);
+    expect(getByText("addon").parentElement).toHaveClass("header");
   });
 
   it("should be rendered in the given type prop", () => {
@@ -137,8 +158,7 @@ describe("Panel.Title", () => {
   });
 
   it("should render the content given in addon prop", () => {
-    const addon = "addon";
-    const { getByText } = render(<Panel.Title addon={<button>{addon}</button>} />);
-    expect(getByText(addon).parentElement).toHaveClass("header");
+    const { getByText } = render(<Panel.Title addon={<button>addon</button>} />);
+    expect(getByText("addon").parentElement).toHaveClass("header");
   });
 });
