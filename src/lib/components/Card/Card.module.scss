@@ -1,13 +1,13 @@
 @use "sass:list";
 @use "@styles" as *;
 
-// The variant classes, and those of the variants that fill the header (all but neutral)
+// The variant classes, and those of the variants that fill the header with their solid color (all but neutral)
 $variant-classes: ();
-$filled-classes: ();
+$solid-header-classes: ();
 
 @each $variant in $variants {
   $variant-classes: list.append($variant-classes, ".#{$variant}", $separator: comma);
-  $filled-classes: if(sass($variant == "neutral"): $filled-classes; else: list.append($filled-classes, ".#{$variant}", $separator: comma));
+  $solid-header-classes: if(sass($variant == "neutral"): $solid-header-classes; else: list.append($solid-header-classes, ".#{$variant}", $separator: comma));
 }
 
 // No variant is a plain card; a variant colors the header and the action button. The content keeps the card's surface.
@@ -25,6 +25,10 @@ $filled-classes: ();
 .elevated {
   background-color: var(--mtf-color-surface-raised);
   box-shadow: var(--mtf-elevation-3);
+}
+
+.filled {
+  background-color: var(--mtf-color-neutral-soft);
 }
 
 .header {
@@ -50,7 +54,7 @@ $filled-classes: ();
   align-items: center;
   gap: var(--mtf-sizing-space-16);
   min-width: 0;
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 }
 
 .headerIcon {
@@ -86,12 +90,12 @@ $filled-classes: ();
 }
 
 // A plain header (no variant) is parted from the content by a line, like the actions
-:where(:not(#{$variant-classes})) > .header:not(:last-child) {
+:where(:not(#{$variant-classes}, .filled)) > .header:not(:last-child) {
   border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 }
 
-// A plain or neutral header keeps the page text colors; a filled one takes its on-color (variant rules below)
-:where(:not(#{$filled-classes})) > .header {
+// A plain, neutral or filled card's header keeps the page text colors; a solid one takes its on-color (variant rules below)
+:where(.filled, :not(#{$solid-header-classes})) > .header {
   color: var(--mtf-color-text-strong);
 
   .headerSubtitle {
@@ -112,7 +116,7 @@ $filled-classes: ();
   display: flex;
   flex-direction: column;
   gap: var(--mtf-sizing-space-16);
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 }
 
 .contentTitleContainer {
@@ -146,7 +150,7 @@ $filled-classes: ();
   flex-wrap: wrap;
   align-items: center;
   gap: var(--mtf-sizing-space-16);
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 
   &:not(:first-child) {
     border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
@@ -175,13 +179,17 @@ $filled-classes: ();
   }
 }
 
-.neutral .header {
+.neutral:where(:not(.filled)) .header {
   background-color: var(--mtf-color-neutral-soft);
 }
 
 @each $variant in $variants {
   @if $variant != "neutral" {
-    .#{$variant} {
+    .filled.#{$variant} {
+      background-color: var(--mtf-color-#{$variant}-soft);
+    }
+
+    .#{$variant}:where(:not(.filled)) {
       .header {
         background-color: var(--mtf-color-#{$variant}-solid);
         color: var(--mtf-color-on-#{$variant});

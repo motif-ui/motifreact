@@ -18,7 +18,7 @@
 - Variants: `variant` (8) × `shape` (solid, textOnly) × `size` (xs, sm, md, lg; md default) × `disabled`.
 - `label` (text) + `showLabel`; `showIcon` + `icon` (instance swap) before the label; `arrow` (instance swap on
   `arrowIcon`) with `caret` (boolean, on; off is `removeCaret=true`): `Icon/arrow_drop_down`, or `_Dropdown/ArrowUp` (`475:1253`, the same glyph turned 180°)
-  while the menu is open. `pill` is a `sizing/radius/round` corner override on the instance.
+  while the menu is open. `pill` is a `sizing/radius/pill` corner override on the instance.
 - `_Dropdown/Item`: `kind` (item, header) × `disabled` × `size`; `label`, `showIcon` + `icon`, `showDivider` (off on the
   first item).
 - `_Dropdown/Menu`: `spacing` (callout, withGap, noSpace) × `size`; the MenuList holds four items (header, two items,

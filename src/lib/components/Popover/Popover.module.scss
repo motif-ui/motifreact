@@ -142,7 +142,7 @@ $caret-left: clamp(0px, var(--caret-left, 0px), calc(100% - 2 * #{$caret-margin}
   // so the positioning measures the content's minimum width on the popover itself
   overflow: clip;
   .justText & {
-    padding: var(--mtf-sizing-space-10);
+    padding: var(--mtf-sizing-layout-10);
   }
 }
 

@@ -23,6 +23,17 @@ describe("Link Component Tests", () => {
     render(<Link label="Motif" disabled />);
     expect(screen.getByTestId("linkComponent")).toHaveClass("disabled");
   });
+  it("should not be focusable or followable and should not call onClick when disabled", () => {
+    const onClick = jest.fn();
+    render(<Link label="Motif" url="https://motif-ui.com" onClick={onClick} disabled />);
+    const link = screen.getByRole("link", { name: "Motif" });
+    expect(link).not.toHaveAttribute("href");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    link.focus();
+    expect(link).not.toHaveFocus();
+    fireEvent.click(link);
+    expect(onClick).not.toHaveBeenCalled();
+  });
   it("should underline the text when underline prop is set to true", () => {
     render(<Link label="Motif" underline />);
     expect(screen.getByTestId("linkComponent")).toHaveClass("underline");

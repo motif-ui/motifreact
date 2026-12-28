@@ -181,6 +181,7 @@
     "contentText",
     "contentTitle",
     "elevated",
+    "filled",
     "icon",
     "iconVariant",
     "image",
@@ -927,18 +928,16 @@
     "bordered",
     "children",
     "className",
+    "enableDivider",
     "lean",
     "ref",
     "style",
+    "subtitle",
     "title",
+    "titleAddon",
     "titleIcon",
     "titleSize",
     "type"
-  ],
-  "Panel.Title": [
-    "icon",
-    "size",
-    "title"
   ],
   "PinCode": [
     "children",

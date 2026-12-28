@@ -17,7 +17,7 @@
   md, left-most column), `showIcon` and `closable` (false, true; default false).
 - `label` (text, default Chip) and `icon` (instance swap, default `Icon/check`) on `icon-left`; `icon-close` is
   `Icon/cancel`.
-- `pill` is the code default: the set's radius is `sizing/radius/round`; pill=false is a `sizing/radius/md` override on
+- `pill` is the code default: the set's radius is `sizing/radius/pill`; pill=false is a `sizing/radius/md` override on
   the instance.
 - Table: column `size`; blocks `shape` × `showIcon` × `closable`; rows `variant` (neutral first, so the default sits
   top-left).
