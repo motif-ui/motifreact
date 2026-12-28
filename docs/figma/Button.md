@@ -24,7 +24,7 @@
 - Set size: the visual props would make ~4,600 variants, so only `variant`, `shape`, `size` and `disabled` are variants
   (288). Approved by the user on 2026-11-10:
   - `iconPosition` is two slots (`iconLeft` / `iconRight`), not a variant.
-  - `pill` is a `sizing/radius/round` override on the instance; `fluid` is width Fill.
+  - `pill` is a `sizing/radius/pill` override on the instance; `fluid` is width Fill.
   - hover, active and focus are not variants. The Color spec table shows them as instance fills bound to the state
     tokens, and focus as a 2px `color/focus-ring` ring with a 2px offset (ring radius `sizing/radius/lg`).
 - Spec tables (2026-11-10, user: the set's size columns say nothing about color, and developers need icon sizes per

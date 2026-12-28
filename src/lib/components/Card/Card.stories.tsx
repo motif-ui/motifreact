@@ -83,3 +83,23 @@ export const HeaderAndContent: Story = {
     />
   ),
 };
+
+export const Filled: Story = {
+  render: args => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+      {([undefined, "primary", "success"] as const).map(variant => (
+        <Card
+          key={variant ?? "none"}
+          {...args}
+          variant={variant}
+          outlined={false}
+          filled
+          contentTitle="Card Content Title"
+          contentText="Motif Card Supporting Text"
+          contentActionButton={{ text: "Action", onClick: () => console.log("Content action clicked!") }}
+          contentAlternateButton={{ text: "Alternate", onClick: () => console.log("Content alternate clicked!") }}
+        />
+      ))}
+    </div>
+  ),
+};

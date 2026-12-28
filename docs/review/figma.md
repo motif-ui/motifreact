@@ -50,6 +50,9 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
     - interaction states: Scenarios or Color spec cells with fills bound to the state tokens.
   - Write each mapping in the set description and the Design properties table (Button, AlertModal).
 - Every fill, stroke, radius, spacing and text style is bound to a variable or style; no hard-coded values.
+- Spacing binds the variable of the same family as the code (design-tokens.md section 3): `sizing/space/N` inside a
+  component, `sizing/layout/N` for a content box's inner padding, `sizing/gutter/N` for Grid gaps. A figure that grows
+  with its room inside (`figure-size()`) binds its basic `sizing/N` size, since Figma shows the basic theme.
 - Every text uses a text style, or binds all four font properties to variables: font size and line height (the
   `typography/text-*` step the SCSS uses for a size prop, the role for fixed text), weight (`typography/weight/*`) and
   family. A raw size or a weight picked from the font menu is a hard-coded value. Check every component set before

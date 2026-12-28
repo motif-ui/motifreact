@@ -61,6 +61,10 @@ const SIZES = [
 // the value still follows the seed (space-8 = 10px at space 5). Half-unit steps keep today's 2px, 6px and 10px paddings
 const DEFAULT_SPACE = 4;
 const SPACING = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 28, 32, 40, 48, 64, 128];
+// The padding of boxes that hold content (alert, panel, drop zone, list row, bar): it grows half as fast as the space seed
+const LAYOUT = [2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32];
+// The space between boxes and around the page (grid gutters, page margins): fixed, it does not follow the space seed
+const GUTTER = [4, 8, 12, 16, 20, 24, 32, 64, 128];
 // Icons next to text of the same size (Icon, IconButton, fields, Button): [size, text step]. See iconSize
 const ICON_STEPS: [string, string][] = [
   ["xxs", "text-xxs"],
@@ -478,11 +482,33 @@ export const buildTokens = ({
       value: rem(ROUND_PX),
       description: `${ROUND_PX}px · independent of the seed`,
     },
+    // A pill follows the theme's corners: round when the theme has corners, square when its radius seed is 0
+    {
+      path: ["sizing", "radius", "pill"],
+      type: "dimension",
+      value: radiusSeed ? ref(["sizing", "radius", "round"]) : rem(0),
+      description: radiusSeed ? "round · pill shapes" : "0px · the theme has square corners",
+    },
     ...SPACING.map((size): Token => ({
       path: ["sizing", "space", `${size}`],
       type: "dimension",
       value: rem((size * space) / DEFAULT_SPACE),
       description: `${(size * space) / DEFAULT_SPACE}px · padding, margin, gap`,
+    })),
+    ...LAYOUT.map((size): Token => {
+      const px = (size * (space + DEFAULT_SPACE)) / (2 * DEFAULT_SPACE);
+      return {
+        path: ["sizing", "layout", `${size}`],
+        type: "dimension",
+        value: rem(px),
+        description: `${px}px · inner padding of content boxes`,
+      };
+    }),
+    ...GUTTER.map((size): Token => ({
+      path: ["sizing", "gutter", `${size}`],
+      type: "dimension",
+      value: rem(size),
+      description: `${size}px · space between boxes and around the page, independent of the seed`,
     })),
     ...ICON_STEPS.map(([name, step]): Token => {
       const [, base, line] = TEXT_SCALE.find(([key]) => key === step)!;

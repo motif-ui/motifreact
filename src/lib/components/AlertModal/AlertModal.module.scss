@@ -71,7 +71,7 @@ $content-positions: (
   flex-direction: column;
   background-color: var(--mtf-color-surface-raised);
   color: var(--mtf-color-text-default);
-  padding: var(--mtf-sizing-space-8);
+  padding: var(--mtf-sizing-layout-8);
   border-radius: var(--mtf-sizing-radius-lg);
   @include pop-default;
 
@@ -98,7 +98,7 @@ $content-positions: (
   display: flex;
   align-items: center;
   gap: var(--mtf-sizing-space-8);
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
 
   @each $pos, $values in $content-positions {
     .content_#{$pos} & {
@@ -111,7 +111,7 @@ $content-positions: (
 .alertModalActions {
   display: flex;
   flex-wrap: wrap;
-  padding: var(--mtf-sizing-space-16);
+  padding: var(--mtf-sizing-layout-16);
   gap: var(--mtf-sizing-space-16);
 
   .actions_center & {

@@ -17,14 +17,15 @@ type Props = {
   image?: string;
   imagePosition?: "left" | "right";
   variant?: Variant;
+  filled?: boolean;
   action?: CardHeaderActionProps;
 };
 
 const CardHeader = (props: Props) => {
-  const { icon, iconVariant, avatarIcon, avatarText, action, image, imagePosition, subtitle, title, variant } = props;
+  const { icon, iconVariant, avatarIcon, avatarText, action, image, imagePosition, subtitle, title, variant, filled } = props;
 
-  // A filled header shows the default Avatar; on a plain or neutral header that would blend in, so it takes primary
-  const avatarVariant = !variant || variant === "neutral" ? "primary" : undefined;
+  // A solid header shows the default Avatar; on a plain, neutral or filled card's header that would blend in, so it takes primary
+  const avatarVariant = !variant || variant === "neutral" || filled ? "primary" : undefined;
   const isVisible = title || subtitle || avatarText || avatarIcon || icon || image || action;
   const headerClassName = sanitizeModuleClasses(styles, "header", image && imagePosition === "right" && "headerImageAlignRight");
   const headerIconClassName = sanitizeModuleClasses(styles, "headerIcon", iconVariant && `headerIcon-${iconVariant}`);
