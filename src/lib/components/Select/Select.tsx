@@ -35,14 +35,14 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("Select", p);
   const surface = useSurface();
   const touch = useMediaQuery(mediaQueries.touch);
-  const filterable = !props.native && props.filterable;
+  const native = props.native && touch;
+  const filterable = !native && props.filterable;
   const {
     data = [],
     icon,
     placeholder = t("g.selectPlease"),
     multiple,
     loading,
-    native,
     className,
     style,
     value = multiple ? [] : undefined,
@@ -203,7 +203,7 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
           <NativeSelect
             data={data}
             values={selectedItems?.map(item => item.value) ?? []}
-            multiple={multiple && touch}
+            multiple={multiple}
             placeholder={placeholder}
             name={name}
             disabled={disabled || loading}
