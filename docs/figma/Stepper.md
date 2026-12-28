@@ -45,8 +45,3 @@
   steps, orientation=vertical with showCount.
 - Light & Dark uses vertical steppers without content (the horizontal one is wider than the doc panels).
 - No Examples.
-
-## Figma migration
-
-- `_Stepper/Connector` lost its `completed` and `variant` properties (the line is always `color/border/soft`): those
-  overrides on Stepper instances are dropped on library update.

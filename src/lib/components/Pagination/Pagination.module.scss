@@ -1,7 +1,7 @@
 @use "@styles" as *;
 
-// size, itemSize, gap
-$sizes: (("sm", 32, 6), ("md", 40, 8), ("lg", 48, 10));
+// size, itemSize, room inside, gap
+$sizes: (("sm", 32, 6, 6), ("md", 40, 8, 8), ("lg", 48, 12, 10));
 
 .Root {
   display: inline-flex;
@@ -55,20 +55,20 @@ $sizes: (("sm", 32, 6), ("md", 40, 8), ("lg", 48, 10));
 }
 
 // A size changes the bar, its items and the separator: grouped by size
-@each $size, $itemSize, $gap in $sizes {
+@each $size, $itemSize, $room, $gap in $sizes {
   .#{$size} {
     padding: var(--mtf-sizing-space-#{$gap});
     gap: var(--mtf-sizing-space-#{$gap});
 
     .pageItem {
-      height: var(--mtf-sizing-#{$itemSize});
-      min-width: var(--mtf-sizing-#{$itemSize});
+      height: figure-size($itemSize, $room);
+      min-width: figure-size($itemSize, $room);
       @include typography("text-#{$size}", "strong");
     }
 
     .separator {
-      width: var(--mtf-sizing-#{$itemSize});
-      height: var(--mtf-sizing-#{$itemSize});
+      width: figure-size($itemSize, $room);
+      height: figure-size($itemSize, $room);
     }
   }
 }

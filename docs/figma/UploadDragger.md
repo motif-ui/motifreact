@@ -15,9 +15,10 @@
   (true only with default, inactive, readOnly, disabled, error). Boolean `uploadButtonArea` (autoUpload=false) on the
   file variants of default, inactive and error.
 - Zone (`dragArea`): 1px solid `color/border/field` frame inside, radius `sizing/radius/md`, `color/surface/subtle`;
-  padding `sizing/space` 20 · 24 · 28 · 32, gap 2 · 4 · 6 · 8. `dragIcon` upload_file at `sizing/32 · 40 · 48 · 56`,
-  `color/text/softer`. `dragTextGroup` padding and gap the zone's gap; `dragText` `typography/text-{size}` strong
-  `color/text/default`, `dragInfo` `text-{xxs,xs,sm,md}` regular `color/text/soft`, both centered.
+  padding `sizing/layout` 20 · 24 · 28 · 32, gap `sizing/space` 2 · 4 · 6 · 8. `dragIcon` upload_file at
+  `sizing/32 · 40 · 48 · 56`, `color/text/softer`. `dragTextGroup` padding and gap the zone's gap; `dragText`
+  `typography/text-{size}` strong `color/text/default`, `dragInfo` `text-{xxs,xs,sm,md}` regular `color/text/soft`, both
+  centered.
 - `dropTarget`: a dashed (3·3) 1px `color/border/default` rectangle 4px inside the zone, radius 0, constraints stretch
   (code: a dashed outline with offset `-space-4`). onDrag: `color/primary/border`, the zone `color/primary/overlay`, the
   icon `color/primary/text`.

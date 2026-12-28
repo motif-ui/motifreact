@@ -115,6 +115,7 @@ const InputText = (props: PropsWithRef<InternalInputProps, HTMLDivElement>) => {
     !disabled && readOnly && "readOnly",
     pill && "pill",
     clearable && itemValue && "clearable",
+    numberSpinner && "withSpinner",
   ]);
 
   return (

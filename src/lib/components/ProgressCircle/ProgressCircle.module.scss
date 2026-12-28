@@ -1,8 +1,8 @@
 @use "sass:math";
 @use "@styles" as *;
 
-// size, strokeWidth, radius, textStep (text scale)
-$sizes: (("xs", 2, 8, "xs"), ("sm", 3, 12, "xs"), ("md", 4, 18, "xs"), ("lg", 4, 24, "xs"), ("xl", 6, 32, "md"));
+// size, strokeWidth, radius, room inside around the text (xs has none), textStep (text scale)
+$sizes: (("xs", 2, 8, null, "xs"), ("sm", 3, 12, 4, "xs"), ("md", 4, 18, 10, "xs"), ("lg", 4, 24, 16, "xs"), ("xl", 6, 32, 20, "md"));
 
 .Root.indeterminate {
   animation: 1.5s linear infinite svg-animation;
@@ -39,18 +39,19 @@ $sizes: (("xs", 2, 8, "xs"), ("sm", 3, 12, "xs"), ("md", 4, 18, "xs"), ("lg", 4,
   fill: var(--mtf-color-text-soft);
 }
 
-@each $size, $strokeWidth, $radius, $textStep in $sizes {
-  $normalized-radius: calc(var(--mtf-sizing-#{$radius}) - (var(--mtf-sizing-#{$strokeWidth}) / 2));
+@each $size, $strokeWidth, $radius, $room, $textStep in $sizes {
+  $r: if(sass($room): figure-size($radius, $room, 1); else: var(--mtf-sizing-#{$radius}));
+  $normalized-radius: calc(#{$r} - (var(--mtf-sizing-#{$strokeWidth}) / 2));
   $circumference: calc(#{$normalized-radius} * 2 * #{math.$pi});
 
   .#{$size} {
-    height: calc(var(--mtf-sizing-#{$radius}) * 2);
-    width: calc(var(--mtf-sizing-#{$radius}) * 2);
+    height: calc(#{$r} * 2);
+    width: calc(#{$r} * 2);
 
     .track,
     .circle {
-      cx: var(--mtf-sizing-#{$radius});
-      cy: var(--mtf-sizing-#{$radius});
+      cx: $r;
+      cy: $r;
       r: $normalized-radius;
       stroke-width: var(--mtf-sizing-#{$strokeWidth});
     }

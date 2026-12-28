@@ -8,3 +8,4 @@ export const LOCALE_TOOLBAR_ITEMS = Object.keys(locales).map(locale => ({
   title: locale.toUpperCase(),
   right: new Intl.DisplayNames([locale], { type: "language" }).of(locale) ?? locale,
 }));
+export const TOKEN_INSPECTOR_URL = "token-inspector.html";

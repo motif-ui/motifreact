@@ -18,7 +18,7 @@
 - Variants: `border` (cellBorders default, rowBorders) × `headerColsBackground` (solid default, transparent,
   opposite; the footer takes the same). Three columns of 160 (the code sizes them by content or evenly), three rows,
   the footer row (the first two cells absorbed) and the total records line.
-- Parts, padding 12 / 8 (`sizing/space`), lines `color/border/soft` 1px included in layout (cell: right and bottom,
+- Parts, padding 12 / 8 (`sizing/layout`), lines `color/border/soft` 1px included in layout (cell: right and bottom,
   row: bottom):
   - `_Table/HeaderCell`: `background` × `border`; label-md strongest `color/text/strong` (opposite:
     `color/surface/contrast` + `color/text/on-contrast`); text `label`, boolean `sorting` (IconButton sm, expand_all: strong, negative

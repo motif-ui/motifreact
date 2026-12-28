@@ -65,7 +65,7 @@ const preview: Preview = {
           "Customization",
           ["Guide", "Theming", "Theme Builder"],
           "Design",
-          ["Themes", "Figma", "Design Tokens", "Color Palette"],
+          ["Themes", "Figma", "Design Tokens", "Token Inspector", "Color Palette"],
           "Blocks",
           ["Blocks"],
           "Components",
