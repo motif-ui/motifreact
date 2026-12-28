@@ -28,3 +28,5 @@ export const filterItems = (items: SelectOrGroupItem[], q: string, locale: strin
 };
 
 export const getFilterableValue = ({ label, value }: SelectItem) => label || value;
+
+export const flattenItems = (items: SelectOrGroupItem[]) => items.flatMap(item => ("groupLabel" in item ? item.items : item));

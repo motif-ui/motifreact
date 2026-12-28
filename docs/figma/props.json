@@ -1046,6 +1046,7 @@
     "loading",
     "multiple",
     "name",
+    "native",
     "onChange",
     "overlayRef",
     "placeholder",

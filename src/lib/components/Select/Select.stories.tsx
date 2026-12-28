@@ -9,7 +9,7 @@ const meta: Meta<typeof Select> = {
   title: "Components/Select",
   component: Select,
   argTypes: {
-    placeholder: { table: { defaultValue: { summary: "Lütfen seçiniz" } } },
+    placeholder: { table: { defaultValue: { summary: "Please select" } } },
     size: { table: { defaultValue: { summary: "md" } } },
     value: { control: { type: "text" }, description: "string or string[] if multiple" },
   },
@@ -27,6 +27,16 @@ export const Primary: Story = {
 
 export const ValueSelected: Story = {
   render: args => <Select {...args} data={dummyData} multiple value={["34", "06"]} />,
+};
+
+export const Native: Story = {
+  args: { native: true },
+  // Not available with native
+  argTypes: {
+    filterable: { table: { disable: true } },
+    overlayRef: { table: { disable: true } },
+  },
+  render: args => <Select {...args} data={dummyData} />,
 };
 
 export const DataFromAPI: Story = {
