@@ -97,9 +97,9 @@
     --mtf-dropdown-menu-inset: var(--mtf-sizing-space-20);
   }
 
-  @each $size, $maxHeight in (("sm", 116px), ("md", 194px), ("lg", 272px)) {
+  @each $size, $maxHeight in (("sm", 116), ("md", 194), ("lg", 272)) {
     &.#{$size} ul {
-      max-height: $maxHeight;
+      max-height: var(--mtf-sizing-#{$maxHeight});
     }
   }
 }

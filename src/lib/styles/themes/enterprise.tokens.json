@@ -3182,6 +3182,14 @@
       },
       "$description": "96px"
     },
+    "116": {
+      "$type": "dimension",
+      "$value": {
+        "value": 7.25,
+        "unit": "rem"
+      },
+      "$description": "116px"
+    },
     "120": {
       "$type": "dimension",
       "$value": {
@@ -3214,6 +3222,14 @@
       },
       "$description": "190px"
     },
+    "194": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12.125,
+        "unit": "rem"
+      },
+      "$description": "194px"
+    },
     "256": {
       "$type": "dimension",
       "$value": {
@@ -3221,6 +3237,14 @@
         "unit": "rem"
       },
       "$description": "256px"
+    },
+    "272": {
+      "$type": "dimension",
+      "$value": {
+        "value": 17,
+        "unit": "rem"
+      },
+      "$description": "272px"
     },
     "320": {
       "$type": "dimension",
