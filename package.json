@@ -75,8 +75,6 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "lint-staged": "17.7.1",
-    "msw": "^3.0.13",
-    "msw-storybook-addon": "^3.0.3",
     "next": "^16.5.3",
     "postcss-url": "10.1.4",
     "prettier": "^3.10.3",

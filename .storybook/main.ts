@@ -20,18 +20,13 @@ const config: StorybookConfig = {
     outline: false,
     sidebarOnboardingChecklist: false,
   },
-  staticDirs: [
-    { from: "../src/lib/styles/themes", to: "/themes" },
-    // MSW's worker straight from the installed package, so it always matches the msw version
-    { from: "../node_modules/msw/lib/mockServiceWorker.js", to: "/mockServiceWorker.js" },
-    "./public",
-  ],
+  staticDirs: [{ from: "../src/lib/styles/themes", to: "/themes" }, "./public"],
   core: { disableTelemetry: true },
 
   addons:
     process.env.NODE_ENV === "production"
-      ? ["@storybook/addon-links", "@storybook/addon-docs", "msw-storybook-addon"]
-      : ["@storybook/addon-links", "@storybook/addon-docs", "msw-storybook-addon", "@chromatic-com/storybook"],
+      ? ["@storybook/addon-links", "@storybook/addon-docs"]
+      : ["@storybook/addon-links", "@storybook/addon-docs", "@chromatic-com/storybook"],
 
   framework: {
     name: "@storybook/nextjs",

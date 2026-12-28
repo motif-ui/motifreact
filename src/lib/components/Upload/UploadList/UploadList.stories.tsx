@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import UploadList from "@/components/Upload/UploadList";
 import { MIME_TYPES } from "@/components/Upload/constants";
-import { serverValidationRequest, serverValidationMswParameters, WithFakeUploadProgress } from "../docs/serverValidationStory";
+import { serverValidationRequest, serverValidationParameters, WithMockUploadServer } from "../docs/serverValidationStory";
 import {
   downloadStoryParameters,
   fileActionStoryParameters,
@@ -43,8 +43,8 @@ type Story = StoryObj<typeof UploadList>;
 export const Primary: Story = {};
 
 export const ServerValidation: Story = {
-  decorators: [WithFakeUploadProgress],
-  parameters: serverValidationMswParameters,
+  decorators: [WithMockUploadServer],
+  parameters: serverValidationParameters,
   args: {
     uploadRequest: serverValidationRequest,
     deleteRequest: serverValidationRequest,
