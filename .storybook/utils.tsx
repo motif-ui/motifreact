@@ -1,10 +1,19 @@
 import { JSX, FC, useInsertionEffect } from "react";
 import MotifProvider from "../src/lib/motif/context/MotifProvider";
+import { ColorMode } from "../src/lib/motif/types/contextProps";
 import { RESET_THEME_BUTTON_VAL } from "./constants";
 
-export const DEFAULT_THEME = "default-theme";
+export const DEFAULT_THEME = "basic";
 
-const ThemeWrapper: FC<{ story: FC; theme: string }> = ({ story: Story, theme }) => {
+// The color-scheme of a mode, for the docs previews
+const SCHEMES: Record<ColorMode, string> = { light: "light", dark: "dark", system: "light dark" };
+
+const ThemeWrapper: FC<{ story: FC; theme: string; colorMode: ColorMode; storyView: boolean }> = ({
+  story: Story,
+  theme,
+  colorMode,
+  storyView,
+}) => {
   useInsertionEffect(() => {
     document.querySelectorAll("link[data-theme-css]").forEach(link => link.remove());
 
@@ -17,17 +26,38 @@ const ThemeWrapper: FC<{ story: FC; theme: string }> = ({ story: Story, theme })
     return () => link.remove();
   }, [theme]);
 
+  // The selected mode shows behind the components: a story on the page background, a docs preview on the component surface
+  // (white in light). A docs page keeps its own light scheme, so Storybook's own controls (the args table's radios) stay
+  // light; only the previews take the mode. Here and not in preview-head.html, which uses only the docs' --mtfdocs-* properties
+  useInsertionEffect(() => {
+    const style = document.createElement("style");
+    style.textContent = storyView
+      ? "body { background-color: var(--mtf-color-surface-canvas); }"
+      : `.sbdocs.sbdocs-wrapper { color-scheme: light; }
+         .sbdocs.sbdocs-preview .docs-story { color-scheme: ${SCHEMES[colorMode]}; background-color: var(--mtf-color-surface-default); }`;
+    document.head.appendChild(style);
+    return () => style.remove();
+  }, [storyView, colorMode]);
+
   return (
-    <MotifProvider>
+    <MotifProvider colorMode={colorMode}>
       <Story />
     </MotifProvider>
   );
 };
 
-export const themeChangeDecorator = (Story: FC, context: { globals: { theme?: string } }): JSX.Element => {
+export const themeChangeDecorator = (
+  Story: FC,
+  context: { globals: { theme?: string; colorMode?: ColorMode }; viewMode?: string; parameters: Record<string, unknown> },
+): JSX.Element => {
   const themeProp = context.globals.theme as string;
   const theme = !themeProp || themeProp === RESET_THEME_BUTTON_VAL ? DEFAULT_THEME : themeProp;
-  return <ThemeWrapper story={Story} theme={theme} />;
+  // A story that brings its own theme and mode (the Theme Builder app) skips the toolbar's
+  return context.parameters.ownTheme ? (
+    <Story />
+  ) : (
+    <ThemeWrapper story={Story} theme={theme} colorMode={context.globals.colorMode ?? "light"} storyView={context.viewMode === "story"} />
+  );
 };
 
 export const iconObjects = {

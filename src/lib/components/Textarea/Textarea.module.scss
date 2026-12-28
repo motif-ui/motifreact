@@ -1,7 +1,7 @@
 @use "@styles" as *;
 
-// size, paddingV, paddingH, counterSize
-$sizes: (("xs", 4, 8, "xxs"), ("sm", 6, 12, "xs"), ("md", 8, 16, "sm"), ("lg", 10, 20, "sm"));
+// size, paddingV, paddingH, counterStep (one step below the size)
+$sizes: (("xs", 4, 8, "xxs"), ("sm", 6, 12, "xs"), ("md", 8, 16, "sm"), ("lg", 10, 20, "md"));
 
 .Root {
   display: inline-flex;
@@ -22,7 +22,7 @@ $sizes: (("xs", 4, 8, "xxs"), ("sm", 6, 12, "xs"), ("md", 8, 16, "sm"), ("lg", 1
   width: 100%;
   min-width: 0;
   margin: 0;
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   border-radius: var(--mtf-sizing-radius-md);
   outline: none;
   background-color: var(--mtf-color-surface-field);
@@ -48,7 +48,7 @@ $sizes: (("xs", 4, 8, "xxs"), ("sm", 6, 12, "xs"), ("md", 8, 16, "sm"), ("lg", 1
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   border-top: 0;
   border-radius: 0 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-field);

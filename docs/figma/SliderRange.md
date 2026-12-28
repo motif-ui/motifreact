@@ -11,6 +11,6 @@
 
 ## Properties
 
-- Variants: `size` (md first) × `variant` (VariantV2) and `disabled=true` at primary for every size.
+- Variants: `size` (md first) × `variant` (Variant) and `disabled=true` at primary for every size.
 - Same geometry and colors as Slider (two `_Slider/Thumb` at 20% and 70%, the fill between them); the code stacks two
   Sliders. The value tooltip is `_Slider/Tooltip` (Scenarios).

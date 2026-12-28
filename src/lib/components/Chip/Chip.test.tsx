@@ -2,7 +2,7 @@ import { fireEvent, getByTestId, render, screen } from "@testing-library/react";
 import Chip from "@/components/Chip/Chip";
 import { Size4SM } from "../../types";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
+import { StandardPropsWithRef, Variant } from "../../../lib/types";
 describe("Chip", () => {
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => render(<Chip label="test" {...props} />), {
     assertDefaults: ({ container }) => {
@@ -47,7 +47,7 @@ describe("Chip", () => {
   });
 
   it("should render with the colors of the given variant prop", () => {
-    const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+    const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
     variants.forEach(variant => {
       const { container, unmount } = render(<Chip label="test" variant={variant} />);
       expect(getByTestId(container, "chipItem")).toHaveClass(variant);

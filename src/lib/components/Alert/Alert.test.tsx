@@ -2,7 +2,7 @@ import "@testing-library/jest-dom";
 import Alert from "@/components/Alert/Alert";
 import { fireEvent, render, screen, act } from "@testing-library/react";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
+import { StandardPropsWithRef, Variant } from "../../../lib/types";
 describe("Alert", () => {
   runSnapshotDefaultsAndStandardPropsTest(
     (props: StandardPropsWithRef<HTMLDivElement>) => render(<Alert message="This is a test message" {...props} />),
@@ -47,7 +47,7 @@ describe("Alert", () => {
   });
 
   it("should be rendered in the color set of the variant that is given in the variant prop", () => {
-    const variantIcons: [VariantV2, string][] = [
+    const variantIcons: [Variant, string][] = [
       ["neutral", "info"],
       ["primary", "info"],
       ["secondary", "info"],

@@ -7,9 +7,8 @@ import * as Figma from "../../components/Figma/figma.stories";
 
 # Figma
 
-Motif UI is built on top of design tokens to keep consistency between design and code. This allows us to keep our design
-platform independent, making it easier to scale and maintain. Since it is easy to design in Figma, we decided to use it as
-the source of truth for our tokens.
+Motif UI is built on design tokens, which keep design and code consistent. The Figma library uses the same tokens as the
+code, under the same names.
 
 <Canvas of={Figma.FigmaImg} layout="fullscreen" className="no-border" sourceState="none" />
 
@@ -20,10 +19,10 @@ the source of truth for our tokens.
 We chose Figma as our design system platform because it offers:
 
 - **Real-time Collaboration**: Designers and developers can work together simultaneously, reviewing and discussing components in real-time
-- **Single Source of Truth**: All design decisions, tokens, and components live in one centralized location
+- **One Shared Library**: Every component, with its variants and states, lives in one place
 - **Version Control**: Track changes, maintain component history, and roll back when needed
 - **Developer Handoff**: Built-in inspect tools provide exact CSS values, measurements, and exportable assets
-- **Token Sync**: Design tokens can be exported to be synced with the codebase
+- **Token Sync**: Figma variables come from the same generator as the CSS themes, under the same names
 - **Component Variants**: Manage multiple states, sizes, and themes within a single component file
 - **Accessibility Tools**: Built-in color contrast checkers and accessibility features ensure inclusive design
 
@@ -40,27 +39,18 @@ Design tokens are the foundation of our design system. They ensure consistency a
 
 > **Note:** For a complete reference of all available design tokens and their usage in code, see the [Design Tokens](/docs/design-design-tokens--docs) documentation.
 
-### Exporting Tokens
+### Where tokens come from
 
-Once design tokens are created and maintained in Figma, they need to be exported and transformed into code that developers can use. This
-process ensures that design and code stay perfectly in sync.
+Tokens are generated from the theme seeds. The same values go to the CSS theme files and to the Figma variables, so Figma
+and code use the same names (`color/primary/solid` in Figma is `--mtf-color-primary-solid` in CSS).
 
 <Canvas of={Figma.FigmaDesignToken} layout="fullscreen" className="no-border story-less-margin" sourceState="none" />
-
-Design tokens are exported from Figma using the **Tokens Studio** plugin as a JSON file. To transform the exported tokens, run the `npm run build:tokens` command (add parameters if needed). This process only generates design tokens, not themes. For theme creation, see the [Theming](/docs/customization-theming--docs) section. As a result, you get a ready-to-use CSS file containing all tokens as CSS variables.
-
-In order to convert your tokens into css variables, the script below should be executed:
-
-```bash
-npm run build:tokens [YOUR_TOKENS_JSON_FILE] [OUTPUT_CSS_FILE]
-```
 
 <br />
 
 ## Design-to-Code Workflow
 
 1. **Design**: Designers create and update components in Figma
-2. **Token Export**: Design tokens are exported from Figma to JSON format
-3. **Build Process**: Style Dictionary transforms tokens into CSS variables
-4. **Component Development**: Developers implement components using the generated tokens
-5. **QA**: Visual comparison between Figma designs and implemented components
+2. **Tokens**: The generator writes the tokens to the theme CSS files and the Figma variables
+3. **Component Development**: Developers implement components using the generated tokens
+4. **QA**: Visual comparison between Figma designs and implemented components

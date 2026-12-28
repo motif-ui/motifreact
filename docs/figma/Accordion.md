@@ -25,7 +25,6 @@
 
 ## Decisions (user, 2026-11-19)
 
-- Header `color/surface/subtle`, hover `color/neutral/overlay`, borders `color/border/default` (the user wanted to judge
-  the header tone on the compare screen).
+- Header `color/surface/subtle`, hover `color/neutral/overlay`, borders `color/border/default`.
 - Title `typography/label-lg` with weight stronger; text `typography/body-sm` in `color/text/soft`.
 - Keyboard focus draws the ring inside the header, since the rounded root clips its content.

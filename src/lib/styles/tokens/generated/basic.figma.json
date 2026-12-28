@@ -2026,24 +2026,6 @@
           }
         },
         {
-          "name": "color/surface/brand",
-          "type": "COLOR",
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "brand band",
-          "values": {
-            "Light": {
-              "alias": "color/palette/primary/500"
-            },
-            "Dark": {
-              "alias": "color/palette/primary/500"
-            }
-          }
-        },
-        {
           "name": "color/text/stronger",
           "type": "COLOR",
           "scopes": [
@@ -6201,18 +6183,6 @@
           }
         },
         {
-          "name": "sizing/38",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "38px",
-          "values": {
-            "Value": 38
-          }
-        },
-        {
           "name": "sizing/40",
           "type": "FLOAT",
           "scopes": [
@@ -6357,18 +6327,6 @@
           }
         },
         {
-          "name": "sizing/176",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "176px",
-          "values": {
-            "Value": 176
-          }
-        },
-        {
           "name": "sizing/190",
           "type": "FLOAT",
           "scopes": [
@@ -6378,18 +6336,6 @@
           "description": "190px",
           "values": {
             "Value": 190
-          }
-        },
-        {
-          "name": "sizing/216",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "216px",
-          "values": {
-            "Value": 216
           }
         },
         {
@@ -6405,18 +6351,6 @@
           }
         },
         {
-          "name": "sizing/266",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "266px",
-          "values": {
-            "Value": 266
-          }
-        },
-        {
           "name": "sizing/320",
           "type": "FLOAT",
           "scopes": [
@@ -6429,30 +6363,6 @@
           }
         },
         {
-          "name": "sizing/342",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "342px",
-          "values": {
-            "Value": 342
-          }
-        },
-        {
-          "name": "sizing/360",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "360px",
-          "values": {
-            "Value": 360
-          }
-        },
-        {
           "name": "sizing/400",
           "type": "FLOAT",
           "scopes": [
@@ -6462,18 +6372,6 @@
           "description": "400px",
           "values": {
             "Value": 400
-          }
-        },
-        {
-          "name": "sizing/418",
-          "type": "FLOAT",
-          "scopes": [
-            "WIDTH_HEIGHT"
-          ],
-          "hiddenFromPublishing": false,
-          "description": "418px",
-          "values": {
-            "Value": 418
           }
         },
         {
@@ -6585,6 +6483,30 @@
           }
         },
         {
+          "name": "sizing/border",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "1px · borders, dividers, outlines",
+          "values": {
+            "Value": 1
+          }
+        },
+        {
+          "name": "sizing/border-strong",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "2px · thick dividers, active lines",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
           "name": "sizing/radius/round",
           "type": "FLOAT",
           "scopes": [
@@ -6594,6 +6516,20 @@
           "description": "999px · independent of the seed",
           "values": {
             "Value": 999
+          }
+        },
+        {
+          "name": "sizing/radius/pill",
+          "type": "FLOAT",
+          "scopes": [
+            "CORNER_RADIUS"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "round · pill shapes",
+          "values": {
+            "Value": {
+              "alias": "sizing/radius/round"
+            }
           }
         },
         {
@@ -6808,6 +6744,246 @@
           ],
           "hiddenFromPublishing": false,
           "description": "128px · padding, margin, gap",
+          "values": {
+            "Value": 128
+          }
+        },
+        {
+          "name": "sizing/layout/2",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "2px · inner padding of content boxes",
+          "values": {
+            "Value": 2
+          }
+        },
+        {
+          "name": "sizing/layout/4",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "4px · inner padding of content boxes",
+          "values": {
+            "Value": 4
+          }
+        },
+        {
+          "name": "sizing/layout/6",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "6px · inner padding of content boxes",
+          "values": {
+            "Value": 6
+          }
+        },
+        {
+          "name": "sizing/layout/8",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "8px · inner padding of content boxes",
+          "values": {
+            "Value": 8
+          }
+        },
+        {
+          "name": "sizing/layout/10",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "10px · inner padding of content boxes",
+          "values": {
+            "Value": 10
+          }
+        },
+        {
+          "name": "sizing/layout/12",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "12px · inner padding of content boxes",
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "sizing/layout/16",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16px · inner padding of content boxes",
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "sizing/layout/20",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "20px · inner padding of content boxes",
+          "values": {
+            "Value": 20
+          }
+        },
+        {
+          "name": "sizing/layout/24",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24px · inner padding of content boxes",
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "sizing/layout/28",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "28px · inner padding of content boxes",
+          "values": {
+            "Value": 28
+          }
+        },
+        {
+          "name": "sizing/layout/32",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px · inner padding of content boxes",
+          "values": {
+            "Value": 32
+          }
+        },
+        {
+          "name": "sizing/gutter/4",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "4px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 4
+          }
+        },
+        {
+          "name": "sizing/gutter/8",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "8px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 8
+          }
+        },
+        {
+          "name": "sizing/gutter/12",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "12px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 12
+          }
+        },
+        {
+          "name": "sizing/gutter/16",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "16px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 16
+          }
+        },
+        {
+          "name": "sizing/gutter/20",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "20px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 20
+          }
+        },
+        {
+          "name": "sizing/gutter/24",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "24px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 24
+          }
+        },
+        {
+          "name": "sizing/gutter/32",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "32px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 32
+          }
+        },
+        {
+          "name": "sizing/gutter/64",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "64px · space between boxes and around the page, independent of the seed",
+          "values": {
+            "Value": 64
+          }
+        },
+        {
+          "name": "sizing/gutter/128",
+          "type": "FLOAT",
+          "scopes": [
+            "GAP"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "128px · space between boxes and around the page, independent of the seed",
           "values": {
             "Value": 128
           }

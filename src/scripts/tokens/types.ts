@@ -6,6 +6,9 @@ export type Theme = {
   radius: number;
   space: number;
   fontSize: number;
+  fontFamily?: string;
+  borderWidth?: number;
+  elevation?: number;
 };
 
 export type Dimension = { value: number; unit: "rem" | "px" };

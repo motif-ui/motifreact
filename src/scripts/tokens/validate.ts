@@ -117,17 +117,22 @@ export const validateFigma = ({ collections, effectStyles, textStyles }: FigmaPa
   ];
 };
 
-// [field, check, rule] for the numeric seeds; ranges keep the derived scales usable
+// [field, check, rule] for the numeric seeds
 const NUMERIC_SEEDS: [keyof Theme, (value: number) => boolean, string][] = [
-  ["radius", value => Number.isInteger(value) && value >= 0 && value <= 12, "an integer between 0 and 12"],
-  ["space", value => value >= 3 && value <= 6, "between 3 and 6"],
-  ["fontSize", value => Number.isInteger(value) && value >= 12 && value <= 20, "an integer between 12 and 20"],
+  ["radius", value => Number.isFinite(value) && value >= 0, "0 or more"],
+  ["space", value => Number.isFinite(value) && value >= 0, "0 or more"],
+  ["fontSize", value => Number.isFinite(value) && value > 0, "above 0"],
+];
+// The same for the optional ones, checked only when present
+const OPTIONAL_SEEDS: [keyof Theme, (value: number) => boolean, string][] = [
+  ["borderWidth", value => Number.isFinite(value) && value >= 0, "0 or more"],
+  ["elevation", value => value === 0 || value === 1 || value === 2, "0, 1 or 2"],
 ];
 
 /** Checks a theme seed file before anything is derived from it. */
 type ThemeInput = { colors?: Record<string, string | undefined>; background?: string; text?: string; [seed: string]: unknown };
 
-export const validateTheme = ({ colors = {}, background, text, ...numbers }: ThemeInput) => [
+export const validateTheme = ({ colors = {}, background, text, fontFamily, ...numbers }: ThemeInput) => [
   ...INTENTS.filter(key => !HEX.test(colors[key]?.toLowerCase() ?? "")).map(
     key => `seed colors.${key}: "${colors[key]}" is not a hex color`,
   ),
@@ -140,4 +145,10 @@ export const validateTheme = ({ colors = {}, background, text, ...numbers }: The
   ...NUMERIC_SEEDS.filter(([key, check]) => typeof numbers[key] !== "number" || !check(numbers[key])).map(
     ([key, , rule]) => `seed ${key}: ${String(numbers[key])} must be ${rule}`,
   ),
+  ...OPTIONAL_SEEDS.filter(([key, check]) => numbers[key] !== undefined && (typeof numbers[key] !== "number" || !check(numbers[key]))).map(
+    ([key, , rule]) => `seed ${key}: ${String(numbers[key])} must be ${rule}`,
+  ),
+  ...(fontFamily !== undefined && (typeof fontFamily !== "string" || !fontFamily.trim())
+    ? [`seed fontFamily: ${JSON.stringify(fontFamily)} must be a font-family list`]
+    : []),
 ];

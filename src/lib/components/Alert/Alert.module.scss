@@ -2,7 +2,7 @@
 
 .Root {
   display: flex;
-  padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-20);
+  padding: var(--mtf-sizing-layout-10) var(--mtf-sizing-layout-20);
   align-items: flex-start;
   gap: var(--mtf-sizing-space-10);
   border-left: var(--mtf-sizing-4) solid;
@@ -23,7 +23,7 @@
 
   // A variant changes the background, the edge, the title and the icon: grouped by variant. The edge and the icon take
   // the solid tone, the title the text tone
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     &.#{$variant} {
       background-color: var(--mtf-color-#{$variant}-soft);
       border-left-color: var(--mtf-color-#{$variant}-solid);

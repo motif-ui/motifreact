@@ -7,7 +7,7 @@ const meta: Meta<typeof Grid.Row> = {
   title: "Components/Grid/Grid.Row",
   component: Grid.Row,
   parameters: {
-    layout: "fullscreen",
+    layout: "padded",
   },
   argTypes: {
     justifyCols: { table: { defaultValue: { summary: "start" } } },

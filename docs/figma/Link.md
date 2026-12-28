@@ -19,7 +19,6 @@
 ## Decisions (user, 2026-11-11)
 
 - Hover color `color/primary/text-hover` (new generator token `{intent}-text-hover`, one step further from the surface).
-- Keyboard focus: a 2px `color/focus-ring` ring 2px outside (`:focus-visible`), like Button; the old color change on
-  focus is gone.
+- Keyboard focus: a 2px `color/focus-ring` ring 2px outside (`:focus-visible`), like Button.
 - Disabled: `color/text/disabled` (one disabled look, like Button).
 - hover and focus are not variants: the Color spec shows them as overridden instances (focus as a ring frame).

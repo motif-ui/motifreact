@@ -1,8 +1,11 @@
+import React from "react";
 import { addons, types } from "storybook/manager-api";
+import { ArrowTopRightIcon } from "@storybook/icons";
 import motifTheme from "./motifTheme";
 import ExternalLinksToolbar from "./toolbar/CustomButtons";
 import Breadcrumbs from "./toolbar/Breadcrumbs";
 import VersionBadge from "./toolbar/VersionBadge";
+import { THEME_BUILDER_URL, TOKEN_INSPECTOR_URL } from "./constants";
 
 addons.add("motif/breadcrumbs", {
   type: types.TOOL,
@@ -23,11 +26,32 @@ addons.add("external-links/toolbar", {
   render: ExternalLinksToolbar,
 });
 
+// Docs entries that open a full-screen app in a new tab instead of their docs page
+const EXTERNAL_PAGES: Record<string, string> = {
+  "customization-theme-builder--docs": THEME_BUILDER_URL,
+  "design-token-inspector--docs": TOKEN_INSPECTOR_URL,
+};
+
+const ExternalLabel = ({ name, url }: { name: string; url: string }) => (
+  <span
+    onClick={(event: React.MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+      window.open(url, "_blank", "noopener");
+    }}
+    style={{ display: "flex", flex: 1, alignItems: "center", gap: 6 }}
+  >
+    {name}
+    <ArrowTopRightIcon size={11} />
+  </span>
+);
+
 addons.setConfig({
   theme: motifTheme,
   sidebar: {
+    renderLabel: item => (EXTERNAL_PAGES[item.id] ? <ExternalLabel name={item.name} url={EXTERNAL_PAGES[item.id]} /> : item.name),
     showRoots: false,
-    collapsedRoots: ["Integrations", "Customization", "Design", "Blocks", "Components", "Icons", "Form", "Hooks", "Utility", "Support"],
+    collapsedRoots: ["Integrations", "Customization", "Design", "Blocks", "Components", "Icons", "Form", "Releases", "Support"],
   },
 });
 

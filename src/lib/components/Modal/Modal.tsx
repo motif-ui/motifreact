@@ -10,6 +10,7 @@ import { ModalProps } from "./types";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
 import { MotifIconButton } from "@/components/Motif/Icon";
+import { PageSurface } from "../../motif/context/SurfaceContext";
 
 const Modal = (props: PropsWithRef<ModalProps, HTMLDivElement>) => {
   const {
@@ -50,14 +51,16 @@ const Modal = (props: PropsWithRef<ModalProps, HTMLDivElement>) => {
   return (
     attached &&
     createPortal(
-      <div data-testid="modalBackdrop" className={classNames} style={style} ref={rootRef}>
-        <div className={styles.modal} ref={dialogRef} tabIndex={-1} {...insideProps}>
-          {closable && <MotifIconButton name="close" onClick={() => hide("closeButton")} size="xxl" className={styles.closeButton} />}
-          <ModalHeader title={title} subtitle={subtitle} />
-          <div className={styles.content}> {children}</div>
-          <ModalActions actionButton={actionButton} alternateButton={alternateButton} buttons={buttons} />
+      <PageSurface>
+        <div data-testid="modalBackdrop" className={classNames} style={style} ref={rootRef}>
+          <div className={styles.modal} ref={dialogRef} tabIndex={-1} {...insideProps}>
+            {closable && <MotifIconButton name="close" onClick={() => hide("closeButton")} size="xxl" className={styles.closeButton} />}
+            <ModalHeader title={title} subtitle={subtitle} />
+            <div className={styles.content}> {children}</div>
+            <ModalActions actionButton={actionButton} alternateButton={alternateButton} buttons={buttons} />
+          </div>
         </div>
-      </div>,
+      </PageSurface>,
       document.body,
     )
   );

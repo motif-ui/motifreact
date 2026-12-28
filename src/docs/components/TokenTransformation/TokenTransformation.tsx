@@ -1,27 +1,23 @@
 import styles from "./TokenTransformation.module.scss";
+
 type TokenTransformationProps = {
-  tokenName: string;
-  cssVariable: string;
+  /** [Figma token name, CSS variable] pairs, shown under one header */
+  pairs: [string, string][];
 };
 
-const TokenTransformation = ({ tokenName, cssVariable }: TokenTransformationProps) => {
-  return (
-    <div className={styles.container}>
-      <div className={styles.tokenBlock}>
-        <div className={styles.label}>Token Name</div>
-        <code className={styles.code} style={{ color: "#059669" }}>
-          {tokenName}
-        </code>
+const TokenTransformation = ({ pairs }: TokenTransformationProps) => (
+  <div className={styles.container}>
+    <div className={styles.label}>Token Name</div>
+    <span />
+    <div className={styles.label}>CSS Variable</div>
+    {pairs.map(([tokenName, cssVariable]) => (
+      <div key={tokenName} className={styles.row}>
+        <code className={styles.token}>{tokenName}</code>
+        <div className={styles.arrow}>→</div>
+        <code className={styles.variable}>{cssVariable}</code>
       </div>
-      <div className={styles.arrow}>→</div>
-      <div className={styles.variableBlock}>
-        <div className={styles.label}>CSS Variable</div>
-        <code className={styles.code} style={{ color: "#0ea5e9" }}>
-          {cssVariable}
-        </code>
-      </div>
-    </div>
-  );
-};
+    ))}
+  </div>
+);
 
 export default TokenTransformation;

@@ -1,6 +1,6 @@
 ---
 name: figma-sync
-description: Sync a migrated Motif UI component's Figma page with its code. Use when a change touches a migrated component's props, styles or tokens, when the review says "Figma sync needed", or when asked to build or update a component page from code. Argument - the component name.
+description: Sync a Motif UI component's Figma page with its code. Use when a change touches a component's props, styles or tokens, when the review says "Figma sync needed", or when asked to build or update a component page from code. Argument - the component name.
 ---
 
 # figma-sync <Component>

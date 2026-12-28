@@ -1,10 +1,13 @@
 // The class names stay as they are: users may target them, and Skeleton has no .Root (it does not use sanitizeModuleRootClasses)
+// tone, base step, shine step
+$tones: (("light", "soft", "soft-hover"), ("dark", "soft-hover", "soft-active"));
+
 .skeleton {
   &.table {
     display: flex;
     flex-direction: column;
     gap: var(--mtf-sizing-space-22);
-    padding: var(--mtf-sizing-space-16);
+    padding: var(--mtf-sizing-layout-16);
 
     div {
       width: 100%;
@@ -14,16 +17,32 @@
   }
 }
 
-.pulse div {
-  animation: pulse 1s linear infinite alternate;
-}
+@each $tone, $base-step, $shine-step in $tones {
+  $base: var(--mtf-color-neutral-#{$base-step});
+  $shine: var(--mtf-color-neutral-#{$shine-step});
 
-@keyframes pulse {
-  0% {
-    background-color: var(--mtf-color-neutral-soft-hover);
+  .#{$tone}.pulse div {
+    animation: pulse-#{$tone} 1s linear infinite alternate;
   }
 
+  .#{$tone}.wave div {
+    background: linear-gradient(90deg, $base 30%, $shine 50%, $base 70%) 100% 0 / 300% 100%;
+    animation: wave 1.5s linear infinite;
+  }
+
+  @keyframes pulse-#{$tone} {
+    0% {
+      background-color: $shine;
+    }
+
+    100% {
+      background-color: $base;
+    }
+  }
+}
+
+@keyframes wave {
   100% {
-    background-color: var(--mtf-color-neutral-soft);
+    background-position-x: 0;
   }
 }

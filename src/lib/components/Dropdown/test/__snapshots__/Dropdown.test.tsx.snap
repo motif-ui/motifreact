@@ -3,7 +3,7 @@
 exports[`Dropdown should render with only required props, have default prop values stated here, and have standard props; className, style and ref props working as expected 1`] = `
 <div>
   <button
-    class="Root md solid primary"
+    class="Root md solid neutral"
     data-testid="dropdown-button"
     type="button"
   >

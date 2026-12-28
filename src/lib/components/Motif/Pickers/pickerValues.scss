@@ -1,19 +1,24 @@
-// size: the picker's width and its vertical gap
+// size: the picker's width and its vertical gap. The width fits a week of day buttons with their gaps, the picker's
+// padding and border, so it grows with the space and border seeds
+@function picker-width($item, $gap, $padding) {
+  @return calc(7 * var(--mtf-sizing-#{$item}) + 6 * var(--mtf-sizing-space-#{$gap}) + 2 * var(--mtf-sizing-space-#{$padding}) + 2 * var(--mtf-sizing-border));
+}
+
 $size: (
   "xs": (
     "gapV": var(--mtf-sizing-space-4),
-    "width": var(--mtf-sizing-190)
+    "width": picker-width(24, 2, 4)
   ),
   "sm": (
     "gapV": var(--mtf-sizing-space-8),
-    "width": var(--mtf-sizing-266)
+    "width": picker-width(32, 4, 8)
   ),
   "md": (
     "gapV": var(--mtf-sizing-space-12),
-    "width": var(--mtf-sizing-342)
+    "width": picker-width(40, 6, 12)
   ),
   "lg": (
     "gapV": var(--mtf-sizing-space-16),
-    "width": var(--mtf-sizing-418)
+    "width": picker-width(48, 8, 16)
   )
 );

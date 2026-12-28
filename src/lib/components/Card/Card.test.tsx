@@ -5,11 +5,11 @@ import Button from "@/components/Button";
 import Link from "@/components/Link";
 import IconButton from "@/components/IconButton";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
-import { StandardPropsWithRef, VariantV2 } from "../../../lib/types";
+import { StandardPropsWithRef, Variant } from "../../../lib/types";
 import { CardActionButtonPosition } from "./types";
 
 describe("Card", () => {
-  const variants: VariantV2[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
+  const variants: Variant[] = ["neutral", "primary", "secondary", "accent", "info", "success", "warning", "danger"];
 
   runSnapshotDefaultsAndStandardPropsTest(
     (props: StandardPropsWithRef<HTMLDivElement>) =>
@@ -25,6 +25,21 @@ describe("Card", () => {
       },
     },
   );
+
+  it("should fill the whole card when filled is set", () => {
+    const { container } = render(<Card title="title" variant="primary" filled />);
+    expect(container.firstChild).toHaveClass("filled", "primary");
+  });
+
+  it("should give a filled neutral card a primary action button", () => {
+    render(<Card variant="neutral" filled contentActionButton={{ text: "action", onClick: jest.fn() }} />);
+    expect(screen.getByRole("button", { name: "action" })).toHaveClass("primary");
+  });
+
+  it("should show a primary Avatar in the header of a filled card", () => {
+    render(<Card avatarText="MT" variant="success" filled />);
+    expect(screen.getByText("MT").closest("[class*='primary']")).not.toBeNull();
+  });
 
   it("should render header part when title or subtitle or avatarText or icon or image or action is set", () => {
     const { rerender } = render(<Card title="title" />);

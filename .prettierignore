@@ -7,4 +7,5 @@
 /package-lock.json
 tsconfig.json
 /src/lib/styles/tokens/generated
+/src/lib/styles/themes
 /CHANGELOG.md

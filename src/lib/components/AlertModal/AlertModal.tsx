@@ -9,6 +9,7 @@ import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaul
 import useModalOverlay from "../../hooks/useModalOverlay";
 import AlertModalActions from "./components/AlertModalActions";
 import AlertModalContent from "./components/AlertModalContent";
+import { PageSurface } from "../../motif/context/SurfaceContext";
 
 const AlertModal = (props: PropsWithRef<AlertModalProps, HTMLDivElement>) => {
   const {
@@ -59,14 +60,16 @@ const AlertModal = (props: PropsWithRef<AlertModalProps, HTMLDivElement>) => {
   return (
     attached &&
     createPortal(
-      <div data-testid="alertModalBackdrop" className={classNames} style={style} ref={rootRef}>
-        <div className={styles.alertModalContainer} ref={dialogRef} tabIndex={-1} {...insideProps}>
-          <AlertModalContent title={title} text={text} icon={icon} />
-          {(actionButton || alternateButton) && (
-            <AlertModalActions actionButton={actionButton} alternateButton={alternateButton} variant={variant} />
-          )}
+      <PageSurface>
+        <div data-testid="alertModalBackdrop" className={classNames} style={style} ref={rootRef}>
+          <div className={styles.alertModalContainer} ref={dialogRef} tabIndex={-1} {...insideProps}>
+            <AlertModalContent title={title} text={text} icon={icon} />
+            {(actionButton || alternateButton) && (
+              <AlertModalActions actionButton={actionButton} alternateButton={alternateButton} variant={variant} />
+            )}
+          </div>
         </div>
-      </div>,
+      </PageSurface>,
       document.body,
     )
   );

@@ -105,9 +105,9 @@ test.describe("Position", () => {
 
 test.describe("Size", () => {
   const sizes = [
-    { size: "sm", width: "--base-sizing-320x", height: "--base-sizing-256x" },
-    { size: "md", width: "--base-sizing-480x", height: "--base-sizing-400x" },
-    { size: "lg", width: "--base-sizing-760x", height: "--base-sizing-600x" },
+    { size: "sm", width: "--mtf-sizing-320", height: "--mtf-sizing-256" },
+    { size: "md", width: "--mtf-sizing-480", height: "--mtf-sizing-400" },
+    { size: "lg", width: "--mtf-sizing-760", height: "--mtf-sizing-600" },
   ] as const;
 
   sizes.forEach(({ size, width, height }) => {
@@ -136,7 +136,7 @@ test.describe("Size", () => {
 
   test("keeps the token size when it fits in 85% of the screen", async ({ page }) => {
     await openDrawer(page, { position: "left", size: "sm" });
-    expect((await computedSizeOf(page, panel)).width).toBe(await lengthOf(page, "--base-sizing-320x"));
+    expect((await computedSizeOf(page, panel)).width).toBe(await lengthOf(page, "--mtf-sizing-320"));
   });
 });
 
@@ -252,7 +252,7 @@ test.describe("Content and header", () => {
     await expect(page.locator(content)).toHaveCSS("padding-top", "0px");
 
     await openDrawer(page, { includePadding: true });
-    await expect(page.locator(content)).toHaveCSS("padding-top", `${await lengthOf(page, "--base-sizing-16x")}px`);
+    await expect(page.locator(content)).toHaveCSS("padding-top", `${await lengthOf(page, "--mtf-sizing-space-16")}px`);
   });
 
   test("uses the same title font in every size", async ({ page }) => {

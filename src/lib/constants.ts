@@ -12,7 +12,6 @@ export const SCREEN_SIZES = {
 
 export const DEFAULT_LOCALE = "en";
 export const DEFAULT_CLASSNAME_PREFIX = "mtf-";
-export const DEFAULT_COLOR_MODE = "light";
 
 export const DEFAULT_MOTIF_CONTEXT_VALUES: MotifContextProps = {
   locale: DEFAULT_LOCALE,
@@ -24,6 +23,7 @@ export const DEFAULT_MOTIF_CONTEXT_VALUES: MotifContextProps = {
   setFont: () => {},
   setComponentDefaults: () => {},
   setTheme: () => {},
+  setColorMode: () => {},
 };
 
 export const BROKEN_IMG_SRC: string =

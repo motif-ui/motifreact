@@ -10,10 +10,11 @@ type Props = {
   loading?: boolean;
   emptyMessage?: ReactNode;
   striped?: boolean;
+  hoverable?: boolean;
 };
 
 const TableBody = memo((props: Props) => {
-  const { loading, emptyMessage, striped } = props;
+  const { loading, emptyMessage, striped, hoverable } = props;
   const { visibleRows, numberOfVisibleColumns, spannedCellsMap } = useContext(TableContext);
 
   const stripeGroups = useMemo(
@@ -21,7 +22,7 @@ const TableBody = memo((props: Props) => {
     [striped, spannedCellsMap, visibleRows?.length],
   );
 
-  const className = sanitizeModuleClasses(styles, striped && "striped");
+  const className = sanitizeModuleClasses(styles, "body", hoverable && "hoverable");
   return (
     <tbody className={className} data-testid="TableBody">
       {loading ? (

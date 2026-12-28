@@ -42,7 +42,7 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
   }
 
   // An optional tint for a row; a row without a variant has none
-  @each $variant in $variants-v2 {
+  @each $variant in $variants {
     &.#{$variant} {
       --mtf-data-view-tint: var(--mtf-color-#{$variant}-soft);
     }
@@ -52,7 +52,7 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
 .title,
 .value {
   @include typography("body-md");
-  padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-20);
+  padding: var(--mtf-sizing-layout-10) var(--mtf-sizing-layout-20);
   overflow-wrap: break-word;
 }
 
@@ -97,7 +97,7 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
       grid-template-columns: repeat(#{$i}, 1fr);
 
       &.bordered > :not(:nth-last-child(-n + #{$i})) {
-        border-bottom: solid var(--mtf-sizing-1) var(--mtf-color-border-soft);
+        border-bottom: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
       }
 
       &.stripe {
@@ -141,6 +141,6 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
 @include screen-width("below", "sm") {
   .title,
   .value {
-    padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-12);
+    padding: var(--mtf-sizing-layout-8) var(--mtf-sizing-layout-12);
   }
 }

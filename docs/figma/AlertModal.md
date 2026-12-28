@@ -1,7 +1,5 @@
 # AlertModal: Figma notes (maintained by AI, do not edit by hand)
 
-Figma and code match; the pre-migration AlertModal is in `compare/baseline/AlertModal`.
-
 ## Nodes
 
 | What                                                           | ID                                                      |
@@ -38,7 +36,7 @@ Figma and code match; the pre-migration AlertModal is in `compare/baseline/Alert
   solid, pill.
 - elevated: `elevation/4`. Backdrop: `color/backdrop` (black 64%).
 - Radius `sizing/radius/lg` (8px).
-- Box: `color/surface/raised`, padding `sizing/space/8`; content and actions padding `sizing/space/16`;
+- Box: `color/surface/raised`, padding `sizing/layout/8`; content and actions padding `sizing/layout/16`;
   bordered and the divider use `color/border/soft`.
 - Title `heading-h5` `text/strong`, text `body-md` `text/default`.
 - Icon 52px (`sizing/52`), color `{variant}/solid`, the action button's fill (user, 2026-11-10; option b: one color,

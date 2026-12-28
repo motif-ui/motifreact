@@ -5,16 +5,21 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, resolve } from "node:path";
 import { colorPrint, isMainModule } from "../utils.js";
 import { buildTokens } from "./buildTokens.ts";
-import { toCss, toDtcg, toFigma } from "./formats.ts";
+import { toCss, toDtcg, toFigma, toTokenNames } from "./formats.ts";
 import { validateFigma, validateTheme, validateTokens } from "./validate.ts";
 import type { Theme } from "./types.ts";
 
-export const OUTPUT_DIR = resolve("src/lib/styles/tokens/generated");
 const THEMES_DIR = resolve("src/lib/styles/tokens/themes");
+export const THEME_CSS = "src/lib/styles/themes";
+export const OUTPUT_DIR = "src/lib/styles/tokens/generated";
+export const TOKEN_NAMES = "src/lib/motif/types/tokenNames.ts";
 
-// Every seed file in tokens/themes is a theme and gets its own CSS (themes/<name>.css). legacy is what the shipped theme
-// files carry; basic is the first theme of the new system, shown only in the token compare screens until the release.
-// Figma and the JSON exports follow FIGMA_THEME.
+// The deprecated default-theme.css also keeps the old theme variables for existing users. That part is hand-owned:
+// the generator rewrites only what comes before this line.
+export const COMPAT_MARKER = "/* Deprecated: old theme variables, kept for existing users. Edit by hand, do not add to it. */";
+
+// Every seed file in tokens/themes is a theme and gets its own CSS and W3C DTCG JSON (themes/<name>.css, .tokens.json),
+// which the package ships. Figma and the token names follow FIGMA_THEME.
 export const THEMES = readdirSync(THEMES_DIR)
   .filter(file => file.endsWith(".json"))
   .map(file => file.replace(/\.json$/, ""))
@@ -25,18 +30,26 @@ export const loadTheme = (name: string = FIGMA_THEME) => JSON.parse(readFileSync
 
 type Generated = { files: Record<string, string>; errors: string[]; warnings: string[]; count: number };
 
+const compatPart = (file: string) => {
+  const css = existsSync(file) ? readFileSync(file, "utf8") : "";
+  const start = css.indexOf(COMPAT_MARKER);
+  return start < 0 ? "" : `\n${css.slice(start)}`;
+};
+
 const buildFiles = (name: string, theme: Theme): Generated => {
   const { tokens, warnings } = buildTokens(theme);
   const figma = toFigma(tokens);
-  const exports =
+  const css = `${THEME_CSS}/${name}.css`;
+  const figmaFiles: Record<string, string> =
     name === FIGMA_THEME
-      ? {
-          [`${name}.tokens.json`]: `${JSON.stringify(toDtcg(tokens), null, 2)}\n`,
-          [`${name}.figma.json`]: `${JSON.stringify(figma, null, 2)}\n`,
-        }
+      ? { [`${OUTPUT_DIR}/${name}.figma.json`]: `${JSON.stringify(figma, null, 2)}\n`, [TOKEN_NAMES]: toTokenNames(tokens) }
       : {};
   return {
-    files: { [`themes/${name}.css`]: toCss(tokens), ...exports },
+    files: {
+      [css]: `${toCss(tokens)}${compatPart(css)}`,
+      [`${THEME_CSS}/${name}.tokens.json`]: `${JSON.stringify(toDtcg(tokens), null, 2)}\n`,
+      ...figmaFiles,
+    },
     errors: [...validateTokens(tokens), ...(name === FIGMA_THEME ? validateFigma(figma) : [])].map(error => `${name}: ${error}`),
     warnings: warnings.map(warning => `${name}: ${warning}`),
     count: tokens.length,
@@ -65,9 +78,9 @@ export const generate = (themes: Record<string, Theme> = Object.fromEntries(THEM
     );
 
 /** Files whose committed content differs from a fresh generation. */
-export const staleFiles = (files: Record<string, string>, dir = OUTPUT_DIR) =>
+export const staleFiles = (files: Record<string, string>) =>
   Object.entries(files)
-    .filter(([name, content]) => !existsSync(join(dir, name)) || readFileSync(join(dir, name), "utf8") !== content)
+    .filter(([name, content]) => !existsSync(name) || readFileSync(name, "utf8") !== content)
     .map(([name]) => name);
 
 const checkFiles = ({ files, count }: Generated) => {
@@ -79,10 +92,10 @@ const checkFiles = ({ files, count }: Generated) => {
 
 const writeFiles = ({ files, count }: Generated) => {
   Object.entries(files).forEach(([name, content]) => {
-    mkdirSync(dirname(join(OUTPUT_DIR, name)), { recursive: true });
-    writeFileSync(join(OUTPUT_DIR, name), content, "utf8");
+    mkdirSync(dirname(name), { recursive: true });
+    writeFileSync(name, content, "utf8");
   });
-  console.log(colorPrint.green(` ✅ ${count} tokens per theme (${THEMES.join(", ")}) valid, written to ${OUTPUT_DIR}`));
+  console.log(colorPrint.green(` ✅ ${count} tokens per theme (${THEMES.join(", ")}) valid, written to ${THEME_CSS} and ${OUTPUT_DIR}`));
 };
 
 const runCLI = () => {

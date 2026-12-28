@@ -27,11 +27,10 @@ const meta: Meta<typeof Grid> = {
     gap: { table: { type: gridSpacingType, defaultValue: { summary: "sm" } } },
     rowGap: { table: { type: gridSpacingType } },
     columnGap: { table: { type: gridSpacingType } },
-    padding: { table: { type: gridSpacingType, defaultValue: { summary: "sm" } } },
-    gutter: { table: { defaultValue: { summary: "sm" } } },
+    padding: { table: { type: gridSpacingType } },
   },
   parameters: {
-    layout: "fullscreen",
+    layout: "padded",
   },
   args: {
     colProps: { style: { border: "solid 1px #CCC" } },

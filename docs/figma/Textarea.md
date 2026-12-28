@@ -12,7 +12,7 @@
 ## Properties
 
 - Variants: `size` × states × `filled` × `maxLength` (true: the counter under the field, the field's bottom corners
-  square). Text `value`, `placeholder`, `counter` (bound in the filled variants; empty ones show `0/100`).
+  square). The counter is one text step below the size: `text-xxs` · `xs` · `sm` · `md`. Text `value`, `placeholder`, `counter` (bound in the filled variants; empty ones show `0/100`).
 - `rows` (4) is the `textArea` layer's fixed height: 4 × line height + padding + 2px border (xs 74, sm 94, md 114,
   lg 118; the counter adds its line height + 1).
 - disabled and readOnly share one look, as in code (`readOnly` maps to the `disabled` class); the placeholder is

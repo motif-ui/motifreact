@@ -1,0 +1,65 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { RoadmapCard, RoadmapGroup } from "../../components/Roadmap/Roadmap.tsx";
+
+<Meta title="Releases/Roadmap" />
+
+# Roadmap
+
+Where Motif UI is heading next. Plans can change as we learn; this page shows the current direction.
+
+## Main goals for 2027
+
+<RoadmapGroup status="focus">
+  <RoadmapCard
+    status="focus"
+    icon="♿"
+    title="Accessibility"
+    image="./docs/releases/roadmap/focus.png"
+    imageAlt="A login form with a keyboard focus ring on the Log In button"
+  >
+    Complete keyboard and screen reader support across every component. Focus rings and keyboard access are already in
+    place on the interactive components; next come screen reader labels, roles and announcements everywhere.
+  </RoadmapCard>
+  <RoadmapCard status="focus" icon="📱" title="Mobile first" illustration="phone" tags={["Small screens first", "Opt in"]}>
+    An option to build mobile-first: components and layouts designed for small screens first, then scaled up for larger
+    ones.
+  </RoadmapCard>
+</RoadmapGroup>
+
+## Ongoing
+
+<RoadmapGroup status="ongoing">
+  <RoadmapCard
+    status="ongoing"
+    icon="📊"
+    title="Table"
+    wide
+    image="./docs/releases/roadmap/table.png"
+    imageAlt="A table with search, row numbers, selection and striped rows"
+    tags={["Sorting", "Filtering", "Selection", "Pagination", "Server-side data", "Row and column spans"]}
+  >
+    More features for the Table component, on top of what it does today.
+  </RoadmapCard>
+  <RoadmapCard status="ongoing" icon="🧩" title="More components">
+    The component set keeps growing, with each new component on the design tokens and in the Figma library from day one.
+  </RoadmapCard>
+  <RoadmapCard status="ongoing" icon="📈" title="Data display">
+    More components to show and explore data, alongside Table, DataView, ListView and Timeline.
+  </RoadmapCard>
+</RoadmapGroup>
+
+## Later
+
+<RoadmapGroup status="later">
+  <RoadmapCard status="later" icon="🌍" title="More languages">
+    More translations for the built-in texts.
+  </RoadmapCard>
+  <RoadmapCard status="later" icon="↔️" title="RTL support">
+    Right-to-left layouts for languages such as Arabic and Hebrew.
+  </RoadmapCard>
+  <RoadmapCard status="later" icon="⚡" title="Size and performance">
+    A smaller build and faster rendering.
+  </RoadmapCard>
+</RoadmapGroup>
+
+Missing something you need? [Open a feature request on GitHub](https://github.com/motif-ui/motifreact/issues/new?template=feature_request.yml).

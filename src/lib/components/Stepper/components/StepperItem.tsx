@@ -5,6 +5,7 @@ import styles from "../Stepper.module.scss";
 import { StepperContext } from "@/components/Stepper/StepperContext.tsx";
 import { StepperItemInternalProps } from "../types";
 import { sanitizeModuleClasses } from "src/utils/cssUtils.ts";
+import { revealInList } from "./helper";
 
 const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
   const { index, title, icon = "motif_ui", variant: itemVariant, error, disabled } = props;
@@ -35,7 +36,7 @@ const StepperItem = (props: PropsWithChildren<StepperItemInternalProps>) => {
   const itemRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    status === "active" && itemRef.current?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+    status === "active" && revealInList(itemRef.current);
   }, [status]);
 
   const handleClick = useCallback(() => {

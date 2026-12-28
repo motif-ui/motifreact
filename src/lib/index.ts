@@ -43,6 +43,7 @@ export { default as Pagination } from "./components/Pagination";
 export { default as Panel } from "./components/Panel";
 export { default as PinCode } from "./components/PinCode";
 export { default as Popover } from "./components/Popover";
+export { default as usePopover } from "./components/Popover/hooks/usePopover";
 export { default as ProgressBar } from "./components/ProgressBar";
 export { default as ProgressCircle } from "./components/ProgressCircle";
 export { default as Radio } from "./components/Radio";

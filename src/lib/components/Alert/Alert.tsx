@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { PropsWithRefAndChildren } from "../../types";
 import { AlertProps } from "./types";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
-import { useToggle } from "../../hooks";
+import useToggle from "../../hooks/useToggle";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 import styles from "./Alert.module.scss";
 import { MotifIcon, MotifIconButton } from "@/components/Motif/Icon";

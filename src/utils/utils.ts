@@ -51,7 +51,6 @@ export const isNotAvailable = (value: unknown) =>
  * Converts a camelCase string to kebab-case
  * Example: "primaryDefault" -> "primary-default"
  */
-export const camelToKebab = (str: string) => str.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
 
 /** Check if value is a plain object */
 export const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;

@@ -12,6 +12,7 @@ const FormTemp = <T extends NameInputValue>(props: PropsWithRefAndChildren<FormP
   const {
     children,
     onSubmit,
+    onClear,
     size = "md",
     formOrientation = "vertical",
     labelOrientation = "vertical",
@@ -42,6 +43,7 @@ const FormTemp = <T extends NameInputValue>(props: PropsWithRefAndChildren<FormP
       <FormComponent
         ref={ref}
         onSubmit={onSubmit}
+        onClear={onClear}
         submitButtonLabel={submitButtonLabel}
         buttonPosition={buttonPosition}
         clearButtonLabel={clearButtonLabel}

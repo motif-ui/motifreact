@@ -6,7 +6,7 @@
 
 // The variant is set on the root and can be overridden per item, so its colors travel as custom properties. Every
 // variant sets all of them, so an item's own variant replaces the root's completely.
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     --mtf-timeline-solid: var(--mtf-color-#{$variant}-solid);
     --mtf-timeline-text: var(--mtf-color-#{$variant}-text);
@@ -97,7 +97,7 @@
   }
 
   .outlined & > * {
-    border: var(--mtf-sizing-2) solid var(--mtf-timeline-solid);
+    border: var(--mtf-sizing-border-strong) solid var(--mtf-timeline-solid);
     color: var(--mtf-timeline-text);
   }
 
@@ -119,15 +119,15 @@
 }
 
 .markerNumber {
-  width: var(--mtf-sizing-24);
-  height: var(--mtf-sizing-24);
+  width: figure-size(24, 4);
+  height: figure-size(24, 4);
   @include typography("label-xs", "strongest");
   @include flex-center;
 }
 
 .markerIconWrapper {
-  width: var(--mtf-sizing-40);
-  height: var(--mtf-sizing-40);
+  width: figure-size(40, 8);
+  height: figure-size(40, 8);
   @include flex-center;
 }
 
@@ -143,10 +143,10 @@
 
   @if $orientation == "vertical" {
     min-height: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    width: var(--mtf-sizing-1);
+    width: var(--mtf-sizing-border);
   } @else {
     min-width: if(sass($half): var(--mtf-sizing-12); else: var(--mtf-sizing-24));
-    height: var(--mtf-sizing-1);
+    height: var(--mtf-sizing-border);
   }
 }
 
@@ -222,7 +222,6 @@
   .item {
     display: grid;
     grid-row: 1 / -1;
-    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
     grid-template-rows: subgrid;
   }
 
@@ -245,6 +244,9 @@
 // Text alignment: where the section sits along the line and its spacing
 // =============================================================================
 
+// The margins line the text up with the marker, which has a fixed size, so they are fixed too
+/* stylelint-disable declaration-property-value-disallowed-list */
+
 .verticalStart {
   .spaceAfter {
     justify-content: flex-start;
@@ -253,7 +255,7 @@
 
   // The section starts at the marker's center
   &.dot .section {
-    margin-top: calc(-1 * var(--mtf-sizing-space-6));
+    margin-top: calc(-1 * var(--mtf-sizing-6));
   }
 
   &.icon .section {
@@ -273,13 +275,15 @@
   }
 
   &.dot .section {
-    margin-bottom: calc(-1 * var(--mtf-sizing-space-4));
+    margin-bottom: calc(-1 * var(--mtf-sizing-4));
   }
 
   &.icon .section {
     margin-bottom: var(--mtf-sizing-space-8);
   }
 }
+
+/* stylelint-enable declaration-property-value-disallowed-list */
 
 .horizontalStart {
   .section {

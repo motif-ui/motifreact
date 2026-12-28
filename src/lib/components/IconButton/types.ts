@@ -1,4 +1,4 @@
-import { IconGlobalType, Size7, VariantV2 } from "../../types";
+import { IconGlobalType, Size7, Variant } from "../../types";
 import type { MouseEvent } from "react";
 
 export type IconButtonProps = {
@@ -10,5 +10,5 @@ export type IconButtonProps = {
 
 export type IconButtonDefaultableProps = {
   size?: Size7;
-  variant?: VariantV2 | "negative" | "strong";
+  variant?: Variant | "negative" | "strong";
 };

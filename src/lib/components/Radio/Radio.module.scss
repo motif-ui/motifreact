@@ -9,10 +9,9 @@ $sizes: (("xs", 16, 6), ("sm", 20, 8), ("md", 24, 10), ("lg", 28, 12));
 }
 
 .radio {
-  --mtf-radio-fill: var(--mtf-color-primary-solid);
   appearance: none;
   margin: 0; // Not removed via appearance
-  border: var(--mtf-sizing-1) solid var(--mtf-color-border-field);
+  border: var(--mtf-sizing-border) solid var(--mtf-color-border-field);
   border-radius: var(--mtf-sizing-radius-round);
   background-color: var(--mtf-color-surface-field);
   @include transition(background-color border-color);
@@ -26,15 +25,20 @@ $sizes: (("xs", 16, 6), ("sm", 20, 8), ("md", 24, 10), ("lg", 28, 12));
     outline-offset: var(--mtf-sizing-2);
   }
 
-  // Before the checked rule: a checked radio takes the fill as its border
   .success & {
-    --mtf-radio-fill: var(--mtf-color-success-solid);
     border-color: var(--mtf-color-success-border);
   }
 
+  // A checked radio takes its fill as its border. :where keeps success at the same specificity, so the error and
+  // disabled rules below still win
   &:checked {
-    border-color: var(--mtf-radio-fill);
-    background-color: var(--mtf-radio-fill);
+    border-color: var(--mtf-color-primary-solid);
+    background-color: var(--mtf-color-primary-solid);
+  }
+
+  .success &:where(:checked) {
+    border-color: var(--mtf-color-success-solid);
+    background-color: var(--mtf-color-success-solid);
   }
 
   // After the checked rule: same specificity, so the error border stays on a checked radio and disabled wins over both

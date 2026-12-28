@@ -1,5 +1,5 @@
 import { Dispatch, ReactNode, SetStateAction } from "react";
-import { VariantV2 } from "../../types";
+import { Variant } from "../../types";
 
 export type ResolvedCellSpan = {
   colSpan: number;
@@ -189,5 +189,5 @@ export const TableContextDefaultValues: TableContextType = {
 // Other
 //
 
-export type RowColor = VariantV2;
+export type RowColor = Variant;
 export type SortDirection = "asc" | "desc";

@@ -31,8 +31,11 @@ const lengthOf = (page: Page, variable: string) =>
     return width;
   }, variable);
 
+// The spacing step of each gap size (Grid.module.scss $spacing-steps)
+const SPACING_STEPS = { xxs: 4, xs: 8, sm: 16, md: 24, lg: 32, xl: 64, xxl: 128 };
+
 // The px value of a gap token
-const token = (page: Page, size: Size) => lengthOf(page, `--theme-grid-gutter-gutter-${size}`);
+const token = (page: Page, size: Size) => lengthOf(page, `--mtf-sizing-space-${SPACING_STEPS[size]}`);
 
 const rectsOf = (page: Page, selector: string) =>
   page.locator(selector).evaluateAll(els =>
@@ -101,7 +104,7 @@ test.describe("Nested grids", () => {
       await openAt(page, "nested-grids", viewports[viewport]);
       expect(await styleOf(page, ".outer-row", "column-gap")).toBe(await token(page, "lg"));
       expect(await gapsOf(page, ".inner-row")).toEqual({ column: await token(page, "xs"), row: await token(page, "xs") });
-      expect(await styleOf(page, ".inner", "padding-top")).toBe(await token(page, "sm"));
+      expect(await styleOf(page, ".inner", "padding-top")).toBe("0px");
     });
   }
 });
@@ -149,7 +152,8 @@ test.describe("Col widths", () => {
       await expectFilledRow(page, ".widest-row");
       await expectFilledRow(page, ".no-gap-row");
       await expectFilledRow(page, ".custom-row");
-      expect(await styleOf(page, ".no-gap-row", "column-gap")).toBe("0px");
+      // "none" is 0%, which the computed column-gap keeps as a percentage
+      expect(parseFloat(await styleOf(page, ".no-gap-row", "column-gap"))).toBe(0);
     });
   }
 
@@ -166,9 +170,8 @@ test.describe("Paddings", () => {
   for (const viewport of ["base", "lg"] as const) {
     test(`are independent of the gaps and responsive on ${viewport}`, async ({ page }) => {
       await openAt(page, "paddings", viewports[viewport]);
-      expect(await styleOf(page, ".default-padding", "padding")).toBe(await token(page, "sm"));
+      expect(await styleOf(page, ".default-padding", "padding")).toBe("0px");
       expect(await styleOf(page, ".responsive-padding", "padding")).toBe(await token(page, viewport === "lg" ? "xxl" : "xs"));
-      expect(await styleOf(page, ".lean", "padding")).toBe("0px");
     });
   }
 
@@ -298,68 +301,13 @@ test("colsAuto sizes the cols without a size by their contents instead of sharin
   expect(auto[1].right).toBeLessThan(row.right);
 });
 
-test.describe("Container widths", () => {
-  const containerSizes = { base: "xs", md: "md", lg: "lg" } as const;
-
+test.describe("Width", () => {
   for (const viewport of Object.keys(viewports) as (keyof typeof viewports)[]) {
-    test(`limit the width of a Grid that is not fluid and center it on ${viewport}`, async ({ page }) => {
-      await openAt(page, "containers", viewports[viewport]);
-      const [grid] = await rectsOf(page, ".container");
+    test(`fills its parent on ${viewport}`, async ({ page }) => {
+      await openAt(page, "full-width", viewports[viewport]);
+      const [grid] = await rectsOf(page, ".full-width");
       const [parent] = await rectsOf(page, "#storybook-root");
-      expect(grid.width).toBeCloseTo(parseFloat(await lengthOf(page, `--theme-grid-container-${containerSizes[viewport]}`)), 0);
-      expect(grid.left - parent.left).toBeCloseTo(parent.right - grid.right, 0);
-
-      const [fluid] = await rectsOf(page, ".fluid");
-      expect(fluid.width).toBeCloseTo(parent.width, 0);
-    });
-  }
-});
-
-test.describe("Deprecated gutter", () => {
-  test("sets both the gaps and the padding", async ({ page }) => {
-    await openAt(page, "gutter", viewports.base);
-    const lg = await token(page, "lg");
-    expect(await gapsOf(page, ".gutter-row")).toEqual({ column: lg, row: lg });
-    expect(await styleOf(page, ".gutter", "row-gap")).toBe(lg);
-    expect(await styleOf(page, ".gutter", "padding")).toBe(lg);
-  });
-
-  test("is overridden by gap and padding, and remains as the base value of a responsive gap", async ({ page }) => {
-    await openAt(page, "gutter", viewports.base);
-    const lg = await token(page, "lg");
-    expect(await gapsOf(page, ".gutter-overridden-row")).toEqual({ column: lg, row: lg });
-    expect(await styleOf(page, ".gutter-overridden", "padding")).toBe(await token(page, "xs"));
-
-    await openAt(page, "gutter", viewports.md);
-    const xl = await token(page, "xl");
-    expect(await gapsOf(page, ".gutter-overridden-row")).toEqual({ column: xl, row: xl });
-    expect(await styleOf(page, ".gutter-overridden", "padding")).toBe(await token(page, "xs"));
-  });
-
-  for (const viewport of ["base", "lg"] as const) {
-    test(`of a Grid stays out of the Grids nested in it on ${viewport}`, async ({ page }) => {
-      await openAt(page, "nested-gutters", viewports[viewport]);
-      const [xs, sm] = [await token(page, "xs"), await token(page, "sm")];
-      const outer = await token(page, viewport === "lg" ? "xl" : "md");
-
-      expect(await gapsOf(page, ".outer-gutter-row")).toEqual({ column: outer, row: outer });
-      expect(await styleOf(page, ".outer-gutter", "padding")).toBe(outer);
-      // a nested Grid with its own gutter uses it, and one without uses the default instead of the outer gutter
-      expect(await gapsOf(page, ".inner-gutter-row")).toEqual({ column: xs, row: xs });
-      expect(await styleOf(page, ".inner-gutter", "padding")).toBe(xs);
-      expect(await gapsOf(page, ".inner-default-row")).toEqual({ column: sm, row: sm });
-      expect(await styleOf(page, ".inner-default", "padding")).toBe(sm);
-
-      // the cols of each Grid are sized with the gap of their own Row
-      for (const row of [".inner-gutter-row", ".inner-default-row"]) {
-        for (const rect of await rectsOf(page, `${row} > *`)) expect(rect.width).toBeCloseTo(await expectedColWidth(page, row, 6), 0);
-      }
-      if (viewport === "lg") {
-        const [wide, narrow] = await rectsOf(page, ".outer-gutter-row > *");
-        expect(wide.top).toBe(narrow.top);
-        expect(wide.width).toBeCloseTo(await expectedColWidth(page, ".outer-gutter-row", 8), 0);
-        expect(narrow.width).toBeCloseTo(await expectedColWidth(page, ".outer-gutter-row", 4), 0);
-      }
+      expect(grid.width).toBeCloseTo(parent.width, 0);
     });
   }
 });

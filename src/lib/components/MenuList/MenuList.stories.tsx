@@ -6,11 +6,36 @@ import Button from "@/components/Button";
 import Text from "@/components/Text";
 import { MenuListProps } from "@/components/MenuList/types";
 
+const footer = <Text center text="© 2024 All rights reserved." type="caption" size="sm" tone="soft" marginless />;
+
+const ITEM_DETAIL = `MainMenuItemProps: {
+  label: string;
+  icon: IconGlobalType;
+  active?: boolean;
+  disabled?: boolean;
+  href?: string;
+  action?: (event: MouseEvent) => void;
+  targetBlank?: boolean;
+  chip?: { label: string; variant?: Variant };
+  items?: SubMenuItemProps[];
+  divider?: boolean;
+}
+
+SubMenuItemProps: the same without icon`;
+
 const meta: Meta<typeof MenuList> = {
   title: "Components/MenuList",
   component: MenuList,
   argTypes: {
     type: { table: { defaultValue: { summary: "solid" } } },
+    items: {
+      description: "",
+      table: { type: { summary: "MainMenuItemProps[]", detail: ITEM_DETAIL } },
+    },
+    footer: {
+      control: { type: "boolean" },
+      mapping: { false: undefined, true: footer },
+    },
   },
   args: {
     items: [
@@ -47,7 +72,7 @@ const meta: Meta<typeof MenuList> = {
       },
     ],
     logo: "https://cdn.e-devlet.gov.tr/downloads/kurumsal-kimlik/logo/e-devlet-logo.png",
-    footer: <Text center text="© 2024 All rights reserved." type="caption" size="sm" tone="soft" marginless />,
+    footer,
     size: "sm",
   },
 };

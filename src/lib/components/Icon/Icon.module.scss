@@ -30,7 +30,7 @@ $sizes: "xxs", "xs", "sm", "md", "lg", "xl", "xxl";
   }
 }
 
-@each $variant in $variants-v2 {
+@each $variant in $variants {
   .#{$variant} {
     color: var(--mtf-color-#{$variant}-solid);
   }

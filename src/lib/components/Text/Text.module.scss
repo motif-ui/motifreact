@@ -140,27 +140,6 @@ $weights: (
   bold: "strongest"
 );
 
-// @deprecated variant prop: variant, step, weight, margin (em)
-$variants-old: (
-  ("title1", "7xl", "regular", 4),
-  ("title2", "6xl", "regular", 3),
-  ("title3", "5xl", "regular", 2),
-  ("body1", "lg", "regular", 1.2),
-  ("body2", "md", "regular", 1),
-  ("body3", "sm", "regular", 0.9),
-  ("body4", "xs", "regular", 0.8),
-  ("body5", "xxs", "regular", 0.7),
-  ("h1", "5xl", "stronger", 1.5),
-  ("h2", "4xl", "stronger", 1.35),
-  ("h3", "3xl", "stronger", 1.25),
-  ("h4", "xxl", "stronger", 1.2),
-  ("h5", "xl", "stronger", 1.15),
-  ("h6", "md", "stronger", 1.1),
-  ("p1", "lg", "regular", 1.1),
-  ("p2", "md", "regular", 1),
-  ("p3", "sm", "regular", 0.9)
-);
-
 .Root {
   color: var(--mtf-color-text-default);
 
@@ -196,16 +175,6 @@ $variants-old: (
 
   &.marginless {
     margin-block: 0;
-  }
-}
-
-// The deprecated variants reset the element's own styles, so they set the color again
-@each $variant, $step, $weight, $margin in $variants-old {
-  .#{$variant} {
-    all: unset;
-    color: var(--mtf-color-text-default);
-    @include typography("text-#{$step}", $weight);
-    margin-block: #{$margin}em;
   }
 }
 

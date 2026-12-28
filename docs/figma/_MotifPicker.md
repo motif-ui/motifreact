@@ -15,8 +15,9 @@
   first, the pickers' default; shadow, bordered), `fluid` (false; true only at md borderless); boolean `actions`
   (removeActionButtons=false). The pickers draw the same box around their
   content; `content` here is a placeholder.
-- Width `sizing/190 · 266 · 342 · 418` (DateRangePicker: wide, twice), padding and gap `sizing/space/4 · 8 · 12 · 16`,
-  radius `sizing/radius/md`.
+- Width 190 · 266 · 342 · 418 in basic: seven day cells, six gaps, the padding and the border, so the code grows it with
+  the space and border seeds. Figma cannot compute it, so the widths are fixed values (DateRangePicker: wide, twice).
+  Padding and gap `sizing/space/4 · 8 · 12 · 16`, radius `sizing/radius/md`.
 - shadow: `color/surface/raised` + effect `elevation/2`, no border. bordered: `color/surface/default` + 1px
   `color/border/default` inside (the inputs open their picker bordered). borderless: `color/surface/default`.
 - actions: Clear (Button neutral) and OK (Button primary) of the size, right aligned, a `color/border/soft` top line

@@ -17,6 +17,7 @@ type Props<T> = {
   clearButtonLabel: string;
   resetIfValidatedOnSubmit?: boolean;
   onSubmit?: (data: FormSubmitData<T>, event: FormEvent<HTMLFormElement>) => void;
+  onClear?: () => void;
   title?: string;
   alternateButtons?: ReactElement<ButtonProps>[];
 };
@@ -25,6 +26,7 @@ const FormComponent = <T extends NameInputValue>(props: PropsWithRefAndChildren<
   const {
     children,
     onSubmit,
+    onClear,
     submitButtonLabel,
     buttonPosition,
     clearButtonLabel,
@@ -51,6 +53,11 @@ const FormComponent = <T extends NameInputValue>(props: PropsWithRefAndChildren<
     [resetIfValidatedOnSubmit, onSubmit, resetValues, validate],
   );
 
+  const clearHandler = useCallback(() => {
+    resetValues();
+    onClear?.();
+  }, [onClear, resetValues]);
+
   const classNames = sanitizeModuleRootClasses(styles, className, [size, formOrientation, labelOrientation + "Labels"]);
   const buttonContainerClassNames = sanitizeModuleClasses(styles, "submitArea", `submitArea_align_${buttonPosition}`);
   const maybeButtonContainer = !preview && (enableClearButton || onSubmit || alternateButtons?.length);
@@ -63,7 +70,7 @@ const FormComponent = <T extends NameInputValue>(props: PropsWithRefAndChildren<
         {maybeButtonContainer && (
           <div className={buttonContainerClassNames}>
             {alternateButtons?.map(button => cloneElement(button, { size }))}
-            {enableClearButton && <Button label={clearButtonLabel} size={size} variant="neutral" onClick={resetValues} />}
+            {enableClearButton && <Button label={clearButtonLabel} size={size} variant="neutral" onClick={clearHandler} />}
             {onSubmit && <Button label={submitButtonLabel} size={size} htmlType="submit" />}
           </div>
         )}

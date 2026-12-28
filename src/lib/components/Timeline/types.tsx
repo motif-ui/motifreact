@@ -1,6 +1,6 @@
-import type { IconGlobalType, VariantV2 } from "../../types";
+import type { IconGlobalType, Variant } from "../../types";
 
-export type TimelineVariant = VariantV2;
+export type TimelineVariant = Variant;
 export type TimelineMarkerType = "dot" | "number" | "icon";
 
 export type TimelineItemProps = {
@@ -25,7 +25,7 @@ export type TimelineProps = {
    *   title?: string;
    *   content?: string;
    *   icon?: IconGlobalType;
-   *   variant?: VariantV2;
+   *   variant?: Variant;
    *   disabled?: boolean;
    *   appearance?: string;
    * }[]

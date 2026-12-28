@@ -3,7 +3,7 @@ import { fireEvent, render } from "@testing-library/react";
 import IconButton from "./IconButton";
 import { motifIconNames } from "../Icon/motif-icon-names";
 import { MOTIF_ICONS_DEFAULT_CLASS } from "../../constants";
-import { Size7, VariantV2 } from "../../types";
+import { Size7, Variant } from "../../types";
 import Icon from "@/components/Icon";
 import MotifProvider from "../../motif/context/MotifProvider";
 import { runSnapshotDefaultsAndStandardPropsTest } from "../../../utils/testUtils";
@@ -42,7 +42,7 @@ describe("IconButton", () => {
   });
 
   it("should be rendered with different colors considering the given variant prop", () => {
-    const variants: (VariantV2 | "strong" | "negative")[] = [
+    const variants: (Variant | "strong" | "negative")[] = [
       "neutral",
       "primary",
       "secondary",

@@ -2,8 +2,9 @@
 
 $shapes: "solid", "dashed", "dotted";
 
-// size, thickness, gap
-$sizes: (("sm", 1, 6), ("md", 2, 12), ("lg", 4, 18));
+// size, thickness, gap. The thickness follows the border seed: 1×, 2× and 3×, so 1-2-3 in the basic theme
+$border: var(--mtf-sizing-border);
+$sizes: (("sm", $border, 6), ("md", calc($border * 2), 12), ("lg", calc($border * 3), 18));
 
 .Root {
   position: relative;
@@ -51,18 +52,18 @@ $sizes: (("sm", 1, 6), ("md", 2, 12), ("lg", 4, 18));
 @each $size, $thickness, $gap in $sizes {
   .#{$size} {
     &.horizontal {
-      height: var(--mtf-sizing-#{$thickness});
+      height: $thickness;
 
       &::before {
-        border-top-width: var(--mtf-sizing-#{$thickness});
+        border-top-width: $thickness;
       }
     }
 
     &.vertical {
-      width: var(--mtf-sizing-#{$thickness});
+      width: $thickness;
 
       &::before {
-        border-left-width: var(--mtf-sizing-#{$thickness});
+        border-left-width: $thickness;
       }
     }
   }

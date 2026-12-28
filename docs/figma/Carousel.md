@@ -15,7 +15,7 @@
 ## Properties
 
 - Variants: `colorScheme` (dark, light; dark default) × `contentBackdrop` (false, true). `colorScheme` is the content's
-  color; the variant forces the Semantic mode like the code's `data-mtf-mode` (dark → Light, light → Dark).
+  color; the variant forces the Semantic mode like the code's `data-mtf-color-mode` (dark → Light, light → Dark).
 - `title` + `showTitle`, `subtitle` + `showSubtitle`; `showControls` and `showIndicators` (the inverse of
   `removeControls` / `removeIndicators`). The `indicators` instance (`_Carousel/Indicators`) is exposed: its `shape`
   is `indicatorShape`.

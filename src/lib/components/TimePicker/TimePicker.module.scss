@@ -20,7 +20,7 @@ $sizes: (
 .periodSelector {
   display: flex;
   justify-content: center;
-  border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 
   button {
     border: none;

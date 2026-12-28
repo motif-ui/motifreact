@@ -19,7 +19,7 @@ $sizes-picker: (("xs", 4), ("sm", 8), ("md", 12), ("lg", 16));
   }
 
   &.bordered {
-    border: var(--mtf-sizing-1) solid var(--mtf-color-border-default);
+    border: var(--mtf-sizing-border) solid var(--mtf-color-border-default);
   }
 
   &.fluid {
@@ -32,7 +32,7 @@ $sizes-picker: (("xs", 4), ("sm", 8), ("md", 12), ("lg", 16));
 .actions {
   display: flex;
   justify-content: flex-end;
-  border-top: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-top: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
 
   &.actionsSpread {
     justify-content: space-between;

@@ -1,0 +1,16 @@
+{
+  "colors": {
+    "primary": "#0f5c47",
+    "secondary": "#c9a450",
+    "accent": "#7b2d3b",
+    "neutral": "#5e5a55",
+    "info": "#3c6e91",
+    "success": "#467c26",
+    "warning": "#e0a020",
+    "danger": "#d0312d"
+  },
+  "radius": 2,
+  "space": 5,
+  "fontSize": 16,
+  "fontFamily": "\"Lora\", Georgia, serif"
+}

@@ -1,0 +1,15 @@
+{
+  "colors": {
+    "primary": "#a65d3d",
+    "secondary": "#6b5d54",
+    "accent": "#7e5864",
+    "neutral": "#6b5f57",
+    "info": "#5d7184",
+    "success": "#5f7a52",
+    "warning": "#c8b369",
+    "danger": "#a8544a"
+  },
+  "radius": 0,
+  "space": 3,
+  "fontSize": 16
+}

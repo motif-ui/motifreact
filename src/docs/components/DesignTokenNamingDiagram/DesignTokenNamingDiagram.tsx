@@ -2,29 +2,29 @@ import styles from "./DesignTokenNamingDiagram.module.scss";
 
 const TOKEN_PARTS = [
   {
-    pill: "theme",
-    title: "Namespace",
-    hint: "(theme, base, ...)",
+    pill: "mtf",
+    title: "Prefix",
+    hint: "(always mtf)",
   },
   {
     pill: "color",
     title: "Type",
-    hint: "(color, typography, sizing, ...)",
-  },
-  {
-    pill: "surface",
-    title: "Category",
-    hint: "(text, surface, border, ...)",
+    hint: "(color, sizing, typography, elevation)",
   },
   {
     pill: "primary",
-    title: "Family",
-    hint: "(primary, secondary, success, warning, ...)",
+    title: "Group",
+    hint: "(primary, surface, text, space, ...)",
   },
   {
-    pill: "disabled",
-    title: "State/Scale",
-    hint: "(default, hover, active, 500, ...)",
+    pill: "solid",
+    title: "Role",
+    hint: "(solid, soft, overlay, text, ...)",
+  },
+  {
+    pill: "hover",
+    title: "State",
+    hint: "(hover, active)",
   },
 ];
 

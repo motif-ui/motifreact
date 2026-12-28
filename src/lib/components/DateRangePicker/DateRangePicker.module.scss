@@ -12,7 +12,7 @@ $sizes: (("xs", 8, 96, 120), ("sm", 16, 128, 160), ("md", 24, 160, 160), ("lg", 
 }
 
 .selectionBar {
-  border-bottom: var(--mtf-sizing-1) solid var(--mtf-color-border-soft);
+  border-bottom: var(--mtf-sizing-border) solid var(--mtf-color-border-soft);
   text-align: right;
 
   .rangeSelectDropdown {

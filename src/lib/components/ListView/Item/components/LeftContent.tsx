@@ -24,7 +24,7 @@ const LeftContent = memo((props: Props) => {
   const baseClasses = sanitizeModuleClasses(
     styles,
     "leftContent",
-    !disableAvatars && "avatar",
+    !disableAvatars && !selectable && "avatar",
     !selectable && (icon ? "icon" : image ? "image" : abbr && "abbr"),
   );
 
