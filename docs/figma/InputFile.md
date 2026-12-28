@@ -16,7 +16,7 @@
   disabled) × `pill` (false, true), sparse: rows empty, file, files, error, file + error, success, disabled, file +
   disabled, pill. Width 480 (the code fills its container).
 - Built from UploadInput's parts: the field is a 1px inside stroke (code: inset box-shadow) on `color/surface/field`,
-  `color/border/field`, radius `sizing/radius/md` (`pill`: `sizing/radius/round`, the Browse button's outer corners
+  `color/border/field`, radius `sizing/radius/md` (`pill`: `sizing/radius/pill`, the Browse button's outer corners
   too); heights hug 24 · 32 · 40 · 48 from `labelArea` (padding `sizing/space` 4·8 … 10·20, gap the vertical padding).
 - `browseButton`: `color/neutral/soft`, `color/neutral/text`, a `color/border/default` line on its right, inside the
   field (`browseSlot`, sizing/1); disabled `color/text/disabled` and `color/border/disabled`.

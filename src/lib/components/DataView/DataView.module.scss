@@ -52,7 +52,7 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
 .title,
 .value {
   @include typography("body-md");
-  padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-20);
+  padding: var(--mtf-sizing-layout-10) var(--mtf-sizing-layout-20);
   overflow-wrap: break-word;
 }
 
@@ -141,6 +141,6 @@ $data-view-sizes: ("xs", "sm", "md", "lg", "xl");
 @include screen-width("below", "sm") {
   .title,
   .value {
-    padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-12);
+    padding: var(--mtf-sizing-layout-8) var(--mtf-sizing-layout-12);
   }
 }

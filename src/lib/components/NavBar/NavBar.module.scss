@@ -20,7 +20,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--mtf-sizing-space-16);
-  padding: var(--mtf-sizing-space-16) var(--mtf-sizing-space-32);
+  padding: var(--mtf-sizing-layout-16) var(--mtf-sizing-layout-32);
   color: var(--mtf-color-text-default);
 
   &.elevated {

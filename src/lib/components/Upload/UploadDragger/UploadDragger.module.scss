@@ -102,7 +102,7 @@ $sizes: (("xs", 2, 20, "xxs", 32), ("sm", 4, 24, "xs", 40), ("md", 6, 28, "sm", 
   .#{$size} {
     .dragArea {
       gap: var(--mtf-sizing-space-#{$gap});
-      padding: var(--mtf-sizing-space-#{$padding});
+      padding: var(--mtf-sizing-layout-#{$padding});
     }
 
     .dragIcon {
