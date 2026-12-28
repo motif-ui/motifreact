@@ -30,8 +30,13 @@ type FigmaPage = {
 };
 
 const token = process.env.FIGMA_TOKEN;
+// A pull request from a fork gets no secrets, so the check is skipped there; anywhere else in CI a missing token fails
+if (!token && process.env.CI && process.env.FIGMA_FORK !== "true") {
+  console.log(colorPrint.red("❌ FIGMA_TOKEN is not set: add it as a repository secret (a read token for the Figma file)."));
+  process.exit(1);
+}
 if (!token) {
-  console.log("FIGMA_TOKEN is not set (a pull request from a fork): the Figma check is skipped.");
+  console.log("FIGMA_TOKEN is not set: the Figma check is skipped.");
   process.exit(0);
 }
 

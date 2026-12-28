@@ -25,9 +25,17 @@ const componentStories = async (page: Page) => {
 const openWithSeeds = async (page: Page, id: string, seeds: Partial<Theme>) => {
   await page.goto(storyUrl(id));
   // Some stories show only an overlay, outside the story root
-  await page.locator("body.sb-show-main [class*='mtf-']").first().waitFor({ state: "attached" });
-  await page.addStyleTag({ content: themeCss(seeds) });
-  await waitForFrames(page);
+  const rendered = await page
+    .locator("body.sb-show-main [class*='mtf-']")
+    .first()
+    .waitFor({ state: "attached", timeout: 15_000 })
+    .then(
+      () => true,
+      () => false,
+    );
+  rendered && (await page.addStyleTag({ content: themeCss(seeds) }));
+  rendered && (await waitForFrames(page));
+  return rendered;
 };
 
 // The library's elements and their ::before/::after with rounded corners whose box is not a square
@@ -54,8 +62,12 @@ test("at radius 0 no pill keeps round corners: a pill takes radius-pill, not rad
   test.setTimeout(10 * 60_000);
   const failures: string[] = [];
   for (const id of await componentStories(page)) {
-    await openWithSeeds(page, id, { radius: 0 });
-    failures.push(...[...new Set(await page.evaluate(roundedNonSquares))].map(failure => `${id} ${failure}`));
+    const rendered = await openWithSeeds(page, id, { radius: 0 });
+    failures.push(
+      ...(rendered
+        ? [...new Set(await page.evaluate(roundedNonSquares))].map(failure => `${id} ${failure}`)
+        : [`${id}: renders no library element`]),
+    );
   }
   expect(failures).toEqual([]);
 });

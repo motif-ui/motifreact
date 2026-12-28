@@ -84,6 +84,7 @@ jobs:
       - name: Compare the prop changes with Figma
         env:
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          FIGMA_FORK: ${{ github.event.pull_request.head.repo.fork }}
         run: npm run check:figma -- HEAD^1
 
   size-report:
