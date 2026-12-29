@@ -15,7 +15,7 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   @include transition(box-shadow);
 
   &.pill {
-    --mtf-input-file-radius: var(--mtf-sizing-radius-round);
+    --mtf-input-file-radius: var(--mtf-sizing-radius-pill);
   }
 
   &.disabled {

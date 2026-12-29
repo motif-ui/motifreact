@@ -2,11 +2,10 @@ import type { Meta, StoryObj } from "@storybook/nextjs";
 
 import Panel from "@/components/Panel/Panel";
 import Text from "@/components/Text";
+import IconButton from "@/components/IconButton/IconButton";
 
 const textLong =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
-const textShort =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 
 const meta: Meta<typeof Panel> = {
   title: "Components/Panel",
@@ -15,11 +14,19 @@ const meta: Meta<typeof Panel> = {
     titleSize: { table: { defaultValue: { summary: "md" } } },
     type: { table: { defaultValue: { summary: "default" } } },
     children: { control: false },
+    titleAddon: {
+      table: { type: { summary: "ReactNode" } },
+      control: { type: "boolean" },
+      mapping: { false: undefined, true: <IconButton name="more_vert" /> },
+    },
   },
   args: {
     bordered: true,
     title: "Panel Title",
+    subtitle: "Panel Subtitle",
     titleIcon: "home",
+    titleAddon: true,
+    enableDivider: true,
     children: <Text text={textLong} />,
   },
 };
@@ -28,14 +35,3 @@ export default meta;
 type Story = StoryObj<typeof Panel>;
 
 export const Primary: Story = {};
-
-export const Sample: Story = {
-  render: () => (
-    <Panel type="elevated">
-      <Panel.Title title="Panel Title" icon="home" />
-      <Text text={textLong} />
-      <Panel.Title title="Panel Title" size="sm" />
-      <Text text={textShort} />
-    </Panel>
-  ),
-};

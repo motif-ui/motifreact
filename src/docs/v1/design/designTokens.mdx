@@ -4,6 +4,7 @@ import TokenTransformation from "../../components/TokenTransformation/TokenTrans
 import TokenLayers from "../../components/TokenLayers/TokenLayers.tsx";
 import TokenFlow from "../../components/TokenFlow/TokenFlow.tsx";
 import styles from "./DesignTokens.module.scss";
+import { TOKEN_INSPECTOR_URL } from "../../../../.storybook/constants";
 
 <Meta title="Design/Design Tokens" />
 
@@ -14,6 +15,9 @@ style in every component comes from a token, and the same tokens are in the Figm
 
 > **Note:** The values on this page are from the **basic** theme, the default. Other themes give the same token names
 > different values. See **[Design > Themes](?path=/docs/design-themes--docs)**.
+
+To see which tokens style a part of a component, open the <a href={TOKEN_INSPECTOR_URL} target="_blank" rel="noreferrer">**Token Inspector ↗**</a>
+and click the part. It also shows where a token is used and what it resolves to in each theme and mode.
 
 ## What are design tokens?
 
@@ -233,18 +237,51 @@ Weights: **--mtf-typography-weight-**<i className={styles.tokenState}>[name]</i>
 
 ### 📏 Spacing
 
-Padding, margin and gap. The number is the px value at the default spacing unit (4); the theme's `space` seed scales all
-of them, so a theme can be denser or roomier.
+Padding, margin and gap come in three families. The number is the px value at the default spacing unit (4). The theme's
+`space` seed makes a theme denser or roomier, and each family follows it differently:
 
-**--mtf-sizing-space-**<i className={styles.tokenState}>[px]</i>
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Use</th>
+      <th>With the `space` seed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`--mtf-sizing-space-[px]`</td>
+      <td>Inside a component: the padding of buttons and inputs, gaps</td>
+      <td>Grows with it</td>
+    </tr>
+    <tr>
+      <td>`--mtf-sizing-layout-[px]`</td>
+      <td>The inner padding of a box that holds content: card, modal, alert, table cell</td>
+      <td>Grows half as fast</td>
+    </tr>
+    <tr>
+      <td>`--mtf-sizing-gutter-[px]`</td>
+      <td>Between boxes and around the page: grid gaps, page margins</td>
+      <td>Stays the same</td>
+    </tr>
+  </tbody>
+</table>
 
-<i className={styles.tokenState}>px:</i> `2` `4` `6` `8` `10` `12` `14` `16` `18` `20` `22` `24` `28` `32` `40` `48` `64`
-`128`
+<i className={styles.tokenState}>space:</i> `2` `4` `6` `8` `10` `12` `14` `16` `18` `20` `22` `24` `28` `32` `40` `48`
+`64` `128`
+
+<i className={styles.tokenState}>layout:</i> `2` `4` `6` `8` `10` `12` `16` `20` `24` `28` `32`
+
+<i className={styles.tokenState}>gutter:</i> `4` `8` `12` `16` `20` `24` `32` `64` `128`
 
 ```css
---mtf-sizing-space-8: 0.5rem;
 --mtf-sizing-space-16: 1rem;
+--mtf-sizing-layout-16: 1rem; /* 2rem when space is 12 */
+--mtf-sizing-gutter-16: 1rem; /* always */
 ```
+
+Avatars, page buttons, progress circles and similar round shapes also grow with the `space` seed, by the room around
+their content.
 
 ### 📐 Sizes
 
@@ -318,7 +355,12 @@ An element's own size. These do not follow the spacing unit.
     <tr>
       <td>`round`</td>
       <td>999px</td>
-      <td>fixed: circles and pills</td>
+      <td>fixed: circles (avatar, radio)</td>
+    </tr>
+    <tr>
+      <td>`pill`</td>
+      <td>999px</td>
+      <td>pills (pill button, badge, switch): `round`, or 0 when the seed is 0</td>
     </tr>
   </tbody>
 </table>
@@ -424,7 +466,7 @@ Frequently used token combinations:
 
 /* Card */
 .card {
-  padding: var(--mtf-sizing-space-24);
+  padding: var(--mtf-sizing-layout-24);
   border-radius: var(--mtf-sizing-radius-lg);
   background-color: var(--mtf-color-surface-default);
   color: var(--mtf-color-text-default);
@@ -444,12 +486,12 @@ Frequently used token combinations:
 /* Responsive layout */
 .container {
   max-width: var(--mtf-sizing-container-lg);
-  padding: var(--mtf-sizing-space-16);
-  gap: var(--mtf-sizing-space-24);
+  padding: var(--mtf-sizing-gutter-16);
+  gap: var(--mtf-sizing-gutter-24);
 }
 @media (min-width: 48rem) {
   .container {
-    padding: var(--mtf-sizing-space-32);
+    padding: var(--mtf-sizing-gutter-32);
   }
 }
 ```

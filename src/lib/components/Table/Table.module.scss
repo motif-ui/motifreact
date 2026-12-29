@@ -21,7 +21,7 @@
 
   td,
   th {
-    padding: var(--mtf-sizing-space-12) var(--mtf-sizing-space-8);
+    padding: var(--mtf-sizing-layout-12) var(--mtf-sizing-layout-8);
   }
 
   th {
@@ -39,7 +39,7 @@
   }
 
   .trColumnFilters th {
-    padding: var(--mtf-sizing-space-8);
+    padding: var(--mtf-sizing-layout-8);
   }
 
   .headerRow th,
@@ -216,7 +216,7 @@
 
 .header {
   flex: 1;
-  padding: var(--mtf-sizing-space-10) var(--mtf-sizing-space-8);
+  padding: var(--mtf-sizing-layout-10) var(--mtf-sizing-layout-8);
   color: var(--mtf-color-text-strong);
   @include typography("heading-h6");
 }
@@ -227,7 +227,7 @@
 }
 
 .footerForNumbers {
-  padding: var(--mtf-sizing-space-8) var(--mtf-sizing-space-12);
+  padding: var(--mtf-sizing-layout-8) var(--mtf-sizing-layout-12);
   align-items: center;
   display: flex;
 
