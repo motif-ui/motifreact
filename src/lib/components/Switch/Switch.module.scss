@@ -27,14 +27,14 @@ $sizes: (("xs", 12, 16, 6, 4), ("sm", 16, 18, 8, 6), ("md", 20, 20, 10, 8), ("lg
 
 .slider {
   display: flex;
-  border-radius: var(--mtf-sizing-radius-round);
+  border-radius: var(--mtf-sizing-radius-pill);
   background-color: var(--mtf-color-neutral-solid);
   cursor: pointer;
   @include transition(background-color);
 
   &::before {
     content: "";
-    border-radius: var(--mtf-sizing-radius-round);
+    border-radius: var(--mtf-sizing-radius-pill);
     background-color: var(--mtf-color-surface-default);
     @include transition(transform background-color);
   }

@@ -190,7 +190,8 @@ The space between Cols is set using 3 props, on both `<Grid>` and `<Grid.Row>`:
 On `<Grid>`, the vertical space is also used as the space between Rows. Col sizes are always calculated with the
 horizontal space of their row. Gaps do not change the padding of the Grid, see [Padding](#padding).
 
-All of them accept a gap size alias, `"xxs"` to `"xxl"`, or `"none"` for no space. Default is `"sm"`.
+All of them accept a gap size alias, `"xxs"` to `"xxl"`, or `"none"` for no space. Default is `"sm"`. The gaps use the
+`--mtf-sizing-gutter-*` tokens, so they stay the same in every theme, whatever its spacing unit.
 
 ```tsx
 <Grid gap="md">...</Grid>

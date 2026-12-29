@@ -62,7 +62,7 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
 }
 
 .pill {
-  --mtf-input-text-radius: var(--mtf-sizing-radius-round);
+  --mtf-input-text-radius: var(--mtf-sizing-radius-pill);
 }
 
 .icon {
@@ -133,6 +133,11 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   flex: 1;
   display: flex;
   min-width: 0;
+
+  // The spinner buttons grow with the control; the value keeps room for a few digits
+  .withSpinner & {
+    min-width: var(--mtf-sizing-48);
+  }
 }
 
 .clearButton {
@@ -177,7 +182,9 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
         0;
 
       button {
+        // Square while the field has room; narrower, down to its basic-theme width, when the value needs the room
         width: calc(var(--mtf-typography-text-#{$size}-line-height) + 2 * var(--mtf-sizing-space-#{$paddingV}) - 2 * var(--mtf-sizing-border));
+        min-width: calc(var(--mtf-typography-text-#{$size}-line-height) + 2 * var(--mtf-sizing-#{$paddingV}) - 2 * var(--mtf-sizing-border));
         @include typography("text-#{$size}", "stronger");
       }
     }

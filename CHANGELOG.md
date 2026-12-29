@@ -1,3 +1,124 @@
+# [v1.0.0](https://github.com/motif-ui/motifreact/releases/tag/v1.0.0) (2026-12-28)
+
+## Hello, v1 👋
+
+It started with a "Hello World!" almost a year ago. Then came 0.x releases, plenty of breaking changes and countless small fixes. Today we leave beta behind: **Motif UI is stable.**
+
+What that means for you:
+
+- **A stable API.** We follow semantic versioning, and breaking changes only come with a new major version.
+- **Ready for production.** Upgrade with confidence.
+
+### Highlights
+
+- **Design tokens everywhere.** Every component now uses one token system for color, spacing, typography, radius and elevation.
+- **Themes.** Choose from `basic` (the new look), `motif`, `enterprise`, `civic`, `luxe`, `neon` and `papyrus`. Themes can also set the font, the border width and the shadow depth.
+- **Dark mode.** Every theme has both modes, and overlays such as dropdowns, popovers and modals open in the color scheme of their surface.
+- **Theme Builder and Token Inspector.** Design a theme and inspect every token right in the docs.
+- **Design and code in sync.** The Figma library matches the components prop for prop.
+- **New components and features.** Drawer, InputFile and a month-only DatePicker.
+- **Better small-screen layouts** for Panel, DataView, Form and RadioGroup.
+
+### Upgrading from 0.x
+
+To keep your current look, keep `default-theme.css`. It is deprecated and will be removed in a later major version. The full guide, with every breaking change and how to migrate, is here: **[Going Stable: v1](https://docs.motif-ui.com/?path=/docs/releases-going-stable-v1--docs)**
+
+Thank you to everyone who used the early versions, opened issues and grew with us. Let's build something great together. 💜
+
+---
+
+For the details, see the full list of changes and pull requests below. 👇
+
+<br />
+
+## ⚠️ Breaking Changes
+
+- feat!: v1.0.0 — Token Inspector, layout and gutter spacing, radius-pill and the last fixes before v1 ([#285](https://github.com/motif-ui/motifreact/pull/285)) [@aktasmehmet](https://github.com/aktasmehmet)
+
+## 🚀 Features
+
+- feat(v1): final compare check, Card filled, Checkbox xs, ListView selectable and Toast shadow ([#282](https://github.com/motif-ui/motifreact/pull/282)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(docs): Theme Builder ([#280](https://github.com/motif-ui/motifreact/pull/280)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(themes): motif, enterprise, civic, luxe and neon themes, font, border and elevation seeds ([#276](https://github.com/motif-ui/motifreact/pull/276)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(theme): overlays open in the scheme of their surface, MotifProvider mode ([#273](https://github.com/motif-ui/motifreact/pull/273)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Stepper and NavBar on the design tokens, InputFile Figma and code-Figma props check ([#268](https://github.com/motif-ui/motifreact/pull/268)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(InputFile): new upload component with native upload ([#252](https://github.com/motif-ui/motifreact/pull/252)) [@atakanbayrak](https://github.com/atakanbayrak)
+- feat(tokens): opaque soft fills and translucent overlay tokens ([#266](https://github.com/motif-ui/motifreact/pull/266)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): MenuList on the design tokens ([#264](https://github.com/motif-ui/motifreact/pull/264)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Card and BusinessCard on the design tokens ([#263](https://github.com/motif-ui/motifreact/pull/263)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Slider, SliderRange, Drawer and Table on the design tokens ([#261](https://github.com/motif-ui/motifreact/pull/261)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): DatePicker, DateRangePicker, TimePicker, DateTimePicker and their inputs on the design tokens ([#259](https://github.com/motif-ui/motifreact/pull/259)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): UploadInput, FileInput, UploadDragger, UploadList and ImageUpload on the design tokens ([#258](https://github.com/motif-ui/motifreact/pull/258)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Tab and Carousel on the design tokens ([#257](https://github.com/motif-ui/motifreact/pull/257)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Dropdown, Modal and Toast on the design tokens ([#256](https://github.com/motif-ui/motifreact/pull/256)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Form, FormField, FormFieldGroup and Grid on the design tokens ([#254](https://github.com/motif-ui/motifreact/pull/254)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat: 🆕 Drawer component is created ([#162](https://github.com/motif-ui/motifreact/pull/162)) [@atakanbayrak](https://github.com/atakanbayrak)
+- feat(Icon, IconButton): drop xxxl, component sizes end at xxl ([#246](https://github.com/motif-ui/motifreact/pull/246)) [@hatesalp](https://github.com/hatesalp)
+- feat(tokens): InputText, InputPassword, InputNumber, Textarea and PinCode on the design tokens ([#249](https://github.com/motif-ui/motifreact/pull/249)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Panel, Radio, RadioGroup, Popover and Tooltip on the design tokens ([#248](https://github.com/motif-ui/motifreact/pull/248)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Icon and IconButton on the design tokens ([#242](https://github.com/motif-ui/motifreact/pull/242)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Accordion, ButtonGroup, Checkbox, ImageView and Switch on the design tokens ([#241](https://github.com/motif-ui/motifreact/pull/241)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): add the text-\* type scale and move Text onto the tokens ([#240](https://github.com/motif-ui/motifreact/pull/240)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(DataView, Timeline): replace the originals with the token versions ([#239](https://github.com/motif-ui/motifreact/pull/239)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): Pagination, ListView, DataView and Timeline on the design tokens ([#237](https://github.com/motif-ui/motifreact/pull/237)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(Alert, Avatar, Badge, Chip): replace the originals with the token versions ([#238](https://github.com/motif-ui/motifreact/pull/238)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(Alert, Avatar, Badge, Chip, Container): move to the design tokens ([#236](https://github.com/motif-ui/motifreact/pull/236)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(ProgressBar): move to the design tokens ([#232](https://github.com/motif-ui/motifreact/pull/232)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(Breadcrumb, Divider, Link, Skeleton): move to the design tokens ([#228](https://github.com/motif-ui/motifreact/pull/228)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): add the legacy and basic themes ([#230](https://github.com/motif-ui/motifreact/pull/230)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(Button, AlertModal): move to the design tokens ([#226](https://github.com/motif-ui/motifreact/pull/226)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(Select, ProgressCircle): move to the design tokens ([#225](https://github.com/motif-ui/motifreact/pull/225)) [@aktasmehmet](https://github.com/aktasmehmet)
+- feat(tokens): add the design token system and ship it with the theme files ([#224](https://github.com/motif-ui/motifreact/pull/224)) [@aktasmehmet](https://github.com/aktasmehmet)
+
+## 🐛 Bug Fixes
+
+- fix(Panel): subtitle, titleAddon and enableDivider props ([#279](https://github.com/motif-ui/motifreact/pull/279)) [@hatesalp](https://github.com/hatesalp)
+- fix(Form): add onClear prop ([#269](https://github.com/motif-ui/motifreact/pull/269)) [@ZehranurC](https://github.com/ZehranurC)
+- fix(Table, Toast): the table has a background; the toast is 320px wide ([#278](https://github.com/motif-ui/motifreact/pull/278)) [@aktasmehmet](https://github.com/aktasmehmet)
+- fix(DatePicker-InputDate): Month only picker is introduced ([#220](https://github.com/motif-ui/motifreact/pull/220)) [@atakanbayrak](https://github.com/atakanbayrak)
+- fix(Card): items support for action  ([#245](https://github.com/motif-ui/motifreact/pull/245)) [@atakanbayrak](https://github.com/atakanbayrak)
+- fix(Form): show the required mark on fields without a label ([#253](https://github.com/motif-ui/motifreact/pull/253)) [@hatesalp](https://github.com/hatesalp)
+- fix(Panel, DataView, Form, RadioGroup): adapt layouts to small screens ([#255](https://github.com/motif-ui/motifreact/pull/255)) [@hatesalp](https://github.com/hatesalp)
+- fix(Form, Grid): align the Grid gaps in a Form with the Form size ([#243](https://github.com/motif-ui/motifreact/pull/243)) [@hatesalp](https://github.com/hatesalp)
+- fix(overlays): add overlayRef to reach the portaled overlay ([#247](https://github.com/motif-ui/motifreact/pull/247)) [@ZehranurC](https://github.com/ZehranurC)
+- fix(DateRangePicker): Showed picker from Dropdown correction ([#233](https://github.com/motif-ui/motifreact/pull/233)) [@atakanbayrak](https://github.com/atakanbayrak)
+- fix(Blocks): Dashboard 2 block is added ([#207](https://github.com/motif-ui/motifreact/pull/207)) [@ZehranurC](https://github.com/ZehranurC)
+- fix(Blocks):  🆕 Hero 1 is created ([#229](https://github.com/motif-ui/motifreact/pull/229)) [@hatesalp](https://github.com/hatesalp)
+- fix(Blocks): Hero5 is created ([#235](https://github.com/motif-ui/motifreact/pull/235)) [@hatesalp](https://github.com/hatesalp)
+- fix: Input components icon re-rendering issue fixed ([#210](https://github.com/motif-ui/motifreact/pull/210)) [@atakanbayrak](https://github.com/atakanbayrak)
+- fix(Blocks): Hero 3 block is added ([#227](https://github.com/motif-ui/motifreact/pull/227)) [@ZehranurC](https://github.com/ZehranurC)
+- fix(ImageUpload): download icon for value based usage is added ([#209](https://github.com/motif-ui/motifreact/pull/209)) [@atakanbayrak](https://github.com/atakanbayrak)
+- fix(Stepper):  active step handling ([#217](https://github.com/motif-ui/motifreact/pull/217)) [@ZehranurC](https://github.com/ZehranurC)
+- fix: slider missing docs props ([#221](https://github.com/motif-ui/motifreact/pull/221)) [@ZehranurC](https://github.com/ZehranurC)
+- fix(ProgressCircle): paused interaction fix applied similar to ProgressBar ([#208](https://github.com/motif-ui/motifreact/pull/208)) [@atakanbayrak](https://github.com/atakanbayrak)
+- fix(Container): add fluid prop ([#216](https://github.com/motif-ui/motifreact/pull/216)) [@hatesalp](https://github.com/hatesalp)
+- fix(InputText): tel type support is added ([#218](https://github.com/motif-ui/motifreact/pull/218)) [@ZehranurC](https://github.com/ZehranurC)
+
+## Other Changes
+
+- docs: Releases section with the v1 guide and the Roadmap, remove the Utility and Hooks docs ([#275](https://github.com/motif-ui/motifreact/pull/275)) [@aktasmehmet](https://github.com/aktasmehmet)
+- refactor(tokens): batch 17 — removed deprecated Text and Grid props, MotifProvider colorMode, stylelint on every component ([#274](https://github.com/motif-ui/motifreact/pull/274)) [@aktasmehmet](https://github.com/aktasmehmet)
+- refactor: drop size exceptions and make neutral the Dropdown default ([#271](https://github.com/motif-ui/motifreact/pull/271)) [@aktasmehmet](https://github.com/aktasmehmet)
+- refactor(tokens): remove the old token system, keep it only in the deprecated default-theme ([#270](https://github.com/motif-ui/motifreact/pull/270)) [@aktasmehmet](https://github.com/aktasmehmet)
+- docs(stories): add missing subcomponent and item stories ([#265](https://github.com/motif-ui/motifreact/pull/265)) [@ZehranurC](https://github.com/ZehranurC)
+- docs(ProgressBar,ProgressCircle): fix indeterminate prop name in story  ([#251](https://github.com/motif-ui/motifreact/pull/251)) [@hatesalp](https://github.com/hatesalp)
+- docs(Hooks): fix hook import paths ([#244](https://github.com/motif-ui/motifreact/pull/244)) [@ZehranurC](https://github.com/ZehranurC)
+- refactor(Tooltip): migrate positioning to useAnchoredOverlay ([#206](https://github.com/motif-ui/motifreact/pull/206)) [@ZehranurC](https://github.com/ZehranurC)
+- docs: README.md step verification  ([#234](https://github.com/motif-ui/motifreact/pull/234)) [@atakanbayrak](https://github.com/atakanbayrak)
+- chore: maintenance at 021127 ([#203](https://github.com/motif-ui/motifreact/pull/203)) [@atakanbayrak](https://github.com/atakanbayrak)
+- docs(Upload): add download and file action docs and stories ([#219](https://github.com/motif-ui/motifreact/pull/219)) [@hatesalp](https://github.com/hatesalp)
+- refactor(Dropdown): add portal-based menu positioning ([#195](https://github.com/motif-ui/motifreact/pull/195)) [@hatesalp](https://github.com/hatesalp)
+- test(Grid): e2e test addition ([#231](https://github.com/motif-ui/motifreact/pull/231)) [@atakanbayrak](https://github.com/atakanbayrak)
+- docs(Blocks): Hero 4 creation ([#223](https://github.com/motif-ui/motifreact/pull/223)) [@atakanbayrak](https://github.com/atakanbayrak)
+- docs(Blocks): Hero 2 creation ([#222](https://github.com/motif-ui/motifreact/pull/222)) [@atakanbayrak](https://github.com/atakanbayrak)
+- refactor(Select): useAnchoredOverlay hook is introduced ([#196](https://github.com/motif-ui/motifreact/pull/196)) [@atakanbayrak](https://github.com/atakanbayrak)
+- refactor(InputTime, inputDatetime): integrate overlay positioning hook ([#193](https://github.com/motif-ui/motifreact/pull/193)) [@ZehranurC](https://github.com/ZehranurC)
+- refactor(InputDate): integrate overlay positioning hook ([#190](https://github.com/motif-ui/motifreact/pull/190)) [@ZehranurC](https://github.com/ZehranurC)
+- docs(Popover): add custom source code to Primary story ([#205](https://github.com/motif-ui/motifreact/pull/205)) [@hatesalp](https://github.com/hatesalp)
+- refactor: ButtonGroup useAnchoredOverlay is introduced ([#192](https://github.com/motif-ui/motifreact/pull/192)) [@atakanbayrak](https://github.com/atakanbayrak)
+
+[Full Changelog](https://github.com/motif-ui/motifreact/compare/v0.5.0...v1.0.0)
+
 # [v0.5.0](https://github.com/motif-ui/motifreact/releases/tag/v0.5.0) (2026-11-03)
 
 ## 🚀 Features

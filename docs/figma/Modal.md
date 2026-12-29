@@ -24,9 +24,9 @@
 ## Decisions
 
 - Like AlertModal: `color/surface/raised`, radius `sizing/radius/lg`, `elevation/4`, backdrop `color/backdrop`.
-- Header: padding and gap `sizing/space/16`, a 1px `color/border/soft` bottom border; title `heading-h4`
-  `color/text/strong`, subtitle `body-lg` `color/text/soft`. Content: padding `sizing/space/16`, min height
-  `sizing/64`, `color/text/default`. Actions: padding and gap `sizing/space/16`, right-aligned, a 1px
+- Header: padding `sizing/layout/16` and gap `sizing/space/16`, a 1px `color/border/soft` bottom border; title `heading-h4`
+  `color/text/strong`, subtitle `body-lg` `color/text/soft`. Content: padding `sizing/layout/16`, min height
+  `sizing/64`, `color/text/default`. Actions: padding `sizing/layout/16` and gap `sizing/space/16`, right-aligned, a 1px
   `color/border/soft` top border.
 - Spec tables: Size spec (sm · md · lg · xl; size only changes the width). Every cell keeps 48px around the modal, so
   the `elevation/4` shadows never overlap. Scenarios: Content (title · subtitle · actions,
