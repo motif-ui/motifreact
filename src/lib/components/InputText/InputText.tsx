@@ -1,8 +1,9 @@
 "use client";
 
 import styles from "./InputText.module.scss";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
+import { useTransformedFormValue } from "@/components/Form/context/useTransformedFormValue";
 import { PropsWithRef } from "../../types";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils";
 import { InputTextProps } from "./types";
@@ -21,10 +22,7 @@ const InputText = (p: PropsWithRef<InputTextProps, HTMLDivElement>) => {
     [textTransform, locale],
   );
 
-  const [initialValue] = useState(props.value);
-  const [valueChanged, setValueChanged] = useState(false);
-  if (!valueChanged && props.value !== initialValue) setValueChanged(true);
-  const formValue = valueChanged && valueTransformer && props.value !== undefined ? valueTransformer(props.value as string) : props.value;
+  const formValue = useTransformedFormValue(props.value as string | undefined, valueTransformer);
 
   const propsFromForm = useRegisterFormField({
     props: { ...props, value: formValue },

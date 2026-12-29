@@ -65,9 +65,8 @@ const InputDateRange = (p: PropsWithRef<InputDateRangeProps, HTMLDivElement>) =>
     [setTypedValueWithFormat],
   );
 
-  const [initialFormValue] = useState(value);
   const { size, error, success, readOnly, disabled, onChange, name } = useRegisterFormField({
-    props: { ...props, value: initialFormValue },
+    props,
     defaultValue: itemValue,
     valueStateSetter,
   });

@@ -6,7 +6,7 @@ import PinCodeItemHOC from "./components/PinCodeItemHOC";
 import PinCodeItem from "./components/PinCodeItem";
 import { PinCodeItemHOCProps, PinCodeProps } from "./types";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
-import useDeepCompareEffect, { useDeepCompareMemoize } from "use-deep-compare-effect";
+import useDeepCompareEffect from "use-deep-compare-effect";
 import { PropsWithRef } from "../../types";
 import { PinCodeContext } from "@/components/PinCode/PinCodeContext";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
@@ -22,9 +22,8 @@ const PinCodeComponent = (p: PropsWithRef<PinCodeProps, HTMLDivElement>) => {
   const inputRefs = useRef<(HTMLDivElement | null)[]>(new Array<null>(children.length));
   const [inputValues, setInputValues] = useState<string[]>(value as string[]);
 
-  const formValue = useDeepCompareMemoize([...(value as string)]);
   const { size, error, readOnly, success, disabled, onChange } = useRegisterFormField({
-    props: { ...props, value: formValue },
+    props: { ...props, value: [...(value as string)] },
     defaultValue,
     valueStateSetter: setInputValues,
   });

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useRef } from "react";
+import { dequal } from "dequal";
 import {
   FormContextType,
   FormFieldInfo,
@@ -212,10 +213,9 @@ export const FormProvider = (props: PropsWithChildren<FormProviderProps>) => {
    * This callback is used in the inputs the lift the value state up to the form by updating the form state. It also
    * removes the error state of the input if it has any.
    *
-   * useRegisterFormField echoes the initial value of every input on mount via its value sync effect. That echo always
-   * carries the same value already captured at registration, so it's identified by comparing against the field's previous
-   * value rather than by a time window - that way an actual value change landing early (e.g. browser autofill firing right
-   * after mount) still correctly clears a seeded error, instead of being mistaken for the echo.
+   * A value deeply equal to the one the form holds is ignored. This covers the initial value useRegisterFormField echoes
+   * on mount, and a controlled input whose onChange and value sync both notify the same change. An actual value change
+   * landing early (e.g. browser autofill right after mount) still clears a seeded error.
    *
    * @param {string} name - name of the input
    * @param {string} groupName - name of the group if the input is in a group
@@ -226,7 +226,7 @@ export const FormProvider = (props: PropsWithChildren<FormProviderProps>) => {
       const nameToUpdate = groupName ?? name;
       const prevValue = formStateRef.current.values[nameToUpdate];
       const prevGroupValue = groupName ? (prevValue as Record<string, InputValue> | undefined) : undefined;
-      const isGenuineChange = groupName ? prevGroupValue?.[name] !== value : prevValue !== value;
+      if (dequal(groupName ? prevGroupValue?.[name] : prevValue, value)) return;
       const field = formStateRef.current.fields[nameToUpdate];
 
       formStateRef.current = {
@@ -237,12 +237,12 @@ export const FormProvider = (props: PropsWithChildren<FormProviderProps>) => {
         },
         fields: {
           ...formStateRef.current.fields,
-          ...(field && isGenuineChange && { [nameToUpdate]: { ...field, hasInternalError: undefined } }),
+          ...(field && { [nameToUpdate]: { ...field, hasInternalError: undefined } }),
         },
       };
 
       if (field) {
-        isGenuineChange && field.errorSetter?.(undefined);
+        field.errorSetter?.(undefined);
         validateOnChange && !formStateRef.current.pendingInitFields.has(nameToUpdate) && _validateField(nameToUpdate);
       }
     },

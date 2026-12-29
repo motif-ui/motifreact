@@ -1,6 +1,6 @@
 "use client";
 import styles from "./UploadList.module.scss";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import FileList from "@/components/Upload/UploadFileList/FileList";
 import { UploadProvider } from "@/components/Upload/UploadProvider";
 import DragArea from "@/components/Upload/UploadList/DragArea";
@@ -35,14 +35,13 @@ const UploadList = (p: PropsWithRef<UploadListProps, HTMLDivElement>) => {
     fileAction,
   } = props;
   const mappedValue = mapExternalValue(externalValue);
-  // The form value follows the files in the provider, which reach the form through onChange, so only the initial value is given
-  const [initialFormValue] = useState(() => toFormValue(mappedValue));
 
   const { size, error, readOnly, success, disabled, onError, onChange } = useRegisterFormField({
-    props: { ...props, value: initialFormValue },
+    props: { ...props, value: toFormValue(mappedValue) },
     defaultValue: [],
     defaultValidations: [Validations.UploadItemSyncValidation],
     nonClearable: true,
+    syncValue: false,
   });
 
   const changeHandler = useCallback((val: InputValue) => onChange?.(toFormValue(val as FileType[])), [onChange]);

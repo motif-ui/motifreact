@@ -7,7 +7,7 @@ import type { MouseEvent } from "react";
 import { useCallback, useMemo, useState } from "react";
 import { calculateRealClickedValue, normalizeValueByStep } from "../Slider/helper";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
-import useDeepCompareEffect, { useDeepCompareMemoize } from "use-deep-compare-effect";
+import useDeepCompareEffect from "use-deep-compare-effect";
 import { PropsWithRef } from "../../types";
 import { SliderRangeProps } from "./types";
 import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaults";
@@ -35,9 +35,8 @@ const SliderRange = (p: PropsWithRef<SliderRangeProps, HTMLDivElement>) => {
   }, [getCorrectValue, props.value]);
 
   const [rangeValue, setRangeValue] = useState<number[]>(value);
-  const formValue = useDeepCompareMemoize(value);
   const { size, disabled, readOnly, inFormField, onChange } = useRegisterFormField({
-    props: { ...props, value: formValue },
+    props: { ...props, value },
     defaultValue: [min, maxSelectableValue],
     valueStateSetter: setRangeValue,
   });

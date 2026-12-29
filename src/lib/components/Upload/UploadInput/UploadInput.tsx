@@ -1,6 +1,6 @@
 "use client";
 import styles from "./UploadInput.module.scss";
-import { useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useMotifContext } from "../../../motif/context/MotifProvider";
 import { InputState, UploadProps } from "../types";
 import { STATUS } from "@/components/Upload/constants";
@@ -14,6 +14,7 @@ import { UploadInputProps, UploadInputWrapperProps } from "./types";
 import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDefaults";
 import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 import { MotifIcon } from "@/components/Motif/Icon";
+import { InputValue } from "@/components/Form/types";
 import { isFileFailed, mapExternalValue, toFormValue } from "@/components/Upload/helper";
 
 const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
@@ -36,16 +37,21 @@ const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
     ...inputCommonProps
   } = props;
   const mappedValue = mapExternalValue(externalValue);
-  // The form value follows the files in the provider, which reach the form through onChange, so only the initial value is given
-  const [initialFormValue] = useState(() => toFormValue(mappedValue));
+  const readOnlyRef = useRef(false);
+  const consumerOnChange = inputCommonProps.onChange;
+  const onChangeUnlessReadOnly = useCallback((val?: InputValue) => !readOnlyRef.current && consumerOnChange?.(val), [consumerOnChange]);
 
   const { size, error, success, onError, disabled, readOnly, name, onChange } = useRegisterFormField({
-    props: { ...inputCommonProps, value: initialFormValue },
+    props: { ...inputCommonProps, onChange: onChangeUnlessReadOnly, value: toFormValue(mappedValue) },
     defaultValue: undefined,
     defaultValidations: [Validations.UploadItemSyncValidation],
     nonClearable: true,
-    skipOnChangeWhenReadOnly: true,
+    syncValue: false,
   });
+
+  useLayoutEffect(() => {
+    readOnlyRef.current = !!readOnly;
+  }, [readOnly]);
 
   const uploadProps: UploadProps = {
     autoUpload,

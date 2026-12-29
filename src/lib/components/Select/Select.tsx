@@ -55,8 +55,13 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
     })(),
   );
   const [lastMatchedItems, setLastMatchedItems] = useState(matchedItems);
-  if (matchedItems && matchedItems !== lastMatchedItems) setLastMatchedItems(matchedItems);
-  const formValue = lastMatchedItems ? (multiple ? lastMatchedItems : lastMatchedItems[0]) : value;
+  if (isNotAvailable(value)) {
+    if (lastMatchedItems) {
+      setLastMatchedItems(undefined);
+      setSelectedItems(multiple ? [] : undefined);
+    }
+  } else if (matchedItems && matchedItems !== lastMatchedItems) setLastMatchedItems(matchedItems);
+  const formValue = lastMatchedItems ? (multiple ? lastMatchedItems : lastMatchedItems[0]) : multiple ? [] : undefined;
 
   const { size, error, readOnly, success, disabled, name, onChange } = useRegisterFormField({
     props: { ...props, value: formValue },

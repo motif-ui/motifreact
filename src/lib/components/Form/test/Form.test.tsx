@@ -9,7 +9,7 @@ import Textarea from "@/components/Textarea";
 import Switch from "@/components/Switch";
 import RadioGroup from "@/components/RadioGroup";
 import Radio from "@/components/Radio";
-import { FormRefType, FormSubmitData, InputSize, Orientation } from "../../Form/types";
+import { FormRefType, FormSubmitData, InputSize, InputValue, Orientation } from "../../Form/types";
 import Button from "@/components/Button";
 import UploadInput from "@/components/Upload/UploadInput";
 import UploadList from "@/components/Upload/UploadList";
@@ -1497,15 +1497,20 @@ describe("Form", () => {
 
   it("should show the errors passed through externalErrors prop on initial render", () => {
     render(
-      <Form onSubmit={mockFunction} externalErrors={{ inputName: "Server said no" }}>
+      <Form onSubmit={mockFunction} externalErrors={{ inputName: "Server said no", files: "File rejected" }}>
         <Form.Field name="inputName">
           <InputText name="inputName" />
+        </Form.Field>
+        <Form.Field name="files">
+          <UploadInput {...requiredProps} />
         </Form.Field>
       </Form>,
     );
 
     expect(getFormField(0)).toHaveClass("error");
     expect(getFormField(0)).toHaveTextContent("Server said no");
+    expect(getFormField(1)).toHaveClass("error");
+    expect(getFormField(1)).toHaveTextContent("File rejected");
   });
 
   it("should update the displayed error when the errors prop changes", () => {
@@ -1773,7 +1778,7 @@ describe("Form", () => {
         values: {
           inputDateTime: newDateTime,
           select: data[1],
-          inputNumber: "12.34",
+          inputNumber: 12.34,
           inputText: "DEF",
           inputDateRange: newRange,
         },
@@ -1785,6 +1790,23 @@ describe("Form", () => {
     expect(handleNumberChange).not.toHaveBeenCalled();
     expect(handleTextChange).not.toHaveBeenCalled();
     expect(handleDateRangeChange).toHaveBeenCalledWith(newRange);
+  });
+
+  it("should submit a typed InputNumber value as a number that passes a text validation", async () => {
+    const handleSubmit = jest.fn();
+    render(
+      <Form onSubmit={handleSubmit}>
+        <Form.Field name="inputNumber" validations={[Validations.MinLength(2)]}>
+          <InputNumber />
+        </Form.Field>
+      </Form>,
+    );
+    const user = userEvent.setup();
+
+    await user.type(screen.getByRole("textbox"), "42");
+    await user.click(screen.getByText(t("g.submit")));
+
+    expect(handleSubmit).toHaveBeenLastCalledWith({ isValid: true, values: { inputNumber: 42 } }, expect.anything());
   });
 
   it("should not show an error for an uncontrolled InputDateRange with a required validation after the form is cleared when validateOnChange is set", async () => {
@@ -1828,6 +1850,87 @@ describe("Form", () => {
     await user.click(document.body.querySelector(`[data-date="${DateUtils.getTodayTimeless().getTime()}"]`)!);
 
     expect(validate).toHaveBeenCalledTimes(1);
+  });
+
+  it("should run a validation once for one selection of a controlled multiple Select when validateOnChange is set", async () => {
+    const validate = jest.fn().mockReturnValue(true);
+
+    const TestComponent = () => {
+      const [value, setValue] = useState<InputValue>([]);
+
+      return (
+        <Form onSubmit={mockFunction} validateOnChange>
+          <Form.Field name="select" validations={[{ validate, errorMessage: "validation.required" }]}>
+            <Select data={data} multiple value={value} onChange={setValue} />
+          </Form.Field>
+        </Form>
+      );
+    };
+
+    render(<TestComponent />);
+    const user = userEvent.setup();
+
+    await user.click(screen.getByRole("combobox"));
+    validate.mockClear();
+    await user.click(screen.getByText("Item 1"));
+
+    expect(validate).toHaveBeenCalledTimes(1);
+  });
+
+  it("should clear the selection and the submitted value of a controlled Select when the parent clears its value", async () => {
+    const handleSubmit = jest.fn<void, [FormSubmitData<{ select: InputValue }>]>();
+
+    const TestComponent = () => {
+      const [value, setValue] = useState<InputValue>("i1");
+
+      return (
+        <>
+          <button onClick={() => setValue(undefined)}>Clear value</button>
+          <Form onSubmit={handleSubmit}>
+            <Form.Field name="select">
+              <Select data={data} value={value} onChange={setValue} />
+            </Form.Field>
+          </Form>
+        </>
+      );
+    };
+
+    render(<TestComponent />);
+    const user = userEvent.setup();
+    expect(screen.getByDisplayValue("Item 1")).toBeInTheDocument();
+
+    await user.click(screen.getByText("Clear value"));
+    await user.click(screen.getByText(t("g.submit")));
+
+    expect(screen.queryByDisplayValue("Item 1")).not.toBeInTheDocument();
+    expect(handleSubmit.mock.lastCall![0].values).toEqual({ select: undefined });
+  });
+
+  it("should not run a validation again when the parent of an InputDateTime with an inline value re-renders", async () => {
+    const validate = jest.fn().mockReturnValue(true);
+
+    const TestComponent = () => {
+      const [count, setCount] = useState(0);
+
+      return (
+        <>
+          <button onClick={() => setCount(count + 1)}>Rerender</button>
+          <Form onSubmit={mockFunction} validateOnChange>
+            <Form.Field name="inputDateTime" validations={[{ validate, errorMessage: "validation.required" }]}>
+              <InputDateTime value={new Date(2024, 0, 1, 10, 0)} />
+            </Form.Field>
+          </Form>
+        </>
+      );
+    };
+
+    render(<TestComponent />);
+    const user = userEvent.setup();
+
+    validate.mockClear();
+    await user.click(screen.getByText("Rerender"));
+
+    expect(validate).not.toHaveBeenCalled();
   });
 
   it("should keep a readOnly field's form value in sync without calling the consumer's onChange", async () => {

@@ -44,3 +44,4 @@ const limitToSingleDecimal = (val: string): string => {
   const parts = val.split(".");
   return parts.length > 2 ? parts[0] + "." + parts[1] : val;
 };
+export const toNumberValue = (value?: string) => (value === undefined || value === "" || isNaN(Number(value)) ? undefined : Number(value));

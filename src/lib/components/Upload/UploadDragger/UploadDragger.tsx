@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import FileList from "@/components/Upload/UploadFileList/FileList";
 import { UploadProvider } from "@/components/Upload/UploadProvider";
 import DragArea from "@/components/Upload/UploadDragger/components/DragArea";
@@ -35,13 +35,13 @@ const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
     fileAction,
   } = props;
   const mappedValue = mapExternalValue(externalValue);
-  const [initialFormValue] = useState(() => toFormValue(mappedValue));
 
   const { size, error, readOnly, success, disabled, onError, onChange } = useRegisterFormField({
-    props: { ...props, value: initialFormValue },
+    props: { ...props, value: toFormValue(mappedValue) },
     defaultValue: [],
     defaultValidations: [Validations.UploadItemSyncValidation],
     nonClearable: true,
+    syncValue: false,
   });
 
   const changeHandler = useCallback((val: InputValue) => onChange?.(toFormValue(val as FileType[])), [onChange]);

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect } from "react";
+import { useDeepCompareMemoize } from "use-deep-compare-effect";
 import { useFormField } from "@/components/Form/context/FieldContext";
 import { useForm } from "@/components/Form/context/FormContext";
 import { InputValue, ItemRegisterType, UseRegisterFormFieldType } from "@/components/Form/types";
@@ -12,7 +13,7 @@ import { InputValue, ItemRegisterType, UseRegisterFormFieldType } from "@/compon
  * @returns The props of the input with the form context values if it is inside a form or the props as it is if it is standalone.
  * */
 export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
-  const { dontRegister, defaultValidations, defaultValue, props, valueStateSetter, nonClearable, skipOnChangeWhenReadOnly } = registerProps;
+  const { dontRegister, defaultValidations, defaultValue, props, valueStateSetter, nonClearable, syncValue = true } = registerProps;
   const { name, value = defaultValue, disabled, readOnly, success, size = "md", error, onError, onChange } = props;
 
   const fieldContext = useFormField();
@@ -79,9 +80,8 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
   /**
    * Releases this field from the pending-init quarantine after all mount effects have settled.
    *
-   * Why setTimeout(0): the value sync effect below fires on mount with the initial value (which calls
-   * notifyFormForFieldValueChange). Deferring to a macrotask guarantees the quarantine is only lifted after that mount
-   * sync call has already been blocked.
+   * Why setTimeout(0): inputs can notify the form from their own mount effects (e.g. Upload's file list). Deferring to a
+   * macrotask guarantees the quarantine is only lifted after those mount notifications have already been blocked.
    */
   useEffect(() => {
     if (!shouldRegister) return;
@@ -101,8 +101,11 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
     [notifyFormForFieldValueChange, fieldName, groupName],
   );
 
-  const syncFormValue = useEffectEvent(() => notifyForm(value));
-  useEffect(() => syncFormValue(), [props.value]);
+  const formValue = useDeepCompareMemoize(value);
+  const syncFormValue = useEffectEvent(() => {
+    syncValue && notifyForm(formValue);
+  });
+  useEffect(() => syncFormValue(), [formValue]);
 
   const onFormFieldSelfError = useCallback(
     (errors: string[]) => {
@@ -115,13 +118,12 @@ export const useRegisterFormField: UseRegisterFormFieldType = registerProps => {
     [fieldContext?.fieldName, name, onError, shouldRegister],
   );
 
-  const skipOnChange = skipOnChangeWhenReadOnly && (shouldRegister ? fieldContext.readOnly : readOnly);
   const onChangeWithFormFieldUpdate = useCallback(
     (val?: InputValue) => {
-      !skipOnChange && onChange?.(val);
+      onChange?.(val);
       notifyForm(val);
     },
-    [onChange, notifyForm, skipOnChange],
+    [onChange, notifyForm],
   );
 
   return shouldRegister

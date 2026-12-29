@@ -58,7 +58,7 @@ type UseRegisterFormFieldInputProps = {
   defaultValidations?: InputValidation[];
   dontRegister?: boolean; // This is sometimes required if there is a nested input usage and the children inputs should not be registered
   nonClearable?: boolean;
-  skipOnChangeWhenReadOnly?: boolean;
+  syncValue?: boolean;
   // eslint-disable-next-line
   valueStateSetter?: Dispatch<SetStateAction<any>>;
 };
