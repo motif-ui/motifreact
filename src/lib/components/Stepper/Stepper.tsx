@@ -1,6 +1,7 @@
 "use client";
 
-import { Children, FC, ReactElement, cloneElement, useCallback, useEffect, useMemo, useState } from "react";
+import { Children, FC, ReactElement, cloneElement, useCallback, useEffect, useState } from "react";
+import { useDeepCompareMemoize } from "use-deep-compare-effect";
 import styles from "./Stepper.module.scss";
 import { PropsWithRefAndChildren } from "../../types";
 import { StepperItemInternalProps, StepperItemProps, StepperProps } from "./types";
@@ -10,6 +11,9 @@ import StepperItem from "./components/StepperItem";
 import StepperCounter from "./components/StepperCounter";
 import StepperNavigation from "./components/StepperNavigation";
 import { StepperContext } from "./StepperContext";
+
+const getReachedSteps = (disabledSteps: boolean[], activeStep: number) =>
+  disabledSteps.flatMap((disabled, index) => (index <= activeStep && !disabled ? [index] : []));
 
 const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) => {
   const {
@@ -44,13 +48,12 @@ const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) =
 
   const stepItems = Children.toArray(children) as ReactElement<StepperItemProps>[];
   const count = stepItems.length;
-  const disabledKey = stepItems.map(item => !!item.props.disabled).join();
-  const disabledSteps = useMemo(() => (disabledKey ? disabledKey.split(",").map(flag => flag === "true") : []), [disabledKey]);
+  const disabledSteps = useDeepCompareMemoize(stepItems.map(item => !!item.props.disabled));
 
   const rawActiveStep = externalState ? externalState.activeStep : internalStep;
   const resolvedStep = disabledSteps.findIndex((d, i) => i >= rawActiveStep && !d);
   const activeStep = resolvedStep !== -1 ? resolvedStep : disabledSteps.findLastIndex(disabled => !disabled);
-  const [visitedSteps, setVisitedSteps] = useState(() => (activeStep === -1 ? [] : [activeStep]));
+  const [visitedSteps, setVisitedSteps] = useState(() => getReachedSteps(disabledSteps, activeStep));
 
   const goToStep = useCallback(
     (index: number) => {
@@ -73,12 +76,10 @@ const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) =
     prev !== -1 && goToStep(prev);
   }, [activeStep, disabledSteps, goToStep]);
 
-  // Every enabled step up to the active one counts as visited, also the ones skipped by defaultActiveStep or a jump
   useEffect(() => {
     setVisitedSteps(prev => {
       const filtered = prev.filter(step => step < count);
-      const reached = disabledSteps.map((_, index) => index).filter(index => index <= activeStep && !disabledSteps[index]);
-      const added = reached.filter(index => !filtered.includes(index));
+      const added = getReachedSteps(disabledSteps, activeStep).filter(index => !filtered.includes(index));
       return added.length ? [...filtered, ...added] : filtered.length === prev.length ? prev : filtered;
     });
   }, [activeStep, count, disabledSteps]);
