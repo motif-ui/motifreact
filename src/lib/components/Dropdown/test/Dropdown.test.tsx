@@ -40,6 +40,7 @@ describe("Dropdown", () => {
     expect(screen.queryByText("Item 1")).not.toBeInTheDocument();
     fireEvent.click(dropdownButton);
     await waitFor(() => expect(screen.getByText("Item 1")).toBeInTheDocument());
+    expect(screen.getByTestId("dropdown-button")).toHaveClass("open");
 
     fireEvent.click(dropdownButton);
     await waitFor(() => expect(screen.queryByText("Item 1")).not.toBeInTheDocument());

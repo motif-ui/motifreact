@@ -73,6 +73,29 @@ describe("DateRangePicker", () => {
     });
   });
 
+  it("should close the dropdown when clicked on it, any item of its, outside of it or when escape is pressed", async () => {
+    const { getByTestId, queryByTestId, getByText } = renderExt(<DateRangePicker />);
+    const user = userEvent.setup();
+    const dropdownTrigger = getByTestId("dropdown-button");
+
+    await user.click(dropdownTrigger);
+    expect(getByTestId("dropdown-menu")).toBeInTheDocument();
+    await user.click(dropdownTrigger);
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
+
+    await user.click(dropdownTrigger);
+    await user.click(getByText(getDateLocale(t).today));
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
+
+    await user.click(dropdownTrigger);
+    await user.click(document.body);
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
+
+    await user.click(dropdownTrigger);
+    await user.keyboard("{Escape}");
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
+  });
+
   it("should select clicked the date range in the pickers when an item from the dropdown is clicked ", async () => {
     const { getByText, getByTestId, getFirstPicker } = renderExt(<DateRangePicker />);
     const dropdownTrigger = getByTestId("dropdown-button");

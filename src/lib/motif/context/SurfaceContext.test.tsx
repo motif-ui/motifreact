@@ -139,7 +139,7 @@ describe("SurfaceContext", () => {
     it("should set it on the Select list", () => {
       inOpposite(<Select data={[{ label: "One", value: "1" }]} />);
       fireEvent.click(screen.getByRole("combobox"));
-      expect(screen.getByRole("listbox")).toHaveAttribute("data-mtf-surface", "opposite");
+      expect(screen.getByRole("listbox").parentElement).toHaveAttribute("data-mtf-surface", "opposite");
     });
 
     it("should set it on the Tooltip", () => {

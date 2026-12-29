@@ -42,14 +42,14 @@ test.describe("Dropdown open/close behavior", () => {
 
   test("triggers the item action and closes on item click", async ({ page }) => {
     await page.locator(button).click();
-    await page.locator(`${dropdown} a:has-text("Item 1")`).click();
+    await page.locator(`${dropdown} button:has-text("Item 1")`).click();
     await expect(page.getByTestId("last-action")).toHaveText("item1");
     await expect(page.locator(dropdown)).toHaveCount(0);
   });
 
   test("does not close when a disabled item is clicked", async ({ page }) => {
     await page.locator(button).click();
-    await page.locator(`${dropdown} a:has-text("Disabled")`).click({ force: true });
+    await page.locator(`${dropdown} button:has-text("Disabled")`).click({ force: true });
     await expect(page.locator(dropdown)).toHaveCount(1);
   });
 });

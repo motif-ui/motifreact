@@ -6291,6 +6291,18 @@
           }
         },
         {
+          "name": "sizing/116",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "116px",
+          "values": {
+            "Value": 116
+          }
+        },
+        {
           "name": "sizing/120",
           "type": "FLOAT",
           "scopes": [
@@ -6339,6 +6351,18 @@
           }
         },
         {
+          "name": "sizing/194",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "194px",
+          "values": {
+            "Value": 194
+          }
+        },
+        {
           "name": "sizing/256",
           "type": "FLOAT",
           "scopes": [
@@ -6348,6 +6372,18 @@
           "description": "256px",
           "values": {
             "Value": 256
+          }
+        },
+        {
+          "name": "sizing/272",
+          "type": "FLOAT",
+          "scopes": [
+            "WIDTH_HEIGHT"
+          ],
+          "hiddenFromPublishing": false,
+          "description": "272px",
+          "values": {
+            "Value": 272
           }
         },
         {

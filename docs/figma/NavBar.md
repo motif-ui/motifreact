@@ -43,5 +43,7 @@
   left, each with a nested submenu), search results (plain, hovered), elevated.
 - Icons follow the text color: a swapped icon keeps its own fill, so recolor it to the label's variable after a swap.
 - No caret between an item and its submenu (the code has none).
+- The results' max height per `visibleContainerSize` (sm, md, lg) is `sizing/116 · 194 · 272`; the doc row and the
+  behavior note name these tokens. `_NavBar/SearchResults` shows three results and no max height.
 - Light & Dark use the mobile layout (the desktop bar is wider than the doc panels).
 - No Examples.

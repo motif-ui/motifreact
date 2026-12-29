@@ -1,11 +1,11 @@
 @use "@styles" as *;
 
 $sizes: (
-  // sizeName, paddingV, paddingH, gap, maxDropdownHeight, chipStep
-  ("xs", 4, 8, 4, 160, "xxs"),
-  ("sm", 6, 12, 6, 190, "xs"),
-  ("md", 8, 16, 8, 190, "sm"),
-  ("lg", 10, 20, 10, 256, "md")
+  // sizeName, paddingV, paddingH, gap, chipStep
+  ("xs", 4, 8, 4, "xxs"),
+  ("sm", 6, 12, 6, "xs"),
+  ("md", 8, 16, 8, "sm"),
+  ("lg", 10, 20, 10, "md")
 );
 
 .Root {
@@ -113,100 +113,7 @@ $sizes: (
   translate: 0 -50%;
 }
 
-// Rendered in a portal and positioned by useAnchoredOverlay; it carries the size class itself
-.dropdown {
-  position: absolute;
-  z-index: z-layer("anchored");
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  border-radius: 0 0 var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md);
-  border: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
-  border-top: none;
-  background-color: var(--mtf-color-surface-raised);
-  overflow-y: auto;
-  box-shadow: var(--mtf-elevation-2);
-  @include anchor-width;
-
-  &.dropUp {
-    border-radius: var(--mtf-sizing-radius-md) var(--mtf-sizing-radius-md) 0 0;
-    border-top: solid var(--mtf-sizing-border) var(--mtf-color-border-default);
-    border-bottom: none;
-  }
-
-  &::-webkit-scrollbar {
-    width: var(--mtf-sizing-8);
-  }
-
-  &::-webkit-scrollbar-track {
-    background: var(--mtf-color-surface-sunken);
-    margin: var(--mtf-sizing-1) 0;
-    border-radius: var(--mtf-sizing-radius-md);
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: var(--mtf-color-border-default);
-    border-radius: var(--mtf-sizing-radius-md);
-  }
-}
-
-// =============================================================================
-// Sub Component: Dropdown items
-// =============================================================================
-
-.option,
-.optionGroup,
-.noData {
-  @include transition(background-color);
-  display: flex;
-
-  &:not(:first-child) {
-    border-top: solid var(--mtf-sizing-border) var(--mtf-color-border-soft);
-  }
-}
-
-.option {
-  &:hover {
-    background-color: var(--mtf-color-neutral-overlay);
-  }
-
-  input {
-    position: absolute;
-    left: 0;
-    opacity: 0;
-  }
-
-  label {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    color: var(--mtf-color-text-stronger);
-  }
-
-  &.selected {
-    label,
-    .iconSelected {
-      color: var(--mtf-color-primary-text);
-    }
-  }
-}
-
-.labelText {
-  flex-grow: 1;
-}
-
-.optionGroup label {
-  width: 100%;
-  color: var(--mtf-color-text-softer);
-}
-
-.noData label {
-  color: var(--mtf-color-text-disabled);
-}
-
-@each $size, $paddingV, $paddingH, $gap, $maxDropdownHeight, $chipStep in $sizes {
-  // Both the field (Root) and the dropdown carry the size class
+@each $size, $paddingV, $paddingH, $gap, $chipStep in $sizes {
   .#{$size} {
     &.Root {
       padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingH});
@@ -227,22 +134,6 @@ $sizes: (
 
     .closeIcon > * {
       --mtf-icon-size: var(--mtf-sizing-icon-#{$chipStep});
-    }
-
-    &.dropdown {
-      max-height: var(--mtf-sizing-#{$maxDropdownHeight});
-    }
-
-    .optionGroup label {
-      padding: var(--mtf-sizing-space-#{$paddingV});
-      @include typography("text-#{$size}", "strong");
-    }
-
-    .option label,
-    .noData label {
-      gap: var(--mtf-sizing-space-#{$gap});
-      padding: var(--mtf-sizing-space-#{$paddingV}) var(--mtf-sizing-space-#{$paddingH});
-      @include typography("text-#{$size}", "regular");
     }
 
     .rightContainer {

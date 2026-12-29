@@ -11,7 +11,7 @@ export type SelectProps = {
   loading?: boolean;
   data: (SelectItem | SelectGroupItem)[];
 } & InputCommonProps &
-  OverlayRefProps<HTMLUListElement> &
+  OverlayRefProps &
   SelectDefaultableProps;
 
 export type SelectDefaultableProps = {
