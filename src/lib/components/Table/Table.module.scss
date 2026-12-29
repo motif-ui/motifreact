@@ -58,6 +58,10 @@
   flex-direction: column;
 }
 
+.customFilterContent {
+  padding: var(--mtf-sizing-space-12);
+}
+
 .selectable {
   text-align: center;
   width: var(--mtf-sizing-32);

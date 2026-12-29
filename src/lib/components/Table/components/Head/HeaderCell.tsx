@@ -4,6 +4,7 @@ import { getSpanProps } from "@/components/Table/helper";
 import { Column, RowBackground } from "@/components/Table/types";
 import { useContext } from "react";
 import { TableContext } from "../../TableContext";
+import CustomFilterButton from "@/components/Table/components/Head/CustomFilterButton";
 
 type Props = {
   index: number;
@@ -31,6 +32,7 @@ const HeaderCell = (props: Props) => {
             onClick={() => updateSortState(index)}
           />
         )}
+        {column.customFilter && <CustomFilterButton index={index} customFilter={column.customFilter} background={background} />}
       </div>
     </th>
   );

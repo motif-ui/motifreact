@@ -40,3 +40,13 @@
   (Skeleton, three bars),
   no data.
 - Dark: every color follows its token.
+
+## Not in Figma yet
+
+- `columns[].customFilter`: a filter IconButton sm (`filter_alt`) after the sort button in the header cell (strong,
+  negative on opposite, primary while a filter is applied) opens a Popover with a Form xs, padded `sizing/space-12`: the
+  `fields` inputs stacked, then the neutral clear and the primary submit Button on the right. The header cell part and a
+  Scenarios cell need the Figma sync.
+- `columns[].customFilter.fields`: the popover's inputs, content given by the consumer.
+- `columns[].customFilter.submitButtonLabel`: the submit Button's text, the Form's default when not given.
+- `columns[].customFilter.match`, `columns[].customFilter.onChange`: behavior, no Figma counterpart.

@@ -12,6 +12,7 @@ import {
   TableRowId,
 } from "@/components/Table/types";
 import { useMotifContext } from "../../motif/context/MotifProvider";
+import { NameInputValue } from "@/components/Form/types";
 
 export const TableContext = createContext<TableContextType>(TableContextDefaultValues);
 
@@ -98,6 +99,11 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
     const normalize = (s: string) => foldNormalize(s, locale);
     const normalizedMainQuery = appliedMainFilterQuery && normalize(appliedMainFilterQuery);
     const normalizedColumnQueries = columnStates.map(s => s.filterQuery && normalize(s.filterQuery));
+    const activeCustomFilters = columns.flatMap((column, index) => {
+      const values = columnStates[index]?.customFilterValues;
+      const match = column.customFilter?.match;
+      return values === undefined || !match ? [] : [{ dataKey: column.dataKey, match, values }];
+    });
 
     const filteredRows = originalRows.filter(row => {
       const columnMatches =
@@ -118,7 +124,11 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
             })
           : true;
 
-      return columnMatches && mainFilterMatches;
+      const customFilterMatches = activeCustomFilters.every(({ dataKey, match, values }) =>
+        match(getValueByChainedKey<never>(row.data, dataKey), values as never),
+      );
+
+      return columnMatches && mainFilterMatches && customFilterMatches;
     });
 
     // Sort
@@ -193,6 +203,15 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
     [columns, onColumnFilterChange],
   );
 
+  const updateCustomFilterState = useCallback(
+    (columnIndex: number, values?: NameInputValue) => {
+      setColumnStates(prev => prev.map((c, index) => (index === columnIndex ? { ...c, customFilterValues: values } : c)));
+      setCurrentPage(1);
+      columns[columnIndex]?.customFilter?.onChange?.(values);
+    },
+    [columns],
+  );
+
   const applyFilter = useCallback(
     (forceImmediate?: boolean) => {
       if (mainFilterInputValueRef.current === appliedMainFilterQuery) return;
@@ -225,6 +244,7 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
       disableFilterOnKeyPress,
       filterableColumns: columns.some(c => c.filter),
       updateFilterState,
+      updateCustomFilterState,
       totalRecords: totalRecords ?? originalRows?.length ?? 0,
       explicitTotalRecords: totalRecords,
       mainFilterInputValue,
@@ -252,6 +272,7 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
       filterPlaceholder,
       disableFilterOnKeyPress,
       updateFilterState,
+      updateCustomFilterState,
       mainFilterInputValue,
       setMainFilterInputValue,
       applyFilter,

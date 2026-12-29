@@ -1,5 +1,6 @@
-import { Dispatch, ReactNode, SetStateAction } from "react";
+import { Dispatch, ReactElement, ReactNode, SetStateAction } from "react";
 import { Variant } from "../../types";
+import { InputValue, NameInputValue } from "../Form/types";
 
 export type ResolvedCellSpan = {
   colSpan: number;
@@ -29,6 +30,7 @@ export type TableProps<T = object> = {
    *   width?: string;
    *   filter?: boolean;
    *   filterPlaceholder?: string;
+   *   customFilter?: ColumnCustomFilter;
    *   colSpan?: number | ((rowData: object) => number);
    *   rowSpan?: number | ((rowData: object) => number);
    * }[]
@@ -80,8 +82,16 @@ export type Column = {
   width?: string;
   filter?: boolean;
   filterPlaceholder?: string;
+  customFilter?: ColumnCustomFilter;
   colSpan?: number | ((rowData: object) => number);
   rowSpan?: number | ((rowData: object) => number);
+};
+
+export type ColumnCustomFilter = {
+  fields: { name: string; input: ReactElement<{ value?: InputValue }> }[];
+  submitButtonLabel?: string;
+  match?: (data: never, values: never) => boolean;
+  onChange?: (values?: NameInputValue) => void;
 };
 
 export type Sorting = {
@@ -151,6 +161,7 @@ export type TableContextType = {
   disableFilterOnKeyPress?: boolean;
   filterableColumns?: boolean;
   updateFilterState: (query: string, columnIndex?: number) => void;
+  updateCustomFilterState: (columnIndex: number, values?: NameInputValue) => void;
   mainFilterInputValue: string;
   setMainFilterInputValue: (value: string) => void;
   applyFilter: (forceImmediate?: boolean) => void;
@@ -161,6 +172,7 @@ export type TableContextType = {
 export type ColumnState = {
   lastSortDirection?: SortDirection;
   filterQuery?: string;
+  customFilterValues?: NameInputValue;
 };
 
 export type RowDetail = {
@@ -174,6 +186,7 @@ export const TableContextDefaultValues: TableContextType = {
   selectedIds: new Set(),
   updateSortState: () => {},
   updateFilterState: () => {},
+  updateCustomFilterState: () => {},
   mainFilterInputValue: "",
   setMainFilterInputValue: () => {},
   applyFilter: () => {},
