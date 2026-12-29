@@ -1,6 +1,6 @@
 "use client";
 import styles from "./UploadInput.module.scss";
-import { useCallback, useContext, useEffect, useMemo } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useMotifContext } from "../../../motif/context/MotifProvider";
 import { InputState, UploadProps } from "../types";
 import { STATUS } from "@/components/Upload/constants";
@@ -14,6 +14,7 @@ import { UploadInputProps, UploadInputWrapperProps } from "./types";
 import usePropsWithThemeDefaults from "../../../motif/hooks/usePropsWithThemeDefaults";
 import { sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
 import { MotifIcon } from "@/components/Motif/Icon";
+import { InputValue } from "@/components/Form/types";
 import { isFileFailed, mapExternalValue, toFormValue } from "@/components/Upload/helper";
 
 const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
@@ -36,13 +37,21 @@ const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
     ...inputCommonProps
   } = props;
   const mappedValue = mapExternalValue(externalValue);
+  const readOnlyRef = useRef(false);
+  const consumerOnChange = inputCommonProps.onChange;
+  const onChangeUnlessReadOnly = useCallback((val?: InputValue) => !readOnlyRef.current && consumerOnChange?.(val), [consumerOnChange]);
 
-  const { size, error, success, onError, disabled, readOnly, onFormFieldValueUpdate, name, onChange } = useRegisterFormField({
-    props: { ...inputCommonProps, value: toFormValue(mappedValue) },
+  const { size, error, success, onError, disabled, readOnly, name, onChange } = useRegisterFormField({
+    props: { ...inputCommonProps, onChange: onChangeUnlessReadOnly, value: toFormValue(mappedValue) },
     defaultValue: undefined,
     defaultValidations: [Validations.UploadItemSyncValidation],
     nonClearable: true,
+    syncValue: false,
   });
+
+  useLayoutEffect(() => {
+    readOnlyRef.current = !!readOnly;
+  }, [readOnly]);
 
   const uploadProps: UploadProps = {
     autoUpload,
@@ -64,7 +73,6 @@ const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
     disabled,
     readOnly,
     name,
-    onFormFieldValueUpdate,
     onChange,
   };
 
@@ -76,7 +84,7 @@ const UploadInput = (p: PropsWithRef<UploadInputProps, HTMLDivElement>) => {
 };
 
 const UploadInputWrapper = (props: PropsWithRef<UploadInputWrapperProps, HTMLDivElement>) => {
-  const { ref, onChange, disabled, size, success, error, onError, onFormFieldValueUpdate, readOnly, style, className } = props;
+  const { ref, onChange, disabled, size, success, error, onError, readOnly, style, className } = props;
   const {
     selectedFiles,
     browse,
@@ -115,9 +123,7 @@ const UploadInputWrapper = (props: PropsWithRef<UploadInputWrapperProps, HTMLDiv
   const styleVariant = disabled ? "disabled" : readOnly ? "readOnly" : error || inputState === "error" ? "error" : success && "success";
 
   useEffect(() => {
-    const sanitizedValue = toFormValue(selectedFiles);
-    !readOnly && onChange?.(sanitizedValue);
-    onFormFieldValueUpdate?.(sanitizedValue);
+    onChange?.(toFormValue(selectedFiles));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedFilesEqualityString, readOnly]);
 

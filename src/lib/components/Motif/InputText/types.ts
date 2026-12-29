@@ -1,5 +1,5 @@
 import { Dispatch, FocusEventHandler, HTMLAttributes, KeyboardEventHandler, MouseEventHandler, RefObject, SetStateAction } from "react";
-import { InputSize, InputValue } from "@/components/Form/types";
+import { InputSize } from "@/components/Form/types";
 import type { IconGlobalType } from "../../../types";
 
 export type InternalInputProps = {
@@ -35,7 +35,6 @@ export type InternalInputProps = {
   onChange?: (value?: string) => void;
   onClearClick?: () => void;
   valueTransformer?: (value: string) => string | undefined;
-  onValueUpdated?: (value: InputValue) => void;
   type?: "text" | "password" | "tel";
   inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
   clearable?: boolean;

@@ -26,7 +26,6 @@ const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
     uploadRequest,
     deleteRequest,
     name,
-    onChange,
     ref,
     customValidation,
     onUpload,
@@ -37,21 +36,15 @@ const UploadDragger = (p: PropsWithRef<UploadDraggerProps, HTMLDivElement>) => {
   } = props;
   const mappedValue = mapExternalValue(externalValue);
 
-  const { size, error, readOnly, success, disabled, onError, onFormFieldValueUpdate } = useRegisterFormField({
+  const { size, error, readOnly, success, disabled, onError, onChange } = useRegisterFormField({
     props: { ...props, value: toFormValue(mappedValue) },
     defaultValue: [],
     defaultValidations: [Validations.UploadItemSyncValidation],
     nonClearable: true,
+    syncValue: false,
   });
 
-  const changeHandler = useCallback(
-    (val: InputValue) => {
-      const sanitizedValue = toFormValue(val as FileType[]);
-      onChange?.(sanitizedValue);
-      onFormFieldValueUpdate?.(sanitizedValue);
-    },
-    [onChange, onFormFieldValueUpdate],
-  );
+  const changeHandler = useCallback((val: InputValue) => onChange?.(toFormValue(val as FileType[])), [onChange]);
 
   const classes = sanitizeModuleRootClasses(styles, className, [size]);
 

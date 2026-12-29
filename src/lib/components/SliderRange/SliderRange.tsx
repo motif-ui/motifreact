@@ -16,19 +16,7 @@ import { isNotAvailable } from "src/utils/utils";
 
 const SliderRange = (p: PropsWithRef<SliderRangeProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("SliderRange", p);
-  const {
-    start = 0,
-    end = 100,
-    step = 1,
-    min = start,
-    max = end,
-    hideTooltip,
-    variant = "primary",
-    onChange,
-    ref,
-    style,
-    className,
-  } = props;
+  const { start = 0, end = 100, step = 1, min = start, max = end, hideTooltip, variant = "primary", ref, style, className } = props;
 
   const maxSelectableValue = useMemo(() => normalizeValueByStep(max, step, min, "floor"), [max, min, step]);
 
@@ -47,8 +35,8 @@ const SliderRange = (p: PropsWithRef<SliderRangeProps, HTMLDivElement>) => {
   }, [getCorrectValue, props.value]);
 
   const [rangeValue, setRangeValue] = useState<number[]>(value);
-  const { size, disabled, readOnly, onFormFieldValueUpdate, inFormField } = useRegisterFormField({
-    props,
+  const { size, disabled, readOnly, inFormField, onChange } = useRegisterFormField({
+    props: { ...props, value },
     defaultValue: [min, maxSelectableValue],
     valueStateSetter: setRangeValue,
   });
@@ -56,10 +44,9 @@ const SliderRange = (p: PropsWithRef<SliderRangeProps, HTMLDivElement>) => {
   const applyValueUpdates = useCallback(
     (newRangeValue: number[], maybeTriggerOnChange: boolean) => {
       setRangeValue(newRangeValue);
-      onFormFieldValueUpdate?.(newRangeValue);
       maybeTriggerOnChange && onChange?.(newRangeValue);
     },
-    [onChange, onFormFieldValueUpdate],
+    [onChange],
   );
 
   const onClick = useCallback(
@@ -97,8 +84,8 @@ const SliderRange = (p: PropsWithRef<SliderRangeProps, HTMLDivElement>) => {
   useDeepCompareEffect(() => {
     const firstVal = getCorrectValue(0, value[0]);
     const secondVal = getCorrectValue(1, value[1]);
-    applyValueUpdates([firstVal, secondVal], false);
-  }, [applyValueUpdates, getCorrectValue, max, min, value]);
+    setRangeValue([firstVal, secondVal]);
+  }, [getCorrectValue, max, min, value]);
 
   const classes = sanitizeModuleRootClasses(styles, className, [size, inFormField && "inFormField"]);
 

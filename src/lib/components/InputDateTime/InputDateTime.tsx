@@ -34,7 +34,6 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     editable,
     pill,
     value,
-    onChange,
     secondsEnabled,
     timeFormat = "24h",
     locale: propsLocale,
@@ -55,7 +54,10 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     [format, props.placeholder, secondsEnabled],
   );
 
-  const [itemValue, setItemValue] = useState<Date | undefined>(value as Date);
+  const valueTime = value?.getTime();
+  const valueDate = useMemo(() => (valueTime === undefined ? undefined : new Date(valueTime)), [valueTime]);
+
+  const [itemValue, setItemValue] = useState<Date | undefined>(valueDate);
   const [typedValue, setTypedValue] = useState<string>(formatDateTime(itemValue, format, !!secondsEnabled, timeFormat, locale));
 
   const valueStateSetter = useCallback(
@@ -66,8 +68,8 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     [format, secondsEnabled, timeFormat, locale],
   );
 
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate, name } = useRegisterFormField({
-    props,
+  const { size, error, readOnly, success, disabled, onChange, name } = useRegisterFormField({
+    props: { ...props, value: valueDate },
     defaultValue: undefined,
     valueStateSetter,
   });
@@ -76,17 +78,16 @@ const InputDateTime = (p: PropsWithRef<InputDateTimeProps, HTMLDivElement>) => {
     (dateTime?: Date) => {
       if (dateTime?.getTime() != itemValue?.getTime()) {
         setItemValue(dateTime);
-        onFormFieldValueUpdate?.(dateTime);
         onChange?.(dateTime);
       }
     },
-    [itemValue, onChange, onFormFieldValueUpdate],
+    [itemValue, onChange],
   );
 
   useEffect(() => {
-    setTypedValue(formatDateTime(value, format, !!secondsEnabled, timeFormat, locale));
-    setItemValue(value);
-  }, [format, secondsEnabled, value, timeFormat, locale]);
+    setTypedValue(formatDateTime(valueDate, format, !!secondsEnabled, timeFormat, locale));
+    setItemValue(valueDate);
+  }, [format, secondsEnabled, valueDate, timeFormat, locale]);
 
   const innerRef = useRef<HTMLDivElement>(null);
   const mergedRef = useMemo(() => mergeRefs(innerRef, ref), [ref]);

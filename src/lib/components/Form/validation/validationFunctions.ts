@@ -2,6 +2,10 @@ import { InputValue } from "../types";
 import { FileType } from "@/components/Upload/types";
 import { STATUS } from "@/components/Upload/constants";
 
+const asText = (value: InputValue | undefined) => (typeof value === "number" ? String(value) : (value as string));
+const isFilled = (value: unknown) => typeof value === "number" || !!value;
+const asNumber = (value: InputValue | undefined) => (typeof value === "number" ? value : parseInt(value as string));
+
 /**
  * Check Null and Empty
  *
@@ -14,7 +18,7 @@ export const checkNullEmpty = (value: InputValue | null | undefined) => {
     value === "" ||
     (Array.isArray(value) && !value.length) ||
     value === false ||
-    (typeof value === "object" && !(value instanceof Date) && !(value instanceof File) && Object.values(value).every(el => !el))
+    (typeof value === "object" && !(value instanceof Date) && !(value instanceof File) && Object.values(value).every(el => !isFilled(el)))
   );
 };
 
@@ -48,7 +52,7 @@ export const checkNoPropsEmpty = (value: InputValue | null | undefined) => {
   if (!checkNullEmpty(value)) {
     return false;
   }
-  return Object.values(value as object).every(el => !!el);
+  return Object.values(value as object).every(isFilled);
 };
 
 /**
@@ -58,7 +62,7 @@ export const checkNoPropsEmpty = (value: InputValue | null | undefined) => {
  * @param min
  */
 export const checkMinLength = (value: InputValue | undefined, min: number) => {
-  return typeof value !== "undefined" && (value as string).length >= min;
+  return typeof value !== "undefined" && asText(value).length >= min;
 };
 
 /**
@@ -68,7 +72,7 @@ export const checkMinLength = (value: InputValue | undefined, min: number) => {
  * @param max
  */
 export const checkMaxLength = (value: InputValue | undefined, max: number) => {
-  return typeof value !== "undefined" && (value as string).length <= max;
+  return typeof value !== "undefined" && asText(value).length <= max;
 };
 
 /**
@@ -78,7 +82,7 @@ export const checkMaxLength = (value: InputValue | undefined, max: number) => {
  * @param min
  */
 export const checkMin = (value: InputValue | undefined, min: number) => {
-  return typeof value !== "undefined" && parseInt(value as string) >= min;
+  return typeof value !== "undefined" && asNumber(value) >= min;
 };
 
 /**
@@ -88,7 +92,7 @@ export const checkMin = (value: InputValue | undefined, min: number) => {
  * @param max
  */
 export const checkMax = (value: InputValue | undefined, max: number) => {
-  return typeof value !== "undefined" && parseInt(value as string) <= max;
+  return typeof value !== "undefined" && asNumber(value) <= max;
 };
 
 /**
@@ -98,7 +102,7 @@ export const checkMax = (value: InputValue | undefined, max: number) => {
  * @param n minimum number of items to be truthy to pass the validation
  */
 export const checkAtLeastNTruthy = (value: InputValue | undefined, n: number) => {
-  return typeof value !== "undefined" && Object.values(value as object).filter(Boolean).length >= n;
+  return typeof value !== "undefined" && Object.values(value as object).filter(isFilled).length >= n;
 };
 
 /**
@@ -109,7 +113,7 @@ export const checkAtLeastNTruthy = (value: InputValue | undefined, n: number) =>
  */
 export const checkRegex = (value: InputValue | undefined, pattern: string | RegExp) => {
   const regExp = new RegExp(pattern);
-  return typeof value !== "undefined" && regExp.test((value as string).trim());
+  return typeof value !== "undefined" && regExp.test(asText(value).trim());
 };
 
 /**
@@ -130,7 +134,7 @@ export const uploadSync = (value: InputValue | undefined) => {
 export const checkTCKN = (value: InputValue | undefined) => {
   if (typeof value === "undefined") return false;
 
-  const sanitizedValue = (value as string).replaceAll(" ", "");
+  const sanitizedValue = asText(value).replaceAll(" ", "");
 
   if (!/^[1-9]\d{10}$/.test(sanitizedValue)) return false;
 

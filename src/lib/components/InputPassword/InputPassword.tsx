@@ -14,7 +14,7 @@ import { InternalInputHandle } from "@/components/Motif/InputText/types.ts";
 const InputPassword = (p: PropsWithRef<InputPasswordProps, HTMLDivElement>) => {
   const { iconLeft, toggleMask, ...props } = usePropsWithThemeDefaults("InputPassword", p);
   const internalInputRef = useRef<InternalInputHandle>(null);
-  const { onFormFieldValueUpdate, ...propsFromForm } = useRegisterFormField({
+  const propsFromForm = useRegisterFormField({
     props,
     defaultValue: "",
     valueStateSetter: () => internalInputRef.current?.valueStateSetter(""),
@@ -29,7 +29,6 @@ const InputPassword = (p: PropsWithRef<InputPasswordProps, HTMLDivElement>) => {
       {...props}
       {...propsFromForm}
       value={props.value as string}
-      onValueUpdated={onFormFieldValueUpdate}
       imperativeRef={internalInputRef}
       className={classNames}
       buttonRight={

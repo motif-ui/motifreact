@@ -4,6 +4,7 @@ import styles from "./InputNumber.module.scss";
 import { useRef } from "react";
 import type { FocusEvent } from "react";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
+import { useTransformedFormValue } from "@/components/Form/context/useTransformedFormValue";
 import type { InputValue } from "@/components/Form/types.ts";
 import { PropsWithRef } from "../../types";
 import { InputNumberProps } from "./types";
@@ -11,7 +12,7 @@ import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaul
 import { sanitizeModuleRootClasses } from "src/utils/cssUtils.ts";
 import InputText from "@/components/Motif/InputText/InputText.tsx";
 import { InternalInputHandle } from "@/components/Motif/InputText/types.ts";
-import { applyNumberFilter } from "@/components/InputNumber/helper.ts";
+import { applyNumberFilter, toNumberValue } from "@/components/InputNumber/helper.ts";
 
 const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
   const {
@@ -27,22 +28,24 @@ const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
     ...props
   } = usePropsWithThemeDefaults("InputNumber", p);
 
-  const onChangeAdapter = (strVal?: InputValue) => onChangeFromProps?.(strVal === "" || strVal === undefined ? undefined : Number(strVal));
+  const filterValue = (value: string) => applyNumberFilter(value, allowDecimals, allowNegative, maxLength, max, decimalScale);
+  const valueStr = props.value !== undefined ? String(props.value) : undefined;
+  const formValue = useTransformedFormValue(props.value, (value: number) => toNumberValue(filterValue(String(value)) ?? String(value)));
+  const onChangeAdapter = (val?: InputValue) => onChangeFromProps?.(val as number | undefined);
 
   const internalInputRef = useRef<InternalInputHandle>(null);
-  const { onFormFieldValueUpdate, ...propsFromForm } = useRegisterFormField({
-    props: { ...props, onChange: onChangeAdapter },
-    defaultValue: "",
+  const propsFromForm = useRegisterFormField({
+    props: { ...props, value: formValue, onChange: onChangeAdapter },
+    defaultValue: undefined,
     valueStateSetter: () => internalInputRef.current?.valueStateSetter(""),
   });
+  const changeHandler = (strVal?: InputValue) => propsFromForm.onChange?.(toNumberValue(strVal as string | undefined));
 
   // Only used by handleBlur for programmatic value corrections (min/max clamping)
   const updateValue = (newValue: string) => {
     internalInputRef.current?.valueStateSetter(newValue);
-    propsFromForm.onChange?.(newValue);
+    changeHandler(newValue);
   };
-
-  const filterValue = (value: string) => applyNumberFilter(value, allowDecimals, allowNegative, maxLength, max, decimalScale);
 
   /**
    * This is needed for a sample scenario below:
@@ -83,8 +86,8 @@ const InputNumber = (p: PropsWithRef<InputNumberProps, HTMLDivElement>) => {
     <InputText
       {...props}
       {...propsFromForm}
-      value={props.value !== undefined ? String(props.value) : undefined}
-      onValueUpdated={onFormFieldValueUpdate}
+      onChange={changeHandler}
+      value={valueStr}
       valueTransformer={filterValue}
       onBlur={handleBlur}
       type="text"

@@ -17,13 +17,13 @@ const PinCodeComponent = (p: PropsWithRef<PinCodeProps, HTMLDivElement>) => {
     ? (p.value as string[]).map((val, idx) => (p.children[idx].props.disabled && p.children[idx].props.masked ? val : ""))
     : new Array<string>(p.children.length).fill("");
   const props = usePropsWithThemeDefaults("PinCode", p);
-  const { children, circle, letterCase, maskType = "asterisks", value = defaultValue, onChange, ref, className, style } = props;
+  const { children, circle, letterCase, maskType = "asterisks", value = defaultValue, ref, className, style } = props;
 
   const inputRefs = useRef<(HTMLDivElement | null)[]>(new Array<null>(children.length));
   const [inputValues, setInputValues] = useState<string[]>(value as string[]);
 
-  const { size, error, readOnly, success, disabled, onFormFieldValueUpdate } = useRegisterFormField({
-    props,
+  const { size, error, readOnly, success, disabled, onChange } = useRegisterFormField({
+    props: { ...props, value: [...(value as string)] },
     defaultValue,
     valueStateSetter: setInputValues,
   });
@@ -58,16 +58,14 @@ const PinCodeComponent = (p: PropsWithRef<PinCodeProps, HTMLDivElement>) => {
         newInputValues[index] = value || "";
         setInputValues(newInputValues);
         onChange?.(newInputValues);
-        onFormFieldValueUpdate?.(newInputValues);
       }
     },
-    [inputValues, onChange, onFormFieldValueUpdate],
+    [inputValues, onChange],
   );
 
   useDeepCompareEffect(() => {
     setInputValues([...(value as string)]);
-    onFormFieldValueUpdate?.([...(value as string)]);
-  }, [onFormFieldValueUpdate, value]);
+  }, [value]);
 
   const contextValues = {
     size,

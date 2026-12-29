@@ -24,7 +24,6 @@ export const SliderComponent = (p: PropsWithRef<SliderBaseProps, HTMLDivElement>
     className,
     variant = "primary",
     hideTooltip,
-    onChange,
     ref,
     inRangeSelector,
   } = props;
@@ -55,7 +54,7 @@ export const SliderComponent = (p: PropsWithRef<SliderBaseProps, HTMLDivElement>
   );
 
   const [rangeValue, setRangeValue] = useState<number>(value);
-  const { size, disabled, readOnly, onFormFieldValueUpdate, name, inFormField } = useRegisterFormField({
+  const { size, disabled, readOnly, onChange, name, inFormField } = useRegisterFormField({
     props: { ...props, value },
     defaultValue: min,
     valueStateSetter: setRangeValue,
@@ -64,8 +63,7 @@ export const SliderComponent = (p: PropsWithRef<SliderBaseProps, HTMLDivElement>
 
   useEffect(() => {
     setRangeValue(getCorrectValue(value));
-    onFormFieldValueUpdate?.(getCorrectValue(value));
-  }, [getCorrectValue, onFormFieldValueUpdate, value]);
+  }, [getCorrectValue, value]);
 
   const handleValueChange = useCallback(
     (valueRetrieved: number) => {
@@ -74,10 +72,9 @@ export const SliderComponent = (p: PropsWithRef<SliderBaseProps, HTMLDivElement>
       if (correctValue !== rangeValue) {
         setRangeValue(correctValue);
         onChange?.(correctValue);
-        onFormFieldValueUpdate?.(correctValue);
       }
     },
-    [getCorrectValue, onChange, onFormFieldValueUpdate, rangeValue, readOnly],
+    [getCorrectValue, onChange, rangeValue, readOnly],
   );
 
   const onClick = useCallback(
