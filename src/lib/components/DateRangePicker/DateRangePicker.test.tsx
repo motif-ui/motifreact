@@ -79,21 +79,21 @@ describe("DateRangePicker", () => {
     const dropdownTrigger = getByTestId("dropdown-button");
 
     await user.click(dropdownTrigger);
-    expect(getByTestId("daysDropdownMenu")).toBeInTheDocument();
+    expect(getByTestId("dropdown-menu")).toBeInTheDocument();
     await user.click(dropdownTrigger);
-    expect(queryByTestId("daysDropdownMenu")).not.toBeInTheDocument();
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
 
     await user.click(dropdownTrigger);
     await user.click(getByText(getDateLocale(t).today));
-    expect(queryByTestId("daysDropdownMenu")).not.toBeInTheDocument();
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
 
     await user.click(dropdownTrigger);
     await user.click(document.body);
-    expect(queryByTestId("daysDropdownMenu")).not.toBeInTheDocument();
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
 
     await user.click(dropdownTrigger);
     await user.keyboard("{Escape}");
-    expect(queryByTestId("daysDropdownMenu")).not.toBeInTheDocument();
+    expect(queryByTestId("dropdown-menu")).not.toBeInTheDocument();
   });
 
   it("should select clicked the date range in the pickers when an item from the dropdown is clicked ", async () => {

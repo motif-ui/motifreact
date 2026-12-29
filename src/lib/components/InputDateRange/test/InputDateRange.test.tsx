@@ -233,9 +233,9 @@ describe("InputDateRange", () => {
 
     await user.click(getDateRangeInput());
     await user.click(screen.getByTestId("dropdown-button"));
-    await user.click(screen.getByTestId("daysDropdownMenu").querySelector("button")!);
+    await user.click(screen.getByTestId("dropdown-menu").querySelector("button")!);
 
-    expect(screen.queryByTestId("daysDropdownMenu")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("dropdown-menu")).not.toBeInTheDocument();
     expect(getPickerContainer()).toBeInTheDocument();
     expect(getDateRangeInput()).not.toHaveValue("");
   });

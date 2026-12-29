@@ -3,7 +3,7 @@
 import styles from "./Select.module.scss";
 import GlobalIconWrapper from "../Motif/GlobalIconWrapper/GlobalIconWrapper";
 import type { MouseEvent } from "react";
-import { Fragment, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { SelectGroupItem, SelectItem, SelectProps } from "./types";
 import DropdownMenu from "@/components/Motif/DropdownMenu/DropdownMenu";
 import SelectedItem from "@/components/Select/components/SelectedItem";
@@ -183,13 +183,13 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
     );
   };
 
-  const renderOption = (item: SelectItem) => (
-    <DropdownMenu.Item
-      key={item.value}
-      label={getFilterableValue(item)}
-      selected={!!selectedItems?.some(s => s.value === item.value)}
-      onClick={() => changeHandler(item)}
-    />
+  const toMenuItem = (item: SelectItem) => ({
+    label: getFilterableValue(item),
+    selected: !!selectedItems?.some(s => s.value === item.value),
+    onClick: () => changeHandler(item),
+  });
+  const menuItems = dataFiltered.flatMap(item =>
+    "groupLabel" in item ? [{ header: item.groupLabel }, ...item.items.map(toMenuItem)] : toMenuItem(item),
   );
 
   const classNames = sanitizeModuleRootClasses(styles, className, [
@@ -205,23 +205,13 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
       {renderInputButton()}
       <DropdownMenu
         overlay={overlay}
+        items={menuItems}
         size={size}
         spacing="attached"
         selectable
         listId={name}
         noDataText={dataFiltered.length ? undefined : t("g.noData")}
-      >
-        {dataFiltered.map(item =>
-          "groupLabel" in item ? (
-            <Fragment key={item.groupKey}>
-              <DropdownMenu.Header label={item.groupLabel} />
-              {item.items.map(renderOption)}
-            </Fragment>
-          ) : (
-            renderOption(item)
-          ),
-        )}
-      </DropdownMenu>
+      />
     </>
   );
 };

@@ -2,26 +2,24 @@
 
 import styles from "./DropdownMenu.module.scss";
 import { createPortal } from "react-dom";
-import { PropsWithChildren } from "react";
 import { StandardProps } from "../../../types";
 import { sanitizeModuleClasses, sanitizeModuleRootClasses } from "../../../../utils/cssUtils";
-import { DropdownMenuContext } from "./DropdownMenuContext";
 import DropdownItem from "./components/DropdownItem";
 import DropdownHeader from "./components/DropdownHeader";
-import DropdownButton from "./components/DropdownButton";
 import { InternalDropdownMenuProps } from "./types";
 import { useSurface } from "../../../motif/context/SurfaceContext";
 
-const DropdownMenuComponent = (props: PropsWithChildren<InternalDropdownMenuProps> & Pick<StandardProps, "className">) => {
+const DropdownMenu = (props: InternalDropdownMenuProps & Pick<StandardProps, "className">) => {
   const {
-    overlay: { attached, placement, style, overlayRef, insideProps },
+    overlay: { attached, placement, style, overlayRef, insideProps, hide },
+    items,
     size,
     spacing,
     caretPosition = "end",
     selectable,
+    closeOnItemClick,
     listId,
     noDataText,
-    children,
     className,
     ...rest
   } = props;
@@ -35,15 +33,28 @@ const DropdownMenuComponent = (props: PropsWithChildren<InternalDropdownMenuProp
     createPortal(
       <div className={classNames} style={style} ref={overlayRef} {...insideProps} {...rest} data-mtf-surface={surface}>
         <ul className={styles.list} id={listId} role={selectable ? "listbox" : undefined}>
-          <DropdownMenuContext value={{ size, selectable }}>
-            {noDataText ? (
-              <li>
-                <span className={sanitizeModuleClasses(styles, "item", "noData")}>{noDataText}</span>
-              </li>
-            ) : (
-              children
-            )}
-          </DropdownMenuContext>
+          {noDataText ? (
+            <li>
+              <span className={sanitizeModuleClasses(styles, "item", "noData")}>{noDataText}</span>
+            </li>
+          ) : (
+            items.map(({ header, onClick, ...item }, index) =>
+              header ? (
+                <DropdownHeader key={index} label={header} />
+              ) : (
+                <DropdownItem
+                  key={index}
+                  {...item}
+                  size={size}
+                  selectable={selectable}
+                  onClick={e => {
+                    onClick?.(e);
+                    closeOnItemClick && hide();
+                  }}
+                />
+              ),
+            )
+          )}
         </ul>
       </div>,
       document.body,
@@ -51,7 +62,5 @@ const DropdownMenuComponent = (props: PropsWithChildren<InternalDropdownMenuProp
   );
 };
 
-DropdownMenuComponent.displayName = "InternalDropdownMenu";
-
-const DropdownMenu = Object.assign(DropdownMenuComponent, { Item: DropdownItem, Header: DropdownHeader, Button: DropdownButton });
+DropdownMenu.displayName = "InternalDropdownMenu";
 export default DropdownMenu;

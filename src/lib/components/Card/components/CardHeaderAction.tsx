@@ -2,9 +2,9 @@
 
 import styles from "@/components/Card/Card.module.scss";
 import IconButton from "@/components/IconButton";
-import type { CardDropdownItem, CardHeaderActionProps } from "@/components/Card/types";
+import type { CardHeaderActionProps } from "@/components/Card/types";
 import useAnchoredOverlay from "../../../hooks/useAnchoredOverlay";
-import { type MouseEvent, useRef } from "react";
+import { useRef } from "react";
 import DropdownMenu from "@/components/Motif/DropdownMenu/DropdownMenu";
 
 const CardHeaderAction = ({ action: { onClick, icon, items } }: { action: CardHeaderActionProps }) => {
@@ -20,20 +20,19 @@ const CardHeaderAction = ({ action: { onClick, icon, items } }: { action: CardHe
     inactive: !hasItems,
   });
 
-  const handleItemClick = (item: CardDropdownItem) => (event: MouseEvent<HTMLButtonElement>) => {
-    item.onClick?.(event);
-    overlay.hide();
-  };
-
   return (
     <>
       <IconButton ref={anchorRef} name={icon} onClick={onClick} size="xxl" className={styles.action} />
       {hasItems && (
-        <DropdownMenu overlay={overlay} size="md" spacing="callout" caretPosition="center" data-testid="cardDropdown">
-          {items.map((item, index) => (
-            <DropdownMenu.Item key={index} label={item.label} icon={item.icon} disabled={item.disabled} onClick={handleItemClick(item)} />
-          ))}
-        </DropdownMenu>
+        <DropdownMenu
+          overlay={overlay}
+          items={items}
+          size="md"
+          spacing="callout"
+          caretPosition="center"
+          closeOnItemClick
+          data-testid="cardDropdown"
+        />
       )}
     </>
   );

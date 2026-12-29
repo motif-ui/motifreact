@@ -41,3 +41,13 @@ export type DropdownMenuItemProps = {
   action?: (event: MouseEvent<HTMLButtonElement>) => void;
   disabled?: boolean;
 };
+
+export type DropdownContextProps = {
+  size: Size4SM;
+  disabled?: boolean;
+};
+
+export const dropdownContextDefaultValues: DropdownContextProps = {
+  size: "md",
+  disabled: false,
+};

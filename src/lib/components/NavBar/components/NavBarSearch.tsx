@@ -75,22 +75,18 @@ const NavBarSearch = (props: NavBarSearchProps) => {
       />
       <DropdownMenu
         overlay={overlay}
+        items={results.map(({ text, value }) => ({
+          label: text,
+          onClick: () => {
+            onResultClick?.(value);
+            setMaybeShowResults(false);
+          },
+        }))}
         size="md"
         spacing="withSmallGap"
         className={sanitizeModuleClasses(styles, "searchResults", pill && "searchResultsPill", visibleContainerSize)}
         data-testid="navBarSearchResults"
-      >
-        {results.map(({ text, value }, idx) => (
-          <DropdownMenu.Item
-            key={idx}
-            label={text}
-            onClick={() => {
-              onResultClick?.(value);
-              setMaybeShowResults(false);
-            }}
-          />
-        ))}
-      </DropdownMenu>
+      />
     </div>
   );
 };
