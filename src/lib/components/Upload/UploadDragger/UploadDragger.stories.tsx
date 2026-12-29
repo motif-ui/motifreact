@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
 import UploadDragger from "@/components/Upload/UploadDragger";
 import { MIME_TYPES } from "@/components/Upload/constants";
-import { serverValidationRequest, serverValidationParameters, WithMockUploadServer } from "../docs/serverValidationStory";
+import {
+  serverValidationRequest,
+  serverValidationParameters,
+  WithMockUploadServer,
+} from "../docs/serverValidationStory/serverValidationStory";
 import {
   downloadStoryParameters,
   fileActionStoryParameters,
