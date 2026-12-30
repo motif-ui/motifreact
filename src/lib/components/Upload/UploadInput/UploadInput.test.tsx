@@ -104,7 +104,7 @@ describe("UploadInput", () => {
     expect(container.firstElementChild).toHaveClass("success");
   });
 
-  it("should round the field with the pill prop", () => {
+  it("should render in a pill shape when pill prop is true", () => {
     const { container } = render(<UploadInput {...requiredProps} pill />);
     expect(container.firstElementChild).toHaveClass("pill");
   });

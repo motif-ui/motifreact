@@ -47,8 +47,6 @@ const FormFieldGroup = (props: PropsWithRefAndChildren<FormFieldGroupProps, HTML
     [className, disabled, error, formOrientation, isRequired, labelOrientation, orientation, readOnly, size, success],
   );
 
-  const inputContainerClassNames = sanitizeModuleClasses(styles, "inputContainer", showMark && "withMark");
-
   return (
     <FieldContext
       value={{
@@ -64,7 +62,7 @@ const FormFieldGroup = (props: PropsWithRefAndChildren<FormFieldGroupProps, HTML
     >
       <div className={classNames} data-testid="formFieldGroup" ref={ref} style={style} {...(label && { "data-has-label": "" })}>
         {label && <span className={styles.label}>{label}</span>}
-        <div className={inputContainerClassNames}>
+        <div className={sanitizeModuleClasses(styles, "inputContainer", showMark && "withMark")}>
           <div className={styles.groupItems}>{children}</div>
           {showMark && (
             <span className={styles.mark} aria-hidden="true">

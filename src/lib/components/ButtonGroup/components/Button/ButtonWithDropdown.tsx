@@ -31,7 +31,6 @@ const ButtonWithDropdown = (props: PropsWithChildren<ButtonGroupItemProps>) => {
     closeOnEscape: true,
     inactive: disabled,
   });
-  const dropdownClassNames = sanitizeModuleClasses(styles, "button__dropdownItem", size);
 
   return (
     <>
@@ -39,7 +38,13 @@ const ButtonWithDropdown = (props: PropsWithChildren<ButtonGroupItemProps>) => {
       {attached &&
         createPortal(
           <ButtonGroupItemProvider>
-            <div className={dropdownClassNames} style={style} ref={dropdownRef} {...insideProps} data-mtf-surface={surface}>
+            <div
+              className={sanitizeModuleClasses(styles, "button__dropdownItem", size)}
+              style={style}
+              ref={dropdownRef}
+              {...insideProps}
+              data-mtf-surface={surface}
+            >
               {children}
             </div>
           </ButtonGroupItemProvider>,

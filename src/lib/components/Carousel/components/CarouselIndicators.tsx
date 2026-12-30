@@ -14,10 +14,9 @@ const CarouselIndicators = (props: Props) => {
 
   return (
     <ul className={`${styles.indicators} ${styles[shape]}`}>
-      {Array.from({ length: itemCount }).map((_, index) => {
-        const classNames = sanitizeModuleClasses(styles, index === currentIndex && "active");
-        return <li key={index} className={classNames} onClick={() => goToSlide(index)} />;
-      })}
+      {Array.from({ length: itemCount }).map((_, index) => (
+        <li key={index} className={sanitizeModuleClasses(styles, index === currentIndex && "active")} onClick={() => goToSlide(index)} />
+      ))}
     </ul>
   );
 };

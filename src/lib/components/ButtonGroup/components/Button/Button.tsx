@@ -14,13 +14,11 @@ type Props = ButtonGroupItemProps & {
 const Button = memo((props: PropsWithRef<Props, HTMLButtonElement>) => {
   const { label, disabled, action, icon, type, open, ref } = props;
   const { size } = useContext(ButtonGroupContext);
-  const classNames = sanitizeModuleClasses(styles, "button", `button__${type}`, open && "open");
-  const dropdownIconClassNames = sanitizeModuleClasses(styles, "dropdownIcon", open && "open");
 
   return (
     <button
       ref={ref}
-      className={classNames}
+      className={sanitizeModuleClasses(styles, "button", `button__${type}`, open && "open")}
       type="button"
       disabled={disabled}
       onClick={action}
@@ -28,7 +26,9 @@ const Button = memo((props: PropsWithRef<Props, HTMLButtonElement>) => {
       {...(type === "dropdown" && { "aria-haspopup": true, "aria-expanded": !!open })}
     >
       {icon && <Icon name={icon} size={size} />} {label}
-      {type === "dropdown" && <Icon name="keyboard_arrow_down" size={size} className={dropdownIconClassNames} />}
+      {type === "dropdown" && (
+        <Icon name="keyboard_arrow_down" size={size} className={sanitizeModuleClasses(styles, "dropdownIcon", open && "open")} />
+      )}
     </button>
   );
 });

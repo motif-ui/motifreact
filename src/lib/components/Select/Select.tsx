@@ -219,8 +219,6 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
     disabled || loading ? "disabled" : error ? "error" : success && "success",
     !disabled && !loading && readOnly && "readOnly",
   ]);
-  const dropdownClassNames = sanitizeModuleClasses(styles, "dropdown", size, dropUp && "dropUp");
-
   return (
     <>
       {renderInputButton()}
@@ -228,7 +226,7 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
         createPortal(
           <ul
             ref={dropdownRef}
-            className={dropdownClassNames}
+            className={sanitizeModuleClasses(styles, "dropdown", size, dropUp && "dropUp")}
             style={dropdownStyle}
             role="listbox"
             id={name}

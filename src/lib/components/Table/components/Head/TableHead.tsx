@@ -16,10 +16,9 @@ type Props = {
 
 const TableHead = ({ background, header }: Props) => {
   const { columns, showFixedRowNumbers, selectable, filterableTable, filterableColumns, numberOfVisibleColumns } = useContext(TableContext);
-  const classNames = sanitizeModuleClasses(styles, "head", background);
 
   return (
-    <thead className={classNames} data-testid="TableHead">
+    <thead className={sanitizeModuleClasses(styles, "head", background)} data-testid="TableHead">
       {(filterableTable || header) && <HeaderRow colspan={numberOfVisibleColumns} header={header} />}
       <tr>
         {selectable && <RowSelectionCell />}

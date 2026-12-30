@@ -16,7 +16,6 @@ type Props = {
 
 const Header = (props: Props) => {
   const { month, yearLabel, onPrevClick, onNextClick, disableButtons, size, nextButtonClassName } = props;
-  const nextButtonClassNames = sanitizeModuleClassesWithOptions(styles, { externalClasses: [nextButtonClassName] }, "arrowButton");
 
   return (
     <div className={styles.header}>
@@ -30,7 +29,11 @@ const Header = (props: Props) => {
         {yearLabel && <HeaderButton label={yearLabel} nextTab="year" previousTab={month ? "day" : "month"} disabled={disableButtons} />}
       </div>
       {onNextClick && (
-        <button className={nextButtonClassNames} onClick={onNextClick} type="button">
+        <button
+          className={sanitizeModuleClassesWithOptions(styles, { externalClasses: [nextButtonClassName] }, "arrowButton")}
+          onClick={onNextClick}
+          type="button"
+        >
           <MotifIcon name="arrow_forward" size={size} />
         </button>
       )}

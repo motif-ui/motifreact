@@ -89,15 +89,12 @@ const MenuItem = (props: MenuItemCommonProps) => {
       menuItemElement
     );
 
-  const containerClassNames = sanitizeModuleClasses(styles, "menuItemContainer", divider && "withDivider");
-  const subMenuClassNames = sanitizeModuleClasses(styles, "subMenu", level === 0 && "firstLevel");
-
   return (
-    <li className={containerClassNames} ref={menuRef}>
+    <li className={sanitizeModuleClasses(styles, "menuItemContainer", divider && "withDivider")} ref={menuRef}>
       {maybeWithTooltip}
       {subMenuOpen && (
         <div ref={subMenuRef}>
-          <ul className={subMenuClassNames}>
+          <ul className={sanitizeModuleClasses(styles, "subMenu", level === 0 && "firstLevel")}>
             {items.map((item, index) => (
               <MenuItem key={index} {...item} level={level + 1} id={`${id}-${index}`} />
             ))}
