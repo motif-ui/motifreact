@@ -36,6 +36,22 @@ import { UploadList } from "@motif-ui/react";
 | `report.pdf` (7.2 MB) | "report.pdf is 7.2 MB, the limit is 4 MB"                                 |
 | `photo.gif`           | "Only application/pdf,image/png files are allowed, this one is image/gif" |
 
+#### Messages per locale
+
+A message can also be an object with a text per locale. The text of the active **MotifProvider** locale is shown, with the
+same placeholders. A locale that is not in the object falls back to the default text of that locale.
+
+```tsx
+<UploadList
+  messages={{
+    maxFileMessage: {
+      tr: "En fazla {{maxFile}} dosya ekleyebilirsiniz.",
+      en: "You can add at most {{maxFile}} files.",
+    },
+  }}
+/>;
+```
+
 #### Changing the defaults for the whole application
 
 The default texts are the `upload.maxFileError`, `upload.maxSizeError` and `upload.mimeTypeError` locale texts, with the

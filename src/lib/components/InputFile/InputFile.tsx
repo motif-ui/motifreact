@@ -6,6 +6,7 @@ import usePropsWithThemeDefaults from "../../motif/hooks/usePropsWithThemeDefaul
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField.tsx";
 import { STATUS } from "@/components/Upload/constants.ts";
 import { FileType } from "@/components/Upload/types.ts";
+import { resolveMessages } from "@/components/Upload/helper.ts";
 import { MotifIcon } from "@/components/Motif/Icon";
 import { sanitizeModuleRootClasses } from "../../../utils/cssUtils.ts";
 import { generateUUIDV4 } from "../../../utils/utils.ts";
@@ -17,7 +18,7 @@ import { checkFiles, syncNativeInput, toErrors, toValidFiles } from "./helper.ts
 const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
   const props = usePropsWithThemeDefaults("InputFile", p);
   const { accept, multiple, maxSize, maxFile, placeholder, messages, pill, ref, style, className, ...inputCommonProps } = props;
-  const { t } = useMotifContext();
+  const { t, locale } = useMotifContext();
   const hiddenInputRef = useRef<HTMLInputElement>(null);
   const [checkedFiles, setCheckedFiles] = useState<FileType[]>([]);
 
@@ -44,7 +45,11 @@ const InputFile = (p: PropsWithRef<InputFileProps, HTMLDivElement>) => {
   const errors = useMemo(() => toErrors(checkedFiles), [checkedFiles]);
 
   const updateFiles = (files: FileType[]) => {
-    const checked = checkFiles(files, { accept, messages, maxSize, maxFile: multiple ? maxFile : undefined }, t);
+    const checked = checkFiles(
+      files,
+      { accept, messages: resolveMessages(messages, locale), maxSize, maxFile: multiple ? maxFile : undefined },
+      t,
+    );
     setCheckedFiles(checked);
     syncNativeInput(hiddenInputRef.current, checked);
     const validFiles = toValidFiles(checked);

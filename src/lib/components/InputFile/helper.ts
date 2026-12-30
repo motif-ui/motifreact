@@ -1,10 +1,10 @@
-import { FileType } from "@/components/Upload/types.ts";
+import { FileType, ResolvedUploadMessages } from "@/components/Upload/types.ts";
 import { LibraryTranslateFn } from "../../../i18n/types.ts";
 import { getFileErrors, isFileFailed } from "@/components/Upload/helper.ts";
 import { STATUS } from "@/components/Upload/constants.ts";
 import { InputFileProps } from "./types.ts";
 
-export type Rules = Pick<InputFileProps, "accept" | "messages" | "maxFile" | "maxSize">;
+export type Rules = Pick<InputFileProps, "accept" | "maxFile" | "maxSize"> & { messages?: ResolvedUploadMessages };
 
 export const checkFiles = (files: FileType[], rules: Rules, t: LibraryTranslateFn) =>
   files.reduce((acc, f) => {

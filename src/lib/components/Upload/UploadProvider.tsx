@@ -6,11 +6,11 @@ import {
   UploadProviderProps,
   UploadServerResponse,
 } from "@/components/Upload/types";
-import { createContext, useCallback, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_UPLOAD_STALL_TIMEOUT_MS, MESSAGE, MIME_TYPES, STATUS } from "@/components/Upload/constants";
 import { generateUUIDV4, tryParseJsonString } from "../../../utils/utils";
 import { useMotifContext } from "../../motif/context/MotifProvider";
-import { getFileErrors, toFormValue } from "@/components/Upload/helper";
+import { getFileErrors, resolveMessages, toFormValue } from "@/components/Upload/helper";
 
 export const UploadContext = createContext<UploadContextType>(ContextDefaultValues);
 
@@ -18,7 +18,7 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
   const {
     maxFile = 1,
     autoUpload = true,
-    messages,
+    messages: messagesProp,
     uploadRequest,
     deleteRequest,
     maxSize,
@@ -30,7 +30,8 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
   const hiddenInputRef = useRef<HTMLInputElement>(null);
   const activeRequestsRef = useRef<Set<XMLHttpRequest>>(new Set());
   const [selectedFiles, setSelectedFiles] = useState<FileType[]>(value ?? []);
-  const { t } = useMotifContext();
+  const { t, locale } = useMotifContext();
+  const messages = useMemo(() => resolveMessages(messagesProp, locale), [messagesProp, locale]);
 
   const onUploadRef = useRef(onUpload);
   onUploadRef.current = onUpload;
@@ -82,14 +83,14 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
             : {
                 ...file,
                 status,
-                messages: status === STATUS.SUCCESS ? [] : [serverFailMessage || messages?.uploadFailMessage || t(MESSAGE.UPLOAD_ERROR)],
+                messages: status === STATUS.SUCCESS ? [] : [serverFailMessage || messages.uploadFailMessage || t(MESSAGE.UPLOAD_ERROR)],
                 serverMessage: serverFailMessage,
                 uploaded: status === STATUS.SUCCESS,
               },
         );
       });
     },
-    [messages?.uploadFailMessage, t],
+    [messages.uploadFailMessage, t],
   );
 
   const _transferFailed = useCallback(
@@ -101,13 +102,13 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
             : {
                 ...file,
                 status: STATUS.UPLOAD_FAIL,
-                messages: [messages?.uploadFailMessage || t(MESSAGE.UPLOAD_ERROR)],
+                messages: [messages.uploadFailMessage || t(MESSAGE.UPLOAD_ERROR)],
                 serverMessage: undefined,
               },
         ),
       );
     },
-    [messages?.uploadFailMessage, t],
+    [messages.uploadFailMessage, t],
   );
 
   const _transferAborted = useCallback(
@@ -400,7 +401,7 @@ export const UploadProvider = ({ children, props, isUploadInput, size = "md", na
       prev.map(f => {
         if (!f.messages?.length) return f;
         if (f.status === STATUS.UPLOAD_FAIL) {
-          return { ...f, messages: [f.serverMessage || messages?.uploadFailMessage || t(MESSAGE.UPLOAD_ERROR)] };
+          return { ...f, messages: [f.serverMessage || messages.uploadFailMessage || t(MESSAGE.UPLOAD_ERROR)] };
         }
         if (f.status === STATUS.DELETE_FAIL) {
           return { ...f, messages: [t(MESSAGE.DELETE_ERROR)] };

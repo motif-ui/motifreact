@@ -11,6 +11,7 @@ import { ReactNode } from "react";
 import { mockXHRs, mockXHRWithResponse, t, runSnapshotDefaultsAndStandardPropsTest } from "../../../../utils/testUtils";
 import { StandardPropsWithRef } from "../../../../lib/types";
 import userEvent from "@testing-library/user-event";
+import MotifProvider, { useMotifContext } from "../../../motif/context/MotifProvider";
 
 describe("UploadList", () => {
   const renderExt = (ui: ReactNode) => {
@@ -20,6 +21,10 @@ describe("UploadList", () => {
       ...renderExtUploadFileList(ui),
       getBrowseButton,
     };
+  };
+  const SwitchToTurkish = () => {
+    const { setLocale } = useMotifContext();
+    return <button onClick={() => setLocale("tr")}>switch-to-tr</button>;
   };
   const requiredProps = { id: "uploadList", uploadRequest: MOCK.uploadRequest, deleteRequest: MOCK.deleteRequest };
   const serverFile = { id: "file-1", name: "server-doc.pdf", type: "application/pdf", size: 2048 };
@@ -226,6 +231,51 @@ describe("UploadList", () => {
     });
 
     xhrSpy.mockRestore();
+  });
+
+  it("should show a validation message given per locale in the active locale and follow a locale change", async () => {
+    const messages = { maxFileMessage: { tr: "Maksimum {{maxFile}} dosya", en: "At most {{maxFile}} files" } };
+    const { getInput } = renderExt(
+      <MotifProvider locale="en">
+        <SwitchToTurkish />
+        <UploadList {...requiredProps} maxFile={2} messages={messages} />
+      </MotifProvider>,
+    );
+
+    await simulateChooseFiles(getInput(), [MOCK.filePng2mb, MOCK.filePdf1kb, MOCK.fileJpeg1kb]);
+    expect(screen.queryByText("At most 2 files")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByText("switch-to-tr"));
+    expect(screen.queryByText("Maksimum 2 dosya")).toBeInTheDocument();
+    expect(screen.queryByText("At most 2 files")).not.toBeInTheDocument();
+  });
+
+  it("should show an upload fail message given per locale in the active locale and follow a locale change", async () => {
+    const xhrSpy = mockXHRs(500);
+    const uploadFailMessage = { tr: "Yüklenemedi", en: "Could not upload" };
+    const { getInput, getFileItemFirst } = renderExt(
+      <MotifProvider locale="en">
+        <SwitchToTurkish />
+        <UploadList {...requiredProps} messages={{ uploadFailMessage }} />
+      </MotifProvider>,
+    );
+
+    await simulateChooseFiles(getInput(), [MOCK.fileJpeg1kb]);
+    await waitFor(() => expect(getFileItemFirst()).toHaveTextContent(uploadFailMessage.en));
+
+    await userEvent.click(screen.getByText("switch-to-tr"));
+    expect(getFileItemFirst()).toHaveTextContent(uploadFailMessage.tr);
+
+    xhrSpy.mockRestore();
+  });
+
+  it("should fall back to the default message when a message has no text for the active locale", async () => {
+    const maxFile = 2;
+    const messages = { maxFileMessage: { tr: "Maksimum {{maxFile}} dosya" } };
+    const { getInput } = renderExt(<UploadList {...requiredProps} maxFile={maxFile} messages={messages} />);
+
+    await simulateChooseFiles(getInput(), [MOCK.filePng2mb, MOCK.filePdf1kb, MOCK.fileJpeg1kb]);
+    expect(screen.queryByText(t(MESSAGE.MAX_FILE, { maxFile, count: maxFile }))).toBeInTheDocument();
   });
 
   it("should show the server-provided message when the server rejects an uploaded file", async () => {

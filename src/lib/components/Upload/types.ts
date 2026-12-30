@@ -1,5 +1,6 @@
 import { HttpMethods, IconGlobalType, KeyValue, Size4SM } from "../../types";
 import { ReactNode } from "react";
+import { LocalizedText } from "../../../i18n/types";
 
 export type FileValue = Omit<FileType, "download" | "addedByValue" | "request">;
 
@@ -50,12 +51,15 @@ export type RequestSettings = {
 };
 
 export type UploadMessages = {
-  maxFileMessage?: string;
-  maxSizeMessage?: string;
-  fileExistsMessage?: string;
-  mimeTypeMessage?: string;
-  uploadFailMessage?: string;
+  maxFileMessage?: LocalizedText;
+  maxSizeMessage?: LocalizedText;
+  fileExistsMessage?: LocalizedText;
+  mimeTypeMessage?: LocalizedText;
+  uploadFailMessage?: LocalizedText;
 };
+
+/** The messages in the active locale */
+export type ResolvedUploadMessages = Partial<Record<keyof UploadMessages, string>>;
 
 export type UploadProps = {
   uploadRequest: RequestSettings;
@@ -86,7 +90,7 @@ export type UploadPropsDefault = {
   maxFile: number;
   maxSize?: number;
   autoUpload: boolean;
-  messages?: UploadMessages;
+  messages?: ResolvedUploadMessages;
   fileAction?: FileAction;
 };
 
