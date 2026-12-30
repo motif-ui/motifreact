@@ -1,4 +1,4 @@
-import { RowColor, TableProps } from "./types";
+import { RowClickHandler, RowColor, TableProps } from "./types";
 import { TableProvider } from "@/components/Table/TableContext";
 import TableContainer from "@/components/Table/components/TableContainer";
 import { PropsWithRef } from "../../types";
@@ -24,6 +24,7 @@ const Table = <T extends object>(props: PropsWithRef<TableProps<T>, HTMLDivEleme
     disableFilterOnKeyPress,
     reflectDataChanges,
     rowColorCallback,
+    onRowClick,
     ref,
     ...rest
   } = usePropsWithThemeDefaults("Table", props);
@@ -48,6 +49,7 @@ const Table = <T extends object>(props: PropsWithRef<TableProps<T>, HTMLDivEleme
       disableFilterOnKeyPress={disableFilterOnKeyPress}
       reflectDataChanges={reflectDataChanges}
       rowColorCallback={rowColorCallback as (rowData: object) => RowColor | undefined}
+      onRowClick={onRowClick as RowClickHandler | undefined}
     >
       <TableContainer {...rest} ref={ref} />
     </TableProvider>

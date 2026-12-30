@@ -1,7 +1,7 @@
 import styles from "../../Table.module.scss";
 import Checkbox from "@/components/Checkbox";
 import DataCell from "@/components/Table/components/Body/DataCell";
-import { useContext } from "react";
+import { MouseEvent, useContext } from "react";
 import { TableContext } from "@/components/Table/TableContext";
 import { RowDetail } from "@/components/Table/types";
 import { sanitizeModuleClasses } from "../../../../../utils/cssUtils";
@@ -15,7 +15,10 @@ type Props = {
 
 const DataRow = (props: Props) => {
   const { rowNumberStatic, row, rowIndex, isStripe } = props;
-  const { columns, showFixedRowNumbers, selectable, selectHandler, rowColorCallback, spannedCellsMap } = useContext(TableContext);
+  const { columns, showFixedRowNumbers, selectable, selectHandler, rowColorCallback, spannedCellsMap, clickableRows, onRowClick } =
+    useContext(TableContext);
+
+  const handleOwnCellClick = clickableRows ? (event: MouseEvent<HTMLTableCellElement>) => onRowClick?.(row.data, event) : undefined;
 
   const className = sanitizeModuleClasses(styles, isStripe && "stripedRow", row.isSelected && "selected", rowColorCallback?.(row.data));
 
@@ -26,10 +29,20 @@ const DataRow = (props: Props) => {
           <Checkbox size="sm" onChange={() => selectHandler?.({ row })} checked={row.isSelected} />
         </td>
       )}
-      {showFixedRowNumbers ? <td>{rowNumberStatic}</td> : null}
+      {showFixedRowNumbers ? <td onClick={handleOwnCellClick}>{rowNumberStatic}</td> : null}
       {columns.map((column, cIndex) => {
         const span = spannedCellsMap.get(`${rowIndex}-${cIndex}`);
-        return span && <DataCell key={`${row.rowId}-${cIndex}`} column={column} rowData={row.data} span={span} />;
+        return (
+          span && (
+            <DataCell
+              key={`${row.rowId}-${cIndex}`}
+              column={column}
+              rowData={row.data}
+              span={span}
+              onClick={span.rowSpan > 1 ? undefined : handleOwnCellClick}
+            />
+          )
+        );
       })}
     </tr>
   );

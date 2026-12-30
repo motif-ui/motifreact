@@ -20,6 +20,7 @@ type Props = Omit<
   | "filterableTable"
   | "rowColorCallback"
   | "reflectDataChanges"
+  | "onRowClick"
 >;
 
 const TableContainer = (props: PropsWithRef<Props, HTMLDivElement>) => {
