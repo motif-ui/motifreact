@@ -11,6 +11,14 @@ import { DeepPartial, LocaleShape } from "../lib/types";
 export type LocaleConfig = Locale | { locale?: Locale; texts?: DeepPartial<LocaleShape> };
 
 /**
+ * A text given by the consumer: one string for every locale, or a text per locale.
+ *
+ * @example
+ * { tr: "En fazla 2 dosya ekleyebilirsiniz.", en: "You can add at most 2 files." }
+ */
+export type LocalizedText = string | Partial<Record<Locale, string>>;
+
+/**
  * Recursively builds a union of all dot-notation key paths in a JSON shape.
  * e.g. { upload: { browse: string } } → "upload" | "upload.browse"
  */

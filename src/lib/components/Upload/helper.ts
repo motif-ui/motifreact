@@ -1,8 +1,9 @@
-import { FileObject, FileType, FileValue, UploadProps } from "@/components/Upload/types.ts";
+import { FileObject, FileType, FileValue, ResolvedUploadMessages, UploadMessages, UploadProps } from "@/components/Upload/types.ts";
 import { MESSAGE, MIME_TYPES, STATUS } from "@/components/Upload/constants.ts";
 import { InputSize, InputValue } from "@/components/Form/types.ts";
 import { Size4LG } from "../../types";
-import { LibraryTranslateFn, LocaleKey } from "../../../i18n/types";
+import { LibraryTranslateFn, LocaleKey, LocalizedText } from "../../../i18n/types";
+import { Locale } from "../../../i18n/locales";
 import { fillTemplate } from "../../../i18n/translate";
 import { formatBytes, shortenText } from "../../../utils/utils";
 
@@ -53,6 +54,15 @@ export const isFileFailed = (f: Pick<FileType, "status">) =>
   f.status === STATUS.CHECK_FAIL || f.status === STATUS.UPLOAD_FAIL || f.status === STATUS.DELETE_FAIL;
 
 /**
+ * Picks the active locale's text of each custom message. A message without a text for that locale is left undefined, so the
+ * default text is shown.
+ */
+export const resolveMessages = (messages: UploadMessages | undefined, locale: Locale): ResolvedUploadMessages =>
+  Object.fromEntries(
+    Object.entries<LocalizedText | undefined>(messages ?? {}).map(([key, text]) => [key, typeof text === "string" ? text : text?.[locale]]),
+  );
+
+/**
  * Returns the validation errors of a file: size, mime type, max file count and custom validation.
  * `validFileCount` is the number of files before it that passed, for the max file check.
  * A custom message of `messages` gets the same {{param}} values as the default one.
@@ -60,7 +70,7 @@ export const isFileFailed = (f: Pick<FileType, "status">) =>
 export const getFileErrors = (
   file: FileType["file"],
   validFileCount: number,
-  rules: Pick<UploadProps, "accept" | "maxFile" | "maxSize" | "messages" | "customValidation">,
+  rules: Pick<UploadProps, "accept" | "maxFile" | "maxSize" | "customValidation"> & { messages?: ResolvedUploadMessages },
   t: LibraryTranslateFn,
 ) => {
   const { maxSize, accept, maxFile, messages, customValidation } = rules;

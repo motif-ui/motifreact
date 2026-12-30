@@ -141,6 +141,19 @@ describe("InputFile", () => {
     expect(onError).toHaveBeenLastCalledWith(["Too big"]);
   });
 
+  it("should use the text of the active locale when a message is given per locale", async () => {
+    const onError = jest.fn();
+    const maxSizeMessage = { tr: "En fazla {{maxSize}}", en: "At most {{maxSize}}" };
+    const { getInput } = renderExt(
+      <MotifProvider locale="tr">
+        <InputFile maxSize={MAX_SIZE} messages={{ maxSizeMessage }} onError={onError} />
+      </MotifProvider>,
+    );
+
+    await simulateChooseFiles(getInput(), [BIG_PDF]);
+    expect(onError).toHaveBeenLastCalledWith([`En fazla ${formatBytes(MAX_SIZE)}`]);
+  });
+
   it("should fill the placeholders of a custom message", async () => {
     const onError = jest.fn();
     const { getInput } = renderExt(
