@@ -1,7 +1,11 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { useEffect, useLayoutEffect } from "react";
 import type { RefObject } from "react";
+import { hydrateRoot } from "react-dom/client";
+import type { Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import useDomReady from "./useDomReady";
+import useMediaQuery from "./useMediaQuery";
 import useOutsideClick from "./useOutsideClick";
 import useTimeout from "./useTimeout";
 import useToggle from "./useToggle";
@@ -524,5 +528,111 @@ describe("useOutsideClick", () => {
 
     expect(firstCallback).not.toHaveBeenCalled();
     expect(secondCallback).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("useMediaQuery", () => {
+  const xsQuery = "(min-width: 448px)";
+  const smQuery = "(min-width: 576px)";
+  const listeners = new Map<string, Set<() => void>>();
+  const matches: Record<string, boolean> = {};
+
+  const changeMedia = (query: string, value: boolean) => {
+    matches[query] = value;
+    act(() => listeners.get(query)?.forEach(listener => listener()));
+  };
+
+  beforeEach(() => {
+    window.matchMedia = jest.fn((query: string) => ({
+      get matches() {
+        return !!matches[query];
+      },
+      addEventListener: (_type: string, listener: () => void) => {
+        listeners.set(query, (listeners.get(query) ?? new Set()).add(listener));
+      },
+      removeEventListener: (_type: string, listener: () => void) => listeners.get(query)?.delete(listener),
+    })) as unknown as typeof window.matchMedia;
+  });
+
+  afterEach(() => {
+    listeners.clear();
+    Object.keys(matches).forEach(query => delete matches[query]);
+    delete (window as Partial<Window>).matchMedia;
+  });
+
+  it("should return whether the given query matches", () => {
+    matches[xsQuery] = true;
+
+    expect(renderHook(() => useMediaQuery(xsQuery)).result.current).toBe(true);
+    expect(renderHook(() => useMediaQuery(smQuery)).result.current).toBe(false);
+  });
+
+  it("should update when the query starts or stops matching", () => {
+    const { result } = renderHook(() => useMediaQuery(xsQuery));
+    expect(result.current).toBe(false);
+
+    changeMedia(xsQuery, true);
+    expect(result.current).toBe(true);
+
+    changeMedia(xsQuery, false);
+    expect(result.current).toBe(false);
+  });
+
+  it("should follow the new query when the query changes", () => {
+    matches[smQuery] = true;
+    const { result, rerender } = renderHook(({ query }) => useMediaQuery(query), { initialProps: { query: xsQuery } });
+    expect(result.current).toBe(false);
+
+    rerender({ query: smQuery });
+    expect(result.current).toBe(true);
+    expect(listeners.get(xsQuery)?.size).toBe(0);
+    expect(listeners.get(smQuery)?.size).toBe(1);
+  });
+
+  it("should remove the listener on unmount", () => {
+    const { unmount } = renderHook(() => useMediaQuery(xsQuery));
+    expect(listeners.get(xsQuery)?.size).toBe(1);
+
+    unmount();
+    expect(listeners.get(xsQuery)?.size).toBe(0);
+  });
+
+  it("should return false on the server by default and the given serverValue when it is set", () => {
+    const TestComponent = ({ serverValue }: { serverValue?: boolean }) => String(useMediaQuery(xsQuery, serverValue));
+
+    matches[xsQuery] = true;
+    expect(renderToString(<TestComponent />)).toBe("false");
+
+    matches[xsQuery] = false;
+    expect(renderToString(<TestComponent serverValue />)).toBe("true");
+  });
+
+  it("should return serverValue on the first render of hydration and whether the query matches after it", () => {
+    matches[xsQuery] = true;
+    const values: boolean[] = [];
+    const TestComponent = () => {
+      const value = useMediaQuery(xsQuery);
+      values.push(value);
+      return String(value);
+    };
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(<TestComponent />);
+    values.length = 0;
+
+    const hydration: { root?: Root } = {};
+    act(() => {
+      hydration.root = hydrateRoot(container, <TestComponent />);
+    });
+    expect(values).toEqual([false, true]);
+    expect(container.textContent).toBe("true");
+
+    act(() => hydration.root?.unmount());
+  });
+
+  it("should return false by default and the given serverValue when matchMedia is not supported", () => {
+    delete (window as Partial<Window>).matchMedia;
+
+    expect(renderHook(() => useMediaQuery(xsQuery)).result.current).toBe(false);
+    expect(renderHook(() => useMediaQuery(xsQuery, true)).result.current).toBe(true);
   });
 });

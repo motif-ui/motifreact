@@ -8,7 +8,8 @@ import { createPortal } from "react-dom";
 import { SelectGroupItem, SelectItem, SelectProps } from "./types";
 import SelectLi from "@/components/Select/SelectLi";
 import SelectedItem from "@/components/Select/components/SelectedItem";
-import { filterItems, getFilterableValue } from "@/components/Select/helper";
+import NativeSelect from "@/components/Select/components/NativeSelect";
+import { filterItems, flattenItems, getFilterableValue } from "@/components/Select/helper";
 import { useRegisterFormField } from "@/components/Form/context/useRegisterFormField";
 import useDeepCompareEffect from "use-deep-compare-effect";
 import { PropsWithRef } from "../../types";
@@ -19,6 +20,7 @@ import ProgressCircle from "@/components/ProgressCircle";
 import { hasOwn, isNotAvailable } from "../../../utils/utils";
 import { useMotifContext } from "src/lib/motif/context/MotifProvider";
 import useAnchoredOverlay from "../../hooks/useAnchoredOverlay";
+import useMediaQuery, { mediaQueries } from "../../hooks/useMediaQuery";
 import { useSurface } from "../../motif/context/SurfaceContext";
 
 const loaderSizeMap = {
@@ -32,13 +34,15 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
   const { t, locale } = useMotifContext();
   const props = usePropsWithThemeDefaults("Select", p);
   const surface = useSurface();
+  const touch = useMediaQuery(mediaQueries.touch);
+  const native = props.native && touch;
+  const filterable = !native && props.filterable;
   const {
     data = [],
     icon,
     placeholder = t("g.selectPlease"),
     multiple,
     loading,
-    filterable,
     className,
     style,
     value = multiple ? [] : undefined,
@@ -73,12 +77,22 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
     tabBridge: true,
     closeOnOutsideClick: true,
     closeOnEscape: true,
-    inactive: !expandable,
+    inactive: !expandable || native,
   });
   const dropUp = placement.startsWith("top");
 
   const [query, setQuery] = useState<string>("");
   const [dataFiltered, setDataFiltered] = useState<(SelectItem | SelectGroupItem)[]>([]);
+
+  const updateSelectedItems = useCallback(
+    (items?: SelectItem[]) => {
+      setSelectedItems(items);
+      const val = multiple ? items : items?.[0];
+      onChange?.(val);
+      onFormFieldValueUpdate?.(val);
+    },
+    [multiple, onChange, onFormFieldValueUpdate],
+  );
 
   const changeHandler = useCallback(
     (item: SelectItem) => {
@@ -91,20 +105,17 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
           ? []
           : [item];
 
-      setSelectedItems(updatedSelectedItems);
-      const val = multiple ? updatedSelectedItems : updatedSelectedItems?.[0];
-      onChange?.(val);
-      onFormFieldValueUpdate?.(val);
+      updateSelectedItems(updatedSelectedItems);
 
       filterable && setQuery(multiple || !updatedSelectedItems?.length ? "" : getFilterableValue(item));
       !multiple && hide();
     },
-    [filterable, multiple, onChange, onFormFieldValueUpdate, selectedItems, hide],
+    [filterable, multiple, selectedItems, updateSelectedItems, hide],
   );
 
   useDeepCompareEffect(() => {
     if (!isNotAvailable(value)) {
-      const flatData = data.flatMap(item => ("groupLabel" in item ? item.items : item));
+      const flatData = flattenItems(data);
       if (multiple) {
         const val = (value as SelectItem[]).map(v => (hasOwn(v, "value") ? v.value : v));
         const itemsToSet = flatData.filter(item => val.some(v => v == item.value));
@@ -145,22 +156,19 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
   );
 
   const renderInputButton = () => {
+    const comboboxProps = !native && {
+      role: "combobox",
+      "aria-haspopup": "listbox" as const,
+      "aria-expanded": expanded,
+      "aria-controls": name,
+      "aria-readonly": readOnly,
+      "aria-disabled": disabled,
+      onClick: inputOnClickHandler,
+      ...(!disabled && { tabIndex: 0 }),
+    };
+
     return (
-      <div
-        ref={anchorRef}
-        className={classNames}
-        style={style}
-        data-testid="selectItem"
-        data-mtf-component="select"
-        role="combobox"
-        aria-haspopup="listbox"
-        aria-expanded={expanded}
-        aria-controls={name}
-        aria-readonly={readOnly}
-        aria-disabled={disabled}
-        onClick={inputOnClickHandler}
-        {...(!disabled && { tabIndex: 0 })}
-      >
+      <div ref={anchorRef} className={classNames} style={style} data-testid="selectItem" data-mtf-component="select" {...comboboxProps}>
         {icon && <GlobalIconWrapper icon={icon} className={styles.iconLeft} size={size} />}
         <div className={styles.inputTextAndItemsContainer}>
           {multiple &&
@@ -179,8 +187,9 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
             className={styles.inputText}
             placeholder={placeholder}
             onChange={e => setQuery(e.target.value)}
-            value={filterable ? query : selectedItems?.map(s => s.label).join(", ") || ""}
+            value={filterable ? query : selectedItems?.map(getFilterableValue).join(", ") || ""}
             readOnly={readOnly || !filterable}
+            {...(native && { tabIndex: -1, "aria-hidden": true })}
           />
         </div>
         <div className={styles.rightContainer}>
@@ -190,6 +199,19 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
             <MotifIcon name="arrow_drop_down" className={`${styles.iconRight} ${styles.arrowDown}`} size={size} />
           )}
         </div>
+        {native && (
+          <NativeSelect
+            data={data}
+            values={selectedItems?.map(item => item.value) ?? []}
+            multiple={multiple}
+            placeholder={placeholder}
+            name={name}
+            disabled={disabled || loading}
+            readOnly={readOnly}
+            error={error}
+            onChange={updateSelectedItems}
+          />
+        )}
       </div>
     );
   };
@@ -213,6 +235,7 @@ const Select = (p: PropsWithRef<SelectProps, HTMLDivElement>) => {
 
   const classNames = sanitizeModuleRootClasses(styles, className, [
     size,
+    native && "native",
     expanded && "expanded",
     expanded && dropUp && "dropUp",
     loading && "loading",

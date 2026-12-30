@@ -15,6 +15,7 @@ $sizes: (
   outline-offset: calc(-1 * var(--mtf-sizing-border));
   border-radius: var(--mtf-sizing-radius-md);
   background-color: var(--mtf-color-surface-field);
+  position: relative;
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -39,7 +40,8 @@ $sizes: (
     background-color: var(--mtf-color-surface-subtle);
   }
 
-  &:focus {
+  &:focus,
+  &:where(.native):focus-within {
     box-shadow: inset 0 0 0 var(--mtf-sizing-border) var(--mtf-color-border-field-focus);
   }
 
@@ -111,6 +113,18 @@ $sizes: (
   top: 50%;
   right: 0;
   translate: 0 -50%;
+}
+
+.nativeSelect {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+
+  .readOnly & {
+    pointer-events: none;
+  }
 }
 
 // Rendered in a portal and positioned by useAnchoredOverlay; it carries the size class itself

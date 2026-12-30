@@ -9,9 +9,13 @@ const meta: Meta<typeof Select> = {
   title: "Components/Select",
   component: Select,
   argTypes: {
-    placeholder: { table: { defaultValue: { summary: "Lütfen seçiniz" } } },
+    placeholder: { table: { defaultValue: { summary: "Please select" } } },
     size: { table: { defaultValue: { summary: "md" } } },
     value: { control: { type: "text" }, description: "string or string[] if multiple" },
+    native: {
+      description:
+        "Opens the operating system's picker on touch screens; on desktop Select's own list opens. `filterable` is not supported with it.",
+    },
   },
   args: {
     style: { width: 256 },

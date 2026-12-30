@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, act } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, act, within } from "@testing-library/react";
 import { runIconPropTest, runSnapshotDefaultsAndStandardPropsTest } from "../../../../utils/testUtils.tsx";
 import { StandardPropsWithRef } from "../../../types.ts";
 import { SelectGroupItem, SelectItem } from "@/components/Select/types.ts";
@@ -9,12 +9,25 @@ import Form from "@/components/Form";
 import { createRef, useEffect, useState } from "react";
 import { t } from "../../../../utils/testUtils.tsx";
 import MotifProvider from "../../../motif/context/MotifProvider.tsx";
+import { mediaQueries } from "../../../hooks/useMediaQuery.ts";
 
 describe("Select", () => {
   const data: (SelectGroupItem | SelectItem)[] = [
     { label: "Item 1", value: "i1" },
     { label: "Item 2", value: "i2" },
   ];
+
+  const mockTouch = () => {
+    window.matchMedia = jest.fn((query: string) => ({
+      matches: query === mediaQueries.touch,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    })) as unknown as typeof window.matchMedia;
+  };
+
+  afterEach(() => {
+    delete (window as Partial<Window>).matchMedia;
+  });
 
   runSnapshotDefaultsAndStandardPropsTest((props: StandardPropsWithRef<HTMLDivElement>) => render(<Select data={data} {...props} />));
 
@@ -384,7 +397,7 @@ describe("Select", () => {
     await validateTheTest();
   });
 
-  it("should close the combobox when the user clicks the input but the combobox itself regardless of the filterable prop", async () => {
+  it("should close the combobox when the user clicks the field again regardless of the filterable prop", async () => {
     const validateTheTest = async () => {
       const inputItself = screen.queryByRole("combobox");
       await userEvent.click(inputItself!);
@@ -449,6 +462,15 @@ describe("Select", () => {
     await user.click(screen.queryByRole("combobox")!);
     expect(screen.queryByText("i1")).toBeInTheDocument();
     expect(screen.queryByText("Item 2")).toBeInTheDocument();
+
+    await user.click(screen.queryByText("i1")!);
+    expect(screen.queryByDisplayValue("i1")).toBeInTheDocument();
+
+    cleanup();
+
+    // The chip of a selected item, with multiple and filterable
+    render(<Select data={[{ value: "i1" }]} value={["i1"]} multiple filterable />);
+    expect(screen.queryByText("i1")).toBeInTheDocument();
   });
 
   it("should apply locale-aware filtering", async () => {
@@ -525,5 +547,178 @@ describe("Select", () => {
     await userEvent.click(screen.getByRole("combobox"));
     expect(overlayRef.current).toBe(screen.getByRole("listbox"));
     expect(overlayRef.current?.parentElement).toBe(document.body);
+  });
+
+  describe("native on a touch screen", () => {
+    beforeEach(() => mockTouch());
+
+    it("should render a native select over the field instead of the listbox when native prop is true", async () => {
+      const { container } = render(<Select data={data} native />);
+      const root = container.firstElementChild!;
+      const combobox = screen.getByRole("combobox");
+      expect(root).toHaveClass("native");
+      expect(root).not.toHaveAttribute("role");
+      expect(root).not.toHaveAttribute("tabindex");
+      expect(combobox.tagName).toBe("SELECT");
+      expect(combobox).toHaveClass("nativeSelect");
+      expect(root).toContainElement(combobox);
+      expect(container.querySelector("input")).toHaveAttribute("tabindex", "-1");
+      expect(container.querySelector("input")).toHaveAttribute("aria-hidden", "true");
+
+      await userEvent.click(combobox);
+      expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    });
+
+    it("should load the native select with given data by data prop and the placeholder as its first option when native prop is true", () => {
+      const placeholder = "Choose an item";
+      const groupLabel = "Cities";
+      const groupData: (SelectGroupItem | SelectItem)[] = [
+        { label: "Item 1", value: "i1" },
+        { groupLabel, groupKey: "cities", items: [{ label: "Ankara", value: "06" }, { value: "35" }] },
+      ];
+      const { container } = render(<Select data={groupData} native placeholder={placeholder} />);
+      const options = screen.queryAllByRole("option");
+      expect(options.map(option => [option.textContent, option.getAttribute("value")])).toEqual([
+        [placeholder, ""],
+        ["Item 1", "i1"],
+        ["Ankara", "06"],
+        ["35", "35"],
+      ]);
+
+      const optgroup = container.querySelector("optgroup")!;
+      expect(optgroup).toHaveAttribute("label", groupLabel);
+      expect(within(optgroup).queryAllByRole("option")).toHaveLength(2);
+    });
+
+    it("should preselect the item that matches the given value when native prop is true", () => {
+      const { container } = render(<Select data={data} native value="i2" />);
+      expect(screen.queryByRole("combobox")).toHaveValue("i2");
+      expect(container.querySelector("input")).toHaveValue("Item 2");
+
+      cleanup();
+
+      render(<Select data={data} native value="i3" />);
+      expect(screen.queryByRole("combobox")).toHaveValue("");
+    });
+
+    it("should fire onChange event with the selected item when an option of the native select is selected", async () => {
+      const handleChange = jest.fn();
+      const { container } = render(<Select data={data} native onChange={handleChange} />);
+      await userEvent.setup().selectOptions(screen.queryByRole("combobox")!, "i1");
+      expect(handleChange).toHaveBeenCalledTimes(1);
+      expect(handleChange).toHaveBeenCalledWith({ label: "Item 1", value: "i1" });
+      expect(screen.queryByRole("combobox")).toHaveValue("i1");
+      expect(container.querySelector("input")).toHaveValue("Item 1");
+    });
+
+    it("should deselect the option when the placeholder option of the native select is selected", async () => {
+      const handleChange = jest.fn();
+      const { container } = render(<Select data={data} native value="i1" onChange={handleChange} />);
+      await userEvent.setup().selectOptions(screen.queryByRole("combobox")!, "");
+      expect(handleChange).toHaveBeenCalledWith(undefined);
+      expect(screen.queryByRole("combobox")).toHaveValue("");
+      expect(container.querySelector("input")).toHaveValue("");
+    });
+
+    it.each([["disabled"], ["loading"]])(
+      "should disable the native select and leave the tab order when native and %s props are true",
+      async mode => {
+        const { container } = render(<Select data={data} native {...{ [mode]: true }} />);
+        expect(container.firstElementChild).toHaveClass("disabled");
+        expect(screen.queryByRole("combobox")).toBeDisabled();
+
+        await userEvent.setup().tab();
+        expect(document.body).toHaveFocus();
+      },
+    );
+
+    it("should keep the native select in the tab order and ignore its changes when native and readOnly props are true", async () => {
+      const handleChange = jest.fn();
+      const { container } = render(<Select data={data} native readOnly onChange={handleChange} />);
+      const combobox = screen.queryByRole("combobox")!;
+      expect(container.firstElementChild).toHaveClass("readOnly");
+      expect(combobox).toHaveAttribute("aria-readonly", "true");
+      expect(combobox).not.toBeDisabled();
+
+      await userEvent.setup().tab();
+      expect(combobox).toHaveFocus();
+
+      fireEvent.change(combobox, { target: { value: "i1" } });
+      expect(handleChange).not.toHaveBeenCalled();
+      expect(combobox).toHaveValue("");
+    });
+
+    it("should send the item selected in the native select to the form and clear it when the form is cleared", async () => {
+      const handleSubmit = jest.fn();
+      const user = userEvent.setup();
+      render(
+        <Form onSubmit={handleSubmit} enableClearButton>
+          <Form.Field name="select" validations={[Validations.Required]}>
+            <Select data={data} native />
+          </Form.Field>
+        </Form>,
+      );
+      const combobox = screen.queryByRole("combobox")!;
+
+      await user.selectOptions(combobox, "i2");
+      await user.click(screen.getByText(t("g.submit")));
+      expect(handleSubmit).toHaveBeenLastCalledWith(
+        expect.objectContaining({ isValid: true, values: { select: { label: "Item 2", value: "i2" } } }),
+        expect.anything(),
+      );
+
+      await user.click(screen.getByText(t("g.clear")));
+      expect(combobox).toHaveValue("");
+    });
+
+    it("should ignore filterable prop when native prop is true", () => {
+      const { container } = render(<Select data={data} native filterable value="i1" />);
+      const input = container.querySelector("input");
+      expect(input).toHaveAttribute("readonly");
+      expect(input).toHaveValue("Item 1");
+    });
+
+    it("should select several items in the native select without the placeholder option when native and multiple props are true", async () => {
+      const handleChange = jest.fn();
+      const user = userEvent.setup();
+      const threeItems = [...data, { label: "Item 3", value: "i3" }];
+      const { container } = render(<Select data={threeItems} native multiple value={["i3"]} onChange={handleChange} />);
+      const combobox = screen.queryByRole("listbox")!;
+      const input = container.querySelector("input");
+      expect(combobox).toHaveAttribute("multiple");
+      expect(screen.queryAllByRole("option").map(option => option.getAttribute("value"))).toEqual(["i1", "i2", "i3"]);
+      expect(combobox).toHaveValue(["i3"]);
+
+      await user.selectOptions(combobox, "i1");
+      expect(handleChange).toHaveBeenLastCalledWith([
+        { label: "Item 1", value: "i1" },
+        { label: "Item 3", value: "i3" },
+      ]);
+      expect(input).toHaveValue("Item 1, Item 3");
+
+      await user.deselectOptions(combobox, "i3");
+      expect(handleChange).toHaveBeenLastCalledWith([{ label: "Item 1", value: "i1" }]);
+      expect(combobox).toHaveValue(["i1"]);
+      expect(input).toHaveValue("Item 1");
+    });
+  });
+
+  it("should ignore native prop and render its own list with multiple and filterable props on a desktop", async () => {
+    const handleChange = jest.fn();
+    const user = userEvent.setup();
+    const { container } = render(<Select data={data} native multiple filterable onChange={handleChange} />);
+    expect(container.firstElementChild).not.toHaveClass("native");
+    expect(container.querySelector("select")).not.toBeInTheDocument();
+    expect(container.querySelector("input")).not.toHaveAttribute("readonly");
+
+    await user.click(screen.queryByRole("combobox")!);
+    expect(screen.queryByRole("listbox")).toBeInTheDocument();
+
+    await user.click(screen.queryByText("Item 1")!);
+    await user.click(screen.queryByText("Item 2")!);
+    expect(handleChange).toHaveBeenLastCalledWith([
+      { label: "Item 1", value: "i1" },
+      { label: "Item 2", value: "i2" },
+    ]);
   });
 });

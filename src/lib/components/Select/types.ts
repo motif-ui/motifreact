@@ -10,6 +10,7 @@ export type SelectProps = {
   placeholder?: string;
   loading?: boolean;
   data: (SelectItem | SelectGroupItem)[];
+  native?: boolean;
 } & InputCommonProps &
   OverlayRefProps<HTMLUListElement> &
   SelectDefaultableProps;
