@@ -1171,7 +1171,6 @@
   "Table": [
     "border",
     "className",
-    "clickableRows",
     "columns",
     "columns[].colSpan",
     "columns[].dataKey",

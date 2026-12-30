@@ -24,7 +24,6 @@ const Table = <T extends object>(props: PropsWithRef<TableProps<T>, HTMLDivEleme
     disableFilterOnKeyPress,
     reflectDataChanges,
     rowColorCallback,
-    clickableRows,
     onRowClick,
     ref,
     ...rest
@@ -50,7 +49,6 @@ const Table = <T extends object>(props: PropsWithRef<TableProps<T>, HTMLDivEleme
       disableFilterOnKeyPress={disableFilterOnKeyPress}
       reflectDataChanges={reflectDataChanges}
       rowColorCallback={rowColorCallback as (rowData: object) => RowColor | undefined}
-      clickableRows={clickableRows}
       onRowClick={onRowClick as RowClickHandler | undefined}
     >
       <TableContainer {...rest} ref={ref} />

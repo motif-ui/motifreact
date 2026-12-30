@@ -436,9 +436,9 @@ describe("Table", () => {
     expect(getTableBody()).toHaveClass("hoverable");
   });
 
-  it("should fire onRowClick with the clicked row's data when clickableRows is true", async () => {
+  it("should fire onRowClick with the clicked row's data", async () => {
     const onRowClick = jest.fn();
-    const { getTableBody } = renderExt(<Table columns={cols} data={data} clickableRows onRowClick={onRowClick} />);
+    const { getTableBody } = renderExt(<Table columns={cols} data={data} onRowClick={onRowClick} />);
     await userEvent.click(within(getTableBody().children[1] as HTMLTableRowElement).getByRole("cell"));
     expect(onRowClick).toHaveBeenCalledTimes(1);
     expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining(data[1]), expect.anything());
@@ -447,29 +447,30 @@ describe("Table", () => {
   it("should call the latest onRowClick after the prop changes", async () => {
     const firstHandler = jest.fn();
     const latestHandler = jest.fn();
-    const { getBodyCells, rerender } = renderExt(<Table columns={cols} data={data} clickableRows onRowClick={firstHandler} />);
-    rerender(<Table columns={cols} data={data} clickableRows onRowClick={latestHandler} />);
+    const { getBodyCells, rerender } = renderExt(<Table columns={cols} data={data} onRowClick={firstHandler} />);
+    rerender(<Table columns={cols} data={data} onRowClick={latestHandler} />);
     await userEvent.click(getBodyCells()[0]);
     expect(firstHandler).not.toHaveBeenCalled();
     expect(latestHandler).toHaveBeenCalledWith(expect.objectContaining(data[0]), expect.anything());
   });
 
-  it("should not fire onRowClick when clickableRows is not true", async () => {
+  it("should make the rows hoverable when onRowClick is given without hoverable", () => {
+    const { getTableBody } = renderExt(<Table columns={cols} data={data} onRowClick={jest.fn()} />);
+    expect(getTableBody()).toHaveClass("hoverable");
+  });
+
+  it("should stop firing onRowClick and showing the hover feedback when onRowClick is removed", async () => {
     const onRowClick = jest.fn();
-    const { getBodyCells, getTableBody } = renderExt(<Table columns={cols} data={data} onRowClick={onRowClick} />);
+    const { getBodyCells, getTableBody, rerender } = renderExt(<Table columns={cols} data={data} onRowClick={onRowClick} />);
+    rerender(<Table columns={cols} data={data} />);
     await userEvent.click(getBodyCells()[0]);
     expect(onRowClick).not.toHaveBeenCalled();
     expect(getTableBody()).not.toHaveClass("hoverable");
   });
 
-  it("should make the rows hoverable when clickableRows is true without hoverable", () => {
-    const { getTableBody } = renderExt(<Table columns={cols} data={data} clickableRows />);
-    expect(getTableBody()).toHaveClass("hoverable");
-  });
-
   it("should fire onRowClick when the showFixedRowNumbers cell of a clickable row is clicked", async () => {
     const onRowClick = jest.fn();
-    const { getBodyCells } = renderExt(<Table columns={cols} data={data} clickableRows showFixedRowNumbers onRowClick={onRowClick} />);
+    const { getBodyCells } = renderExt(<Table columns={cols} data={data} showFixedRowNumbers onRowClick={onRowClick} />);
     await userEvent.click(getBodyCells()[0]);
     expect(onRowClick).toHaveBeenCalledWith(expect.objectContaining(data[0]), expect.anything());
   });
@@ -478,15 +479,7 @@ describe("Table", () => {
     const onRowClick = jest.fn();
     const onSelectionChange = jest.fn();
     const { getCheckboxes, getBodyCells } = renderExt(
-      <Table
-        columns={cols}
-        data={data}
-        selectable
-        selectionKey="testData"
-        onSelectionChange={onSelectionChange}
-        clickableRows
-        onRowClick={onRowClick}
-      />,
+      <Table columns={cols} data={data} selectable selectionKey="testData" onSelectionChange={onSelectionChange} onRowClick={onRowClick} />,
     );
     await userEvent.click(getCheckboxes()[1].firstElementChild as HTMLInputElement);
     await userEvent.click(getBodyCells()[0]);
@@ -520,7 +513,6 @@ describe("Table", () => {
           },
         ]}
         data={data.slice(0, 1)}
-        clickableRows
         onRowClick={onRowClick}
       />,
     );
@@ -545,7 +537,6 @@ describe("Table", () => {
           { title: "Age", dataKey: "age" },
         ]}
         data={rowSpanData}
-        clickableRows
         onRowClick={onRowClick}
       />,
     );
@@ -569,7 +560,6 @@ describe("Table", () => {
           { title: "Age", dataKey: "age" },
         ]}
         data={colSpanData}
-        clickableRows
         onRowClick={onRowClick}
       />,
     );

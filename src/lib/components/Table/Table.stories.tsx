@@ -757,16 +757,7 @@ export const ClickableRows: Story = {
         ),
       },
     ];
-    return (
-      <Table
-        data={data}
-        columns={columns}
-        selectable
-        selectionKey="id"
-        clickableRows
-        onRowClick={rowData => alert(`Clicked: ${rowData.name}`)}
-      />
-    );
+    return <Table data={data} columns={columns} selectable selectionKey="id" onRowClick={rowData => alert(`Clicked: ${rowData.name}`)} />;
   },
 };
 

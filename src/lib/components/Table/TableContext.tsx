@@ -36,7 +36,6 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
     disableFilterOnKeyPress,
     reflectDataChanges,
     rowColorCallback,
-    clickableRows,
     onRowClick,
   } = props;
   if (selectable && !selectionKey) throw new Error("selectionKey is required when selectable is true");
@@ -47,6 +46,7 @@ export const TableProvider = (props: PropsWithChildren<TableContextProps>) => {
   const [mainFilterInputValue, setMainFilterInputValueState] = useState<string>("");
   const mainFilterInputValueRef = useRef(mainFilterInputValue);
   const pendingDefaultIdsRef = useRef(new Set(defaultSelectedIds));
+  const clickableRows = !!onRowClick;
   const onRowClickRef = useRef(onRowClick);
   useEffect(() => {
     onRowClickRef.current = onRowClick;

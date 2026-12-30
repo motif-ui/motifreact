@@ -52,11 +52,10 @@ export type TableProps<T = object> = {
   onSelectionChange?: (changedIds: TableRowId[], selected: boolean, selectedIds: TableRowId[]) => void;
   reflectDataChanges?: boolean;
   rowColorCallback?: (rowData: T) => RowColor | undefined;
-  clickableRows?: boolean;
   /**
-   * Fires when one of a row's own cells is clicked and `clickableRows` is true. The selection checkbox cell and a shared
-   * rowSpan cell are not the row's own, so they do not fire. Content that handles its own click inside a cell (a button,
-   * a link) stops the propagation of its event to keep it from firing.
+   * Fires when one of a row's own cells is clicked; passing it also gives the rows the hover feedback of `hoverable`. The
+   * selection checkbox cell and a shared rowSpan cell are not the row's own, so they do not fire. Content that handles its
+   * own click inside a cell (a button, a link) stops the propagation of its event to keep it from firing.
    */
   onRowClick?: RowClickHandler<T>;
 } & TableDefaultableProps;
@@ -134,7 +133,6 @@ export type TableContextProps = {
   disableFilterOnKeyPress?: boolean;
   reflectDataChanges?: boolean;
   rowColorCallback?: (rowData: object) => RowColor | undefined;
-  clickableRows?: boolean;
   onRowClick?: RowClickHandler;
 };
 
@@ -167,6 +165,7 @@ export type TableContextType = {
   applyFilter: (forceImmediate?: boolean) => void;
   numberOfVisibleColumns: number;
   rowColorCallback?: (rowData: object) => RowColor | undefined;
+  /** Whether `onRowClick` is given; the context's own `onRowClick` is a stable wrapper that is always defined. */
   clickableRows?: boolean;
   onRowClick?: RowClickHandler;
 };

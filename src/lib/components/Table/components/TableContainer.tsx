@@ -20,7 +20,6 @@ type Props = Omit<
   | "filterableTable"
   | "rowColorCallback"
   | "reflectDataChanges"
-  | "clickableRows"
   | "onRowClick"
 >;
 
