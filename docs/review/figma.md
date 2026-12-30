@@ -5,18 +5,19 @@ visual specification of the components. These rules keep the two from drifting a
 
 ## 0. Code and Figma stay in sync (blocking)
 
-A component with a Figma page (`docs/figma/<Name>.md`) changes in code and Figma in the same PR. Its props, those of its
-sub-components (`Stepper.Item`) and the fields of its object props (`action.items[].label`) are listed in
-`docs/figma/props.json`; `src/tests/figmaProps.test.ts` fails as soon as the code and that list differ.
+Every component has a Figma page with its name. Every prop of the component, of its sub-components (`Stepper.Item`) and
+of its object props (`action.items[].label`) is named on that page: a prop that changes the look as a component property
+and a Design properties row, any other prop in the doc page's "Not shown in Figma" note. `className`, `style`, `ref`
+and `on*` callbacks are not named.
 
-- A PR that adds, removes or renames such a prop, or changes how a value looks, updates the Figma page (`/figma-sync
-<Name>`) and `docs/figma/<Name>.md` (Properties, Decisions, node IDs), then runs `npm run figma:props`.
-- Flag as blocking: a change to `docs/figma/props.json` without a matching change to `docs/figma/<Name>.md`; a new or
-  changed visual prop (types, defaults, SCSS) of such a component with no Figma note in the PR; a description that says
-  "Figma later". A behavior-only prop (a callback, data) still goes into the note, under the props without a Figma
-  counterpart.
-- The developer does not need to know Figma: the PR may ask for the sync ("Figma sync needed: Dropdown removeCaret"), but
-  it is not merged until the page and the note are done.
+The Figma Sync Check in CI (`npm run check:figma`) reads the pages through the Figma API. Every component in
+`src/lib/components` (except the internal `Motif` folder) has a page. For the props the PR adds and removes, an added
+prop is named on the page and a removed one is no longer a component property. When it fails, the developer runs
+`/figma-sync <Name>` (or `/figma-new-component <Name>` for a component without a page) in Claude Code and re-runs the
+check. Nothing is written in the repository.
+
+- Flag as blocking: a description that says "Figma later"; a change to how a component looks (SCSS, a new value of an
+  existing prop) that the check cannot see, with no Figma sync mentioned in the PR.
 
 ## 1. Tokens
 
@@ -49,7 +50,16 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
     - a radius or width option (`pill`, `fluid`): an instance override;
     - interaction states: Scenarios or Color spec cells with fills bound to the state tokens.
   - Write each mapping in the set description and the Design properties table (Button, AlertModal).
-- Every fill, stroke, radius, spacing and text style is bound to a variable or style; no hard-coded values.
+  - A prop that changes the padding, or hides one layer and shows another, is a variant, not a boolean: a boolean only
+    shows or hides a layer (Chip `showIcon` and `closable`, Popover `elevated`).
+  - Keep a set fully crossed when a sparse one would make Figma jump to the nearest variant as a property changes
+    (PinCode, Stepper).
+- What a component's instance needs beyond its properties (copy a fill after swapping an icon, set the mode for an
+  opposite surface) and where Figma draws it differently from the code go into the set description, so Dev Mode shows
+  them with the instance.
+- Every fill, stroke, radius, spacing and text style is bound to a variable or style; no hard-coded values. A size with
+  no token (a picker width) or the sum of two variables (Form's submit offset: a label line plus a gap) is the one
+  exception: a number, named in the set description.
 - Spacing binds the variable of the same family as the code (design-tokens.md section 3): `sizing/space/N` inside a
   component, `sizing/layout/N` for a content box's inner padding, `sizing/gutter/N` for Grid gaps. A figure that grows
   with its room inside (`figure-size()`) binds its basic `sizing/N` size, since Figma shows the basic theme.
@@ -97,7 +107,7 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
 - Every prop and prop combination that changes how a component looks is visible: in **Variants** (the property matrix
   on the doc page and the set's own table) or in **Scenarios**. Examples never replace them.
 - **Scenarios** live in the Component section, under the set's table (a `docs/border` divider and a "Scenarios"
-  heading in between), as one group named `scenario tables`. Each scenario is a small table in the same design as the
+  heading in between), in the `spec tables` group. Each scenario is a small table in the same design as the
   set's table: a title, a column band with the moments or values (`empty · value · open · open · typing`,
   `0 · 25 · 50 · 75 · 100`, …), a rail with the block chip (`multiple=true` / `filterable=true`), a
   `color/surface/default` panel holding instances of the set with their content (value, typed query, filtered list,
@@ -112,7 +122,8 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
   - **Color spec**: rows are the color variants, columns the states (default, hover, active, focus, disabled), one
     block per shape, at the default size. A component without interaction states uses the axis that does change its
     color, the mode, and is transposed: the variants are the columns and Light · Dark the two rows, so the table is
-    wide and short like a one-row Component table (ProgressCircle, AlertModal). A component without color variants
+    wide and short like a one-row Component table (ProgressCircle, AlertModal); keep the variants as rows when the
+    transposed table would be too wide to read (Alert, Toast). A component without color variants
     uses its states as columns and its content as rows (Select). States that are not variants of the set are
     instance fills bound to the state tokens; focus is a ring frame with the focus-ring token.
   - Bind each fill to the role the code uses (docs/review/design-tokens.md, Color): the fill of an object (a neutral
@@ -123,6 +134,7 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
     should not run past the set's table unless its columns need the room.
   - A panel's gap under its last row equals its side gap (24px): the last row (Dark in a transposed Color spec) never
     touches the panel's bottom edge.
+  - Instances with a shadow sit 40px apart, 48px from elevation 4 up, so the shadows never overlap (Toast, Modal).
   - Scenarios then hold only real prop interactions (Select's `multiple` × `filterable`, Button's pill and fluid).
   - Skip a spec table whose axis does not exist (no sizes, no color variants). One group `spec tables` holds the spec
     and Scenarios tables.
@@ -150,7 +162,7 @@ sub-components (`Stepper.Item`) and the fields of its object props (`action.item
 - Every row of a spec or Scenarios table has a rail label, a single row too: the props its cells share, in code names
   (`variant=neutral`, `size=md`), so a developer knows which variant the columns show.
 - Design properties list only props with a Figma counterpart or a visible effect; data props (value, min, max, step,
-  data, columns) stay out.
+  data, columns) stay out and are named in the "Not shown in Figma" note (section 0).
 - The Design properties DEFAULT column shows the code's default value; a prop without one (a falsy default such as
   `false` is not written in code) shows `-`.
 - Before handoff, run [audit-page.js](../../.claude/skills/figma-sync/scripts/audit-page.js) on the page and fix

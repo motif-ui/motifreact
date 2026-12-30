@@ -39,3 +39,6 @@ the component with only its required props, matches the snapshot and checks the 
 - Use only props relevant to the test case; avoid unrelated or unnecessary props.
 - Class names in tests come from a CSS module mock that rejects keys with spaces (`jest.cssModuleMock.cjs`), like real CSS
   modules. Pass several classes as separate entries, never as one space-joined string.
+- The stories a Playwright test opens live in `test/<Name>.e2e.story.tsx` with the title `E2E/<Name>`. Storybook
+  loads `*.e2e.story.tsx` only in development, so they stay out of the published Storybook; under any other name a test
+  scene would be published.

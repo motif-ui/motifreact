@@ -10,8 +10,8 @@ The developer describes the component; you design the Figma page. The developer 
 ## Hard rules
 
 Same as [figma-sync](../figma-sync/SKILL.md#hard-rules): the only writable file is "Motif UI Components", follow
-[docs/review/figma.md](../../../docs/review/figma.md), get approval before writing, record everything in
-`docs/figma/<Component>.md`.
+[docs/review/figma.md](../../../docs/review/figma.md), get approval before writing, record decisions on the page (the
+set description, the doc notes), never in a file in the repository.
 
 ## Steps
 
@@ -34,7 +34,7 @@ Same as [figma-sync](../figma-sync/SKILL.md#hard-rules): the only writable file 
 4. **Build**, in order:
    1. parts, then the set (sparse; default variant top-left);
    2. the doc page from the `_Doc/*` blocks: Header, Design properties, Variants, Light & Dark, Anatomy, "Not shown in
-      Figma";
+      Figma" (it names every behavior-only prop, docs/review/figma.md section 0);
    3. the Playground (and Examples under it);
    4. the Component section table ([../figma-sync/scripts/component-table.js](../figma-sync/scripts/component-table.js)),
       then the spec tables and the Scenarios tables;
@@ -46,5 +46,5 @@ Same as [figma-sync](../figma-sync/SKILL.md#hard-rules): the only writable file 
    Use existing library components (Button, Icon, …) as nested instances.
 
 5. **Hand off** a short summary for the design review: what to look at, open questions.
-6. **Apply design feedback** in the same flow, and record each decision in `docs/figma/<Component>.md`.
+6. **Apply design feedback** in the same flow, and record each decision in the set description.
 7. **After the code exists**, run `/figma-sync <Component>` to close any drift.

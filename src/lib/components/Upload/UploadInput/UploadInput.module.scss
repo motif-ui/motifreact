@@ -14,6 +14,18 @@ $sizes: (("xs", 8, 4), ("sm", 12, 6), ("md", 16, 8), ("lg", 20, 10));
   background-color: var(--mtf-color-surface-field);
   @include transition(box-shadow);
 
+  &.pill {
+    border-radius: var(--mtf-sizing-radius-pill);
+
+    .browseButton {
+      border-radius: calc(var(--mtf-sizing-radius-pill) - var(--mtf-sizing-border)) 0 0 calc(var(--mtf-sizing-radius-pill) - var(--mtf-sizing-border));
+    }
+
+    .uploadButton {
+      border-radius: 0 calc(var(--mtf-sizing-radius-pill) - var(--mtf-sizing-border)) calc(var(--mtf-sizing-radius-pill) - var(--mtf-sizing-border)) 0;
+    }
+  }
+
   &.disabled {
     box-shadow: inset 0 0 0 var(--mtf-sizing-border) var(--mtf-color-border-disabled);
     background-color: var(--mtf-color-surface-disabled);

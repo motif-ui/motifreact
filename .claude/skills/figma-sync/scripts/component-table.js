@@ -1,7 +1,7 @@
 /* global figma */
 // use_figma script: lays out a component set as a labelled table inside its Component section.
 // Edit SPEC (and PAGE_ID / SECTION_ID / SET_ID) for the component, then run it as one use_figma call.
-// It rebuilds the "table labels" group, keeps the "scenario tables" group under the set, and fits the section.
+// It rebuilds the "table labels" group, keeps the "spec tables" group under the set, and fits the section.
 // Design rules: docs/review/figma.md (Components). Example SPEC below is Select's.
 
 const PAGE_ID = "7:11";
@@ -44,7 +44,8 @@ await figma.setCurrentPageAsync(page);
 const section = await figma.getNodeByIdAsync(SECTION_ID);
 const set = await figma.getNodeByIdAsync(SET_ID);
 section.children.filter(n => n.name === "table labels").forEach(n => n.remove());
-const scenarios = section.children.find(n => n.name === "scenario tables");
+// older pages call the group "scenario tables"
+const scenarios = section.children.find(n => n.name === "spec tables" || n.name === "scenario tables");
 const scenariosOffset = scenarios ? Math.min(...scenarios.children.map(c => c.y)) - (set.y + set.height) : 0;
 
 const all = await figma.variables.getLocalVariablesAsync();
