@@ -1,6 +1,7 @@
 "use client";
 
 import { Children, FC, ReactElement, cloneElement, useCallback, useEffect, useState } from "react";
+import { useDeepCompareMemoize } from "use-deep-compare-effect";
 import styles from "./Stepper.module.scss";
 import { PropsWithRefAndChildren } from "../../types";
 import { StepperItemInternalProps, StepperItemProps, StepperProps } from "./types";
@@ -10,6 +11,9 @@ import StepperItem from "./components/StepperItem";
 import StepperCounter from "./components/StepperCounter";
 import StepperNavigation from "./components/StepperNavigation";
 import { StepperContext } from "./StepperContext";
+
+const getReachedSteps = (disabledSteps: boolean[], activeStep: number) =>
+  disabledSteps.flatMap((disabled, index) => (index <= activeStep && !disabled ? [index] : []));
 
 const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) => {
   const {
@@ -44,12 +48,12 @@ const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) =
 
   const stepItems = Children.toArray(children) as ReactElement<StepperItemProps>[];
   const count = stepItems.length;
-  const disabledSteps = stepItems.map(item => !!item.props.disabled);
+  const disabledSteps = useDeepCompareMemoize(stepItems.map(item => !!item.props.disabled));
 
   const rawActiveStep = externalState ? externalState.activeStep : internalStep;
   const resolvedStep = disabledSteps.findIndex((d, i) => i >= rawActiveStep && !d);
   const activeStep = resolvedStep !== -1 ? resolvedStep : disabledSteps.findLastIndex(disabled => !disabled);
-  const [visitedSteps, setVisitedSteps] = useState(() => (activeStep === -1 ? [] : [activeStep]));
+  const [visitedSteps, setVisitedSteps] = useState(() => getReachedSteps(disabledSteps, activeStep));
 
   const goToStep = useCallback(
     (index: number) => {
@@ -75,13 +79,10 @@ const Stepper = (props: PropsWithRefAndChildren<StepperProps, HTMLDivElement>) =
   useEffect(() => {
     setVisitedSteps(prev => {
       const filtered = prev.filter(step => step < count);
-      return activeStep !== -1 && !filtered.includes(activeStep)
-        ? [...filtered, activeStep]
-        : filtered.length === prev.length
-          ? prev
-          : filtered;
+      const added = getReachedSteps(disabledSteps, activeStep).filter(index => !filtered.includes(index));
+      return added.length ? [...filtered, ...added] : filtered.length === prev.length ? prev : filtered;
     });
-  }, [activeStep, count]);
+  }, [activeStep, count, disabledSteps]);
 
   useEffect(() => {
     activeStep !== -1 && activeStep !== rawActiveStep && (externalState ? externalState.goToStep(activeStep) : setInternalStep(activeStep));
